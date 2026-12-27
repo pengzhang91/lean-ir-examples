@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About IR · miniF2F in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">miniF2F in IR</a>
+    <nav aria-label="Project"><a href="index.html">All pages</a><a href="conventions.html">How to read</a><a href="https://github.com/google-deepmind/miniF2F/tree/f0a20e14c1eeccd859d51bb4c2b3ee487889c303">The Lean project</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">google-deepmind/miniF2F at f0a20e1</p>
+      <h1>miniF2F in controlled English</h1>
+    </header>
+    <main class="about">
+
+<p>This project reads the problem statements of miniF2F in Lean 4, as <a
+href="https://github.com/google-deepmind/miniF2F">google-deepmind/miniF2F</a>
+gives them (commit <code>f0a20e1</code>, 500 problems), as short
+controlled English: the IR (Intermediate Representation) statement. The
+Lean kernel checks every IR statement against the statement's whole
+type. Next to each one, the pages link to the problem in
+google-deepmind/miniF2F.</p>
+<p>The pages hold 499 of its 500 problems. 493 have a checked IR
+statement; for the other six, the page gives the reason.</p>
+<p><strong>Tool version.</strong> The readings were made with <a
+href="https://github.com/pengzhang91/lean-ir-tool/releases/tag/v0.2">ir-tool
+v0.2</a>. The project's words were proposed and audited in rounds by
+Claude (the tool's <code>Rounds/README.md</code>); the grammar still
+writes every reading, and Lean checks it.</p>
+<p><strong>Signatures.</strong> The core rules of ir-tool v0.2 are all
+reviewed by the author; the rule cards count only a project's own
+signatures, so they show 0. Not signed yet: the project's words (66
+labels, 7 frames and 2 phrases such as “a polynomial over ℂ”). The
+project has no grammar extension.</p>
+<p><a
+href="https://pengzhang91.github.io/lean-ir-examples/minif2f/Web/index.html">Web
+pages</a> · <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/Readings/README.md">Reading index</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/Readings/RUN-LOG.md">Check log</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/Readings/Glossary/RUN-LOG.md">Glossary log</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/RULE-CARDS.md">Rule cards</a></p>
+<h2 id="what-lean-checks">What Lean checks</h2>
+<p>The tool's README says <a
+href="https://github.com/pengzhang91/lean-ir-tool/tree/v0.2#how-it-works">how
+a reading is made and checked</a> and <a
+href="https://github.com/pengzhang91/lean-ir-tool/tree/v0.2#what-is-checked-and-what-is-trusted">what
+is checked, and what is trusted</a>. What is particular to this
+example:</p>
+<ul>
+<li><strong>What a person still checks:</strong> the rule cards (<a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/RULE-CARDS.md">RULE-CARDS.md</a>), the <a
+href="https://pengzhang91.github.io/lean-ir-examples/minif2f/Web/conventions.html">conventions</a>
+and the project's words (the signatures above). An italic label stands
+for one Lean constant; the page's label table says which one.</li>
+<li><strong>The problems in words</strong> are the comments (docstrings)
+above the statements in google-deepmind/miniF2F. The pages link to them
+and do not quote them. Most ask a question, and the Lean statement
+states the answer. Lean does not check them.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>The statements are those of <code>MiniF2F/Test.lean</code> and
+<code>MiniF2F/Valid.lean</code> in google-deepmind/miniF2F at commit
+<code>f0a20e1</code>. The files of the same names here hold each
+statement twice, copied character for character: as an axiom
+<code>MiniF2FInput.&lt;Split&gt;.NAME</code>, and as the theorem
+<code>MiniF2F.&lt;Split&gt;.NAME</code>, proved from the axiom, which
+the pages read. They supply no solutions.</li>
+<li><code>MiniF2F/Support.lean</code> holds what the statements use
+beyond Mathlib, from <a
+href="https://github.com/google-deepmind/formal-conjectures">google-deepmind/formal-conjectures</a>
+at commit <code>f564f8d</code>: <code>Real.nthRoot</code>, word for
+word, and the marker <code>answer(…)</code>, changed only so that it
+elaborates to the answer itself.</li>
+<li>One problem is on no page: <code>mathd_numbertheory_543</code> of
+the valid set, a sum over the divisors of 30⁴ = 810,000. The kernel
+check of its reading did not finish in our runs. Its variant
+<code>mathd_numbertheory_543.variants.Finset.card</code> is read.</li>
+<li>The Lean project is Lean v4.34.1 with Mathlib <code>d13f23b</code>,
+newer than the source's v4.27.0.</li>
+<li>This folder holds the results only. The project's
+<code>Tables/</code>, which the readings and the rule cards name, are
+not included.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>The Lean statements are from <a
+href="https://github.com/google-deepmind/miniF2F">google-deepmind/miniF2F</a>,
+and <code>Real.nthRoot</code> and <code>answer(…)</code> from
+google-deepmind/formal-conjectures, both under the <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/LICENSE">Apache License 2.0</a>.</p>
+
+    </main>
+  </div>
+</body>
+</html>

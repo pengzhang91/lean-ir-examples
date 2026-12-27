@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Decade2020B · The 2020s, B problems (31 problems) · PutnamBench in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">PutnamBench in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/trishullab/PutnamBench/tree/5fb50bbcdc24954889e571005dee91c199384360/lean4/src">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page Decade2020B &nbsp; / &nbsp; trishullab/PutnamBench at 5fb50bb</p>
+      <h1>The 2020s, B problems (31 problems)</h1>
+      <p class="authors">PutnamBench/Decade2020B.lean</p>
+      <p class="lede">29 statements, each as an IR statement checked by Lean and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#putnam-2020-b1"><span>·</span><code>putnam_2020_b1</code></a>
+<a href="#putnam-2020-b4"><span>·</span><code>putnam_2020_b4</code></a>
+<a href="#putnam-2020-b5"><span>·</span><code>putnam_2020_b5</code></a>
+<a href="#putnam-2020-b6"><span>·</span><code>putnam_2020_b6</code></a>
+<a href="#putnam-2021-b2"><span>·</span><code>putnam_2021_b2</code></a>
+<a href="#putnam-2021-b3"><span>·</span><code>putnam_2021_b3</code></a>
+<a href="#putnam-2021-b4"><span>·</span><code>putnam_2021_b4</code></a>
+<a href="#putnam-2021-b5"><span>·</span><code>putnam_2021_b5</code></a>
+<a href="#putnam-2022-b1"><span>·</span><code>putnam_2022_b1</code></a>
+<a href="#putnam-2022-b2"><span>·</span><code>putnam_2022_b2</code></a>
+<a href="#putnam-2022-b3"><span>·</span><code>putnam_2022_b3</code></a>
+<a href="#putnam-2022-b4"><span>·</span><code>putnam_2022_b4</code></a>
+<a href="#putnam-2022-b5"><span>·</span><code>putnam_2022_b5</code></a>
+<a href="#putnam-2022-b6"><span>·</span><code>putnam_2022_b6</code></a>
+<a href="#putnam-2023-b1"><span>·</span><code>putnam_2023_b1</code></a>
+<a href="#putnam-2023-b2"><span>·</span><code>putnam_2023_b2</code></a>
+<a href="#putnam-2023-b4"><span>·</span><code>putnam_2023_b4</code></a>
+<a href="#putnam-2023-b5"><span>·</span><code>putnam_2023_b5</code></a>
+<a href="#putnam-2023-b6"><span>·</span><code>putnam_2023_b6</code></a>
+<a href="#putnam-2024-b1"><span>·</span><code>putnam_2024_b1</code></a>
+<a href="#putnam-2024-b3"><span>·</span><code>putnam_2024_b3</code></a>
+<a href="#putnam-2024-b4"><span>·</span><code>putnam_2024_b4</code></a>
+<a href="#putnam-2024-b6"><span>·</span><code>putnam_2024_b6</code></a>
+<a href="#putnam-2025-b1"><span>·</span><code>putnam_2025_b1</code></a>
+<a href="#putnam-2025-b2"><span>·</span><code>putnam_2025_b2</code></a>
+<a href="#putnam-2025-b3"><span>·</span><code>putnam_2025_b3</code></a>
+<a href="#putnam-2025-b4"><span>·</span><code>putnam_2025_b4</code></a>
+<a href="#putnam-2025-b5"><span>·</span><code>putnam_2025_b5</code></a>
+<a href="#putnam-2025-b6"><span>·</span><code>putnam_2025_b6</code></a>
+<a href="#unread"><span>–</span>Without an IR statement</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="Decade2020A.html">← Decade2020A</a><a href="index.html">All pages</a><span></span></nav>
+        <div class="scope"><p>29 of 31 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li>ℤ/n is the ring of the integers modulo n (Lean's ZMod n); ℤ/0 is ℤ. A rational number or a positive natural number used as a number of a larger type is written as it is, like a natural number or an integer.</li>
+            <li><em>answer to Putnam</em> YYYY XN (such as <em>answer to Putnam 1962 A2</em>) is the answer that the problem asks for; the words may say what kind of answer it is, as in <em>polynomial answer to Putnam 1978 B5</em> or <em>four integers answering Putnam 1995 B4</em>. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition, whose value is not assumed, and a statement about it says what the answer must satisfy.</li>
+            <li>Where a value does not exist, Lean's value is part of the meaning, as for x / 0 = 0: <em>tan</em>(x) is 0 where <em>cos</em>(x) = 0, and the set <em>divisors</em>(0) is empty; the <em>derivative</em> (also within a set) is 0 where the function is not differentiable, and an <em>iterated derivative</em> is the derivative in this sense, taken again and again; an <em>infinite sum</em> is 0 where the sum does not exist, and under <em>unconditional summation</em> a series of real numbers has a sum only when it converges absolutely; the <em>real value</em> of ∞ is 0; the <em>limsup</em> of real numbers is 0 where the upper limit is ∞ or −∞; the <em>supremum</em> of a set of natural numbers, integers or real numbers is 0 where the set is empty or has no upper bound, and the <em>infimum</em> is 0 where it is empty or has no lower bound; in [0, ∞] and in ℝ <em>with plus infinity</em>, a supremum is ∞ where there is no finite upper bound, and an infimum over nothing is ∞; the <em>number of elements</em> of an infinite set is 0 (its <em>cardinality</em> is ∞, also written ⊤); the <em>finite dimension</em> of a space of infinite dimension is 0 (its <em>dimension</em> is an infinite cardinal number).</li>
+            <li>On functions, ≤ and &lt; are Lean's order at every point: p ≤ q means p(x) ≤ q(x) for every x, and p &lt; q means p ≤ q and p ≠ q. So 0 &lt; p &lt; 1, for a function p, says that every value of p is between 0 and 1, but not that every value is strictly between them.</li>
+            <li>“Real analytic” is Mathlib's <em>continuously differentiable</em> of order ⊤ (also written ω): near each point the function is the sum of its power series, which is more than having derivatives of every order (order ∞).</li>
+            <li>Calculus is written as in a textbook, with Lean's meaning. ∫<sub>a</sub><sup>b</sup> f dx is Lean's interval integral, with respect to length: 0 when f is not Lebesgue integrable between a and b (so also when an improper integral converges only conditionally), and −∫<sub>b</sub><sup>a</sup> f dx when b &lt; a. ∫<sub>x ∈ S</sub> f dx is the integral over the set S, ∫<sub>(a, b)</sub> f dx that over the open interval (a, b), and ∫<sub>T</sub> f dx that over a whole space T, with respect to the length, the area or the volume of the space in which S lies: again 0 when f is not integrable there. (The integral of a function to a normed space that is not complete is 0.) <em>integral</em>(μ, f) is the integral of f with respect to the measure μ, and 0 when f is not integrable with respect to μ. “The average of f(x) over all x ∈ S” is the integral divided by the size of S, and 0 when f is not integrable on S or when that size is 0 or infinite.</li>
+            <li>“The area of S” and “the volume of S” are real numbers, 0 when S has infinite area or volume. vol(S) is the length, the area or the volume of S, by the space in which S lies, as a number in [0, ∞]. For a set that is not measurable all three give its outer measure; so “vol(S) &gt; 0” does not say that S is measurable.</li>
+            <li>For a function f on ℝ, f′ is Lean's deriv, with the value 0 at a point where f is not differentiable. f<sup>(0)</sup> is f, and f<sup>(n + 1)</sup> is the derivative of f<sup>(n)</sup> in the same sense (Lean's iteratedDeriv). A power f<sup>n</sup> has its exponent bare, or written (n − 1)₊ or (3 : ℕ). x(i)′ is the derivative of the function x(i), that is of t ↦ x(i, t). A name with the straight mark ', as x' or P', is a variable; the mark ′ is always a derivative.</li>
+            <li>For a function f of several real numbers, ∂<sub>i</sub>f(x) is the derivative of f at x in the coordinate number i, counted from 0 (for two real numbers, ∂<sub>0</sub>f and ∂<sub>1</sub>f). ∇<sub>v</sub>f(x) is its derivative at x in the direction of the vector v: the limit of (f(x + t · v) − f(x)) / t as t → 0, not divided by the length of v. Both are 0 where f, as a function of all its coordinates together, is not differentiable at x, even if this limit exists. ∂<sub>i</sub> and ∇<sub>v</sub> belong only to the name or the bracket right after them: a factor or a power that follows is not differentiated. When f(x) is itself a function, ∂<sub>i</sub>f(x, j) and ∇<sub>v</sub>f(x, j) are the values of ∂<sub>i</sub>f(x) and ∇<sub>v</sub>f(x) at j: the derivatives of f(x, j) with respect to x, and 0 where f as a whole is not differentiable at x.</li>
+            <li>“Differentiable” and “continuously differentiable” are over ℝ. “f is differentiable on S” means at each point of S, for f as a function on S alone: at an end of an interval from inside, and at an isolated point always. So too for “continuously differentiable on S”. But f′(x) is always the derivative of f as a function on all of ℝ, from both sides: |x| is differentiable on [0, 1], and its derivative at 0 has the value 0, as it does not exist.</li>
+            <li>∑<sub>n = 0</sub><sup>∞</sup> b, for real numbers b, is Lean's tsum: the sum of the series when it converges absolutely, and 0 when it does not, even if its partial sums converge. “Converges absolutely to a” is Lean's HasSum: the series converges absolutely and its sum is a. A finite sum ∑<sub>m = 0</sub><sup>k − 1</sup> b is 0 for k = 0, and ∑<sub>0 ≤ j &lt; n</sub> b is the sum over all j ∈ {0, …, n − 1}. In this project ∑ covers the whole product, quotient or power after it, which the tool’s conventions would put in brackets: ∑ a · b is ∑ (a · b), ∑ a / b is ∑ (a / b), and ∑ (a / b)<sup>n</sup> is ∑ ((a / b)<sup>n</sup>). After ∏, a product or a quotient stands in brackets. Without brackets, ∏ covers the one number, value, power or factorial after it (∏ a(i)! is ∏ (a(i)!)), or another ∏ with all that it covers.</li>
+            <li>∑<sub>x ∈ S</sub> b, for a set S, ∑<sub>n ≥ a</sub> b, and a sum over all of ℕ, ℕ<sup>+</sup>, ℤ or ℚ or over all pairs of such numbers, as ∑<sub>n ∈ ℕ</sub> b and ∑<sub>n ∈ ℕ<sup>+</sup></sub> b, may have infinitely many terms, in the same sense: they are 0 when they do not converge absolutely, which for integers and natural numbers b means that infinitely many terms are not 0. The other sums are finite; among them, with a colon, are ∑<sub>x : x ∈ S</sub> b, over the elements of a finite set S, and ∑<sub>x : a ≤ x ≤ c</sub> b, over the integers (or natural numbers) from a to c (the same sum as ∑<sub>a ≤ x ≤ c</sub> b, written differently in Lean). ∑<sub>i ∈ ℕ, i ≤ n</sub> b begins with i = 0. ∏ is used in the same way, but only for finite products; a sum over nothing is 0 and a product over nothing is 1.</li>
+            <li>In “as x → ∞” a single letter gives the type: i, j, k, l, m, n, K, L, M and N are natural numbers, every other letter is a real number, but p, q, d, z and w, whose type is written, as in “as p → ∞ in ℕ”; it is also written where a letter does not follow this. “b → c as x → ∞ for every i ∈ A” is said of each i by itself, not uniformly in i. “b → c as x → a with x ≠ a” (or x &lt; a, x &gt; a), for a real number x, is the limit at a (from the left, from the right): the value of b at a does not count.</li>
+            <li>A function from A to (B → C) has functions from B to C as its values: f(x) is one of them, and f(x, y) is the value of f(x) at y. So too for a label: <em>cross product</em>(v, w) is the value of the map <em>cross product</em>(v) at w.</li>
+            <li>P(x), for a polynomial P, is its value at x; in P(0), the 0 is that of the ring of the coefficients. X is the variable of a polynomial, and a number in a polynomial is the constant polynomial, as b in X<sup>2</sup> + b · X. X<sub>0</sub>, X<sub>1</sub>, … are the variables of a polynomial in several variables; its value P(v) has v(i) in the place of X<sub>i</sub>. The <em>degree</em> of the polynomial 0 is −∞, and its <em>natural degree</em> is 0; −∞ + n = −∞, and −∞ · n = −∞ for n ≠ 0.</li>
+            <li>+, − and · are also written for power series, for continuous functions (at every point) and for rational functions; for rational functions, / is written too, and a quotient by 0 is 0.</li>
+            <li>For a pair p, p<sub>1</sub> is its first and p<sub>2</sub> its second component; for a function f to pairs, f(x)<sub>1</sub> is the first component of f(x). For a triple p = (a, b, c), p<sub>2</sub> is the pair (b, c). A name with a number below it that the text introduces, as in “Let x<sub>1</sub> be …”, is a variable and not a component.</li>
+            <li>exp(x) is e<sup>x</sup> for a real number x, and e<sup>z</sup> is written for a complex number z. i is the imaginary unit where the text does not introduce it as a variable. log<sub>b</sub>(x) is the logarithm to the base b that the tool’s conventions write log_b(x).</li>
+            <li>[a, b], [a, b), (a, b], (a, ∞) and [a, ∞), without the word “interval”, are sets of real numbers (in this project; the tool’s conventions write “the closed interval [a, b]”, and their [0, ∞) is a type, which this project writes ℝ<sub>≥ 0</sub>); the open interval keeps its words, “the open interval (a, b)”, since (a, b) is a pair. The words “in T” after an interval say what elements it has: “the closed interval [a, b] in ℤ” is the set of the integers from a to b, and for pairs, a ≤ x ≤ b holds when it holds in each component. {1, 2, …, n} is the set of all natural numbers, or all integers, from 1 to n; it is empty when n is smaller than its first number. {1, …, n}, without the 2, is the same set as one of Lean's finite sets. A function from [0, 1], or from {1, 2, …, n}, takes the elements of that set as its arguments; they are ordinary numbers, while the elements of {0, …, n − 1}, written without a 1 after the 0, are Lean's Fin n. An operation of Fin n, which starts again at 0 after n − 1, is always written with “(mod n)”; for i ∈ {0, …, n − 1}, “i + 1” without it is the ordinary sum of natural numbers. Where a function has its arguments or values in {0, 1} or {0, 1, 2}, and in “an element i of {0, 1}” or “i ∈ {0, 1} ↦ b”, these are {0, …, n − 1} for n = 2 and n = 3; in “x ∉ {0, 1}” they are sets of numbers. A list with the entries a and b reads “the list [a, b]”.</li>
+            <li>A matrix of size m × n over R has the rows 0, …, m − 1 and the columns 0, …, n − 1. M(i, j) is its entry in row i and column j, M(i) is its row i, and M(x, i, j), for a function M to matrices, is that entry of M(x). The 1 of matrices is the identity matrix.</li>
+            <li>“S has exactly 5 elements” is Lean's Set.ncard S = 5. In “there is no x ∈ S such that P”, P reaches to the end of the sentence or to the closing bracket around it. “The points of S are not collinear” says that they do not all lie on one line.</li>
+            <li>“For every x ∈ T, let P(x) be the statement that Q” introduces a property P that holds of x exactly when Q does; afterwards “P(x)” says that it holds. “f is given by f(x, i) = b for x ∈ A and i ∈ B” says so for all x ∈ A and i ∈ B, which is the whole domain of f.</li>
+            <li>A property of elements of T is Lean's T → Prop, which holds or does not hold of each element, and a relation between elements of A and elements of B is A → B → Prop. “P(x) means that q” defines P: P(x) holds exactly when q does, and everything after “means that”, up to the end of the sentence or of the brackets, belongs to q. “The statements p and q are equivalent” says the same of two statements. “If p and if q, then r” is Lean's p → q → r: r is claimed only where p and q both hold.</li>
+            <li>“Let ∗ be a binary operation on S” is Lean's Mul S: x ∗ y is an element of S for all elements x and y of S, and nothing more is assumed. So too after “there is a binary operation ∗ on S” and “for every binary operation ∗ on S”. What P(S, ∗) says of S with its operation is also written P(S). After “there is an <em>abelian group</em> structure x on G”, the operations on G, its 1 and the <em>order</em> of its elements are those of x. “There is a proof t that S is finite such that Q” says that S is finite and that Q holds.</li>
+            <li>For i ∈ {0, …, n − 1}, “i + 1 (mod n)” is the remainder of i + 1 on division by n: Lean's sum in this type, which starts again at 0 after n − 1; so for · and −, and −1 (mod n) is n − 1. “m = i + 1 (mod n)” says that m equals this remainder; a congruence is written with ≡. A numeral as an element of {0, …, n − 1} stands for its remainder on division by n. The variables numbered by {0, …, n − 1} begin with number 0. For an integer a, “(a / 2 rounded down)” is the largest integer that is at most a / 2. (The tool’s conventions say that a statement with such an operation has no reading yet; in this project most of them have one.)</li>
+            <li>“The digits of n in base b from right to left” is a list that begins with the last digit (Lean's Nat.digits b n). It has no entry for n = 0. In base 1 it has n entries 1, and in base 0, for n ≠ 0, the one entry n. L[i] is the entry of the list L at the position i, counted from 0; L[i]<sub>0</sub> is the same, and 0 where L has no such entry. This 0 is not a component: when the entries are functions, L[i]<sub>0</sub>(j) is the value at j of the entry at the position i.</li>
+            <li>“For all x ∈ ℝ sufficiently close to a, P” says that P holds for every x in some neighbourhood of a, a itself included.</li>
+            <li>“All of ℝ” is the set of all real numbers. The intersection of sets over no x at all is the set of all elements, and the union over no x is empty. “A is invertible” says that A has an inverse of the same type: a matrix over ℤ is invertible when it has an inverse with integer entries. S ⊊ T says that S ⊆ T and that some element of T is not in S. An equation between types, G = (the type ↥H), says that G and the type of the elements of H are the same type; this does not follow from H being all of G. ℤ<sup>×</sup> is the group of the invertible integers, 1 and −1. “Let S denote X” gives the set X the name S. For subgroups of G, ⊤ is G itself.</li>
+            <li>“The vector (a, b)” is a function on {0, 1}, with the values a and b, and not a point of ℝ<sup>2</sup>; its norm is the largest absolute value of a and b. “The point (a, b)” is a point of ℝ<sup>2</sup> with the usual distance.</li>
+            <li>“The following holds if and only if p” is said of the whole text after the colon, with all its items together.</li>
+            <li>“c is the least element with the property p” says that p(c) holds and that c ≤ x for every x with p(x); likewise “the greatest element”, with x ≤ c. Between sets, ≤ is ⊆: the least set with a property is contained in every set that has it.</li>
+            <li>“<em>c</em> is true” says that the proposition c holds, as the answer to a yes-or-no question.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<article id="putnam-2020-b1" aria-labelledby="putnam-2020-b1-title">
+  <h2 id="putnam-2020-b1-title"><span class="locator">Putnam 2020, Problem B1</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2020, Problem B1, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2020_b1.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2020_b1"><p>Let d be a sequence of natural numbers. Let S&nbsp;∈&nbsp;ℤ.</p>
+<p>Suppose that d is given by d(n) = <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">0 ≤ i &lt; the <a class="label" href="#label-List-length" title="List.length"><em>length</em></a> of (the digits of n in base 2 from right to left)</span></span></span>&nbsp;</span>(the digits of n in base 2 from right to left)[i]&#8288;<sub>0</sub> for n&nbsp;∈&nbsp;ℕ. Suppose that S = <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">k : k ∈ {1, 2, …, 2020}</span></span></span>&nbsp;</span>(−1)&#8288;<sup>d(k)</sup> · (k&nbsp;:&nbsp;ℤ)&#8288;<sup>3</sup>.</p>
+<p>Then S mod 2020 = <a class="label" href="#label-PutnamBench-putnam_2020_b1_solution" title="PutnamBench.putnam_2020_b1_solution"><em>answer to Putnam 2020 B1</em></a>.</p></div>
+    <p class="signs">In Lean, the entries of a list are numbered from 0; an entry written with <sub>0</sub> after it is 0 if the list has no such entry.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2020_b1</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2020_b1</code><pre><code>theorem putnam_2020_b1
+(d : ℕ → ℕ)
+(S : ℤ)
+(hd : d = fun n : ℕ =&gt; ∑ i : Fin (Nat.digits 2 n).length, (Nat.digits 2 n)[i]!)
+(hS : S = ∑ k : Icc 1 2020, ((-1 : ℤ)^(d k))*(k : ℤ)^3)
+: S % 2020 = putnam_2020_b1_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L22">PutnamBench/Decade2020B.lean, line 22</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( d : ( ℕ → ℕ ) ) , ∀ ( S : ℤ ) , ∀ ( _ : ( d = ( fun ( n : ℕ ) =&gt; ( ∑ ( i : Fin ( List.length ( Nat.digits 2 n ) ) ) , ( Calculus.entryOrZero ( Nat.digits 2 n ) i ) ) ) ) ) , ∀ ( _ : ( S = ( ∑ ( k : ↥ ( Calculus.numbersFrom 1 2020 ) ) , ( ( ( - 1 ) ^ ( d k ) ) * ( ( k : ℤ ) ^ 3 ) ) ) ) ) , ( ( S % 2020 ) = PutnamBench.putnam_2020_b1_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2020-b4" aria-labelledby="putnam-2020-b4-title">
+  <h2 id="putnam-2020-b4-title"><span class="locator">Putnam 2020, Problem B4</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2020, Problem B4, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2020_b4.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2020_b4"><p>Let V be a sequence of sets of sequences of integers. Let q be a sequence of functions from ℤ<sup>ℕ</sup> to ℝ. Let M be a sequence of real numbers.</p>
+<p>Suppose that V is given by V(n) = (the set of sequences s of integers such that s(0) = 0 and (for every j ≥ 2 · n, s(j) = 0) and for every j&nbsp;∈&nbsp;ℕ with 1 ≤ j ≤ 2 · n, |s(j) − s((j&nbsp;−&nbsp;1)<sub>+</sub>)| = 1) for n&nbsp;∈&nbsp;ℕ. Suppose that q is given by q(n,&nbsp;s) = 1 + (<span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">1 ≤ j ≤ (2 · n − 1)<sub>+</sub></span></span></span>&nbsp;</span>3<sup>s(j)</sup>) for n&nbsp;∈&nbsp;ℕ and a sequence s of integers. Suppose that M is given by M(n) = (<span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">v ∈ V(n)</span></span></span>&nbsp;</span>1 / q(n,&nbsp;v)) / (the <a class="label" href="#label-Set-ncard" title="Set.ncard"><em>number of elements</em></a> of V(n)) for n&nbsp;∈&nbsp;ℕ.</p>
+<p>Then M(2020) = <a class="label" href="#label-PutnamBench-putnam_2020_b4_solution" title="PutnamBench.putnam_2020_b4_solution"><em>answer to Putnam 2020 B4</em></a>.</p></div>
+    <p class="signs">In Lean, a sum of infinitely many terms is 0 if it does not converge absolutely.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2020_b4</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2020_b4</code><pre><code>theorem putnam_2020_b4
+(V : ℕ → Set (ℕ → ℤ))
+(q : ℕ → (ℕ → ℤ) → ℝ)
+(M : ℕ → ℝ)
+(hV : V = fun n ↦ ({s : ℕ → ℤ | s 0 = 0 ∧ (∀ j ≥ 2 * n, s j = 0) ∧ (∀ j ∈ Icc 1 (2 * n), |s j - s (j - 1)| = 1)}))
+(hq : q = fun n s ↦ 1 + ∑ j ∈ Finset.Icc 1 (2 * n - 1), 3 ^ (s j))
+(hM : M = fun n ↦ (∑&#x27; v : V n, 1 / (q n v)) / (V n).ncard)
+: (M 2020 = putnam_2020_b4_solution)</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L42">PutnamBench/Decade2020B.lean, line 42</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( V : ( ℕ → ( Set ( ℕ → ℤ ) ) ) ) , ∀ ( q : ( ℕ → ( ( ℕ → ℤ ) → ℝ ) ) ) , ∀ ( M : ( ℕ → ℝ ) ) , ∀ ( _ : ( V = ( fun ( n : ℕ ) =&gt; { s : ( ℕ → ℤ ) | ( ( ( s 0 ) = 0 ) ∧ ( ( ∀ ( j : ℕ ) , ( 2 * n ) ≤ j → ( ( s j ) = 0 ) ) ∧ ( ∀ ( j : ℕ ) , ( ( 1 ≤ j ) ∧ ( j ≤ ( 2 * n ) ) ) → ( ( abs ( ( s j ) - ( s ( IRStatement.natSub j 1 ) ) ) ) = 1 ) ) ) ) } ) ) ) , ∀ ( _ : ( q = ( fun ( n : ℕ ) ( s : ( ℕ → ℤ ) ) =&gt; ( 1 + ( ∑ j ∈ Finset.Icc 1 ( IRStatement.natSub ( 2 * n ) 1 ) , ( 3 ^ ( s j ) ) ) ) ) ) ) , ∀ ( _ : ( M = ( fun ( n : ℕ ) =&gt; ( ( ∑&#x27; ( v : ↥ ( V n ) ) , ( 1 / ( q n v ) ) ) / ( Set.ncard ( V n ) ) ) ) ) ) , ( ( M 2020 ) = PutnamBench.putnam_2020_b4_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2020-b5" aria-labelledby="putnam-2020-b5-title">
+  <h2 id="putnam-2020-b5-title"><span class="locator">Putnam 2020, Problem B5</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2020, Problem B5, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2020_b5.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2020_b5"><p>Let z be a function from {0,&nbsp;…,&nbsp;3} to ℂ.</p>
+<p>Suppose that ‖z(n)‖ = 1 for every n ∈ {0,&nbsp;…,&nbsp;3}. Suppose that z(n) ≠ 1 for every n ∈ {0,&nbsp;…,&nbsp;3}.</p>
+<p>Then 3 − z(0) − z(1) − z(2) − z(3) + z(0) · z(1) · z(2) · z(3) ≠ 0.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2020_b5</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2020_b5</code><pre><code>theorem putnam_2020_b5
+(z : Fin 4 → ℂ)
+(hzle1 : ∀ n, ‖z n‖ = 1)
+(hzne1 : ∀ n, z n ≠ 1)
+: 3 - z 0 - z 1 - z 2 - z 3 + (z 0) * (z 1) * (z 2) * (z 3) ≠ 0</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L60">PutnamBench/Decade2020B.lean, line 60</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( z : ( ( Fin ( 3 + 1 ) ) → ℂ ) ) , ∀ ( _ : ( ∀ n : ( Fin ( 3 + 1 ) ) , ( ( Norm.norm ( z n ) ) = 1 ) ) ) , ∀ ( _ : ( ∀ n : ( Fin ( 3 + 1 ) ) , ( ( z n ) ≠ 1 ) ) ) , ( ( ( ( ( ( 3 - ( z 0 ) ) - ( z 1 ) ) - ( z 2 ) ) - ( z 3 ) ) + ( ( ( ( z 0 ) * ( z 1 ) ) * ( z 2 ) ) * ( z 3 ) ) ) ≠ 0 )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2020-b6" aria-labelledby="putnam-2020-b6-title">
+  <h2 id="putnam-2020-b6-title"><span class="locator">Putnam 2020, Problem B6</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2020, Problem B6, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2020_b6.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2020_b6"><p>Let n&nbsp;∈&nbsp;ℕ with n &gt; 0.</p>
+<p>Then in ℝ, <span class="held"><span class="bigop" title="over all k ∈ ℕ with 1 ≤ k ≤ n"><span class="sign">∑</span><span class="limits"><span class="above">n</span><span class="below">k = 1</span></span></span>&#8239;</span>((−1)&#8288;<sup>⌊k · (√2 − 1)⌋</sup>) ≥ 0.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2020_b6</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2020_b6</code><pre><code>theorem putnam_2020_b6
+(n : ℕ)
+(npos : n &gt; 0)
+: ∑ k ∈ Finset.Icc 1 n, ((-1) ^ Int.floor (k * (Real.sqrt 2 - 1)) : ℝ) ≥ 0</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L74">PutnamBench/Decade2020B.lean, line 74</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( _ : ( n &gt; 0 ) ) , ( ( ( ∑ k ∈ Finset.Icc ( 1 : ℕ ) n , ( ( - 1 ) ^ ( Int.floor ( k * ( ( Real.sqrt 2 ) - 1 ) ) ) ) ) : ℝ ) ≥ ( 0 : ℝ ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2021-b2" aria-labelledby="putnam-2021-b2-title">
+  <h2 id="putnam-2021-b2-title"><span class="locator">Putnam 2021, Problem B2</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2021, Problem B2, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2021_b2.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2021_b2"><p><a class="label" href="#label-PutnamBench-putnam_2021_b2_solution" title="PutnamBench.putnam_2021_b2_solution"><em>answer to Putnam 2021 B2</em></a> is the greatest S&nbsp;∈&nbsp;ℝ for which there is a function a from ℕ<sup>+</sup> to ℝ such that <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">k&nbsp;∈&nbsp;ℕ<sup>+</sup></span></span></span>&nbsp;</span>a(k) = 1 and (0 ≤ a(k) for every k&nbsp;∈&nbsp;ℕ<sup>+</sup>) and S = <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">n&nbsp;∈&nbsp;ℕ<sup>+</sup></span></span></span>&nbsp;</span>(n&nbsp;/&nbsp;2<sup>(n&nbsp;:&nbsp;ℕ)</sup>) · (the product of a(k) over all k&nbsp;∈&nbsp;ℕ<sup>+</sup> with 1 ≤ k ≤ n)&#8288;<sup>1 / (n : ℝ)</sup>.</p></div>
+    <p class="signs">In Lean, a sum of infinitely many terms is 0 if it does not converge absolutely.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2021_b2</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2021_b2</code><pre><code>theorem putnam_2021_b2 :
+    IsGreatest
+      {S | ∃ a : ℕ+ → ℝ, (∑&#x27; k, a k = 1) ∧ (∀ k, 0 ≤ a k) ∧
+        S = ∑&#x27; n : ℕ+, n / 2 ^ (n : ℕ) * (∏ k ∈ Finset.Icc 1 n, a k) ^ (1 / n : ℝ)}
+      putnam_2021_b2_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L89">PutnamBench/Decade2020B.lean, line 89</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( IsGreatest { S : ℝ | ( ∃ a : ( PNat → ℝ ) , ( ( ( ∑&#x27; ( k : PNat ) , ( a k ) ) = 1 ) ∧ ( ( ∀ k : PNat , ( 0 ≤ ( a k ) ) ) ∧ ( S = ( ∑&#x27; ( n : PNat ) , ( ( n / ( 2 ^ ( n : ℕ ) ) ) * ( ( ∏ k ∈ Finset.Icc ( 1 : PNat ) n , ( a k ) ) ^ ( 1 / ( n : ℝ ) ) ) ) ) ) ) ) ) } PutnamBench.putnam_2021_b2_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2021-b3" aria-labelledby="putnam-2021-b3-title">
+  <h2 id="putnam-2021-b3-title"><span class="locator">Putnam 2021, Problem B3</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2021, Problem B3, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2021_b3.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2021_b3"><p>Let ρ be a function from (ℝ<sup>2</sup>&nbsp;→&nbsp;ℝ) and ℝ<sup>2</sup> to ℝ.</p>
+<p>Suppose that for every function h from ℝ<sup>2</sup> to ℝ, ρ(h,&nbsp;p) = p(1) · (x' ↦ h(the point (x',&nbsp;p(1))))&#8288;′&#8288;(p(0)) − p(0) · (y' ↦ h(the point (p(0),&nbsp;y')))&#8288;′&#8288;(p(1)) for every p&nbsp;∈&nbsp;ℝ<sup>2</sup>.</p>
+<p>The following holds if and only if <a class="label" href="#label-PutnamBench-putnam_2021_b3_solution" title="PutnamBench.putnam_2021_b3_solution"><em>answer to Putnam 2021 B3</em></a> is true:</p><ul><li>Let h be a function from ℝ<sup>2</sup> to ℝ. Suppose that h is 2 times continuously differentiable. Let d&nbsp;∈&nbsp;ℝ with d &gt; 0. Let r&nbsp;∈&nbsp;ℝ with r &gt; 0. Suppose that d &gt; r. Then there is c&nbsp;∈&nbsp;ℝ<sup>2</sup> such that <a class="label" href="#label-Dist-dist" title="Dist.dist"><em>distance</em></a>(c,&nbsp;0) = d and <span class="held"><span class="bigop integral"><span class="sign">∫</span><span class="limits"><span class="below">p ∈ <a class="label" href="#label-Metric-ball" title="Metric.ball"><em>open ball</em></a>(c, r)</span></span></span>&nbsp;</span>ρ(h,&nbsp;p) dp = 0.</li></ul></div>
+    <p class="signs">In Lean, an integral is 0 if the function is not Lebesgue integrable; a derivative is 0 at a point where it does not exist.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2021_b3</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2021_b3</code><pre><code>theorem putnam_2021_b3
+  (rho : ((EuclideanSpace ℝ (Fin 2)) → ℝ) → (EuclideanSpace ℝ (Fin 2)) → ℝ)
+  (rho_def : ∀ (h : (EuclideanSpace ℝ (Fin 2)) → ℝ) (p : EuclideanSpace ℝ (Fin 2)),
+    rho h p = (p 1) *
+      deriv (fun x&#x27; : ℝ =&gt; h !₂[x&#x27;, p 1]) (p 0)
+      - (p 0) * deriv (fun y&#x27; : ℝ =&gt; h !₂[p 0, y&#x27;]) (p 1)) :
+  (∀ h : (EuclideanSpace ℝ (Fin 2)) → ℝ, ContDiff ℝ 2 h →
+    (∀ d &gt; 0, ∀ r &gt; 0, d &gt; r → (∃ c : EuclideanSpace ℝ (Fin 2), dist c 0 = d ∧ (∫ p in (ball c r), rho h p) = 0)))
+  ↔ putnam_2021_b3_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L109">PutnamBench/Decade2020B.lean, line 109</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( ρ : ( ( ( EuclideanSpace ℝ ( Fin 2 ) ) → ℝ ) → ( EuclideanSpace ℝ ( Fin 2 ) ) → ℝ ) ) , ∀ ( _ : ( ∀ h : ( ( EuclideanSpace ℝ ( Fin 2 ) ) → ℝ ) , ( ∀ p : ( EuclideanSpace ℝ ( Fin 2 ) ) , ( ( ρ h p ) = ( ( ( p 1 ) * ( ( deriv ( ( fun x&#x27; =&gt; ( h ( !₂[ x&#x27; , ( p 1 ) ] ) ) ) : ℝ → _ ) ) ( p 0 ) ) ) - ( ( p 0 ) * ( ( deriv ( ( fun y&#x27; =&gt; ( h ( !₂[ ( p 0 ) , y&#x27; ] ) ) ) : ℝ → _ ) ) ( p 1 ) ) ) ) ) ) ) ) , ( ∀ ( h : ( ( EuclideanSpace ℝ ( Fin 2 ) ) → ℝ ) ) , ∀ ( _ : ( ContDiff ℝ 2 h ) ) , ∀ ( d : ℝ ) , ∀ ( _ : ( d &gt; 0 ) ) , ∀ ( r : ℝ ) , ∀ ( _ : ( r &gt; 0 ) ) , ∀ ( _ : ( d &gt; r ) ) , ( ∃ c : ( EuclideanSpace ℝ ( Fin 2 ) ) , ( ( ( Dist.dist c 0 ) = d ) ∧ ( ( Calculus.integralOver ( Metric.ball c r ) ( fun p =&gt; ( ρ h p ) ) ) = 0 ) ) ) ) ↔ PutnamBench.putnam_2021_b3_solution</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2021-b4" aria-labelledby="putnam-2021-b4-title">
+  <h2 id="putnam-2021-b4-title"><span class="locator">Putnam 2021, Problem B4</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2021, Problem B4, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2021_b4.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2021_b4"><p>Let F be a sequence of natural numbers.</p>
+<p>Suppose that F(n&nbsp;+&nbsp;2) = F(n&nbsp;+&nbsp;1) + F(n) for every n&nbsp;∈&nbsp;ℕ. Suppose that F(0) = 0 and F(1) = 1.</p>
+<p>Let m&nbsp;∈&nbsp;ℕ with m &gt; 2.</p>
+<p>Then there is p&nbsp;∈&nbsp;ℕ such that (<span class="held"><span class="bigop"><span class="sign">∏</span><span class="limits"><span class="below">k : 1 ≤ k ≤ (F(m) − 1)<sub>+</sub></span></span></span>&nbsp;</span>(k&nbsp;:&nbsp;ℕ)&#8288;<sup>(k : ℕ)</sup>) mod F(m) = F(p).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2021_b4</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2021_b4</code><pre><code>theorem putnam_2021_b4
+(F : ℕ → ℕ)
+(hF : ∀ n, F (n + 2) = F (n + 1) + F n)
+(F01 : F 0 = 0 ∧ F 1 = 1)
+: ∀ m, m &gt; 2 → (∃ p, (∏ k : Set.Icc 1 (F m - 1),  (k.1 ^ k.1)) % F m = F p)</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L128">PutnamBench/Decade2020B.lean, line 128</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( F : ( ℕ → ℕ ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ( F ( n + 2 ) ) = ( ( F ( n + 1 ) ) + ( F n ) ) ) ) ) , ∀ ( _ : ( ( ( F 0 ) = 0 ) ∧ ( ( F 1 ) = 1 ) ) ) , ∀ ( m : ℕ ) , ∀ ( _ : ( m &gt; 2 ) ) , ( ∃ p : ℕ , ( ( ( ∏ ( k : ↥ ( Set.Icc 1 ( IRStatement.natSub ( F m ) 1 ) ) ) , ( ( k : ℕ ) ^ ( k : ℕ ) ) ) % ( F m ) ) = ( F p ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2021-b5" aria-labelledby="putnam-2021-b5-title">
+  <h2 id="putnam-2021-b5-title"><span class="locator">Putnam 2021, Problem B5</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2021, Problem B5, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2021_b5.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2021_b5"><p>Let n&nbsp;∈&nbsp;ℕ with n ≥ 1. For every matrix A of size n × n over ℤ, let veryodd(A) be the statement that for every m&nbsp;∈&nbsp;ℕ with 1 ≤ m ≤ n, for every function reind from {0,&nbsp;…,&nbsp;m&nbsp;−&nbsp;1} to {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}, if reind is injective, then the <a class="label" href="#label-Matrix-det" title="Matrix.det"><em>determinant</em></a> of <a class="label" href="#label-Matrix-submatrix" title="Matrix.submatrix"><em>submatrix</em></a>(A, reind, reind) is <a class="label" href="#label-Odd" title="Odd"><em>odd</em></a>. Let A be a matrix of size n × n over ℤ.</p>
+<p>Suppose that veryodd(A).</p>
+<p>Let k&nbsp;∈&nbsp;ℕ with k ≥ 1.</p>
+<p>Then veryodd(A<sup>k</sup>).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2021_b5</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2021_b5</code><pre><code>theorem putnam_2021_b5
+(n : ℕ)
+(npos : n ≥ 1)
+(veryodd : Matrix (Fin n) (Fin n) ℤ → Prop)
+(hveryodd : ∀ A, veryodd A ↔ ∀ m ∈ Set.Icc 1 n, ∀ reind : Fin m → Fin n, Function.Injective reind → Odd (A.submatrix reind reind).det)
+: ∀ A, veryodd A → (∀ k ≥ 1, veryodd (A ^ k))</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L144">PutnamBench/Decade2020B.lean, line 144</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( _ : ( n ≥ 1 ) ) , ∀ ( veryodd : ( ∀ ( A : ( Matrix ( Fin n ) ( Fin n ) ℤ ) ) , Prop ) ) , ∀ ( _ : ∀ ( A : ( Matrix ( Fin n ) ( Fin n ) ℤ ) ) , ( ( veryodd A ) ↔ ( ∀ ( m : ℕ ) , ( ( 1 ≤ m ) ∧ ( m ≤ n ) ) → ( ∀ reind : ( ( Fin m ) → ( Fin n ) ) , ( ∀ ( _ : ( Function.Injective reind ) ) , ( _root_.Odd ( Matrix.det ( Matrix.submatrix A reind reind ) ) ) ) ) ) ) ) , ∀ ( A : ( Matrix ( Fin n ) ( Fin n ) ℤ ) ) , ∀ ( _ : ( veryodd A ) ) , ∀ ( k : ℕ ) , ∀ ( _ : ( k ≥ 1 ) ) , ( veryodd ( A ^ k ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2022-b1" aria-labelledby="putnam-2022-b1-title">
+  <h2 id="putnam-2022-b1-title"><span class="locator">Putnam 2022, Problem B1</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2022, Problem B1, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2022_b1.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2022_b1"><p>Let P be a polynomial over ℤ. Let b be a sequence of real numbers.</p>
+<p>Suppose that the coefficient of degree 0 in P is 0. Suppose that the coefficient of degree 1 in P is <a class="label" href="#label-Odd" title="Odd"><em>odd</em></a>. Suppose that <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="above">∞</span><span class="below">i = 0</span></span></span>&nbsp;</span>b(i) · x<sup>i</sup> converges absolutely to exp(P(x)) for every x&nbsp;∈&nbsp;ℝ.</p>
+<p>Let k&nbsp;∈&nbsp;ℕ.</p>
+<p>Then b(k) ≠ 0.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2022_b1</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2022_b1</code><pre><code>theorem putnam_2022_b1
+    (P : Polynomial ℤ)
+    (b : ℕ → ℝ)
+    (Pconst : P.coeff 0 = 0)
+    (Podd : Odd (P.coeff 1))
+    (hB : ∀ x : ℝ, HasSum (fun i =&gt; b i * x ^ i) (Real.exp (aeval x P))) :
+    ∀ k : ℕ, b k ≠ 0</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L162">PutnamBench/Decade2020B.lean, line 162</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( P : ( Polynomial ℤ ) ) , ∀ ( b : ( ℕ → ℝ ) ) , ∀ ( _ : ( ( Polynomial.coeff P 0 ) = 0 ) ) , ∀ ( _ : ( _root_.Odd ( Polynomial.coeff P 1 ) ) ) , ∀ ( _ : ( ∀ x : ℝ , ( HasSum ( fun ( i : ℕ ) =&gt; ( ( ( b i ) * ( x ^ i ) ) : ℝ ) ) ( Real.exp ( P x ) ) ) ) ) , ∀ ( k : ℕ ) , ( ( b k ) ≠ 0 )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2022-b2" aria-labelledby="putnam-2022-b2-title">
+  <h2 id="putnam-2022-b2-title"><span class="locator">Putnam 2022, Problem B2</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2022, Problem B2, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2022_b2.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2022_b2"><p>Let n&nbsp;∈&nbsp;ℕ. For every finite set S of functions from {0,&nbsp;1,&nbsp;2} to ℝ, let P(S) be the statement that S = (the set of functions u from {0,&nbsp;1,&nbsp;2} to ℝ such that there are members v and w of S such that u = <a class="label" href="#label-crossProduct" title="crossProduct"><em>cross product</em></a>(v,&nbsp;w)).</p>
+<p>All of the following hold if and only if n ∈ <a class="label" href="#label-PutnamBench-putnam_2022_b2_solution" title="PutnamBench.putnam_2022_b2_solution"><em>answer to Putnam 2022 B2</em></a>:</p><ul><li>0 &lt; n.</li><li>There is a finite set S of functions from {0,&nbsp;1,&nbsp;2} to ℝ such that #S = n and P(S).</li></ul></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2022_b2</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2022_b2</code><pre><code>theorem putnam_2022_b2
+  (n : ℕ)
+  (P : Finset (Fin 3 → ℝ) → Prop)
+  (P_def : ∀ S : Finset (Fin 3 → ℝ), P S ↔ (S = {u : Fin 3 → ℝ | ∃ v w : S, u = crossProduct v w})) :
+  (0 &lt; n ∧ ∃ S : Finset (Fin 3 → ℝ), S.card = n ∧ P S) ↔ n ∈ putnam_2022_b2_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L180">PutnamBench/Decade2020B.lean, line 180</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( P : ( ∀ ( S : ( Finset ( ( Fin 3 ) → ℝ ) ) ) , Prop ) ) , ∀ ( _ : ∀ ( S : ( Finset ( ( Fin 3 ) → ℝ ) ) ) , ( ( P S ) ↔ ( S = { u : ( ( Fin 3 ) → ℝ ) | ( ∃ v w : ( ↥ S ) , ( u = ( _root_.crossProduct v w ) ) ) } ) ) ) , ( ( ( 0 &lt; n ) ) ∧ ( ( ∃ S : ( Finset ( ( Fin 3 ) → ℝ ) ) , ( ( ( Finset.card S ) = n ) ∧ ( P S ) ) ) ) ) ↔ ( n ∈ PutnamBench.putnam_2022_b2_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2022-b3" aria-labelledby="putnam-2022-b3-title">
+  <h2 id="putnam-2022-b3-title"><span class="locator">Putnam 2022, Problem B3</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2022, Problem B3, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2022_b3.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2022_b3"><p>For every property isred of real numbers and every d&nbsp;∈&nbsp;ℝ, let recolor(isred,&nbsp;d) be the statement that there are p, q&nbsp;∈&nbsp;ℝ such that p, q &gt; 0 and p &lt; q and (the statements isred(p) and isred(q) are equivalent) and q − p = d.</p>
+<p>The following holds if and only if <a class="label" href="#label-PutnamBench-putnam_2022_b3_solution" title="PutnamBench.putnam_2022_b3_solution"><em>answer to Putnam 2022 B3</em></a> is true:</p><ul><li>Let isred be a property of real numbers. There is k&nbsp;∈&nbsp;ℕ, depending only on recolor and isred, with the following property. Let p&nbsp;∈&nbsp;ℝ with p &gt; 0. Then <a class="label" href="#label-Nat-iterate" title="Nat.iterate"><em>iterate</em></a>(recolor, k, isred, p).</li></ul></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2022_b3</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2022_b3</code><pre><code>theorem putnam_2022_b3
+  (recolor : (ℝ → Prop) → (ℝ → Prop))
+  (hrecolor : ∀ isred d, recolor isred d ↔ ∃ p q : ℝ, p &gt; 0 ∧ q &gt; 0 ∧ p &lt; q ∧ isred p = isred q ∧ q - p = d) :
+  (∀ isred, (∃ k, ∀ p &gt; 0, (recolor^[k] isred) p)) ↔ putnam_2022_b3_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L195">PutnamBench/Decade2020B.lean, line 195</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( recolor : ( ∀ ( isred : ( ℝ → Prop ) ) ( d : ℝ ) , Prop ) ) , ∀ ( _ : ∀ ( isred : ( ℝ → Prop ) ) ( d : ℝ ) , ( ( recolor isred d ) ↔ ( ∃ p q : ℝ , ( ( p &gt; 0 ) ∧ ( q &gt; 0 ) ∧ ( ( p &lt; q ) ∧ ( ( ( ( isred p ) ) = ( ( isred q ) ) ) ∧ ( ( q - p ) = d ) ) ) ) ) ) ) , ( ∀ ( isred : ( ℝ → Prop ) ) , depends_only% [ recolor , isred ] ( ∃ k : ℕ , ∀ ( p : ℝ ) , ∀ ( _ : ( p &gt; 0 ) ) , ( Nat.iterate recolor k isred p ) ) ) ↔ PutnamBench.putnam_2022_b3_solution</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2022-b4" aria-labelledby="putnam-2022-b4-title">
+  <h2 id="putnam-2022-b4-title"><span class="locator">Putnam 2022, Problem B4</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2022, Problem B4, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2022_b4.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2022_b4"><p>Let n&nbsp;∈&nbsp;ℕ with n ≥ 4. Let ap3 be a function from ℝ, ℝ and ℝ to Prop. Let xprog be a property of sequences of real numbers.</p>
+<p>Suppose that for all x0, x1, x2&nbsp;∈&nbsp;ℝ, ap3(x0,&nbsp;x1,&nbsp;x2) if and only if (for all o0, o1, o2&nbsp;∈&nbsp;ℝ, if (o0 &lt; o1 &lt; o2 and {o0,&nbsp;o1,&nbsp;o2} = {x0,&nbsp;x1,&nbsp;x2}), then o1 − o0 = o2 − o1). Suppose that for every sequence x of real numbers, xprog(x) if and only if ((for all i, j ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}, if (i&nbsp;:&nbsp;ℕ) ≠ j, then x(i) ≠ x(j)) and (ap3(x(i), x((i&nbsp;+&nbsp;1) mod n), x((i&nbsp;+&nbsp;2) mod n)) for every i ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1})).</p>
+<p>The following holds if and only if n ∈ <a class="label" href="#label-PutnamBench-putnam_2022_b4_solution" title="PutnamBench.putnam_2022_b4_solution"><em>answer to Putnam 2022 B4</em></a>:</p><ul><li>There is a sequence x of real numbers such that xprog(x).</li></ul></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2022_b4</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2022_b4</code><pre><code>theorem putnam_2022_b4
+  (n : ℕ)
+  (hn : n ≥ 4)
+  (ap3 : ℝ → ℝ → ℝ → Prop)
+  (xprog : (ℕ → ℝ) → Prop)
+  (hap3 : ∀ x0 x1 x2, ap3 x0 x1 x2 ↔ ∀ o0 o1 o2 : ℝ, (o0 &lt; o1 ∧ o1 &lt; o2 ∧ ({o0, o1, o2} : Set ℝ) = {x0, x1, x2}) → (o1 - o0 = o2 - o1))
+  (hxprog : ∀ x, xprog x ↔
+    ((∀ i j : Fin n, i.1 ≠ j.1 → x i.1 ≠ x j.1) ∧ (∀ i : Fin n, ap3 (x i.1) (x ((i.1 + 1) % n)) (x ((i.1 + 2) % n))))) :
+  (∃ x, xprog x) ↔ n ∈ putnam_2022_b4_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L214">PutnamBench/Decade2020B.lean, line 214</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( _ : ( n ≥ 4 ) ) , ∀ ( ap3 : ( ℝ → ℝ → ℝ → Prop ) ) , ∀ ( xprog : ( ( ℕ → ℝ ) → Prop ) ) , ∀ ( _ : ( ∀ ( x0 x1 x2 : ℝ ) , ( ( ap3 x0 x1 x2 ) ↔ ( ∀ ( o0 o1 o2 : ℝ ) , ( ∀ ( _ : ( ( o0 &lt; o1 ) ∧ ( o1 &lt; o2 ) ∧ ( { o0 , o1 , o2 } = { x0 , x1 , x2 } ) ) ) , ( ( o1 - o0 ) = ( o2 - o1 ) ) ) ) ) ) ) , ∀ ( _ : ( ∀ x : ( ℕ → ℝ ) , ( ( xprog x ) ↔ ( ( ∀ ( i j : ( Fin n ) ) , ( ∀ ( _ : ( ( i : ℕ ) ≠ j ) ) , ( ( x i ) ≠ ( x j ) ) ) ) ∧ ( ∀ i : ( Fin n ) , ( ap3 ( x i ) ( x ( ( i + 1 ) % n ) ) ( x ( ( i + 2 ) % n ) ) ) ) ) ) ) ) , ( ( ∃ x : ( ℕ → ℝ ) , ( xprog x ) ) ) ↔ ( n ∈ PutnamBench.putnam_2022_b4_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2022-b5" aria-labelledby="putnam-2022-b5-title">
+  <h2 id="putnam-2022-b5-title"><span class="locator">Putnam 2022, Problem B5</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2022, Problem B5, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2022_b5.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2022_b5"><p>Let p&nbsp;∈&nbsp;ℝ. Let Xset be a function assigning to each n&nbsp;∈&nbsp;ℕ a set of functions from {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} to ℤ. Let Xprob be a function assigning to each n&nbsp;∈&nbsp;ℕ a function from ({0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}&nbsp;→&nbsp;ℤ) to ℝ. Let P be a function assigning to each n&nbsp;∈&nbsp;ℕ a function from ℤ and ({0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}&nbsp;→&nbsp;ℤ) to ℝ.</p>
+<p>Suppose that for every n&nbsp;∈&nbsp;ℕ with n &gt; 0, Xset(n) = (the set of functions X from {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} to ℤ such that for every i ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}, X(i) = 1 or X(i) = −1 or X(i) = 0). Suppose that for every n&nbsp;∈&nbsp;ℕ with n &gt; 0, Xprob(n,&nbsp;X) = <span class="held"><span class="bigop"><span class="sign">∏</span><span class="limits"><span class="below">0 ≤ i &lt; n</span></span></span>&nbsp;</span>(p if X(i) = 1 or X(i) = −1, and 1 − 2 · p otherwise) for every function X from {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} to ℤ. Suppose that for every n&nbsp;∈&nbsp;ℕ with n &gt; 0, for every b&nbsp;∈&nbsp;ℤ, P(n,&nbsp;b,&nbsp;a) = <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">X ∈ (the set of X' ∈ Xset(n) such that <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">0 ≤ i &lt; n</span></span></span>&nbsp;</span>a(i) · X'(i) = b)</span></span></span>&nbsp;</span>Xprob(n,&nbsp;X) for every function a from {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} to ℤ.</p>
+<p>All of the following hold if and only if p ∈ <a class="label" href="#label-PutnamBench-putnam_2022_b5_solution" title="PutnamBench.putnam_2022_b5_solution"><em>answer to Putnam 2022 B5</em></a>:</p><ul><li>0 ≤ p.</li><li>p ≤ 1 / 2.</li><li>Let n&nbsp;∈&nbsp;ℕ with n &gt; 0. Let b&nbsp;∈&nbsp;ℤ. Let a be a function from {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} to ℤ. Then P(n,&nbsp;0,&nbsp;a) ≥ P(n,&nbsp;b,&nbsp;a).</li></ul></div>
+    <p class="signs">In Lean, a sum of infinitely many terms is 0 if it does not converge absolutely.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2022_b5</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2022_b5</code><pre><code>theorem putnam_2022_b5
+(p : ℝ)
+(Xset : (n : ℕ) → Set (Fin n → ℤ))
+(Xprob : (n : ℕ) → (Fin n → ℤ) → ℝ)
+(P : (n : ℕ) → ℤ → (Fin n → ℤ) → ℝ)
+(hXset : ∀ n &gt; 0, Xset n = {X : Fin n → ℤ | ∀ i : Fin n, X i = 1 ∨ X i = -1 ∨ X i = 0})
+(hXprob : ∀ n &gt; 0, ∀ X : Fin n → ℤ, Xprob n X = ∏ i : Fin n, if (X i = 1 ∨ X i = -1) then p else (1 - 2 * p))
+(hP : ∀ n &gt; 0, ∀ (b : ℤ) (a : Fin n → ℤ), P n b a = ∑&#x27; X : {X&#x27; ∈ Xset n | (∑ i : Fin n, a i * X&#x27; i) = b}, Xprob n X)
+: (0 ≤ p ∧ p ≤ 1 / 2 ∧ (∀ n &gt; 0, ∀ (b : ℤ) (a : Fin n → ℤ), P n 0 a ≥ P n b a)) ↔ p ∈ putnam_2022_b5_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L238">PutnamBench/Decade2020B.lean, line 238</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( p : ℝ ) , ∀ ( Xset : ( ( n : ℕ ) → ( Set ( ( Fin n ) → ℤ ) ) ) ) , ∀ ( Xprob : ( ( n : ℕ ) → ( ( ( Fin n ) → ℤ ) → ℝ ) ) ) , ∀ ( P : ( ( n : ℕ ) → ( ℤ → ( ( Fin n ) → ℤ ) → ℝ ) ) ) , ∀ ( _ : ( ∀ n : ℕ , ∀ ( _ : ( n &gt; 0 ) ) , ( ( Xset n ) = { X : ( ( Fin n ) → ℤ ) | ( ∀ i : ( Fin n ) , ( ( ( X i ) = 1 ) ∨ ( ( ( X i ) = ( - 1 ) ) ∨ ( ( X i ) = 0 ) ) ) ) } ) ) ) , ∀ ( _ : ( ∀ n : ℕ , ∀ ( _ : ( n &gt; 0 ) ) , ( ∀ X : ( ( Fin n ) → ℤ ) , ( ( Xprob n X ) = ( ∏ ( i : Fin n ) , ( if ir_h : ( ( ( X i ) = 1 ) ∨ ( ( X i ) = ( - 1 ) ) ) then p else ( 1 - ( 2 * p ) ) ) ) ) ) ) ) , ∀ ( _ : ( ∀ n : ℕ , ∀ ( _ : ( n &gt; 0 ) ) , ( ∀ b : ℤ , ( ∀ a : ( ( Fin n ) → ℤ ) , ( ( P n b a ) = ( ∑&#x27; ( X : ↥ { X&#x27; ∈ ( Xset n ) | ( ( ∑ ( i : Fin n ) , ( ( a i ) * ( X&#x27; i ) ) ) = b ) } ) , ( Xprob n X ) ) ) ) ) ) ) , ( ( ( 0 ≤ p ) ) ∧ ( ( ( p ≤ ( 1 / 2 ) ) ) ∧ ( ∀ ( n : ℕ ) , ∀ ( _ : ( n &gt; 0 ) ) , ∀ ( b : ℤ ) , ∀ ( a : ( ( Fin n ) → ℤ ) ) , ( ( P n 0 a ) ≥ ( P n b a ) ) ) ) ) ↔ ( p ∈ PutnamBench.putnam_2022_b5_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2022-b6" aria-labelledby="putnam-2022-b6-title">
+  <h2 id="putnam-2022-b6-title"><span class="locator">Putnam 2022, Problem B6</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2022, Problem B6, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2022_b6.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2022_b6"><p>Let f be a function from (0,&nbsp;∞) to (0,&nbsp;∞).</p>
+<p>Suppose that f is <a class="label" href="#label-Continuous" title="Continuous"><em>continuous</em></a>.</p>
+<p>The following holds if and only if f ∈ <a class="label" href="#label-PutnamBench-putnam_2022_b6_solution" title="PutnamBench.putnam_2022_b6_solution"><em>answer to Putnam 2022 B6</em></a>:</p><ul><li>There is a function fr from ℝ to ℝ with the following properties:<ul><li>fr(x) = f(x) for every element x of (0,&nbsp;∞).</li><li>For all elements x and y of (0,&nbsp;∞), fr(x&nbsp;·&nbsp;fr(y)) + fr(y&nbsp;·&nbsp;fr(x)) = 1 + fr(x&nbsp;+&nbsp;y).</li></ul></li></ul></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2022_b6</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2022_b6</code><pre><code>theorem putnam_2022_b6
+  (f : Set.Ioi (0 : ℝ) → Set.Ioi (0 : ℝ))
+  (hf : Continuous f) :
+  (∃ fr : ℝ → ℝ, (∀ x : Set.Ioi (0 : ℝ), fr x = f x) ∧ (∀ x y : Set.Ioi (0 : ℝ), fr (x * fr y) + fr (y * fr x) = 1 + fr (x + y)))
+  ↔ f ∈ putnam_2022_b6_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L258">PutnamBench/Decade2020B.lean, line 258</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( f : ( ( ↥ ( Set.Ioi ( 0 : ℝ ) ) ) → ( ↥ ( Set.Ioi ( 0 : ℝ ) ) ) ) ) , ∀ ( _ : ( _root_.Continuous f ) ) , ( ( ∃ fr : ( ℝ → ℝ ) , ( ( ∀ x : ( ↥ ( Set.Ioi ( 0 : ℝ ) ) ) , ( ( fr x ) = ( f x ) ) ) ) ∧ ( ( ∀ ( x y : ( ↥ ( Set.Ioi ( 0 : ℝ ) ) ) ) , ( ( ( fr ( x * ( fr y ) ) ) + ( fr ( y * ( fr x ) ) ) ) = ( 1 + ( fr ( x + y ) ) ) ) ) ) ) ) ↔ ( f ∈ PutnamBench.putnam_2022_b6_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2023-b1" aria-labelledby="putnam-2023-b1-title">
+  <h2 id="putnam-2023-b1-title"><span class="locator">Putnam 2023, Problem B1</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2023, Problem B1, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2023_b1.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2023_b1"><p>Let m and n be natural numbers. Let initcoins be the sequence of sequences of Booleans defined by initcoins(i,&nbsp;j) = (<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if i ≤ (m&nbsp;−&nbsp;2)<sub>+</sub> and j ≤ (n&nbsp;−&nbsp;2)<sub>+</sub>, and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise). For all sequences coins1 and coins2 of sequences of Booleans, let move(coins1, coins2) be the statement that there are i, j&nbsp;∈&nbsp;ℕ such that i &lt; (m&nbsp;−&nbsp;1)<sub>+</sub> and j &lt; (n&nbsp;−&nbsp;1)<sub>+</sub> and coins1(i,&nbsp;j) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and ¬coins1(i&nbsp;+&nbsp;1,&nbsp;j) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and ¬coins1(i,&nbsp;j&nbsp;+&nbsp;1) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and ¬coins1(i&nbsp;+&nbsp;1,&nbsp;j&nbsp;+&nbsp;1) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and ¬coins2(i,&nbsp;j) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and ¬coins2(i&nbsp;+&nbsp;1,&nbsp;j) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and ¬coins2(i,&nbsp;j&nbsp;+&nbsp;1) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and coins2(i&nbsp;+&nbsp;1,&nbsp;j&nbsp;+&nbsp;1) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and for all i', j'&nbsp;∈&nbsp;ℕ, if ((i',&nbsp;j') ≠ (i,&nbsp;j) and (i',&nbsp;j') ≠ (i&nbsp;+&nbsp;1,&nbsp;j) and (i',&nbsp;j') ≠ (i,&nbsp;j&nbsp;+&nbsp;1) and (i',&nbsp;j') ≠ (i&nbsp;+&nbsp;1,&nbsp;j&nbsp;+&nbsp;1)), then coins1(i',&nbsp;j') = coins2(i',&nbsp;j'). Call a list seq of sequences of sequences of Booleans legal if the <a class="label" href="#label-List-length" title="List.length"><em>length</em></a> of seq ≥ 1 and <a class="label" href="#label-GetElem-getElem-2cec42" title="GetElem?.getElem!"><em>entry with default</em></a>(seq,&nbsp;0) = initcoins and (move(<a class="label" href="#label-GetElem-getElem-2cec42" title="GetElem?.getElem!"><em>entry with default</em></a>(seq,&nbsp;i), <a class="label" href="#label-GetElem-getElem-2cec42" title="GetElem?.getElem!"><em>entry with default</em></a>(seq,&nbsp;i&nbsp;+&nbsp;1)) for every i &lt; ((the <a class="label" href="#label-List-length" title="List.length"><em>length</em></a> of seq) − 1)<sub>+</sub>).</p>
+<p>Suppose that m, n &gt; 1.</p>
+<p>Then the <a class="label" href="#label-Set-encard" title="Set.encard"><em>cardinality</em></a> of (the set of sequences config of sequences of Booleans such that there is a list seq of sequences of sequences of Booleans such that seq is legal and config = <a class="label" href="#label-List-getLast-755e71" title="List.getLast!"><em>last entry</em></a>(seq)) = <a class="label" href="#label-PutnamBench-putnam_2023_b1_solution" title="PutnamBench.putnam_2023_b1_solution"><em>answer to Putnam 2023 B1</em></a>(m,&nbsp;n).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2023_b1</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2023_b1</code><pre><code>theorem putnam_2023_b1
+(m n : ℕ)
+(initcoins : ℕ → ℕ → Bool)
+(hinitcoins : initcoins = (fun i j : ℕ =&gt; (i ≤ m - 2 ∧ j ≤ n - 2 : Bool)))
+(IsLegalMove : (ℕ → ℕ → Bool) → (ℕ → ℕ → Bool) → Prop)
+(IsLegalMove_def : ∀ coins1 coins2,
+  IsLegalMove coins1 coins2 ↔
+    ∃ i j, i &lt; m - 1 ∧ j &lt; n - 1 ∧
+      coins1 i j ∧ !coins1 (i + 1) j ∧ !coins1 i (j + 1) ∧ !coins1 (i + 1) (j + 1) ∧
+      !coins2 i j ∧ !coins2 (i + 1) j ∧ !coins2 i (j + 1) ∧ coins2 (i + 1) (j + 1) ∧
+      (∀ i&#x27; j&#x27;, ((i&#x27;, j&#x27;) ≠ (i, j) ∧ (i&#x27;, j&#x27;) ≠ (i + 1, j) ∧ (i&#x27;, j&#x27;) ≠ (i, j + 1) ∧ (i&#x27;, j&#x27;) ≠ (i + 1, j + 1))
+        → coins1 i&#x27; j&#x27; = coins2 i&#x27; j&#x27;))
+(IsLegalSeq : List (ℕ → ℕ → Bool) → Prop)
+(IsLegalSeq_def : ∀ seq, IsLegalSeq seq ↔ seq.length ≥ 1 ∧ seq[0]! = initcoins ∧ (∀ i &lt; seq.length - 1, IsLegalMove seq[i]! seq[i + 1]!))
+(mnpos : 1 &lt; m ∧ 1 &lt; n)
+: {config : ℕ → ℕ → Bool | ∃ seq : List (ℕ → ℕ → Bool), IsLegalSeq seq ∧ config = seq.getLast!}.encard = putnam_2023_b1_solution m n</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L285">PutnamBench/Decade2020B.lean, line 285</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( m n : ℕ ) , ∀ ( initcoins : ( ℕ → ( ℕ → Bool ) ) ) , ∀ ( _ : @Eq ( ℕ → ( ℕ → Bool ) ) initcoins ( fun i j =&gt; ( if ir_h : ( ( i ≤ ( IRStatement.natSub m 2 ) ) ∧ ( j ≤ ( IRStatement.natSub n 2 ) ) ) then Bool.true else Bool.false ) ) ) , ∀ ( move : ( ∀ ( coins1 coins2 : ( ℕ → ( ℕ → Bool ) ) ) , Prop ) ) , ∀ ( _ : ∀ ( coins1 coins2 : ( ℕ → ( ℕ → Bool ) ) ) , ( ( move coins1 coins2 ) ↔ ( ∃ i j : ℕ , ( ( i &lt; ( IRStatement.natSub m 1 ) ) ∧ ( ( j &lt; ( IRStatement.natSub n 1 ) ) ∧ ( ( ( coins1 i j ) = Bool.true ) ∧ ( ( ( Bool.not ( coins1 ( i + 1 ) j ) ) = Bool.true ) ∧ ( ( ( Bool.not ( coins1 i ( j + 1 ) ) ) = Bool.true ) ∧ ( ( ( Bool.not ( coins1 ( i + 1 ) ( j + 1 ) ) ) = Bool.true ) ∧ ( ( ( Bool.not ( coins2 i j ) ) = Bool.true ) ∧ ( ( ( Bool.not ( coins2 ( i + 1 ) j ) ) = Bool.true ) ∧ ( ( ( Bool.not ( coins2 i ( j + 1 ) ) ) = Bool.true ) ∧ ( ( ( coins2 ( i + 1 ) ( j + 1 ) ) = Bool.true ) ∧ ( ∀ ( i&#x27; j&#x27; : ℕ ) , ( ∀ ( _ : ( ( ( i&#x27; , j&#x27; ) ≠ ( i , j ) ) ∧ ( ( ( i&#x27; , j&#x27; ) ≠ ( ( i + 1 ) , j ) ) ∧ ( ( ( i&#x27; , j&#x27; ) ≠ ( i , ( j + 1 ) ) ) ∧ ( ( i&#x27; , j&#x27; ) ≠ ( ( i + 1 ) , ( j + 1 ) ) ) ) ) ) ) , ( ( coins1 i&#x27; j&#x27; ) = ( coins2 i&#x27; j&#x27; ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) , ∀ ( legal : ( ( List ( ℕ → ( ℕ → Bool ) ) ) → Prop ) ) , ∀ ( _ : ∀ ( seq : ( List ( ℕ → ( ℕ → Bool ) ) ) ) , ( legal seq ↔ ( ( ( List.length seq ) ≥ 1 ) ∧ ( ( ( GetElem?.getElem! seq 0 ) = initcoins ) ∧ ( ∀ ( i : ℕ ) , i &lt; ( IRStatement.natSub ( List.length seq ) 1 ) → ( move ( GetElem?.getElem! seq i ) ( GetElem?.getElem! seq ( i + 1 ) ) ) ) ) ) ) ) , ∀ ( _ : ( ( m &gt; 1 ) ∧ ( n &gt; 1 ) ) ) , ( ( Set.encard { config : ( ℕ → ( ℕ → Bool ) ) | ( ∃ seq : ( List ( ℕ → ( ℕ → Bool ) ) ) , ( ( legal seq ) ∧ ( config = ( List.getLast! seq ) ) ) ) } ) = ( PutnamBench.putnam_2023_b1_solution m n ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2023-b2" aria-labelledby="putnam-2023-b2-title">
+  <h2 id="putnam-2023-b2-title"><span class="locator">Putnam 2023, Problem B2</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2023, Problem B2, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2023_b2.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2023_b2"><p><a class="label" href="#label-PutnamBench-putnam_2023_b2_solution" title="PutnamBench.putnam_2023_b2_solution"><em>answer to Putnam 2023 B2</em></a> equals the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {x&nbsp;∈&nbsp;ℕ : there is n&nbsp;∈&nbsp;ℕ such that n &gt; 0 and <a class="label" href="#label-List-sum" title="List.sum"><em>sum</em></a>(the digits of (2023&nbsp;·&nbsp;n) in base 2 from right to left) = x}.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2023_b2</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2023_b2</code><pre><code>theorem putnam_2023_b2
+: sInf {(digits 2 (2023*n)).sum | n &gt; 0} = putnam_2023_b2_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L309">PutnamBench/Decade2020B.lean, line 309</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ( InfSet.sInf { x : ℕ | ( ∃ n : ℕ , ( ( n &gt; 0 ) ∧ ( ( List.sum ( Nat.digits 2 ( 2023 * n ) ) ) = x ) ) ) } ) = PutnamBench.putnam_2023_b2_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2023-b4" aria-labelledby="putnam-2023-b4-title">
+  <h2 id="putnam-2023-b4-title"><span class="locator">Putnam 2023, Problem B4</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2023, Problem B4, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2023_b4.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2023_b4"><p>Let tne be a sequence of functions from ℝ<sup>ℕ</sup> to sets of real numbers.</p>
+<p>Suppose that for every n&nbsp;∈&nbsp;ℕ, tne(n,&nbsp;ts) = {t&nbsp;∈&nbsp;ℝ : t &gt; ts(0) and (t ≠ ts(i&nbsp;+&nbsp;1) for every i ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1})} for every sequence ts of real numbers.</p>
+<p>Then <a class="label" href="#label-PutnamBench-putnam_2023_b4_solution" title="PutnamBench.putnam_2023_b4_solution"><em>answer to Putnam 2023 B4</em></a> is the <a class="label" href="#label-IsLeast" title="IsLeast"><em>least</em></a> element of {r&nbsp;∈&nbsp;ℝ : 0 ≤ r and there are n&nbsp;∈&nbsp;ℕ, a sequence ts of real numbers and a function f from ℝ to ℝ such that (ts(k&nbsp;+&nbsp;1) ≥ ts(k) + 1 for every k ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}) and f is <a class="label" href="#label-ContinuousOn" title="ContinuousOn"><em>continuous on</em></a> [ts(0),&nbsp;∞) and f is continuously differentiable on tne(n,&nbsp;ts) and <a class="label" href="#label-derivWithin" title="derivWithin"><em>derivative within</em></a>(f, tne(n,&nbsp;ts)) is differentiable on tne(n,&nbsp;ts) and f(ts(0)) = 0.5 and (for every k ∈ {0,&nbsp;…,&nbsp;n}, <a class="label" href="#label-derivWithin" title="derivWithin"><em>derivative within</em></a>(f, tne(n,&nbsp;ts), x) → 0 as x → ts(k) with x &gt; ts(k)) and (for every k ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}, for every t&nbsp;∈&nbsp;ℝ with ts(k) &lt; t &lt; ts(k&nbsp;+&nbsp;1), <a class="label" href="#label-iteratedDerivWithin" title="iteratedDerivWithin"><em>iterated derivative within</em></a>(2, f, tne(n,&nbsp;ts), t) = k + 1) and (for every t&nbsp;∈&nbsp;ℝ with t &gt; ts(n), <a class="label" href="#label-iteratedDerivWithin" title="iteratedDerivWithin"><em>iterated derivative within</em></a>(2, f, tne(n,&nbsp;ts), t) = n + 1) and f(ts(0)&nbsp;+&nbsp;r) = 2023}.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2023_b4</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2023_b4</code><pre><code>theorem putnam_2023_b4
+    (tne : ℕ → (ℕ → ℝ) → Set ℝ)
+    (htne : ∀ n ts, tne n ts = {t | t &gt; ts 0 ∧ ∀ i : Fin n, t ≠ ts (i.1 + 1)}) :
+    IsLeast
+    {(T : ℝ) | 0 ≤ T ∧ ∃ (n : ℕ) (ts : ℕ → ℝ) (f : ℝ → ℝ),
+      (∀ k : Fin n, ts (k.1 + 1) ≥ ts k.1 + 1) ∧
+      ContinuousOn f (Set.Ici (ts 0)) ∧
+      ContDiffOn ℝ 1 f (tne n ts) ∧
+      DifferentiableOn ℝ (derivWithin f (tne n ts)) (tne n ts) ∧
+      f (ts 0) = 0.5 ∧
+      (∀ k : Fin (n + 1),
+        Tendsto (derivWithin f (tne n ts)) (𝓝[&gt;] (ts k.1)) (𝓝 0)) ∧
+      (∀ k : Fin n,
+        ∀ t ∈ Set.Ioo (ts k.1) (ts (k.1 + 1)),
+          iteratedDerivWithin 2 f (tne n ts) t = k.1 + 1) ∧
+      (∀ t &gt; ts n,
+        iteratedDerivWithin 2 f (tne n ts) t = n + 1) ∧
+      f (ts 0 + T) = 2023}
+    putnam_2023_b4_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L362">PutnamBench/Decade2020B.lean, line 362</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( tne : ( ℕ → ( ( ℕ → ℝ ) → ( Set ℝ ) ) ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ∀ ts : ( ℕ → ℝ ) , ( ( tne n ts ) = { t : ℝ | ( ( t &gt; ( ts 0 ) ) ∧ ( ∀ i : ( Fin n ) , ( t ≠ ( ts ( i + 1 ) ) ) ) ) } ) ) ) ) , ( _root_.IsLeast { r : ℝ | ( ( 0 ≤ r ) ∧ ( ∃ n : ℕ , ∃ ts : ( ℕ → ℝ ) , ∃ f : ( ℝ → ℝ ) , ( ( ∀ k : ( Fin n ) , ( ( ts ( k + 1 ) ) ≥ ( ( ts k ) + 1 ) ) ) ∧ ( ( _root_.ContinuousOn f ( Set.Ici ( ( ts 0 ) : ℝ ) ) ) ∧ ( ( ContDiffOn ℝ 1 f ( tne n ts ) ) ∧ ( ( DifferentiableOn ℝ ( _root_.derivWithin f ( tne n ts ) ) ( tne n ts ) ) ∧ ( ( ( f ( ts 0 ) ) = 0.5 ) ∧ ( ( ∀ k : ( Fin ( n + 1 ) ) , ( Filter.Tendsto ( fun ( x : ℝ ) =&gt; ( ( _root_.derivWithin f ( tne n ts ) x ) : ℝ ) ) ( nhdsWithin ( ts k ) { x : ℝ | x &gt; ( ts k ) } ) ( nhds 0 ) ) ) ∧ ( ( ∀ k : ( Fin n ) , ( ∀ ( t : ℝ ) , ( ( ( ts k ) &lt; t ) ∧ ( t &lt; ( ts ( k + 1 ) ) ) ) → ( ( _root_.iteratedDerivWithin 2 f ( tne n ts ) t ) = ( k + 1 ) ) ) ) ∧ ( ( ∀ t : ℝ , ∀ ( _ : ( t &gt; ( ts n ) ) ) , ( ( _root_.iteratedDerivWithin 2 f ( tne n ts ) t ) = ( n + 1 ) ) ) ∧ ( ( f ( ( ts 0 ) + r ) ) = 2023 ) ) ) ) ) ) ) ) ) ) ) } PutnamBench.putnam_2023_b4_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2023-b5" aria-labelledby="putnam-2023-b5-title">
+  <h2 id="putnam-2023-b5-title"><span class="locator">Putnam 2023, Problem B5</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2023, Problem B5, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2023_b5.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2023_b5"><p>Let n&nbsp;∈&nbsp;ℕ.</p>
+<p>n ∈ <a class="label" href="#label-PutnamBench-putnam_2023_b5_solution" title="PutnamBench.putnam_2023_b5_solution"><em>answer to Putnam 2023 B5</em></a> if and only if all of the following hold:</p><ul><li>0 &lt; n.</li><li>Let m&nbsp;∈&nbsp;ℤ. Suppose that m and n are <a class="label" href="#label-IsRelPrime" title="IsRelPrime"><em>relatively prime</em></a>. Then there is a permutation p of {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}, depending only on n and m, with the following property. Let k ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}. Then p(p(k)) + 1 is <a class="label" href="#label-Int-ModEq" title="Int.ModEq"><em>congruent</em></a> to m · (k&nbsp;+&nbsp;1) modulo n.</li></ul></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2023_b5</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2023_b5</code><pre><code>theorem putnam_2023_b5
+  (n : ℕ) :
+  n ∈ putnam_2023_b5_solution ↔
+    0 &lt; n ∧
+    (∀ m : ℤ, IsRelPrime m n → ∃ p : Equiv.Perm (Fin n),
+      ∀ k : Fin n, (p (p k)).1 + 1 ≡ m * (k.1 + 1) [ZMOD n])</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L393">PutnamBench/Decade2020B.lean, line 393</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ( n ∈ PutnamBench.putnam_2023_b5_solution ) ↔ ( ( ( 0 &lt; n ) ) ∧ ( ∀ ( m : ℤ ) , ∀ ( _ : ( _root_.IsRelPrime m n ) ) , depends_only% [ n , m ] ( ∃ p : ( Equiv.Perm ( Fin n ) ) , ∀ ( k : ( Fin n ) ) , ( Int.ModEq n ( ( p ( p k ) ) + 1 ) ( m * ( k + 1 ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2023-b6" aria-labelledby="putnam-2023-b6-title">
+  <h2 id="putnam-2023-b6-title"><span class="locator">Putnam 2023, Problem B6</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2023, Problem B6, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2023_b6.lean#L7">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2023_b6"><p>Let n&nbsp;∈&nbsp;ℕ. Let S be a matrix of size n × n over ℤ.</p>
+<p>Suppose that n &gt; 0. Suppose that for all i, j ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}, S(i,&nbsp;j) = <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">a&nbsp;∈&nbsp;ℕ</span></span></span>&nbsp;<span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">b&nbsp;∈&nbsp;ℕ</span></span></span>&nbsp;</span>(1 if (in ℤ, a · (i&nbsp;+&nbsp;1) + b · (j&nbsp;+&nbsp;1) = n), and 0 otherwise).</p>
+<p>Then <a class="label" href="#label-PutnamBench-putnam_2023_b6_solution" title="PutnamBench.putnam_2023_b6_solution"><em>answer to Putnam 2023 B6</em></a>(n) equals the <a class="label" href="#label-Matrix-det" title="Matrix.det"><em>determinant</em></a> of S.</p></div>
+    <p class="signs">In Lean, a sum of infinitely many terms is 0 if it does not converge absolutely.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2023_b6</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2023_b6</code><pre><code>theorem putnam_2023_b6
+(n : ℕ)
+(S : Matrix (Fin n) (Fin n) ℤ)
+(npos : n &gt; 0)
+(hS : ∀ i j : Fin n, S i j = ∑&#x27; a : ℕ, ∑&#x27; b : ℕ, if a * (i.1 + 1) + b * (j.1 + 1) = (n : ℤ) then 1 else 0)
+: S.det = putnam_2023_b6_solution n</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L411">PutnamBench/Decade2020B.lean, line 411</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( S : ( Matrix ( Fin n ) ( Fin n ) ℤ ) ) , ∀ ( _ : ( n &gt; 0 ) ) , ∀ ( _ : ( ∀ ( i j : ( Fin n ) ) , ( ( S i j ) = ( ∑&#x27; ( a : ℕ ) , ( ∑&#x27; ( b : ℕ ) , ( if ir_h : ( ( ( ( a * ( i + 1 ) ) + ( b * ( j + 1 ) ) ) : ℤ ) = ( n : ℤ ) ) then 1 else 0 ) ) ) ) ) ) , ( ( Matrix.det S ) = ( PutnamBench.putnam_2023_b6_solution n ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2024-b1" aria-labelledby="putnam-2024-b1-title">
+  <h2 id="putnam-2024-b1-title"><span class="locator">Putnam 2024, Problem B1</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2024, Problem B1, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2024_b1.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2024_b1"><p>Let grid be a function assigning to each n&nbsp;∈&nbsp;ℕ a sequence of functions from {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} and {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} to ℤ.</p>
+<p>Suppose that for all n, k&nbsp;∈&nbsp;ℕ, for all i, j ∈ {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1}, grid(n,&nbsp;k,&nbsp;i,&nbsp;j) = <a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(i) + <a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(j) − k.</p>
+<p>For all n, k&nbsp;∈&nbsp;ℕ, let valid(n,&nbsp;k) be the statement that n, k &gt; 0 and there is a function f from {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} to {0,&nbsp;…,&nbsp;n&nbsp;−&nbsp;1} such that f is injective and the <a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a> of (i ↦ grid(n, k, i, f(i))) = {1, 2, …, (n&nbsp;:&nbsp;ℤ)}.</p>
+<p>Then <a class="label" href="#label-PutnamBench-putnam_2024_b1_solution" title="PutnamBench.putnam_2024_b1_solution"><em>answer to Putnam 2024 B1</em></a> equals the set of pairs (n,&nbsp;k) in ℕ&nbsp;×&nbsp;ℕ such that valid(n,&nbsp;k).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2024_b1</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2024_b1</code><pre><code>theorem putnam_2024_b1
+    (grid : (n : ℕ) → ℕ → Fin n → Fin n → ℤ)
+    (grid_def : ∀ n k i j, grid n k i j = i.succ + j.succ - k)
+    (valid : ℕ → ℕ → Prop)
+    (valid_def : ∀ n k, valid n k ↔ 0 &lt; n ∧ 0 &lt; k ∧
+      ∃ (f : Fin n → Fin n), f.Injective ∧
+        Set.range (fun i =&gt; grid n k i (f i)) = Set.Icc (1 : ℤ) n) :
+    { (n, k) | valid n k } = putnam_2024_b1_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L430">PutnamBench/Decade2020B.lean, line 430</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( grid : ( ( n : ℕ ) → ( ℕ → ( ( Fin n ) → ( Fin n ) → ℤ ) ) ) ) , ∀ ( _ : ( ∀ ( n k : ℕ ) , ( ∀ ( i j : ( Fin n ) ) , ( ( grid n k i j ) = ( ( ( Fin.succ i ) + ( Fin.succ j ) ) - k ) ) ) ) ) , ∀ ( valid : ( ∀ ( n k : ℕ ) , Prop ) ) , ∀ ( _ : ∀ ( n k : ℕ ) , ( ( valid n k ) ↔ ( ( n &gt; 0 ) ∧ ( k &gt; 0 ) ∧ ( ∃ f : ( ( Fin n ) → ( Fin n ) ) , ( ( Function.Injective f ) ∧ ( ( Set.range ( fun i =&gt; ( grid n k i ( f i ) ) ) ) = ( Calculus.numbersFrom 1 ( n : ℤ ) ) ) ) ) ) ) ) , ( { ( n , k ) : ( ℕ × ℕ ) | ( valid n k ) } = PutnamBench.putnam_2024_b1_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2024-b3" aria-labelledby="putnam-2024-b3-title">
+  <h2 id="putnam-2024-b3-title"><span class="locator">Putnam 2024, Problem B3</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2024, Problem B3, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2024_b3.lean#L3">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2024_b3"><p>Let r be a function from ℕ<sup>+</sup> to ℝ.</p>
+<p>Suppose that r is <a class="label" href="#label-StrictMono" title="StrictMono"><em>strictly increasing</em></a> and (for every x&nbsp;∈&nbsp;ℝ with 0 &lt; x &lt; r(1), <a class="label" href="#label-Real-tan" title="Real.tan"><em>tan</em></a>(x) ≠ x) and for every n&nbsp;∈&nbsp;ℕ<sup>+</sup>, 0 &lt; r(n) and <a class="label" href="#label-Real-tan" title="Real.tan"><em>tan</em></a>(r(n)) = r(n) and for every x&nbsp;∈&nbsp;ℝ with r(n) &lt; x &lt; r(n&nbsp;+&nbsp;1), <a class="label" href="#label-Real-tan" title="Real.tan"><em>tan</em></a>(x) ≠ x.</p>
+<p>Let n&nbsp;∈&nbsp;ℕ<sup>+</sup>.</p>
+<p>Then 0 &lt; r(n&nbsp;+&nbsp;1) − r(n) − π &lt; 1 / ((n<sup>2</sup>&nbsp;+&nbsp;n)&nbsp;·&nbsp;π).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2024_b3</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2024_b3</code><pre><code>theorem putnam_2024_b3
+    (r : ℕ+ → ℝ)
+    (r_def : StrictMono r ∧
+      (∀ x ∈ Set.Ioo 0 (r 1), Real.tan x ≠ x) ∧ ∀ n,
+        0 &lt; r n ∧
+        Real.tan (r n) = r n ∧
+        ∀ x, x ∈ Set.Ioo (r n) (r (n + 1)) → Real.tan x ≠ x)
+    (n : ℕ+) :
+    r (n + 1) - r n - Real.pi ∈ Set.Ioo (0 : ℝ) (1 / ((n ^ 2 + n) * Real.pi))</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L451">PutnamBench/Decade2020B.lean, line 451</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( r : ( PNat → ℝ ) ) , ∀ ( _ : ( ( _root_.StrictMono r ) ∧ ( ( ∀ ( x : ℝ ) , ( ( 0 &lt; x ) ∧ ( x &lt; ( r 1 ) ) ) → ( ( Real.tan x ) ≠ x ) ) ∧ ( ∀ n : PNat , ( ( 0 &lt; ( r n ) ) ∧ ( ( ( Real.tan ( r n ) ) = ( r n ) ) ∧ ( ∀ ( x : ℝ ) , ( ( ( r n ) &lt; x ) ∧ ( x &lt; ( r ( n + 1 ) ) ) ) → ( ( Real.tan x ) ≠ x ) ) ) ) ) ) ) ) , ∀ ( n : PNat ) , ( ( 0 &lt; ( ( ( r ( n + 1 ) ) - ( r n ) ) - Real.pi ) ) ∧ ( ( ( ( r ( n + 1 ) ) - ( r n ) ) - Real.pi ) &lt; ( 1 / ( ( ( n ^ 2 ) + n ) * Real.pi ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2024-b4" aria-labelledby="putnam-2024-b4-title">
+  <h2 id="putnam-2024-b4-title"><span class="locator">Putnam 2024, Problem B4</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2024, Problem B4, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2024_b4.lean#L10">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2024_b4"><p>Let Ω be a type that is a <a class="label" href="#label-MeasureTheory-MeasureSpace" title="MeasureTheory.MeasureSpace"><em>measure space</em></a>. Let K = <a class="label" href="#label-MeasureTheory-MeasureSpace-volume" title="MeasureTheory.MeasureSpace.volume"><em>volume</em></a>(Ω). Assume that K is <a class="label" href="#label-MeasureTheory-IsProbabilityMeasure" title="MeasureTheory.IsProbabilityMeasure"><em>a probability measure</em></a>. Let m and a be sequences of sequences of functions from Ω to ℤ.</p>
+<p>Suppose that for every n&nbsp;∈&nbsp;ℕ with n &gt; 0, a(n,&nbsp;0) = 1. Suppose that for all n, k&nbsp;∈&nbsp;ℕ, if 0 &lt; n, then m(n,&nbsp;k) is <a class="label" href="#label-MeasureTheory-pdf-IsUniform" title="MeasureTheory.pdf.IsUniform"><em>uniformly distributed</em></a> on {1,&nbsp;2,&nbsp;…,&nbsp;n} under K relative to <a class="label" href="#label-ProbabilityTheory-uniformOn" title="ProbabilityTheory.uniformOn"><em>uniform measure on</em></a>({1,&nbsp;2,&nbsp;…,&nbsp;n}). Suppose that for all n, k&nbsp;∈&nbsp;ℕ, for every element ω of Ω, if 0 &lt; n, then a(n,&nbsp;k&nbsp;+&nbsp;1,&nbsp;ω) = (a(n,&nbsp;k,&nbsp;ω) + 1 if m(n,&nbsp;k,&nbsp;ω) &gt; a(n,&nbsp;k,&nbsp;ω), and otherwise (a(n,&nbsp;k,&nbsp;ω) if m(n,&nbsp;k,&nbsp;ω) = a(n,&nbsp;k,&nbsp;ω), and a(n,&nbsp;k,&nbsp;ω) − 1 otherwise)). Suppose that <a class="label" href="#label-Function-uncurry" title="Function.uncurry"><em>function on pairs</em></a>(m) is <a class="label" href="#label-ProbabilityTheory-iIndepFun" title="ProbabilityTheory.iIndepFun"><em>mutually independent</em></a> under K.</p>
+<p>Then <a class="label" href="#label-MeasureTheory-integral" title="MeasureTheory.integral"><em>integral</em></a>(K, (ω ∈ Ω ↦ (a(n,&nbsp;n,&nbsp;ω) : ℝ))) / n → <a class="label" href="#label-PutnamBench-putnam_2024_b4_solution" title="PutnamBench.putnam_2024_b4_solution"><em>answer to Putnam 2024 B4</em></a> as n&nbsp;→&nbsp;∞.</p></div>
+    <p class="signs">In Lean, an integral is 0 if the function is not Lebesgue integrable.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2024_b4</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2024_b4</code><pre><code>theorem putnam_2024_b4
+    {Ω : Type*}
+    [MeasureSpace Ω]
+    [IsProbabilityMeasure (ℙ : Measure Ω)]
+    (m a : ℕ → ℕ → Ω → ℤ)
+    (h₀ : ∀ n &gt; 0, a n 0 = 1)
+    (h₁ : ∀ n k, 0 &lt; n → pdf.IsUniform (m n k) (Set.Icc 1 n) ℙ (ProbabilityTheory.uniformOn &lt;| Set.Icc 1 n))
+    (h₂ : ∀ n k ω, 0 &lt; n →
+      a n (k + 1) ω =
+        if m n k ω &gt; a n k ω then
+          a n k ω + 1
+        else if m n k ω = a n k ω then
+          a n k ω
+        else
+          a n k ω - 1)
+    (h₃ : ProbabilityTheory.iIndepFun m.uncurry ℙ) :
+    Filter.Tendsto (fun n =&gt; (∫ ω, a n n ω : ℝ) / n) Filter.atTop (𝓝 putnam_2024_b4_solution)</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L486">PutnamBench/Decade2020B.lean, line 486</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( «Ω» : Type _ ) [ MeasureTheory.MeasureSpace «Ω» ] , let K := ( ir_named% MeasureTheory.MeasureSpace.volume [α] «Ω» ) ; ∀ [ MeasureTheory.IsProbabilityMeasure K ] , ∀ ( m a : ( ℕ → ( ℕ → ( «Ω» → ℤ ) ) ) ) , ∀ ( _ : ( ∀ n : ℕ , ∀ ( _ : ( n &gt; 0 ) ) , ( ( a n 0 ) = 1 ) ) ) , ∀ ( _ : ( ∀ ( n k : ℕ ) , ( ∀ ( _ : ( 0 &lt; n ) ) , ( MeasureTheory.pdf.IsUniform ( m n k ) ( Calculus.numbersFrom 1 n ) K ( ProbabilityTheory.uniformOn ( Calculus.numbersFrom 1 n ) ) ) ) ) ) , ∀ ( _ : ( ∀ ( n k : ℕ ) , ( ∀ «ω» : «Ω» , ( ∀ ( _ : ( 0 &lt; n ) ) , ( ( a n ( k + 1 ) «ω» ) = ( if ir_h : ( ( m n k «ω» ) &gt; ( a n k «ω» ) ) then ( ( a n k «ω» ) + 1 ) else ( if ir_h : ( ( m n k «ω» ) = ( a n k «ω» ) ) then ( a n k «ω» ) else ( ( a n k «ω» ) - 1 ) ) ) ) ) ) ) ) , ∀ ( _ : ( ProbabilityTheory.iIndepFun ( Function.uncurry m ) K ) ) , ( Filter.Tendsto ( fun ( n : ℕ ) =&gt; ( ( ( MeasureTheory.integral K ( fun ( «ω» : «Ω» ) =&gt; ( ( a n n «ω» ) : ℝ ) ) ) / n ) : ℝ ) ) Filter.atTop ( nhds PutnamBench.putnam_2024_b4_solution ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2024-b6" aria-labelledby="putnam-2024-b6-title">
+  <h2 id="putnam-2024-b6-title"><span class="locator">Putnam 2024, Problem B6</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2024, Problem B6, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2024_b6.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2024_b6"><p>Let F be a function from ℝ and ℝ to ℝ. Let c&nbsp;∈&nbsp;ℝ.</p>
+<p>Suppose that for all a, x&nbsp;∈&nbsp;ℝ, if x ∈ [0,&nbsp;1), then <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="above">∞</span><span class="below">n = 0</span></span></span>&nbsp;</span>(n&nbsp;+&nbsp;1)&#8288;<sup>a</sup> · exp(2&nbsp;·&nbsp;(n&nbsp;+&nbsp;1)) · x<sup>(n + 1)<sup>2</sup></sup> converges absolutely to F(a,&nbsp;x).</p>
+<p>All of the following hold if and only if c = <a class="label" href="#label-PutnamBench-putnam_2024_b6_solution" title="PutnamBench.putnam_2024_b6_solution"><em>answer to Putnam 2024 B6</em></a>:</p><ul><li>Let a&nbsp;∈&nbsp;ℝ with a &lt; c. Then F(a,&nbsp;x) · exp(−1&nbsp;/&nbsp;(1&nbsp;−&nbsp;x)) → 0 as x → 1 with x &lt; 1.</li><li>Let a&nbsp;∈&nbsp;ℝ with a &gt; c. Then (x ↦ F(a,&nbsp;x) · exp(−1&nbsp;/&nbsp;(1&nbsp;−&nbsp;x))) <a class="label" href="#label-Filter-Tendsto" title="Filter.Tendsto"><em>tends to</em></a> (<a class="label" href="#label-Filter-atTop" title="Filter.atTop"><em>filter at infinity</em></a>) along <a class="label" href="#label-nhdsWithin" title="nhdsWithin"><em>neighborhood filter within</em></a>(1, <a class="label" href="#label-Set-Iio" title="Set.Iio"><em>open ray below</em></a>(1)).</li></ul></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2024_b6</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2024_b6</code><pre><code>theorem putnam_2024_b6
+    (F : ℝ → ℝ → ℝ) (c : ℝ)
+    (hF : ∀ a, ∀ x ∈ Set.Ico 0 1,
+      HasSum (fun (n : ℕ) =&gt; (n+1)^a * rexp (2*(n+1)) * x^(n+1)^2) (F a x)) :
+    ((∀ a &lt; c, Filter.Tendsto (fun x =&gt; F a x * rexp (- 1 / (1-x))) (𝓝[&lt;] 1) (𝓝 0)) ∧
+    (∀ a &gt; c, Filter.Tendsto (fun x =&gt; F a x * rexp (- 1 / (1-x))) (𝓝[&lt;] 1) Filter.atTop))
+    ↔ c = putnam_2024_b6_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L546">PutnamBench/Decade2020B.lean, line 546</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( F : ( ℝ → ℝ → ℝ ) ) , ∀ ( c : ℝ ) , ∀ ( _ : ( ∀ ( a x : ℝ ) , ( ∀ ( _ : ( x ∈ ( Set.Ico ( 0 : ℝ ) 1 ) ) ) , ( HasSum ( fun ( n : ℕ ) =&gt; ( ( ( ( ( n + 1 ) ^ a ) * ( Real.exp ( 2 * ( n + 1 ) ) ) ) * ( x ^ ( ( n + 1 ) ^ 2 ) ) ) : ℝ ) ) ( F a x ) ) ) ) ) , ( ( ∀ ( a : ℝ ) , ∀ ( _ : ( a &lt; c ) ) , ( Filter.Tendsto ( fun ( x : ℝ ) =&gt; ( ( ( F a x ) * ( Real.exp ( ( - 1 ) / ( 1 - x ) ) ) ) : ℝ ) ) ( nhdsWithin 1 { x : ℝ | x &lt; 1 } ) ( nhds 0 ) ) ) ∧ ( ∀ ( a : ℝ ) , ∀ ( _ : ( a &gt; c ) ) , ( Filter.Tendsto ( fun x =&gt; ( ( F a x ) * ( Real.exp ( ( - 1 ) / ( 1 - x ) ) ) ) ) ( _root_.nhdsWithin 1 ( Set.Iio 1 ) ) Filter.atTop ) ) ) ↔ ( c = PutnamBench.putnam_2024_b6_solution )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2025-b1" aria-labelledby="putnam-2025-b1-title">
+  <h2 id="putnam-2025-b1-title"><span class="locator">Putnam 2025, Problem B1</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2025, Problem B1, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2025_b1.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2025_b1"><p>Let color be a function from ℝ<sup>2</sup> to Bool.</p>
+<p>Suppose that for every element s of <a class="label" href="#label-Affine-Simplex" title="Affine.Simplex"><em>simplex</em></a>(ℝ, <a class="label" href="#label-EuclideanSpace" title="EuclideanSpace"><em>Euclidean space</em></a>(ℝ, the type {0,&nbsp;1}), 2), if (for all elements i and j of {0,&nbsp;1,&nbsp;2}, color(<a class="label" href="#label-Affine-Simplex-points" title="Affine.Simplex.points"><em>vertex</em></a>(s,&nbsp;i)) = color(<a class="label" href="#label-Affine-Simplex-points" title="Affine.Simplex.points"><em>vertex</em></a>(s,&nbsp;j))), then color(<a class="label" href="#label-Affine-Simplex-circumcenter" title="Affine.Simplex.circumcenter"><em>circumcenter</em></a>(s)) = color(<a class="label" href="#label-Affine-Simplex-points" title="Affine.Simplex.points"><em>vertex</em></a>(s,&nbsp;0)).</p>
+<p>Then there is a Boolean c, depending only on color, with the following property.</p>
+<p>Let P&nbsp;∈&nbsp;ℝ<sup>2</sup>.</p>
+<p>Then color(P) = c.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2025_b1</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2025_b1</code><pre><code>theorem putnam_2025_b1
+    (color : EuclideanSpace ℝ (Fin 2) → Bool)
+    (h : ∀ (s : Simplex ℝ (EuclideanSpace ℝ (Fin 2)) 2),
+      (∀ i j : Fin 3, color (s.points i) = color (s.points j)) →
+      color s.circumcenter = color (s.points 0)) :
+    ∃ c : Bool, ∀ P : EuclideanSpace ℝ (Fin 2), color P = c</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L564">PutnamBench/Decade2020B.lean, line 564</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( color : ( ( EuclideanSpace ℝ ( Fin 2 ) ) → Bool ) ) , ∀ ( _ : ( ∀ s : ( Affine.Simplex ℝ ( _root_.EuclideanSpace ℝ ( Fin 2 ) ) 2 ) , ( ∀ ( _ : ( ∀ ( i j : ( Fin 3 ) ) , ( ( color ( Affine.Simplex.points s i ) ) = ( color ( Affine.Simplex.points s j ) ) ) ) ) , ( ( color ( Affine.Simplex.circumcenter s ) ) = ( color ( Affine.Simplex.points s 0 ) ) ) ) ) ) , depends_only% [ color ] ( ∃ c : Bool , ∀ ( P : ( EuclideanSpace ℝ ( Fin 2 ) ) ) , ( ( color P ) = c ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2025-b2" aria-labelledby="putnam-2025-b2-title">
+  <h2 id="putnam-2025-b2-title"><span class="locator">Putnam 2025, Problem B2</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2025, Problem B2, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2025_b2.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2025_b2"><p>Let f be a function from ℝ to ℝ.</p>
+<p>Suppose that f is <a class="label" href="#label-ContinuousOn" title="ContinuousOn"><em>continuous on</em></a> [0,&nbsp;1]. Suppose that f is <a class="label" href="#label-StrictMonoOn" title="StrictMonoOn"><em>strictly increasing on</em></a> [0,&nbsp;1]. Suppose that 0 ≤ f(x) for every x ∈ [0,&nbsp;1].</p>
+<p>Then <span class="held"><span class="bigop integral"><span class="sign">∫</span><span class="limits"><span class="above">1</span><span class="below">0</span></span></span>&nbsp;</span>x · f(x) dx / <span class="held"><span class="bigop integral"><span class="sign">∫</span><span class="limits"><span class="above">1</span><span class="below">0</span></span></span>&nbsp;</span>f(x) dx &lt; <span class="held"><span class="bigop integral"><span class="sign">∫</span><span class="limits"><span class="above">1</span><span class="below">0</span></span></span>&nbsp;</span>x · f(x)&#8288;<sup>2</sup> dx / <span class="held"><span class="bigop integral"><span class="sign">∫</span><span class="limits"><span class="above">1</span><span class="below">0</span></span></span>&nbsp;</span>f(x)&#8288;<sup>2</sup> dx.</p></div>
+    <p class="signs">In Lean, an integral is 0 if the function is not Lebesgue integrable.</p>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2025_b2</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2025_b2</code><pre><code>theorem putnam_2025_b2
+    (f : ℝ → ℝ)
+    (hf_cont : ContinuousOn f (Icc 0 1))
+    (hf_mono : StrictMonoOn f (Icc 0 1))
+    (hf_nonneg : ∀ x ∈ Icc (0 : ℝ) 1, 0 ≤ f x) :
+    (∫ x in (0:ℝ)..1, x * f x) / (∫ x in (0:ℝ)..1, f x) &lt;
+    (∫ x in (0:ℝ)..1, x * (f x) ^ 2) / (∫ x in (0:ℝ)..1, (f x) ^ 2)</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L582">PutnamBench/Decade2020B.lean, line 582</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( f : ( ℝ → ℝ ) ) , ∀ ( _ : ( _root_.ContinuousOn f ( Set.Icc ( 0 : ℝ ) 1 ) ) ) , ∀ ( _ : ( _root_.StrictMonoOn f ( Set.Icc ( 0 : ℝ ) 1 ) ) ) , ∀ ( _ : ( ∀ x ∈ ( Set.Icc ( 0 : ℝ ) 1 ) , ( 0 ≤ ( f x ) ) ) ) , ( ( ( intervalIntegral ( fun ( x : ℝ ) =&gt; ( x * ( f x ) ) ) 0 1 MeasureTheory.volume ) / ( intervalIntegral ( fun ( x : ℝ ) =&gt; ( f x ) ) 0 1 MeasureTheory.volume ) ) &lt; ( ( intervalIntegral ( fun ( x : ℝ ) =&gt; ( x * ( ( f x ) ^ 2 ) ) ) 0 1 MeasureTheory.volume ) / ( intervalIntegral ( fun ( x : ℝ ) =&gt; ( ( f x ) ^ 2 ) ) 0 1 MeasureTheory.volume ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2025-b3" aria-labelledby="putnam-2025-b3-title">
+  <h2 id="putnam-2025-b3-title"><span class="locator">Putnam 2025, Problem B3</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2025, Problem B3, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2025_b3.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2025_b3"><p><a class="label" href="#label-PutnamBench-putnam_2025_b3_solution" title="PutnamBench.putnam_2025_b3_solution"><em>answer to Putnam 2025 B3</em></a> is true if and only if the following holds:</p><ul><li>Let S ⊆ ℕ. Suppose that S is <a class="label" href="#label-Set-Nonempty" title="Set.Nonempty"><em>a nonempty set</em></a>. Suppose that 0 &lt; n for every n ∈ S. Suppose that for every n ∈ S, for every d&nbsp;∈&nbsp;ℕ with 0 &lt; d, if d ∣ (2025<sup>n</sup>&nbsp;−&nbsp;15<sup>n</sup>)<sub>+</sub>, then d ∈ S. Then S = {n&nbsp;∈&nbsp;ℕ : 0 &lt; n}.</li></ul></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2025_b3</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2025_b3</code><pre><code>theorem putnam_2025_b3 :
+    putnam_2025_b3_solution ↔
+    ∀ S : Set ℕ,
+      S.Nonempty →
+      (∀ n ∈ S, 0 &lt; n) →
+      (∀ n ∈ S, ∀ d : ℕ, 0 &lt; d → d ∣ (2025 ^ n - 15 ^ n) → d ∈ S) →
+      S = {n : ℕ | 0 &lt; n}</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L602">PutnamBench/Decade2020B.lean, line 602</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>PutnamBench.putnam_2025_b3_solution ↔ ( ∀ ( S : ( Set ℕ ) ) , ∀ ( _ : ( Set.Nonempty S ) ) , ∀ ( _ : ( ∀ n ∈ S , ( 0 &lt; n ) ) ) , ∀ ( _ : ( ∀ n ∈ S , ( ∀ d : ℕ , ∀ ( _ : ( 0 &lt; d ) ) , ( ∀ ( _ : ( d ∣ ( IRStatement.natSub ( 2025 ^ n ) ( 15 ^ n ) ) ) ) , ( d ∈ S ) ) ) ) ) , ( S = { n : ℕ | ( 0 &lt; n ) } ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2025-b4" aria-labelledby="putnam-2025-b4-title">
+  <h2 id="putnam-2025-b4-title"><span class="locator">Putnam 2025, Problem B4</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2025, Problem B4, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2025_b4.lean#L5">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2025_b4"><p>Let m&nbsp;∈&nbsp;ℕ. Let A be a matrix of size (m&nbsp;+&nbsp;2) × (m&nbsp;+&nbsp;2) over ℕ.</p>
+<p>Suppose that for all i, j ∈ {0, …, (m&nbsp;+&nbsp;1)}, if i + j ≤ m, then A(i,&nbsp;j) = 0. Suppose that for every i ∈ {0,&nbsp;…,&nbsp;m}, for every j ∈ {0, …, (m&nbsp;+&nbsp;1)}, A(<a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(i), j) = A(<a class="label" href="#label-Fin-castSucc" title="Fin.castSucc"><em>inclusion</em></a>(i), j) or A(<a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(i), j) = A(<a class="label" href="#label-Fin-castSucc" title="Fin.castSucc"><em>inclusion</em></a>(i), j) + 1. Suppose that for every i ∈ {0, …, (m&nbsp;+&nbsp;1)}, for every j ∈ {0,&nbsp;…,&nbsp;m}, A(i, <a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(j)) = A(i, <a class="label" href="#label-Fin-castSucc" title="Fin.castSucc"><em>inclusion</em></a>(j)) or A(i, <a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(j)) = A(i, <a class="label" href="#label-Fin-castSucc" title="Fin.castSucc"><em>inclusion</em></a>(j)) + 1.</p>
+<p>Let S&nbsp;∈&nbsp;ℕ be <span class="held"><span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">0 ≤ i &lt; m + 2</span></span></span>&nbsp;<span class="bigop"><span class="sign">∑</span><span class="limits"><span class="below">0 ≤ j &lt; m + 2</span></span></span>&nbsp;</span>A(i,&nbsp;j). Let N&nbsp;∈&nbsp;ℕ be the number of pairs p in {0, …, (m&nbsp;+&nbsp;1)} × {0, …, (m&nbsp;+&nbsp;1)} such that A(p<sub>1</sub>,&nbsp;p<sub>2</sub>) ≠ 0.</p>
+<p>Then 3 · S ≤ (m&nbsp;+&nbsp;4) · N.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2025_b4</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2025_b4</code><pre><code>theorem putnam_2025_b4
+    (m : ℕ)
+    (A : Matrix (Fin (m + 2)) (Fin (m + 2)) ℕ)
+    (ha : ∀ (i j : Fin (m + 2)), (i : ℕ) + (j : ℕ) ≤ m → A i j = 0)
+    (hb : ∀ (i : Fin (m + 1)) (j : Fin (m + 2)),
+      A (Fin.succ i) j = A (Fin.castSucc i) j ∨
+      A (Fin.succ i) j = A (Fin.castSucc i) j + 1)
+    (hc : ∀ (i : Fin (m + 2)) (j : Fin (m + 1)),
+      A i (Fin.succ j) = A i (Fin.castSucc j) ∨
+      A i (Fin.succ j) = A i (Fin.castSucc j) + 1)
+    (S : ℕ)
+    (hS : S = ∑ i : Fin (m + 2), ∑ j : Fin (m + 2), A i j)
+    (N : ℕ)
+    (hN : N = #{p : Fin (m + 2) × Fin (m + 2) | A p.1 p.2 ≠ 0}) :
+    3 * S ≤ (m + 4) * N</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L629">PutnamBench/Decade2020B.lean, line 629</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( m : ℕ ) , ∀ ( A : ( Matrix ( Fin ( m + 2 ) ) ( Fin ( m + 2 ) ) ℕ ) ) , ∀ ( _ : ( ∀ ( i j : ( Fin ( ( m + 1 ) + 1 ) ) ) , ( ∀ ( _ : ( ( i + j ) ≤ m ) ) , ( ( A i j ) = 0 ) ) ) ) , ∀ ( _ : ( ∀ i : ( Fin ( m + 1 ) ) , ( ∀ j : ( Fin ( ( m + 1 ) + 1 ) ) , ( ( ( A ( Fin.succ i ) j ) = ( A ( Fin.castSucc i ) j ) ) ∨ ( ( A ( Fin.succ i ) j ) = ( ( A ( Fin.castSucc i ) j ) + 1 ) ) ) ) ) ) , ∀ ( _ : ( ∀ i : ( Fin ( ( m + 1 ) + 1 ) ) , ( ∀ j : ( Fin ( m + 1 ) ) , ( ( ( A i ( Fin.succ j ) ) = ( A i ( Fin.castSucc j ) ) ) ∨ ( ( A i ( Fin.succ j ) ) = ( ( A i ( Fin.castSucc j ) ) + 1 ) ) ) ) ) ) , ∀ ( S : ℕ ) , ∀ ( _ : @Eq ℕ S ( ( ∑ ( i : Fin ( m + 2 ) ) , ( ∑ ( j : Fin ( m + 2 ) ) , ( A i j ) ) ) ) ) , ∀ ( N : ℕ ) , ∀ ( _ : @Eq ℕ N ( ( Finset.card ( Finset.filter ( fun ( p : ( ( Fin ( ( m + 1 ) + 1 ) ) × ( Fin ( ( m + 1 ) + 1 ) ) ) ) =&gt; ( ( A ( Prod.fst p ) ( Prod.snd p ) ) ≠ 0 ) ) Finset.univ ) ) ) ) , ( ( 3 * S ) ≤ ( ( m + 4 ) * N ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2025-b5" aria-labelledby="putnam-2025-b5-title">
+  <h2 id="putnam-2025-b5-title"><span class="locator">Putnam 2025, Problem B5</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2025, Problem B5, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2025_b5.lean#L10">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2025_b5"><p>Let p&nbsp;∈&nbsp;ℕ.</p>
+<p>Suppose that p is <a class="label" href="#label-Nat-Prime" title="Nat.Prime"><em>prime</em></a>. Suppose that 3 &lt; p.</p>
+<p>Then in ℚ, p / 4 − 1 &lt; #{k ∈ {1, …, (p&nbsp;−&nbsp;2)<sub>+</sub>} : <a class="label" href="#label-PutnamBench-modInv" title="PutnamBench.modInv"><em>inverse modulo</em></a>(p,&nbsp;k&nbsp;+&nbsp;1) &lt; <a class="label" href="#label-PutnamBench-modInv" title="PutnamBench.modInv"><em>inverse modulo</em></a>(p,&nbsp;k)}.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2025_b5</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2025_b5</code><pre><code>theorem putnam_2025_b5
+    (p : ℕ)
+    (hp_prime : p.Prime)
+    (hp_gt : 3 &lt; p) :
+    (p : ℚ) / 4 - 1 &lt; descentCount p</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L657">PutnamBench/Decade2020B.lean, line 657</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( p : ℕ ) , ∀ ( _ : ( Nat.Prime p ) ) , ∀ ( _ : ( 3 &lt; p ) ) , ( ( ( ( p / 4 ) - 1 ) : ℚ ) &lt; ( ( Finset.card ( Finset.filter ( fun k =&gt; ( ( PutnamBench.modInv p ( k + 1 ) ) &lt; ( PutnamBench.modInv p k ) ) ) ( Finset.Icc 1 ( IRStatement.natSub p 2 ) ) ) ) : ℚ ) )</code></pre></div>
+  </details>
+</article>
+<article id="putnam-2025-b6" aria-labelledby="putnam-2025-b6-title">
+  <h2 id="putnam-2025-b6-title"><span class="locator">Putnam 2025, Problem B6</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">Putnam 2025, Problem B6, <a href="https://github.com/trishullab/PutnamBench/blob/5fb50bbcdc24954889e571005dee91c199384360/lean4/src/putnam_2025_b6.lean#L8">docstring in trishullab/PutnamBench</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="PutnamBench.putnam_2025_b6"><p><a class="label" href="#label-PutnamBench-putnam_2025_b6_solution" title="PutnamBench.putnam_2025_b6_solution"><em>answer to Putnam 2025 B6</em></a> is the greatest r&nbsp;∈&nbsp;ℝ for which there is a sequence g of natural numbers such that (for every n&nbsp;∈&nbsp;ℕ with 0 &lt; n, 0 &lt; g(n)) and for every n&nbsp;∈&nbsp;ℕ with 0 &lt; n, in ℝ, g(g(n))&#8288;<sup>r</sup> ≤ g(n&nbsp;+&nbsp;1) − g(n).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">putnam_2025_b6</code></summary>
+    <div class="source"><code class="name">PutnamBench.putnam_2025_b6</code><pre><code>theorem putnam_2025_b6 :
+    IsGreatest
+      {r : ℝ | ∃ g : ℕ → ℕ, (∀ n : ℕ, 0 &lt; n → 0 &lt; g n) ∧
+        ∀ n : ℕ, 0 &lt; n → ((g (g n) : ℝ) ^ r) ≤ (g (n + 1) : ℝ) - (g n : ℝ)}
+      putnam_2025_b6_solution</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/PutnamBench/Decade2020B.lean#L673">PutnamBench/Decade2020B.lean, line 673</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( IsGreatest { r : ℝ | ( ∃ g : ( ℕ → ℕ ) , ( ( ∀ n : ℕ , ∀ ( _ : ( 0 &lt; n ) ) , ( 0 &lt; ( g n ) ) ) ∧ ( ∀ n : ℕ , ∀ ( _ : ( 0 &lt; n ) ) , ( ( ( ( g ( g n ) ) ^ r ) : ℝ ) ≤ ( ( ( g ( n + 1 ) ) - ( g n ) ) : ℝ ) ) ) ) ) } PutnamBench.putnam_2025_b6_solution )</code></pre></div>
+  </details>
+</article>
+<section class="setting" id="unread" aria-labelledby="unread-title">
+          <h2 id="unread-title">Declarations without an IR statement</h2>
+          <p class="hint">These declarations of the page have no checked IR statement yet, for the reason given.</p>
+          <ul><li><code>PutnamBench.putnam_2023_b3</code>: no checked reading yet (Lean: elaboration error: Application type mismatch: The argument)</li><li><code>PutnamBench.putnam_2024_b5</code>: no checked reading yet (Lean: elaboration error: Application type mismatch: The argument)</li></ul>
+        </section>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (67)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-Set-Nonempty"><td><em>a nonempty set</em></td><td>The set has an element.</td><td><code>Set.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Defs.lean#L280">Mathlib/Data/Set/Defs.lean, line 280</a></td></tr><tr id="label-MeasureTheory-IsProbabilityMeasure"><td><em>a probability measure</em></td><td>A measure under which the whole space has measure 1.</td><td><code>MeasureTheory.<wbr>IsProbabilityMeasure</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean#L64">Mathlib/MeasureTheory/Measure/Typeclasses/Probability.lean, line 64</a></td></tr><tr id="label-PutnamBench-putnam_2020_b1_solution"><td><em>answer to Putnam 2020 B1</em></td><td>The answer to Putnam 2020, Problem B1, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2020_b1_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2020_b4_solution"><td><em>answer to Putnam 2020 B4</em></td><td>The answer to Putnam 2020, Problem B4, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2020_b4_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2021_b2_solution"><td><em>answer to Putnam 2021 B2</em></td><td>The answer to Putnam 2021, Problem B2, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2021_b2_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2021_b3_solution"><td><em>answer to Putnam 2021 B3</em></td><td>The answer to Putnam 2021, Problem B3, as a statement: true or false according to the problem's answer (for a yes-or-no question, true exactly when the answer is yes). PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition. Its value is not assumed.</td><td><code>PutnamBench.<wbr>putnam_2021_b3_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2022_b2_solution"><td><em>answer to Putnam 2022 B2</em></td><td>The answer to Putnam 2022, Problem B2, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2022_b2_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2022_b3_solution"><td><em>answer to Putnam 2022 B3</em></td><td>The answer to Putnam 2022, Problem B3, as a statement: true or false according to the problem's answer (for a yes-or-no question, true exactly when the answer is yes). PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition. Its value is not assumed.</td><td><code>PutnamBench.<wbr>putnam_2022_b3_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2022_b4_solution"><td><em>answer to Putnam 2022 B4</em></td><td>The answer to Putnam 2022, Problem B4, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2022_b4_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2022_b5_solution"><td><em>answer to Putnam 2022 B5</em></td><td>The answer to Putnam 2022, Problem B5, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2022_b5_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2022_b6_solution"><td><em>answer to Putnam 2022 B6</em></td><td>The answer to Putnam 2022, Problem B6, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2022_b6_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2023_b1_solution"><td><em>answer to Putnam 2023 B1</em></td><td>The answer to Putnam 2023, Problem B1, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2023_b1_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2023_b2_solution"><td><em>answer to Putnam 2023 B2</em></td><td>The answer to Putnam 2023, Problem B2, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2023_b2_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2023_b4_solution"><td><em>answer to Putnam 2023 B4</em></td><td>The answer to Putnam 2023, Problem B4, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2023_b4_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2023_b5_solution"><td><em>answer to Putnam 2023 B5</em></td><td>The answer to Putnam 2023, Problem B5, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2023_b5_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2023_b6_solution"><td><em>answer to Putnam 2023 B6</em></td><td>The answer to Putnam 2023, Problem B6, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2023_b6_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2024_b1_solution"><td><em>answer to Putnam 2024 B1</em></td><td>The answer to Putnam 2024, Problem B1, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2024_b1_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2024_b4_solution"><td><em>answer to Putnam 2024 B4</em></td><td>The answer to Putnam 2024, Problem B4, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2024_b4_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2024_b6_solution"><td><em>answer to Putnam 2024 B6</em></td><td>The answer to Putnam 2024, Problem B6, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2024_b6_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2025_b3_solution"><td><em>answer to Putnam 2025 B3</em></td><td>The answer to Putnam 2025, Problem B3, as a statement: true or false according to the problem's answer (for a yes-or-no question, true exactly when the answer is yes). PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition. Its value is not assumed.</td><td><code>PutnamBench.<wbr>putnam_2025_b3_solution</code></td><td></td></tr><tr id="label-PutnamBench-putnam_2025_b6_solution"><td><em>answer to Putnam 2025 B6</em></td><td>The answer to Putnam 2025, Problem B6, of the type the Lean statement gives it. PutnamBench does not define it in Lean (its file has sorry, with the expected answer only in a comment): in this project it is a constant declared without a definition.</td><td><code>PutnamBench.<wbr>putnam_2025_b6_solution</code></td><td></td></tr><tr id="label-Set-encard"><td><em>cardinality</em></td><td>The number of elements of a set, an element of ℕ ∪ {∞}: ∞ when the set is infinite.</td><td><code>Set.<wbr>encard</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Card.lean#L67">Mathlib/Data/Set/Card.lean, line 67</a></td></tr><tr id="label-Affine-Simplex-circumcenter"><td><em>circumcenter</em></td><td></td><td><code>Affine.<wbr>Simplex.<wbr>circumcenter</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Geometry/Euclidean/Circumcenter.lean#L207">Mathlib/Geometry/Euclidean/Circumcenter.lean, line 207</a></td></tr><tr id="label-Int-ModEq"><td><em>congruent</em></td><td>a is congruent to b modulo n: a and b leave the same remainder on division by n (n divides b − a).</td><td><code>Int.<wbr>ModEq</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Int/ModEq.lean#L30">Mathlib/Data/Int/ModEq.lean, line 30</a></td></tr><tr id="label-Continuous"><td><em>continuous</em></td><td></td><td><code>Continuous</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Topology/Defs/Basic.lean#L155">Mathlib/Topology/Defs/Basic.lean, line 155</a></td></tr><tr id="label-ContinuousOn"><td><em>continuous on</em></td><td>ContinuousOn(f, s): the restriction of f to s is continuous.</td><td><code>ContinuousOn</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Topology/Defs/Filter.lean#L191">Mathlib/Topology/Defs/Filter.lean, line 191</a></td></tr><tr id="label-crossProduct"><td><em>cross product</em></td><td></td><td><code>crossProduct</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/CrossProduct.lean#L50">Mathlib/LinearAlgebra/CrossProduct.lean, line 50</a></td></tr><tr id="label-derivWithin"><td><em>derivative within</em></td><td>the derivative at x of f restricted to the set s; by Lean's convention 0 where it does not exist</td><td><code>derivWithin</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Calculus/Deriv/Basic.lean#L145">Mathlib/Analysis/Calculus/Deriv/Basic.lean, line 145</a></td></tr><tr id="label-Matrix-det"><td><em>determinant</em></td><td>The determinant of a square matrix.</td><td><code>Matrix.<wbr>det</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean#L60">Mathlib/LinearAlgebra/Matrix/Determinant/Basic.lean, line 60</a></td></tr><tr id="label-Dist-dist"><td><em>distance</em></td><td>The distance between two points: the Euclidean distance in ℝⁿ, and the largest distance of the components on pairs and on functions.</td><td><code>Dist.<wbr>dist</code></td><td></td></tr><tr id="label-GetElem-getElem-2cec42"><td><em>entry with default</em></td><td>The entry of a list at a position counted from 0, or the default value of the entry type when the position is past the end (0 for numbers, the empty list for lists, false for Booleans).</td><td><code>GetElem?.<wbr>getElem!</code></td><td></td></tr><tr id="label-EuclideanSpace"><td><em>Euclidean space</em></td><td>EuclideanSpace(ℝ, ι) is ℝ^ι with the Euclidean distance; for ι = {0, 1}, the plane ℝ².</td><td><code>EuclideanSpace</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/InnerProductSpace/PiL2.lean#L114">Mathlib/Analysis/InnerProductSpace/PiL2.lean, line 114</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-Filter-atTop"><td><em>filter at infinity</em></td><td>The filter of the sets that contain all sufficiently large elements (Mathlib's atTop): a limit along it is a limit as x → ∞.</td><td><code>Filter.<wbr>atTop</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Filter/AtTopBot/Defs.lean#L39">Mathlib/Order/Filter/AtTopBot/Defs.lean, line 39</a></td></tr><tr id="label-Function-uncurry"><td><em>function on pairs</em></td><td>the function (a, b) ↦ f(a)(b) on pairs, made from a function f whose values are functions</td><td><code>Function.<wbr>uncurry</code></td><td></td></tr><tr id="label-Fin-castSucc"><td><em>inclusion</em></td><td>i itself, as an element of {0, …, n} for i ∈ {0, …, n − 1}: the value is kept and the range enlarged</td><td><code>Fin.<wbr>castSucc</code></td><td></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>The infimum (greatest lower bound) of a set in the order of its type: in ℝ, 0 for the empty set and for a set without a lower bound; in ℕ, 0 for the empty set; in [0, ∞], ∞ for the empty set.</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-MeasureTheory-integral"><td><em>integral</em></td><td></td><td><code>MeasureTheory.<wbr>integral</code></td><td></td></tr><tr id="label-PutnamBench-modInv"><td><em>inverse modulo</em></td><td>inverse modulo(p, k), the modulus p first: the paper's I(k). For p prime, the element of {1, …, p − 1} whose product with k is congruent to 1 modulo p when p does not divide k, and 0 when p divides k (Lean's value of the inverse of k in integers modulo(p), which for a composite p need not be an inverse).</td><td><code>PutnamBench.<wbr>modInv</code></td><td></td></tr><tr id="label-Nat-iterate"><td><em>iterate</em></td><td></td><td><code>Nat.<wbr>iterate</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Function/Iterate.lean#L41">Mathlib/Logic/Function/Iterate.lean, line 41</a></td></tr><tr id="label-iteratedDerivWithin"><td><em>iterated derivative within</em></td><td>iterated derivative within(n, f, s, x): the derivative within s applied n times to f, at x, each step 0 where it does not exist; it equals the n-th derivative within s wherever that exists.</td><td><code>iteratedDerivWithin</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean#L60">Mathlib/Analysis/Calculus/IteratedDeriv/Defs.lean, line 60</a></td></tr><tr id="label-List-getLast-755e71"><td><em>last entry</em></td><td>The last entry of a list (the default value for the empty list).</td><td><code>List.<wbr>getLast!</code></td><td></td></tr><tr id="label-IsLeast"><td><em>least</em></td><td>IsLeast(S, a): a belongs to S and no element of S is smaller than a.</td><td><code>IsLeast</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Bounds/Defs.lean#L45">Mathlib/Order/Bounds/Defs.lean, line 45</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td>The number of entries of the list.</td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-MeasureTheory-MeasureSpace"><td><em>measure space</em></td><td></td><td><code>MeasureTheory.<wbr>MeasureSpace</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean#L356">Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean, line 356</a></td></tr><tr id="label-ProbabilityTheory-iIndepFun"><td><em>mutually independent</em></td><td>the random variables f(i), for all indices i, are mutually independent with respect to the probability measure μ</td><td><code>ProbabilityTheory.<wbr>iIndepFun</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Independence/Basic.lean#L136">Mathlib/Probability/Independence/Basic.lean, line 136</a></td></tr><tr id="label-nhdsWithin"><td><em>neighborhood filter within</em></td><td>nhdsWithin(x, s) is the filter of the sets that contain the intersection of a neighborhood of x with s; for s the complement of {x}, the punctured neighborhoods of x.</td><td><code>nhdsWithin</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Topology/Defs/Filter.lean#L138">Mathlib/Topology/Defs/Filter.lean, line 138</a></td></tr><tr id="label-Set-ncard"><td><em>number of elements</em></td><td>The number of elements of a set, and 0 for an infinite set (Mathlib's Set.ncard).</td><td><code>Set.<wbr>ncard</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Card.lean#L613">Mathlib/Data/Set/Card.lean, line 613</a></td></tr><tr id="label-Odd"><td><em>odd</em></td><td></td><td><code>Odd</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Ring/Parity.lean#L99">Mathlib/Algebra/Ring/Parity.lean, line 99</a></td></tr><tr id="label-Metric-ball"><td><em>open ball</em></td><td>open ball(x, r) is the set of the points at distance less than r from x.</td><td><code>Metric.<wbr>ball</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Topology/MetricSpace/Pseudo/Defs.lean#L370">Mathlib/Topology/MetricSpace/Pseudo/Defs.lean, line 370</a></td></tr><tr id="label-Set-Iio"><td><em>open ray below</em></td><td>open ray below(b) is the set (−∞, b) of the x with x &lt; b.</td><td><code>Set.<wbr>Iio</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Interval/Set/Defs.lean#L37">Mathlib/Order/Interval/Set/Defs.lean, line 37</a></td></tr><tr id="label-Nat-Prime"><td><em>prime</em></td><td>p is a prime number.</td><td><code>Nat.<wbr>Prime</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Prime/Defs.lean#L42">Mathlib/Data/Nat/Prime/Defs.lean, line 42</a></td></tr><tr id="label-Set-range"><td><em>range</em></td><td>range(f) is the set of the values f(x).</td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr><tr id="label-IsRelPrime"><td><em>relatively prime</em></td><td>a and b are relatively prime: their only common divisors are units (for natural numbers, their greatest common divisor is 1).</td><td><code>IsRelPrime</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Divisibility/Units.lean#L150">Mathlib/Algebra/Divisibility/Units.lean, line 150</a></td></tr><tr id="label-Affine-Simplex"><td><em>simplex</em></td><td></td><td><code>Affine.<wbr>Simplex</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/AffineSpace/Simplex/Basic.lean#L48">Mathlib/LinearAlgebra/AffineSpace/Simplex/Basic.lean, line 48</a></td></tr><tr id="label-StrictMono"><td><em>strictly increasing</em></td><td>a &lt; b implies f(a) &lt; f(b).</td><td><code>StrictMono</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Monotone/Defs.lean#L86">Mathlib/Order/Monotone/Defs.lean, line 86</a></td></tr><tr id="label-StrictMonoOn"><td><em>strictly increasing on</em></td><td>f is strictly increasing on s: f(a) &lt; f(b) for all a, b ∈ s with a &lt; b.</td><td><code>StrictMonoOn</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Monotone/Defs.lean#L99">Mathlib/Order/Monotone/Defs.lean, line 99</a></td></tr><tr id="label-Matrix-submatrix"><td><em>submatrix</em></td><td>the submatrix of A with entries A(r(i), c(j)), the paper's submatrix (a_ij) with i, j ∈ S; on this page r = c is injective</td><td><code>Matrix.<wbr>submatrix</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Matrix/Defs.lean#L476">Mathlib/LinearAlgebra/Matrix/Defs.lean, line 476</a></td></tr><tr id="label-Fin-succ"><td><em>successor</em></td><td>i + 1, as an element of {0, …, n} for i ∈ {0, …, n − 1}</td><td><code>Fin.<wbr>succ</code></td><td></td></tr><tr id="label-List-sum"><td><em>sum</em></td><td></td><td><code>List.<wbr>sum</code></td><td></td></tr><tr id="label-Real-tan"><td><em>tan</em></td><td></td><td><code>Real.<wbr>tan</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Trigonometric.lean#L83">Mathlib/Analysis/Complex/Trigonometric.lean, line 83</a></td></tr><tr id="label-Filter-Tendsto"><td><em>tends to</em></td><td>f tends to l₂ along l₁: the preimage under f of every set of the filter l₂ is a set of the filter l₁ (Mathlib's Tendsto); along the filter at infinity, to the neighbourhood filter of c, it says f(x) → c as x → ∞.</td><td><code>Filter.<wbr>Tendsto</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Filter/Defs.lean#L422">Mathlib/Order/Filter/Defs.lean, line 422</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-ProbabilityTheory-uniformOn"><td><em>uniform measure on</em></td><td>the uniform probability measure on the finite set s: each element of s has mass 1 / #s (the zero measure when s is infinite or empty)</td><td><code>ProbabilityTheory.<wbr>uniformOn</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/UniformOn.lean#L59">Mathlib/Probability/UniformOn.lean, line 59</a></td></tr><tr id="label-MeasureTheory-pdf-IsUniform"><td><em>uniformly distributed</em></td><td>X is uniformly distributed on s under ℙ relative to μ: the law of X under ℙ is μ restricted to s and divided by μ(s)</td><td><code>MeasureTheory.<wbr>pdf.<wbr>IsUniform</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Probability/Distributions/Uniform.lean#L64">Mathlib/Probability/Distributions/Uniform.lean, line 64</a></td></tr><tr id="label-Affine-Simplex-points"><td><em>vertex</em></td><td><em>vertex</em>(s, i) is the vertex i of the simplex s</td><td><code>Affine.<wbr>Simplex.<wbr>points</code></td><td></td></tr><tr id="label-MeasureTheory-MeasureSpace-volume"><td><em>volume</em></td><td>The measure that the type comes with (Mathlib's volume): Lebesgue measure on ℝ, on ℝⁿ, on pairs of real numbers and on functions from {0, …, n} to ℝ (length, area, volume); on a measure space, its given measure.</td><td><code>MeasureTheory.<wbr>MeasureSpace.<wbr>volume</code><br><span class="implicit">shows the implicit argument <code>α</code></span></td><td></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/Readings/Decade2020B.md">the checked readings</a> (SHA-256 <code>0eaece7a2614…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 2897 of 2897 random sentences made from the same rules parse back to their own tree and to no other. The problems under “In the problem” link to the docstrings of trishullab/PutnamBench at commit 5fb50bb, which state the problems in words; the pages do not reproduce them; neither the tool nor Lean checks them. Where a problem asks for an answer, the statement in Lean names it putnam_…_solution, which the benchmark leaves unknown, and may state a part or a variant of the problem.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

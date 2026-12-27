@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RandomizedMeanPayoff · Quasipolynomial algorithms for mean-payoff, stochastic and parity games (result 104) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page RandomizedMeanPayoff &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Quasipolynomial algorithms for mean-payoff, stochastic and parity games (result 104)</h1>
+      <p class="authors">ComparatorChallenges/RandomizedMeanPayoff.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#randomized-quasipolynomial-mean-payoff"><span>·</span>Randomized quasipolynomial mean-payoff algorithm</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="LogspaceEquality.html">← LogspaceEquality</a><a href="index.html">All pages</a><a href="TruffetCounterexample.html">TruffetCounterexample →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let σ and τ be elements of <a class="label" href="#def-OAI-MeanPayoff-Strategy" title="OAI.MeanPayoff.Strategy"><em>history-dependent strategy</em></a>(G).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (23)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-MeanPayoff-Game">
+            <h3><em>mean-payoff game</em> <code>OAI.MeanPayoff.Game</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>Suppose that 0 &lt; n.</p>
+<p>Let m ∈ ℕ. Let tail and head be functions from {0, …, m − 1} to {0, …, n − 1}. Let maxOwner be a function from {0, …, n − 1} to Bool. Let weight be a function from {0, …, m − 1} to ℤ.</p>
+<p>Suppose that for every v ∈ {0, …, n − 1}, there is e ∈ {0, …, m − 1} such that tail(e) = v.</p>
+<p>Together, these make the <em title="OAI.MeanPayoff.Game">mean-payoff game</em> whose <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> is n, whose <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> is m, whose <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.tail"><em>source vertex</em></a> is tail, whose <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.head"><em>target vertex</em></a> is head, whose <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.maxOwner"><em>Max-owner flag</em></a> is maxOwner and whose <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.weight"><em>weight</em></a> is weight.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Game</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game</code><pre><code>structure Game where
+  n : ℕ
+  positive : 0 &lt; n
+  m : ℕ
+  tail : Fin m → Fin n
+  head : Fin m → Fin n
+  maxOwner : Fin n → Bool
+  weight : Fin m → ℤ
+  total : ∀ v : Fin n, ∃ e : Fin m, tail e = v</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L6">ComparatorChallenges/RandomizedMeanPayoff.lean, line 6</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( _ : ( 0 &lt; n ) ) , ∀ ( m : ℕ ) , ∀ ( tail head : ( ( Fin m ) → ( Fin n ) ) ) , ∀ ( maxOwner : ( ( Fin n ) → Bool ) ) , ∀ ( weight : ( ( Fin m ) → ℤ ) ) , ∀ ( _ : ( ∀ v : ( Fin n ) , ( ∃ e : ( Fin m ) , ( ( tail e ) = v ) ) ) ) , ( IRStatement.Glossary.IsElement OAI.MeanPayoff.Game ( OAI.MeanPayoff.Game.mk (positive := by assumption) (total := by assumption) ( n := n ) ( m := m ) ( tail := tail ) ( head := head ) ( maxOwner := maxOwner ) ( weight := weight ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>game mk</em> and its fields <em>number of vertices</em>, <em>number of edges</em>, <em>source vertex</em>, <em>target vertex</em>, <em>Max-owner flag</em> and <em>weight</em></summary>
+            <div class="definition" id="def-OAI-MeanPayoff-Game-mk">
+            <h3><em>game mk</em> <code>OAI.MeanPayoff.Game.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Game.mk">game mk</em> is the constructor of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game.mk</code><pre><code>structure Game where
+  n : ℕ
+  positive : 0 &lt; n
+  m : ℕ
+  tail : Fin m → Fin n
+  head : Fin m → Fin n
+  maxOwner : Fin n → Bool
+  weight : Fin m → ℤ
+  total : ∀ v : Fin n, ∃ e : Fin m, tail e = v</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L6">ComparatorChallenges/RandomizedMeanPayoff.lean, line 6</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Game-n">
+            <h3><em>number of vertices</em> <code>OAI.MeanPayoff.Game.n</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Game.n">number of vertices</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">n</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game.n</code><pre><code>  n : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L7">ComparatorChallenges/RandomizedMeanPayoff.lean, line 7</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Game-m">
+            <h3><em>number of edges</em> <code>OAI.MeanPayoff.Game.m</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Game.m">number of edges</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">m</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game.m</code><pre><code>  m : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L9">ComparatorChallenges/RandomizedMeanPayoff.lean, line 9</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Game-tail">
+            <h3><em>source vertex</em> <code>OAI.MeanPayoff.Game.tail</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Game.tail">source vertex</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tail</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game.tail</code><pre><code>  tail : Fin m → Fin n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L10">ComparatorChallenges/RandomizedMeanPayoff.lean, line 10</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Game-head">
+            <h3><em>target vertex</em> <code>OAI.MeanPayoff.Game.head</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Game.head">target vertex</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">head</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game.head</code><pre><code>  head : Fin m → Fin n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L11">ComparatorChallenges/RandomizedMeanPayoff.lean, line 11</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Game-maxOwner">
+            <h3><em>Max-owner flag</em> <code>OAI.MeanPayoff.Game.maxOwner</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Game.maxOwner">Max-owner flag</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">maxOwner</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game.maxOwner</code><pre><code>  maxOwner : Fin n → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L12">ComparatorChallenges/RandomizedMeanPayoff.lean, line 12</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Game-weight">
+            <h3><em>weight</em> <code>OAI.MeanPayoff.Game.weight</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Game.weight">weight</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">weight</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Game.weight</code><pre><code>  weight : Fin m → ℤ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L13">ComparatorChallenges/RandomizedMeanPayoff.lean, line 13</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Strategy">
+            <h3><em>history-dependent strategy</em> <code>OAI.MeanPayoff.Strategy</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>.</p>
+<p>By definition, elements of <em title="OAI.MeanPayoff.Strategy">history-dependent strategy</em>(G) are functions from lists of elements of {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1} to ((v : {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}) → ↥{e ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1} : <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.tail"><em>source vertex</em></a>(G, e) = v}).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Strategy</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Strategy</code><pre><code>def Strategy (G : Game) :=
+  List (Fin G.m) → (v : Fin G.n) → {e : Fin G.m // G.tail e = v}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L16">ComparatorChallenges/RandomizedMeanPayoff.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ( ( OAI.MeanPayoff.Strategy G ) = ( ( List ( Fin ( OAI.MeanPayoff.Game.m G ) ) ) → ( ( v : ( Fin ( OAI.MeanPayoff.Game.n G ) ) ) → ( ↥ { e : ( Fin ( OAI.MeanPayoff.Game.m G ) ) | ( ( OAI.MeanPayoff.Game.tail G e ) = v ) } ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-move">
+            <h3><em>chosen edge</em> <code>OAI.MeanPayoff.move</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let v ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}. Let history be a list of elements of {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1}.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.MeanPayoff.move">chosen edge</em>(G, σ, τ, v, history) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>(σ(history, v) : {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1})</td><td>if <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.maxOwner"><em>Max-owner flag</em></a>(G, v) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>,</td></tr><tr><td>(τ(history, v) : {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1})</td><td>otherwise.</td></tr></table></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let σ and τ be elements of <a class="label" href="#def-OAI-MeanPayoff-Strategy" title="OAI.MeanPayoff.Strategy"><em>history-dependent strategy</em></a>(G). Let v ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}. Let history be a list of elements of {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1}.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.MeanPayoff.move">chosen edge</em>(G, σ, τ, v, history) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>(σ(history, v) : {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1})</td><td>if <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.maxOwner"><em>Max-owner flag</em></a>(G, v) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>,</td></tr><tr><td>(τ(history, v) : {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1})</td><td>otherwise.</td></tr></table></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">move</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.move</code><pre><code>def move (G : Game) (σ τ : Strategy G) (v : Fin G.n)
+    (history : List (Fin G.m)) : Fin G.m :=
+  if G.maxOwner v then (σ history v).val else (τ history v).val</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L19">ComparatorChallenges/RandomizedMeanPayoff.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ∀ ( σ τ : ( OAI.MeanPayoff.Strategy G ) ) , ∀ ( v : ( Fin ( OAI.MeanPayoff.Game.n G ) ) ) , ∀ ( history : ( List ( Fin ( OAI.MeanPayoff.Game.m G ) ) ) ) , ( ( OAI.MeanPayoff.move G σ τ v history ) = ( if ir_h : ( ( OAI.MeanPayoff.Game.maxOwner G v ) = Bool.true ) then ( ( σ history v ) : ( Fin ( OAI.MeanPayoff.Game.m G ) ) ) else ( ( τ history v ) : ( Fin ( OAI.MeanPayoff.Game.m G ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-position">
+            <h3><em>position and history</em> <code>OAI.MeanPayoff.position</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let start ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, 0) = (start, []).</li><li><em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t + 1) = (<a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.head"><em>target vertex</em></a>(G, <a class="label" href="#def-OAI-MeanPayoff-move" title="OAI.MeanPayoff.move"><em>chosen edge</em></a>(G, σ, τ, (the first component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)), (the second component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)))), (the second component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)) ++ [<a class="label" href="#def-OAI-MeanPayoff-move" title="OAI.MeanPayoff.move"><em>chosen edge</em></a>(G, σ, τ, (the first component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)), (the second component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)))]) for every t ∈ ℕ.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let σ and τ be elements of <a class="label" href="#def-OAI-MeanPayoff-Strategy" title="OAI.MeanPayoff.Strategy"><em>history-dependent strategy</em></a>(G). Let start ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, 0) = (start, []).</li><li><em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t + 1) = (<a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.head"><em>target vertex</em></a>(G, <a class="label" href="#def-OAI-MeanPayoff-move" title="OAI.MeanPayoff.move"><em>chosen edge</em></a>(G, σ, τ, (the first component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)), (the second component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)))), (the second component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)) ++ [<a class="label" href="#def-OAI-MeanPayoff-move" title="OAI.MeanPayoff.move"><em>chosen edge</em></a>(G, σ, τ, (the first component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)), (the second component of <em title="OAI.MeanPayoff.position">position and history</em>(G, σ, τ, start, t)))]) for every t ∈ ℕ.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">position</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.position</code><pre><code>def position (G : Game) (σ τ : Strategy G) (start : Fin G.n) :
+    ℕ → Fin G.n × List (Fin G.m)
+  | 0 =&gt; (start, [])
+  | t + 1 =&gt;
+    let p := position G σ τ start t
+    let e := move G σ τ p.1 p.2
+    (G.head e, p.2 ++ [e])</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L23">ComparatorChallenges/RandomizedMeanPayoff.lean, line 23</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ∀ ( σ τ : ( OAI.MeanPayoff.Strategy G ) ) , ∀ ( start : ( Fin ( OAI.MeanPayoff.Game.n G ) ) ) , ( ( ( OAI.MeanPayoff.position G σ τ start 0 ) = ( start , [] ) ) ) ∧ ( ( ∀ t : ℕ , ( ( OAI.MeanPayoff.position G σ τ start ( t + 1 ) ) = ( ( OAI.MeanPayoff.Game.head G ( OAI.MeanPayoff.move G σ τ ( Prod.fst ( OAI.MeanPayoff.position G σ τ start t ) ) ( Prod.snd ( OAI.MeanPayoff.position G σ τ start t ) ) ) ) , ( ( Prod.snd ( OAI.MeanPayoff.position G σ τ start t ) ) ++ [ ( OAI.MeanPayoff.move G σ τ ( Prod.fst ( OAI.MeanPayoff.position G σ τ start t ) ) ( Prod.snd ( OAI.MeanPayoff.position G σ τ start t ) ) ) ] ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-play">
+            <h3><em>play</em> <code>OAI.MeanPayoff.play</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let start ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}. Let t ∈ ℕ. Let p = <a class="label" href="#def-OAI-MeanPayoff-position" title="OAI.MeanPayoff.position"><em>position and history</em></a>(G, σ, τ, start, t).</p>
+<p>Then</p><div class="display"><em title="OAI.MeanPayoff.play">play</em>(G, σ, τ, start, t) = <a class="label" href="#def-OAI-MeanPayoff-move" title="OAI.MeanPayoff.move"><em>chosen edge</em></a>(G, σ, τ, (the first component of p), (the second component of p)).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let σ and τ be elements of <a class="label" href="#def-OAI-MeanPayoff-Strategy" title="OAI.MeanPayoff.Strategy"><em>history-dependent strategy</em></a>(G). Let start ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}. Let t ∈ ℕ. Let p = <a class="label" href="#def-OAI-MeanPayoff-position" title="OAI.MeanPayoff.position"><em>position and history</em></a>(G, σ, τ, start, t).</p>
+<p>Then</p><div class="display"><em title="OAI.MeanPayoff.play">play</em>(G, σ, τ, start, t) = <a class="label" href="#def-OAI-MeanPayoff-move" title="OAI.MeanPayoff.move"><em>chosen edge</em></a>(G, σ, τ, (the first component of p), (the second component of p)).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">play</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.play</code><pre><code>def play (G : Game) (σ τ : Strategy G) (start : Fin G.n) (t : ℕ) : Fin G.m :=
+  let p := position G σ τ start t
+  move G σ τ p.1 p.2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L31">ComparatorChallenges/RandomizedMeanPayoff.lean, line 31</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ∀ ( σ τ : ( OAI.MeanPayoff.Strategy G ) ) , ∀ ( start : ( Fin ( OAI.MeanPayoff.Game.n G ) ) ) , ∀ ( t : ℕ ) , let p := ( OAI.MeanPayoff.position G σ τ start t ) ; ( ( OAI.MeanPayoff.play G σ τ start t ) = ( OAI.MeanPayoff.move G σ τ ( Prod.fst p ) ( Prod.snd p ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-meanPayoff">
+            <h3><em>mean payoff</em> <code>OAI.MeanPayoff.meanPayoff</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let π be a sequence of elements of {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MeanPayoff.meanPayoff">mean payoff</em>(G, π)</div><div>= <a class="label" href="#label-Filter-liminf" title="Filter.liminf"><em>limit inferior</em></a>((T ↦ (<span class="bigop big" title="over all j ∈ {0, 1, …, T − 1}"><span class="above">T − 1</span><span class="sign">∑</span><span class="below">j = 0</span></span> (<a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.weight"><em>weight</em></a>(G, π(j)) : ℝ)) / (T : ℝ)), <a class="label" href="#label-Filter-atTop" title="Filter.atTop"><em>filter at infinity</em></a>).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">meanPayoff</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.meanPayoff</code><pre><code>noncomputable def meanPayoff (G : Game) (π : ℕ → Fin G.m) : ℝ :=
+  Filter.liminf (fun T : ℕ =&gt;
+    (∑ j ∈ Finset.range T, (G.weight (π j) : ℝ)) / (T : ℝ)) Filter.atTop</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L35">ComparatorChallenges/RandomizedMeanPayoff.lean, line 35</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ∀ ( π : ( ℕ → ( Fin ( OAI.MeanPayoff.Game.m G ) ) ) ) , ( ( OAI.MeanPayoff.meanPayoff G π ) = ( Filter.liminf ( fun T =&gt; ( ( ∑ j ∈ ( Finset.range T ) , ( ( OAI.MeanPayoff.Game.weight G ( π j ) ) : ℝ ) ) / ( T : ℝ ) ) ) Filter.atTop ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Winning">
+            <h3><em>zero-threshold winning set</em> <code>OAI.MeanPayoff.Winning</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let v ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}.</p>
+<p>By definition, v is in the <em title="OAI.MeanPayoff.Winning">zero-threshold winning set</em> of G if and only if the following holds.</p>
+<p>There is an element σ of <a class="label" href="#def-OAI-MeanPayoff-Strategy" title="OAI.MeanPayoff.Strategy"><em>history-dependent strategy</em></a>(G), depending only on G and v, with the following property.</p>
+<p>Let τ be an element of <a class="label" href="#def-OAI-MeanPayoff-Strategy" title="OAI.MeanPayoff.Strategy"><em>history-dependent strategy</em></a>(G).</p>
+<p>Then 0 ≤ <a class="label" href="#def-OAI-MeanPayoff-meanPayoff" title="OAI.MeanPayoff.meanPayoff"><em>mean payoff</em></a>(G, <a class="label" href="#def-OAI-MeanPayoff-play" title="OAI.MeanPayoff.play"><em>play</em></a>(G, σ, τ, v)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Winning</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Winning</code><pre><code>def Winning (G : Game) (v : Fin G.n) : Prop :=
+  ∃ σ : Strategy G, ∀ τ : Strategy G, 0 ≤ meanPayoff G (play G σ τ v)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L39">ComparatorChallenges/RandomizedMeanPayoff.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ∀ ( v : ( Fin ( OAI.MeanPayoff.Game.n G ) ) ) , ( ( OAI.MeanPayoff.Winning G v ) ) ↔ ( depends_only% [ G , v ] ( ∃ σ : ( OAI.MeanPayoff.Strategy G ) , ∀ ( τ : ( OAI.MeanPayoff.Strategy G ) ) , ( 0 ≤ ( OAI.MeanPayoff.meanPayoff G ( OAI.MeanPayoff.play G σ τ v ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-encodeNat">
+            <h3><em>self-delimiting code</em> <code>OAI.MeanPayoff.encodeNat</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let bits be the <a class="label" href="#label-Nat-bits" title="Nat.bits"><em>binary digits</em></a> of (n + 1).</p>
+<p>Then <em title="OAI.MeanPayoff.encodeNat">self-delimiting code</em>(n) = (<a class="label" href="#label-List-replicate" title="List.replicate"><em>constant list</em></a>(<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(bits), <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>) ++ [<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>]) ++ bits.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeNat</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.encodeNat</code><pre><code>def encodeNat (n : ℕ) : List Bool :=
+  let bits := Nat.bits (n + 1)
+  List.replicate bits.length true ++ [false] ++ bits</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L42">ComparatorChallenges/RandomizedMeanPayoff.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , let bits := ( Nat.bits ( n + 1 ) ) ; ( ( OAI.MeanPayoff.encodeNat n ) = ( ( ( List.replicate ( List.length bits ) Bool.true ) ++ [ Bool.false ] ) ++ bits ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-encodeInt">
+            <h3><em>signed self-delimiting code</em> <code>OAI.MeanPayoff.encodeInt</code></h3>
+            <div class="reading"><p>Let z ∈ ℤ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MeanPayoff.encodeInt">signed self-delimiting code</em>(z)</div><div>= <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>((<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if z &lt; 0, and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise), <a class="label" href="#def-OAI-MeanPayoff-encodeNat" title="OAI.MeanPayoff.encodeNat"><em>self-delimiting code</em></a>(<a class="label" href="#label-Int-natAbs" title="Int.natAbs"><em>absolute value</em></a>(z))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeInt</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.encodeInt</code><pre><code>def encodeInt (z : ℤ) : List Bool :=
+  decide (z &lt; 0) :: encodeNat z.natAbs</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L46">ComparatorChallenges/RandomizedMeanPayoff.lean, line 46</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( z : ℤ ) , ( ( OAI.MeanPayoff.encodeInt z ) = ( List.cons ( if ir_h : ( z &lt; 0 ) then Bool.true else Bool.false ) ( OAI.MeanPayoff.encodeNat ( Int.natAbs z ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-input">
+            <h3><em>binary encoding</em> <code>OAI.MeanPayoff.input</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MeanPayoff.input">binary encoding</em>(G)</div><div>= ((<a class="label" href="#def-OAI-MeanPayoff-encodeNat" title="OAI.MeanPayoff.encodeNat"><em>self-delimiting code</em></a>(the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) ++ <a class="label" href="#def-OAI-MeanPayoff-encodeNat" title="OAI.MeanPayoff.encodeNat"><em>self-delimiting code</em></a>(the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.m"><em>number of edges</em></a> of G)) ++ <a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(<a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.maxOwner"><em>Max-owner flag</em></a>(G))) ++ <a class="label" href="#label-List-flatten" title="List.flatten"><em>concatenation</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(e ↦ (<a class="label" href="#def-OAI-MeanPayoff-encodeNat" title="OAI.MeanPayoff.encodeNat"><em>self-delimiting code</em></a>(<a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.tail"><em>source vertex</em></a>(G, e) + 1) ++ <a class="label" href="#def-OAI-MeanPayoff-encodeNat" title="OAI.MeanPayoff.encodeNat"><em>self-delimiting code</em></a>(<a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.head"><em>target vertex</em></a>(G, e) + 1)) ++ <a class="label" href="#def-OAI-MeanPayoff-encodeInt" title="OAI.MeanPayoff.encodeInt"><em>signed self-delimiting code</em></a>(<a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.weight"><em>weight</em></a>(G, e)))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">input</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.input</code><pre><code>def input (G : Game) : List Bool :=
+  encodeNat G.n ++ encodeNat G.m ++ List.ofFn G.maxOwner ++
+    (List.ofFn (fun e : Fin G.m =&gt;
+      encodeNat ((G.tail e).val + 1) ++ encodeNat ((G.head e).val + 1) ++
+        encodeInt (G.weight e))).flatten</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L49">ComparatorChallenges/RandomizedMeanPayoff.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ( ( OAI.MeanPayoff.input G ) = ( ( ( ( OAI.MeanPayoff.encodeNat ( OAI.MeanPayoff.Game.n G ) ) ++ ( OAI.MeanPayoff.encodeNat ( OAI.MeanPayoff.Game.m G ) ) ) ++ ( List.ofFn ( OAI.MeanPayoff.Game.maxOwner G ) ) ) ++ ( List.flatten ( List.ofFn ( fun e =&gt; ( ( ( OAI.MeanPayoff.encodeNat ( ( OAI.MeanPayoff.Game.tail G e ) + 1 ) ) ++ ( OAI.MeanPayoff.encodeNat ( ( OAI.MeanPayoff.Game.head G e ) + 1 ) ) ) ++ ( OAI.MeanPayoff.encodeInt ( OAI.MeanPayoff.Game.weight G e ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Symbol">
+            <h3><em>symbol</em> <code>OAI.MeanPayoff.Symbol</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.MeanPayoff.Symbol">symbols</em> are optional elements of Bool.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Symbol</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Symbol</code><pre><code>abbrev Symbol := Option Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L55">ComparatorChallenges/RandomizedMeanPayoff.lean, line 55</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.MeanPayoff.Symbol = ( Option Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Direction">
+            <h3><em>direction</em> <code>OAI.MeanPayoff.Direction</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li>x ∈ [<a class="label" href="#def-OAI-MeanPayoff-Direction-left" title="OAI.MeanPayoff.Direction.left"><em>left</em></a>, <a class="label" href="#def-OAI-MeanPayoff-Direction-stay" title="OAI.MeanPayoff.Direction.stay"><em>stay</em></a>, <a class="label" href="#def-OAI-MeanPayoff-Direction-right" title="OAI.MeanPayoff.Direction.right"><em>right</em></a>] for every <em title="OAI.MeanPayoff.Direction">direction</em> x.</li><li><a class="label" href="#def-OAI-MeanPayoff-Direction-left" title="OAI.MeanPayoff.Direction.left"><em>left</em></a> ≠ <a class="label" href="#def-OAI-MeanPayoff-Direction-stay" title="OAI.MeanPayoff.Direction.stay"><em>stay</em></a>.</li><li><a class="label" href="#def-OAI-MeanPayoff-Direction-left" title="OAI.MeanPayoff.Direction.left"><em>left</em></a> ≠ <a class="label" href="#def-OAI-MeanPayoff-Direction-right" title="OAI.MeanPayoff.Direction.right"><em>right</em></a>.</li><li><a class="label" href="#def-OAI-MeanPayoff-Direction-stay" title="OAI.MeanPayoff.Direction.stay"><em>stay</em></a> ≠ <a class="label" href="#def-OAI-MeanPayoff-Direction-right" title="OAI.MeanPayoff.Direction.right"><em>right</em></a>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Direction</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Direction</code><pre><code>inductive Direction where
+  | left | stay | right
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L57">ComparatorChallenges/RandomizedMeanPayoff.lean, line 57</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ∀ x : OAI.MeanPayoff.Direction , ( x ∈ [ OAI.MeanPayoff.Direction.left , OAI.MeanPayoff.Direction.stay , OAI.MeanPayoff.Direction.right ] ) ) ) ∧ ( ( ( OAI.MeanPayoff.Direction.left ≠ OAI.MeanPayoff.Direction.stay ) ) ∧ ( ( ( OAI.MeanPayoff.Direction.left ≠ OAI.MeanPayoff.Direction.right ) ) ∧ ( ( OAI.MeanPayoff.Direction.stay ≠ OAI.MeanPayoff.Direction.right ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>left</em>, <em>stay</em> and <em>right</em></summary>
+            <div class="definition" id="def-OAI-MeanPayoff-Direction-left">
+            <h3><em>left</em> <code>OAI.MeanPayoff.Direction.left</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Direction.left">left</em> is a <a class="label" href="#def-OAI-MeanPayoff-Direction" title="OAI.MeanPayoff.Direction"><em>direction</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">left</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Direction.left</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L58">ComparatorChallenges/RandomizedMeanPayoff.lean, line 58</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.MeanPayoff.Direction OAI.MeanPayoff.Direction.left )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Direction-stay">
+            <h3><em>stay</em> <code>OAI.MeanPayoff.Direction.stay</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Direction.stay">stay</em> is a <a class="label" href="#def-OAI-MeanPayoff-Direction" title="OAI.MeanPayoff.Direction"><em>direction</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">stay</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Direction.stay</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L58">ComparatorChallenges/RandomizedMeanPayoff.lean, line 58</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.MeanPayoff.Direction OAI.MeanPayoff.Direction.stay )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Direction-right">
+            <h3><em>right</em> <code>OAI.MeanPayoff.Direction.right</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Direction.right">right</em> is a <a class="label" href="#def-OAI-MeanPayoff-Direction" title="OAI.MeanPayoff.Direction"><em>direction</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">right</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Direction.right</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L58">ComparatorChallenges/RandomizedMeanPayoff.lean, line 58</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.MeanPayoff.Direction OAI.MeanPayoff.Direction.right )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Direction-offset">
+            <h3><em>offset</em> <code>OAI.MeanPayoff.Direction.offset</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Direction.offset">offset</em>(<a class="label" href="#def-OAI-MeanPayoff-Direction-left" title="OAI.MeanPayoff.Direction.left"><em>left</em></a>) = −1 and <em title="OAI.MeanPayoff.Direction.offset">offset</em>(<a class="label" href="#def-OAI-MeanPayoff-Direction-stay" title="OAI.MeanPayoff.Direction.stay"><em>stay</em></a>) = 0 and <em title="OAI.MeanPayoff.Direction.offset">offset</em>(<a class="label" href="#def-OAI-MeanPayoff-Direction-right" title="OAI.MeanPayoff.Direction.right"><em>right</em></a>) = 1.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">offset</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Direction.offset</code><pre><code>def Direction.offset : Direction → ℤ
+  | .left =&gt; -1
+  | .stay =&gt; 0
+  | .right =&gt; 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L61">ComparatorChallenges/RandomizedMeanPayoff.lean, line 61</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ( OAI.MeanPayoff.Direction.offset OAI.MeanPayoff.Direction.left ) = ( - 1 ) ) ∧ ( ( ( OAI.MeanPayoff.Direction.offset OAI.MeanPayoff.Direction.stay ) = 0 ) ∧ ( ( OAI.MeanPayoff.Direction.offset OAI.MeanPayoff.Direction.right ) = 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Action">
+            <h3><em>action</em> <code>OAI.MeanPayoff.Action</code></h3>
+            <div class="reading"><p>Let q ∈ ℕ. Let next ∈ {0, …, q − 1}. Let write be a function from {0, …, 2} to <a class="label" href="#def-OAI-MeanPayoff-Symbol" title="OAI.MeanPayoff.Symbol"><em>symbol</em></a>. Let shift be a function from {0, …, 2} to <a class="label" href="#def-OAI-MeanPayoff-Direction" title="OAI.MeanPayoff.Direction"><em>direction</em></a>.</p>
+<p>Together, these make the element of <em title="OAI.MeanPayoff.Action">action</em>(q) whose <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action.next"><em>next state</em></a> is next, whose <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action.write"><em>symbol written</em></a> is write and whose <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action.shift"><em>head shift</em></a> is shift.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Action</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Action</code><pre><code>structure Action (q : ℕ) where
+  next : Fin q
+  write : Fin 3 → Symbol
+  shift : Fin 3 → Direction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L66">ComparatorChallenges/RandomizedMeanPayoff.lean, line 66</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q : ℕ ) , ∀ ( next : ( Fin q ) ) , ∀ ( write : ( ( Fin ( 2 + 1 ) ) → OAI.MeanPayoff.Symbol ) ) , ∀ ( shift : ( ( Fin ( 2 + 1 ) ) → OAI.MeanPayoff.Direction ) ) , ( IRStatement.Glossary.IsElement ( OAI.MeanPayoff.Action q ) ( OAI.MeanPayoff.Action.mk ( next := next ) ( write := write ) ( shift := shift ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>action mk</em> and its fields <em>next state</em>, <em>symbol written</em> and <em>head shift</em></summary>
+            <div class="definition" id="def-OAI-MeanPayoff-Action-mk">
+            <h3><em>action mk</em> <code>OAI.MeanPayoff.Action.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Action.mk">action mk</em> is the constructor of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Action.mk</code><pre><code>structure Action (q : ℕ) where
+  next : Fin q
+  write : Fin 3 → Symbol
+  shift : Fin 3 → Direction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L66">ComparatorChallenges/RandomizedMeanPayoff.lean, line 66</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Action-next">
+            <h3><em>next state</em> <code>OAI.MeanPayoff.Action.next</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Action.next">next state</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">next</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Action.next</code><pre><code>  next : Fin q</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L67">ComparatorChallenges/RandomizedMeanPayoff.lean, line 67</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Action-write">
+            <h3><em>symbol written</em> <code>OAI.MeanPayoff.Action.write</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Action.write">symbol written</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">write</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Action.write</code><pre><code>  write : Fin 3 → Symbol</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L68">ComparatorChallenges/RandomizedMeanPayoff.lean, line 68</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Action-shift">
+            <h3><em>head shift</em> <code>OAI.MeanPayoff.Action.shift</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Action.shift">head shift</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">shift</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Action.shift</code><pre><code>  shift : Fin 3 → Direction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L69">ComparatorChallenges/RandomizedMeanPayoff.lean, line 69</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Machine">
+            <h3><em>randomized three-tape machine</em> <code>OAI.MeanPayoff.Machine</code></h3>
+            <div class="reading"><p>Let states ∈ ℕ. Let start ∈ {0, …, states − 1}. Let transition be a function from {0, …, states − 1}, ({0, …, 2} → <a class="label" href="#def-OAI-MeanPayoff-Symbol" title="OAI.MeanPayoff.Symbol"><em>symbol</em></a>) and Bool to optional elements of <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action"><em>action</em></a>(states).</p>
+<p>Together, these make the <em title="OAI.MeanPayoff.Machine">randomized three-tape machine</em> whose <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.states"><em>number of states</em></a> is states, whose <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.start"><em>start state</em></a> is start and whose <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.transition"><em>transition</em></a> is transition.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Machine</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Machine</code><pre><code>structure Machine where
+  states : ℕ
+  start : Fin states
+  transition : Fin states → (Fin 3 → Symbol) → Bool → Option (Action states)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L71">ComparatorChallenges/RandomizedMeanPayoff.lean, line 71</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( states : ℕ ) , ∀ ( start : ( Fin states ) ) , ∀ ( transition : ( ( Fin states ) → ( ( Fin ( 2 + 1 ) ) → OAI.MeanPayoff.Symbol ) → Bool → ( Option ( OAI.MeanPayoff.Action states ) ) ) ) , ( IRStatement.Glossary.IsElement OAI.MeanPayoff.Machine ( OAI.MeanPayoff.Machine.mk ( states := states ) ( start := start ) ( transition := transition ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>machine mk</em> and its fields <em>number of states</em>, <em>start state</em> and <em>transition</em></summary>
+            <div class="definition" id="def-OAI-MeanPayoff-Machine-mk">
+            <h3><em>machine mk</em> <code>OAI.MeanPayoff.Machine.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Machine.mk">machine mk</em> is the constructor of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Machine.mk</code><pre><code>structure Machine where
+  states : ℕ
+  start : Fin states
+  transition : Fin states → (Fin 3 → Symbol) → Bool → Option (Action states)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L71">ComparatorChallenges/RandomizedMeanPayoff.lean, line 71</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Machine-states">
+            <h3><em>number of states</em> <code>OAI.MeanPayoff.Machine.states</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Machine.states">number of states</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">states</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Machine.states</code><pre><code>  states : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L72">ComparatorChallenges/RandomizedMeanPayoff.lean, line 72</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Machine-start">
+            <h3><em>start state</em> <code>OAI.MeanPayoff.Machine.start</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Machine.start">start state</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">start</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Machine.start</code><pre><code>  start : Fin states</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L73">ComparatorChallenges/RandomizedMeanPayoff.lean, line 73</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Machine-transition">
+            <h3><em>transition</em> <code>OAI.MeanPayoff.Machine.transition</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Machine.transition">transition</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">transition</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Machine.transition</code><pre><code>  transition : Fin states → (Fin 3 → Symbol) → Bool → Option (Action states)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L74">ComparatorChallenges/RandomizedMeanPayoff.lean, line 74</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Configuration">
+            <h3><em>configuration</em> <code>OAI.MeanPayoff.Configuration</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>. Let control be an optional element of {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.states"><em>number of states</em></a> of M) − 1}. Let head be a function from {0, …, 2} to ℤ. Let tape be a function from {0, …, 2} and ℤ to <a class="label" href="#def-OAI-MeanPayoff-Symbol" title="OAI.MeanPayoff.Symbol"><em>symbol</em></a>.</p>
+<p>Together, these make the element of <em title="OAI.MeanPayoff.Configuration">configuration</em>(M) whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a> is control, whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.head"><em>head positions</em></a> are head and whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a> are tape.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Configuration</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Configuration</code><pre><code>structure Configuration (M : Machine) where
+  control : Option (Fin M.states)
+  head : Fin 3 → ℤ
+  tape : Fin 3 → ℤ → Symbol</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L76">ComparatorChallenges/RandomizedMeanPayoff.lean, line 76</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.MeanPayoff.Machine ) , ∀ ( control : ( Option ( Fin ( OAI.MeanPayoff.Machine.states M ) ) ) ) , ∀ ( head : ( ( Fin ( 2 + 1 ) ) → ℤ ) ) , ∀ ( tape : ( ( Fin ( 2 + 1 ) ) → ℤ → OAI.MeanPayoff.Symbol ) ) , ( IRStatement.Glossary.IsElement ( OAI.MeanPayoff.Configuration M ) ( OAI.MeanPayoff.Configuration.mk ( control := control ) ( head := head ) ( tape := tape ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>configuration mk</em> and its fields <em>control state</em>, <em>head positions</em> and <em>tape contents</em></summary>
+            <div class="definition" id="def-OAI-MeanPayoff-Configuration-mk">
+            <h3><em>configuration mk</em> <code>OAI.MeanPayoff.Configuration.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Configuration.mk">configuration mk</em> is the constructor of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Configuration.mk</code><pre><code>structure Configuration (M : Machine) where
+  control : Option (Fin M.states)
+  head : Fin 3 → ℤ
+  tape : Fin 3 → ℤ → Symbol</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L76">ComparatorChallenges/RandomizedMeanPayoff.lean, line 76</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Configuration-control">
+            <h3><em>control state</em> <code>OAI.MeanPayoff.Configuration.control</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Configuration.control">control state</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">control</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Configuration.control</code><pre><code>  control : Option (Fin M.states)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L77">ComparatorChallenges/RandomizedMeanPayoff.lean, line 77</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Configuration-head">
+            <h3><em>head positions</em> <code>OAI.MeanPayoff.Configuration.head</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Configuration.head">head positions</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">head</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Configuration.head</code><pre><code>  head : Fin 3 → ℤ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L78">ComparatorChallenges/RandomizedMeanPayoff.lean, line 78</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-Configuration-tape">
+            <h3><em>tape contents</em> <code>OAI.MeanPayoff.Configuration.tape</code></h3>
+            <div class="reading"><p><em title="OAI.MeanPayoff.Configuration.tape">tape contents</em> is a field of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tape</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.Configuration.tape</code><pre><code>  tape : Fin 3 → ℤ → Symbol</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L79">ComparatorChallenges/RandomizedMeanPayoff.lean, line 79</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-initial">
+            <h3><em>initial configuration</em> <code>OAI.MeanPayoff.initial</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>. Let code be a list of Booleans.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MeanPayoff.initial">initial configuration</em>(M, code)</div><div>= (the <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a> is <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(<a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.start"><em>start state</em></a>(M)), whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.head"><em>head positions</em></a> are (the constant function 0) and whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a> are (k ↦ (j ↦ (<a class="label" href="#label-GetElem-getElem-bf11cb" title="GetElem?.getElem?"><em>optional entry</em></a>(code, <a class="label" href="#label-Int-toNat" title="Int.toNat"><em>nonnegative part</em></a>(j)) if k = 0 and 0 ≤ j, and <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a> otherwise)))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">initial</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.initial</code><pre><code>def initial (M : Machine) (code : List Bool) : Configuration M where
+  control := some M.start
+  head := fun _ =&gt; 0
+  tape := fun k j =&gt; if k = 0 ∧ 0 ≤ j then code[j.toNat]? else none</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L81">ComparatorChallenges/RandomizedMeanPayoff.lean, line 81</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.MeanPayoff.Machine ) , ∀ ( code : ( List Bool ) ) , ( ( OAI.MeanPayoff.initial M code ) = ( OAI.MeanPayoff.Configuration.mk ( control := ( Option.some ( OAI.MeanPayoff.Machine.start M ) ) ) ( head := ( fun _ =&gt; 0 ) ) ( tape := ( fun k =&gt; ( fun j =&gt; ( if ir_h : ( ( k = 0 ) ∧ ( 0 ≤ j ) ) then ( GetElem?.getElem? code ( Int.toNat j ) ) else Option.none ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-step">
+            <h3><em>next configuration</em> <code>OAI.MeanPayoff.step</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>. Let S be the <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.states"><em>number of states</em></a> of M. Let c be an element of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a>(M). Let H = <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.head"><em>head positions</em></a>(c). Let K = <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a>(c). Let bit be a Boolean.</p>
+<p>Then</p><div class="display cases"><span><em title="OAI.MeanPayoff.step">next configuration</em>(M, c, bit) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>c</td><td>if <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a>(c) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a>,</td></tr><tr><td>((the <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a> is <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a>, whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.head"><em>head positions</em></a> are H and whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a> are K) if <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.transition"><em>transition</em></a>(M, s, (k ↦ K(k, H(k))), bit) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a>, and (the <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a> is <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(<a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action.next"><em>next state</em></a>(a)), whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.head"><em>head positions</em></a> are (k ↦ H(k) + <a class="label" href="#def-OAI-MeanPayoff-Direction-offset" title="OAI.MeanPayoff.Direction.offset"><em>offset</em></a>(<a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action.shift"><em>head shift</em></a>(a, k))) and whose <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a> are (k ↦ (K(k) with H(k) sent to <a class="label" href="#def-OAI-MeanPayoff-Action" title="OAI.MeanPayoff.Action.write"><em>symbol written</em></a>(a, k)))) if <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine.transition"><em>transition</em></a>(M, s, (k ↦ K(k, H(k))), bit) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(a))</td><td>if <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a>(c) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(s).</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">step</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.step</code><pre><code>def step (M : Machine) (c : Configuration M) (bit : Bool) : Configuration M :=
+  match c.control with
+  | none =&gt; c
+  | some s =&gt;
+    match M.transition s (fun k =&gt; c.tape k (c.head k)) bit with
+    | none =&gt; { c with control := none }
+    | some a =&gt;
+      { control := some a.next
+        head := fun k =&gt; c.head k + (a.shift k).offset
+        tape := fun k =&gt; Function.update (c.tape k) (c.head k) (a.write k) }</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L86">ComparatorChallenges/RandomizedMeanPayoff.lean, line 86</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.MeanPayoff.Machine ) , let S := ( OAI.MeanPayoff.Machine.states M ) ; ∀ ( c : ( OAI.MeanPayoff.Configuration M ) ) , let H := ( OAI.MeanPayoff.Configuration.head c ) ; let K := ( OAI.MeanPayoff.Configuration.tape c ) ; ∀ ( bit : Bool ) , ( ( OAI.MeanPayoff.step M c bit ) = ( match ( OAI.MeanPayoff.Configuration.control c ) with | Option.none =&gt; c | ( Option.some s ) =&gt; ( match ( OAI.MeanPayoff.Machine.transition M s ( fun k =&gt; ( K k ( H k ) ) ) bit ) with | Option.none =&gt; ( OAI.MeanPayoff.Configuration.mk ( control := Option.none ) ( head := H ) ( tape := K ) ) | ( Option.some a ) =&gt; ( OAI.MeanPayoff.Configuration.mk ( control := ( Option.some ( OAI.MeanPayoff.Action.next a ) ) ) ( head := ( fun k =&gt; ( ( H k ) + ( OAI.MeanPayoff.Direction.offset ( OAI.MeanPayoff.Action.shift a k ) ) ) ) ) ( tape := ( fun k =&gt; ( Function.update ( K k ) ( H k ) ( OAI.MeanPayoff.Action.write a k ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-run">
+            <h3><em>configuration at step</em> <code>OAI.MeanPayoff.run</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>. Let code be a list of Booleans. Let random be a sequence of Booleans.</p>
+<p>All of the following hold:</p><ul><li><div class="display"><em title="OAI.MeanPayoff.run">configuration at step</em>(M, code, random, 0) = <a class="label" href="#def-OAI-MeanPayoff-initial" title="OAI.MeanPayoff.initial"><em>initial configuration</em></a>(M, code).</div></li><li><em title="OAI.MeanPayoff.run">configuration at step</em>(M, code, random, t + 1) = <a class="label" href="#def-OAI-MeanPayoff-step" title="OAI.MeanPayoff.step"><em>next configuration</em></a>(M, <em title="OAI.MeanPayoff.run">configuration at step</em>(M, code, random, t), random(t)) for every t ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">run</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.run</code><pre><code>def run (M : Machine) (code : List Bool) (random : ℕ → Bool) : ℕ → Configuration M
+  | 0 =&gt; initial M code
+  | t + 1 =&gt; step M (run M code random t) (random t)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L97">ComparatorChallenges/RandomizedMeanPayoff.lean, line 97</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.MeanPayoff.Machine ) , ∀ ( code : ( List Bool ) ) , ∀ ( random : ( ℕ → Bool ) ) , ( ( ( OAI.MeanPayoff.run M code random 0 ) = ( OAI.MeanPayoff.initial M code ) ) ) ∧ ( ( ∀ t : ℕ , ( ( OAI.MeanPayoff.run M code random ( t + 1 ) ) = ( OAI.MeanPayoff.step M ( OAI.MeanPayoff.run M code random t ) ( random t ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-padBits">
+            <h3><em>false-padded random bits</em> <code>OAI.MeanPayoff.padBits</code></h3>
+            <div class="reading"><p>Let T ∈ ℕ. Let bits be a function from {0, …, T − 1} to Bool. Let j ∈ ℕ.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.MeanPayoff.padBits">false-padded random bits</em>(bits, j) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>bits(⟨j⟩)</td><td>if j &lt; T,</td></tr><tr><td><a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a></td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">padBits</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.padBits</code><pre><code>def padBits {T : ℕ} (bits : Fin T → Bool) (j : ℕ) : Bool :=
+  if h : j &lt; T then bits ⟨j, h⟩ else false</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L101">ComparatorChallenges/RandomizedMeanPayoff.lean, line 101</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( T : ℕ ) , ∀ ( bits : ( ( Fin T ) → Bool ) ) , ∀ ( j : ℕ ) , ( ( OAI.MeanPayoff.padBits bits j ) = ( if ir_h : ( j &lt; T ) then ( bits ( ⟨ j , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) else Bool.false ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-result">
+            <h3><em>configuration reached</em> <code>OAI.MeanPayoff.result</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>. Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let T ∈ ℕ. Let bits be a function from {0, …, T − 1} to Bool.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MeanPayoff.result">configuration reached</em>(M, G, T, bits)</div><div>= <a class="label" href="#def-OAI-MeanPayoff-run" title="OAI.MeanPayoff.run"><em>configuration at step</em></a>(M, <a class="label" href="#def-OAI-MeanPayoff-input" title="OAI.MeanPayoff.input"><em>binary encoding</em></a>(G), <a class="label" href="#def-OAI-MeanPayoff-padBits" title="OAI.MeanPayoff.padBits"><em>false-padded random bits</em></a>(bits), T).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">result</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.result</code><pre><code>def result (M : Machine) (G : Game) (T : ℕ) (bits : Fin T → Bool) : Configuration M :=
+  run M (input G) (padBits bits) T</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L104">ComparatorChallenges/RandomizedMeanPayoff.lean, line 104</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.MeanPayoff.Machine ) , ∀ ( G : OAI.MeanPayoff.Game ) , ∀ ( T : ℕ ) , ∀ ( bits : ( ( Fin T ) → Bool ) ) , ( ( OAI.MeanPayoff.result M G T bits ) = ( OAI.MeanPayoff.run M ( OAI.MeanPayoff.input G ) ( OAI.MeanPayoff.padBits bits ) T ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-CorrectOutput">
+            <h3><em>correct final configuration</em> <code>OAI.MeanPayoff.CorrectOutput</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. Let M be a <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a>. Let c be an element of <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration"><em>configuration</em></a>(M).</p>
+<p>By definition, c is a <em title="OAI.MeanPayoff.CorrectOutput">correct final configuration</em> for G if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a>(c) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a>.</li><li>Let v ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}. Then <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a>(c, 2, v) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>) if and only if v is in the <a class="label" href="#def-OAI-MeanPayoff-Winning" title="OAI.MeanPayoff.Winning"><em>zero-threshold winning set</em></a> of G.</li><li>Let v ∈ {0, …, (the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G) − 1}. Then <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a>(c, 2, v) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>) if and only if (v is not in the <a class="label" href="#def-OAI-MeanPayoff-Winning" title="OAI.MeanPayoff.Winning"><em>zero-threshold winning set</em></a> of G).</li><li>Let j ∈ ℤ. Suppose that j &lt; 0 or the <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game.n"><em>number of vertices</em></a> of G ≤ j. Then <a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.tape"><em>tape contents</em></a>(c, 2, j) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">CorrectOutput</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.CorrectOutput</code><pre><code>def CorrectOutput (G : Game) {M : Machine} (c : Configuration M) : Prop :=
+  c.control = none ∧
+  (∀ v : Fin G.n, c.tape 2 (v.val : ℤ) = some true ↔ Winning G v) ∧
+  (∀ v : Fin G.n, c.tape 2 (v.val : ℤ) = some false ↔ ¬ Winning G v) ∧
+  ∀ j : ℤ, (j &lt; 0 ∨ (G.n : ℤ) ≤ j) → c.tape 2 j = none</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L107">ComparatorChallenges/RandomizedMeanPayoff.lean, line 107</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MeanPayoff.Game ) , ∀ ( M : OAI.MeanPayoff.Machine ) , ∀ ( c : ( OAI.MeanPayoff.Configuration M ) ) , ( ( OAI.MeanPayoff.CorrectOutput G c ) ) ↔ ( ( ( ( OAI.MeanPayoff.Configuration.control c ) = Option.none ) ) ∧ ( ( ∀ ( v : ( Fin ( OAI.MeanPayoff.Game.n G ) ) ) , ( ( ( OAI.MeanPayoff.Configuration.tape c 2 v ) = ( Option.some Bool.true ) ) ↔ ( OAI.MeanPayoff.Winning G v ) ) ) ∧ ( ( ∀ ( v : ( Fin ( OAI.MeanPayoff.Game.n G ) ) ) , ( ( ( OAI.MeanPayoff.Configuration.tape c 2 v ) = ( Option.some Bool.false ) ) ↔ ( ¬ ( OAI.MeanPayoff.Winning G v ) ) ) ) ∧ ( ∀ ( j : ℤ ) , ∀ ( _ : ( ( j &lt; 0 ) ∨ ( ( OAI.MeanPayoff.Game.n G ) ≤ j ) ) ) , ( ( OAI.MeanPayoff.Configuration.tape c 2 j ) = Option.none ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MeanPayoff-MainClaim">
+            <h3><em>randomized quasipolynomial solvability of mean-payoff games</em> <code>OAI.MeanPayoff.MainClaim</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.MeanPayoff.MainClaim">randomized quasipolynomial solvability of mean-payoff games</em> holds if and only if the following holds.</p>
+<p>There are a <a class="label" href="#def-OAI-MeanPayoff-Machine" title="OAI.MeanPayoff.Machine"><em>randomized three-tape machine</em></a> M and C ∈ ℝ with the following properties:</p><ul><li>0 &lt; C.</li><li>Let G be a <a class="label" href="#def-OAI-MeanPayoff-Game" title="OAI.MeanPayoff.Game"><em>mean-payoff game</em></a>. There is T ∈ ℕ with the following properties:<ul><li>In ℝ, T ≤ 2<sup>C · log_2(<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#def-OAI-MeanPayoff-input" title="OAI.MeanPayoff.input"><em>binary encoding</em></a>(G)) + 2)<sup>2</sup></sup>.</li><li><a class="label" href="#def-OAI-MeanPayoff-Configuration" title="OAI.MeanPayoff.Configuration.control"><em>control state</em></a>(<a class="label" href="#def-OAI-MeanPayoff-result" title="OAI.MeanPayoff.result"><em>configuration reached</em></a>(M, G, T, bits)) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a> for every function bits from {0, …, T − 1} to Bool.</li><li><div class="display broken"><div>7 · 2<sup>T</sup></div><div>≤ 8 · (the number of functions bits from {0, …, T − 1} to Bool such that <a class="label" href="#def-OAI-MeanPayoff-result" title="OAI.MeanPayoff.result"><em>configuration reached</em></a>(M, G, T, bits) is a <a class="label" href="#def-OAI-MeanPayoff-CorrectOutput" title="OAI.MeanPayoff.CorrectOutput"><em>correct final configuration</em></a> for G).</div></div></li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MainClaim</code></summary>
+              <div class="source"><code class="name">OAI.MeanPayoff.MainClaim</code><pre><code>noncomputable def MainClaim : Prop := by
+  classical
+  exact ∃ M : Machine, ∃ C : ℝ, 0 &lt; C ∧ ∀ G : Game, ∃ T : ℕ,
+    (T : ℝ) ≤ (2 : ℝ) ^ (C * (Real.logb 2 ((input G).length + 2)) ^ 2) ∧
+    (∀ bits : Fin T → Bool, (result M G T bits).control = none) ∧
+    7 * 2 ^ T ≤ 8 * (Finset.univ.filter
+      (fun bits : Fin T → Bool =&gt; CorrectOutput G (result M G T bits))).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L113">ComparatorChallenges/RandomizedMeanPayoff.lean, line 113</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.MeanPayoff.MainClaim ) ↔ ( ( ∃ M : OAI.MeanPayoff.Machine , ∃ C : ℝ , ( ( 0 &lt; C ) ) ∧ ( ∀ ( G : OAI.MeanPayoff.Game ) , ( ∃ T : ℕ , ( ( ( T : ℝ ) ≤ ( ( 2 ^ ( C * ( ( Real.logb 2 ( ( List.length ( OAI.MeanPayoff.input G ) ) + 2 ) ) ^ 2 ) ) ) : ℝ ) ) ) ∧ ( ( ( ∀ bits : ( ( Fin T ) → Bool ) , ( ( OAI.MeanPayoff.Configuration.control ( OAI.MeanPayoff.result M G T bits ) ) = Option.none ) ) ) ∧ ( ( ( 7 * ( 2 ^ T ) ) ≤ ( 8 * ( Finset.card ( Finset.filter ( fun ( bits : ( ( Fin T ) → Bool ) ) =&gt; ( OAI.MeanPayoff.CorrectOutput G ( OAI.MeanPayoff.result M G T bits ) ) ) Finset.univ ) ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="randomized-quasipolynomial-mean-payoff" aria-labelledby="randomized-quasipolynomial-mean-payoff-title">
+  <h2 id="randomized-quasipolynomial-mean-payoff-title"><span class="locator"><code>randomized_quasipolynomial_mean_payoff</code></span> <span class="title">Randomized quasipolynomial mean-payoff algorithm</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/104.md">lean/docs/104.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization checks that a specified two-step execution of Truffet's elimination procedure terminates with a feasible but nonoptimal output. It is a finite counterexample to that proposed optimization step.</p>
+<p>The formalized result gives one randomized algorithm for the complete zero-threshold winning set of every finite mean-payoff game with signed binary weights. It succeeds with probability at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">7/8</annotation></semantics></math> and runs in quasipolynomial bit time on every random tape. Self-loops, parallel edges, and history-dependent strategies are allowed, and winning means a nonnegative liminf average payoff.</p></blockquote><details class="terms"><summary>The papers of result 104 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Deterministic-quasipolynomial-time-mean-payoff-games-September-25-2026/paper.pdf">Deterministic quasipolynomial-time mean-payoff games</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Randomized-quasipolynomial-time-mean-payoff-games-September-25-2026/paper.pdf">Randomized quasipolynomial-time mean-payoff games</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.randomized_quasipolynomial_mean_payoff"><p><a class="label" href="#def-OAI-MeanPayoff-MainClaim" title="OAI.MeanPayoff.MainClaim"><em>randomized quasipolynomial solvability of mean-payoff games</em></a> holds.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">randomized_quasipolynomial_mean_payoff</code></summary>
+    <div class="source"><code class="name">OAI.randomized_quasipolynomial_mean_payoff</code><pre><code>theorem randomized_quasipolynomial_mean_payoff : MeanPayoff.MainClaim</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L123">ComparatorChallenges/RandomizedMeanPayoff.lean, line 123</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>OAI.MeanPayoff.MainClaim</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (60)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-Int-natAbs"><td><em>absolute value</em></td><td>the absolute value of an integer, as a natural number</td><td><code>Int.<wbr>natAbs</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-Action"><td><em>action</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Action</code></td><td><a href="#def-OAI-MeanPayoff-Action">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L66">ComparatorChallenges/RandomizedMeanPayoff.lean, line 66</a></td></tr><tr id="label-OAI-MeanPayoff-Action-mk"><td><em>action mk</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Action.<wbr>mk</code></td><td><a href="#def-OAI-MeanPayoff-Action-mk">IR definition</a></td></tr><tr id="label-Nat-bits"><td><em>binary digits</em></td><td>the binary digits of n, least significant first</td><td><code>Nat.<wbr>bits</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Bits.lean#L141">Mathlib/Data/Nat/Bits.lean, line 141</a></td></tr><tr id="label-OAI-MeanPayoff-input"><td><em>binary encoding</em></td><td>the game written as a list of bits: n and m in self-delimiting code, the owner bit of each vertex, then for each edge its tail + 1 and head + 1 in self-delimiting code and its weight in signed self-delimiting code</td><td><code>OAI.<wbr>MeanPayoff.<wbr>input</code></td><td><a href="#def-OAI-MeanPayoff-input">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L49">ComparatorChallenges/RandomizedMeanPayoff.lean, line 49</a></td></tr><tr id="label-OAI-MeanPayoff-move"><td><em>chosen edge</em></td><td>the edge taken at vertex v after the given history: the one σ chooses at a vertex of Max, the one τ chooses at a vertex of Min</td><td><code>OAI.<wbr>MeanPayoff.<wbr>move</code></td><td><a href="#def-OAI-MeanPayoff-move">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L19">ComparatorChallenges/RandomizedMeanPayoff.lean, line 19</a></td></tr><tr id="label-List-flatten"><td><em>concatenation</em></td><td>the concatenation of a list of lists</td><td><code>List.<wbr>flatten</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-Configuration"><td><em>configuration</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Configuration</code></td><td><a href="#def-OAI-MeanPayoff-Configuration">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L76">ComparatorChallenges/RandomizedMeanPayoff.lean, line 76</a></td></tr><tr id="label-OAI-MeanPayoff-run"><td><em>configuration at step</em></td><td>the configuration after t steps of the machine started on the input, step 0 being the initial configuration; the step from configuration t to configuration t + 1 reads random bit t</td><td><code>OAI.<wbr>MeanPayoff.<wbr>run</code></td><td><a href="#def-OAI-MeanPayoff-run">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L97">ComparatorChallenges/RandomizedMeanPayoff.lean, line 97</a></td></tr><tr id="label-OAI-MeanPayoff-Configuration-mk"><td><em>configuration mk</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Configuration.<wbr>mk</code></td><td><a href="#def-OAI-MeanPayoff-Configuration-mk">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-result"><td><em>configuration reached</em></td><td>the configuration of the machine after T steps on the binary encoding of G, the random tape being the T given bits followed by false</td><td><code>OAI.<wbr>MeanPayoff.<wbr>result</code></td><td><a href="#def-OAI-MeanPayoff-result">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L104">ComparatorChallenges/RandomizedMeanPayoff.lean, line 104</a></td></tr><tr id="label-List-replicate"><td><em>constant list</em></td><td>the list of n entries all equal to a</td><td><code>List.<wbr>replicate</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-Configuration-control"><td><em>control state</em></td><td>the current state, or none once the machine has halted</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Configuration.<wbr>control</code></td><td><a href="#def-OAI-MeanPayoff-Configuration-control">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-CorrectOutput"><td><em>correct final configuration</em></td><td>a configuration is a correct final configuration for G when the machine has halted and tape 2 holds, at each cell v with 0 ≤ v &lt; n, true if v is in the zero-threshold winning set of G and false if not, and is blank at every other cell</td><td><code>OAI.<wbr>MeanPayoff.<wbr>CorrectOutput</code></td><td><a href="#def-OAI-MeanPayoff-CorrectOutput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L107">ComparatorChallenges/RandomizedMeanPayoff.lean, line 107</a></td></tr><tr id="label-OAI-MeanPayoff-Direction"><td><em>direction</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Direction</code></td><td><a href="#def-OAI-MeanPayoff-Direction">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L57">ComparatorChallenges/RandomizedMeanPayoff.lean, line 57</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-padBits"><td><em>false-padded random bits</em></td><td>the T random bits followed by false at every later position</td><td><code>OAI.<wbr>MeanPayoff.<wbr>padBits</code></td><td><a href="#def-OAI-MeanPayoff-padBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L101">ComparatorChallenges/RandomizedMeanPayoff.lean, line 101</a></td></tr><tr id="label-Filter-atTop"><td><em>filter at infinity</em></td><td>the filter of the sets that contain all large enough elements (n → ∞)</td><td><code>Filter.<wbr>atTop</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Filter/AtTopBot/Defs.lean#L39">Mathlib/Order/Filter/AtTopBot/Defs.lean, line 39</a></td></tr><tr id="label-OAI-MeanPayoff-Game-mk"><td><em>game mk</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game.<wbr>mk</code></td><td><a href="#def-OAI-MeanPayoff-Game-mk">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Configuration-head"><td><em>head positions</em></td><td>the cell under the head of each of the three tapes</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Configuration.<wbr>head</code></td><td><a href="#def-OAI-MeanPayoff-Configuration-head">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Action-shift"><td><em>head shift</em></td><td>the direction in which each head moves</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Action.<wbr>shift</code></td><td><a href="#def-OAI-MeanPayoff-Action-shift">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Strategy"><td><em>history-dependent strategy</em></td><td>a map giving, for each history (the list of edges taken so far) and each vertex, an edge leaving that vertex</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Strategy</code></td><td><a href="#def-OAI-MeanPayoff-Strategy">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L16">ComparatorChallenges/RandomizedMeanPayoff.lean, line 16</a></td></tr><tr id="label-OAI-MeanPayoff-initial"><td><em>initial configuration</em></td><td>the start state, every head at cell 0, the input written on tape 0 from cell 0 on, every other cell blank</td><td><code>OAI.<wbr>MeanPayoff.<wbr>initial</code></td><td><a href="#def-OAI-MeanPayoff-initial">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L81">ComparatorChallenges/RandomizedMeanPayoff.lean, line 81</a></td></tr><tr id="label-OAI-MeanPayoff-Direction-left"><td><em>left</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Direction.<wbr>left</code></td><td><a href="#def-OAI-MeanPayoff-Direction-left">IR definition</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-Filter-liminf"><td><em>limit inferior</em></td><td>the limit inferior of a function along a filter; Lean's convention: for real values it is the supremum of the eventual lower bounds, which is 0 when there is none or when they are not bounded above</td><td><code>Filter.<wbr>liminf</code></td><td></td></tr><tr id="label-List-ofFn"><td><em>list of values</em></td><td>the list f(0), f(1), …, f(n − 1)</td><td><code>List.<wbr>ofFn</code></td><td></td></tr><tr id="label-List-cons"><td><em>list with head</em></td><td>the list whose first entry is a, followed by the entries of l</td><td><code>List.<wbr>cons</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-Machine-mk"><td><em>machine mk</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Machine.<wbr>mk</code></td><td><a href="#def-OAI-MeanPayoff-Machine-mk">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Game-maxOwner"><td><em>Max-owner flag</em></td><td>true at a vertex owned by player Max, false at a vertex owned by player Min</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game.<wbr>maxOwner</code></td><td><a href="#def-OAI-MeanPayoff-Game-maxOwner">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-meanPayoff"><td><em>mean payoff</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>meanPayoff</code></td><td><a href="#def-OAI-MeanPayoff-meanPayoff">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L35">ComparatorChallenges/RandomizedMeanPayoff.lean, line 35</a></td></tr><tr id="label-OAI-MeanPayoff-Game"><td><em>mean-payoff game</em></td><td>a finite mean-payoff game: n &gt; 0 vertices, each owned by Max or by Min, m edges given by their tail and head (self-loops and parallel edges allowed), an integer weight on each edge, and an edge leaving every vertex</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game</code></td><td><a href="#def-OAI-MeanPayoff-Game">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L6">ComparatorChallenges/RandomizedMeanPayoff.lean, line 6</a></td></tr><tr id="label-OAI-MeanPayoff-step"><td><em>next configuration</em></td><td>one step of the machine: a halted configuration stays; otherwise the transition on the state, the three scanned symbols and the random bit either halts the machine (heads and tapes unchanged) or gives the next state, writes a symbol under each head and moves each head</td><td><code>OAI.<wbr>MeanPayoff.<wbr>step</code></td><td><a href="#def-OAI-MeanPayoff-step">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L86">ComparatorChallenges/RandomizedMeanPayoff.lean, line 86</a></td></tr><tr id="label-OAI-MeanPayoff-Action-next"><td><em>next state</em></td><td>the state the machine enters</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Action.<wbr>next</code></td><td><a href="#def-OAI-MeanPayoff-Action-next">IR definition</a></td></tr><tr id="label-Option-none"><td><em>none</em></td><td></td><td><code>Option.<wbr>none</code></td><td></td></tr><tr id="label-Int-toNat"><td><em>nonnegative part</em></td><td>the integer z as a natural number if z ≥ 0, and 0 otherwise</td><td><code>Int.<wbr>toNat</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-Game-m"><td><em>number of edges</em></td><td>the number m of edges of the game (the edges are 0, …, m − 1)</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game.<wbr>m</code></td><td><a href="#def-OAI-MeanPayoff-Game-m">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Machine-states"><td><em>number of states</em></td><td>the number of states of the machine (the states are 0, …, states − 1)</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Machine.<wbr>states</code></td><td><a href="#def-OAI-MeanPayoff-Machine-states">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Game-n"><td><em>number of vertices</em></td><td>the number n of vertices of the game (the vertices are 0, …, n − 1)</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game.<wbr>n</code></td><td><a href="#def-OAI-MeanPayoff-Game-n">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Direction-offset"><td><em>offset</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Direction.<wbr>offset</code></td><td><a href="#def-OAI-MeanPayoff-Direction-offset">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L61">ComparatorChallenges/RandomizedMeanPayoff.lean, line 61</a></td></tr><tr id="label-GetElem-getElem-bf11cb"><td><em>optional entry</em></td><td>the entry of a collection at an index, as an option: some of the entry when the index is valid, none otherwise (Lean xs[i]?)</td><td><code>GetElem?.<wbr>getElem?</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-play"><td><em>play</em></td><td>the sequence of edges (not of vertices) followed from v when the two players use their strategies: its entry t is the edge taken at move t + 1, from the position reached after t moves (entry 0 is the first edge)</td><td><code>OAI.<wbr>MeanPayoff.<wbr>play</code></td><td><a href="#def-OAI-MeanPayoff-play">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L31">ComparatorChallenges/RandomizedMeanPayoff.lean, line 31</a></td></tr><tr id="label-OAI-MeanPayoff-position"><td><em>position and history</em></td><td>the vertex reached after t moves from the start vertex, together with the list of edges taken so far</td><td><code>OAI.<wbr>MeanPayoff.<wbr>position</code></td><td><a href="#def-OAI-MeanPayoff-position">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L23">ComparatorChallenges/RandomizedMeanPayoff.lean, line 23</a></td></tr><tr id="label-OAI-MeanPayoff-MainClaim"><td><em>randomized quasipolynomial solvability of mean-payoff games</em></td><td>one randomized machine, given any finite mean-payoff game, halts within 2^(C · (log₂(L + 2))²) steps on every random tape (L the length of the encoding) and writes the complete zero-threshold winning set with probability at least 7/8</td><td><code>OAI.<wbr>MeanPayoff.<wbr>MainClaim</code></td><td><a href="#def-OAI-MeanPayoff-MainClaim">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L113">ComparatorChallenges/RandomizedMeanPayoff.lean, line 113</a></td></tr><tr id="label-OAI-MeanPayoff-Machine"><td><em>randomized three-tape machine</em></td><td>a machine with finitely many states and three two-way infinite tapes over the symbols blank, false and true, whose transition reads the state, the three scanned symbols and one random bit, and either halts or gives the next state, a symbol to write and a head move for each tape</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Machine</code></td><td><a href="#def-OAI-MeanPayoff-Machine">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L71">ComparatorChallenges/RandomizedMeanPayoff.lean, line 71</a></td></tr><tr id="label-OAI-MeanPayoff-Direction-right"><td><em>right</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Direction.<wbr>right</code></td><td><a href="#def-OAI-MeanPayoff-Direction-right">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-encodeNat"><td><em>self-delimiting code</em></td><td>the binary digits of n + 1 (least significant first), preceded by as many trues as there are digits and one false</td><td><code>OAI.<wbr>MeanPayoff.<wbr>encodeNat</code></td><td><a href="#def-OAI-MeanPayoff-encodeNat">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L42">ComparatorChallenges/RandomizedMeanPayoff.lean, line 42</a></td></tr><tr id="label-OAI-MeanPayoff-encodeInt"><td><em>signed self-delimiting code</em></td><td>a sign bit (true for a negative integer) followed by the self-delimiting code of the absolute value</td><td><code>OAI.<wbr>MeanPayoff.<wbr>encodeInt</code></td><td><a href="#def-OAI-MeanPayoff-encodeInt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L46">ComparatorChallenges/RandomizedMeanPayoff.lean, line 46</a></td></tr><tr id="label-Option-some"><td><em>some</em></td><td></td><td><code>Option.<wbr>some</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-Game-tail"><td><em>source vertex</em></td><td>the vertex an edge leaves</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game.<wbr>tail</code></td><td><a href="#def-OAI-MeanPayoff-Game-tail">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Machine-start"><td><em>start state</em></td><td>the state in which the machine starts</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Machine.<wbr>start</code></td><td><a href="#def-OAI-MeanPayoff-Machine-start">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Direction-stay"><td><em>stay</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Direction.<wbr>stay</code></td><td><a href="#def-OAI-MeanPayoff-Direction-stay">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Symbol"><td><em>symbol</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Symbol</code></td><td><a href="#def-OAI-MeanPayoff-Symbol">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L55">ComparatorChallenges/RandomizedMeanPayoff.lean, line 55</a></td></tr><tr id="label-OAI-MeanPayoff-Action-write"><td><em>symbol written</em></td><td>the symbol written on each tape</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Action.<wbr>write</code></td><td><a href="#def-OAI-MeanPayoff-Action-write">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Configuration-tape"><td><em>tape contents</em></td><td>the symbol in each cell of each of the three tapes</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Configuration.<wbr>tape</code></td><td><a href="#def-OAI-MeanPayoff-Configuration-tape">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Game-head"><td><em>target vertex</em></td><td>the vertex an edge enters</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game.<wbr>head</code></td><td><a href="#def-OAI-MeanPayoff-Game-head">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Machine-transition"><td><em>transition</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Machine.<wbr>transition</code></td><td><a href="#def-OAI-MeanPayoff-Machine-transition">IR definition</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-OAI-MeanPayoff-Game-weight"><td><em>weight</em></td><td></td><td><code>OAI.<wbr>MeanPayoff.<wbr>Game.<wbr>weight</code></td><td><a href="#def-OAI-MeanPayoff-Game-weight">IR definition</a></td></tr><tr id="label-OAI-MeanPayoff-Winning"><td><em>zero-threshold winning set</em></td><td>the vertices v from which Max has a history-dependent strategy whose play, against every strategy of Min, has mean payoff (liminf average payoff) at least 0</td><td><code>OAI.<wbr>MeanPayoff.<wbr>Winning</code></td><td><a href="#def-OAI-MeanPayoff-Winning">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RandomizedMeanPayoff.lean#L39">ComparatorChallenges/RandomizedMeanPayoff.lean, line 39</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RandomizedMeanPayoff.md">the checked readings</a> (SHA-256 <code>82ef31881c26…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/104.md">lean/docs/104.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

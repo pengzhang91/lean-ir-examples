@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MatrixRemoval · Polynomial removal fails for ordered binary matrices (result 190) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page MatrixRemoval &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Polynomial removal fails for ordered binary matrices (result 190)</h1>
+      <p class="authors">ComparatorChallenges/MatrixRemoval.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#no-polynomial-removal-bound"><span>·</span>Failure of polynomial removal for ordered binary matrices</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="CoboundaryExpanders.html">← CoboundaryExpanders</a><a href="index.html">All pages</a><a href="SquareRootDegree.html">SquareRootDegree →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let k and n be natural numbers. Let H be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(k). Let A be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(n).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (9)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-Problem348-BinaryMatrix">
+            <h3><em>binary matrix</em> <code>OAI.Problem348.BinaryMatrix</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.Problem348.BinaryMatrix">binary matrix</em>(n) are functions from {0, …, n − 1} and {0, …, n − 1} to Bool.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">BinaryMatrix</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.BinaryMatrix</code><pre><code>abbrev BinaryMatrix (n : ℕ) := Fin n → Fin n → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L9">ComparatorChallenges/MatrixRemoval.lean, line 9</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.Problem348.BinaryMatrix n ) = ( ( Fin n ) → ( Fin n ) → Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-copyCount">
+            <h3><em>number of induced ordered copies</em> <code>OAI.Problem348.copyCount</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem348.copyCount">number of induced ordered copies</em>(H, A) = #<a class="label" href="#label-OAI-Problem348-orderedCopies" title="OAI.Problem348.orderedCopies"><em>induced ordered copies</em></a>(H, A).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let k and n be natural numbers. Let H be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(k). Let A be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(n).</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem348.copyCount">number of induced ordered copies</em>(H, A) = #<a class="label" href="#label-OAI-Problem348-orderedCopies" title="OAI.Problem348.orderedCopies"><em>induced ordered copies</em></a>(H, A).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">copyCount</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.copyCount</code><pre><code>def copyCount {k n : ℕ} (H : BinaryMatrix k) (A : BinaryMatrix n) : ℕ :=
+  (orderedCopies H A).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L19">ComparatorChallenges/MatrixRemoval.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k n : ℕ ) , ∀ ( H : ( OAI.Problem348.BinaryMatrix k ) ) , ∀ ( A : ( OAI.Problem348.BinaryMatrix n ) ) , ( ( OAI.Problem348.copyCount H A ) = ( Finset.card ( OAI.Problem348.orderedCopies H A ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-HFree">
+            <h3><em>free of copies</em> <code>OAI.Problem348.HFree</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, A is <em title="OAI.Problem348.HFree">free of copies</em> of H if and only if <a class="label" href="#def-OAI-Problem348-copyCount" title="OAI.Problem348.copyCount"><em>number of induced ordered copies</em></a>(H, A) = 0.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let k and n be natural numbers. Let H be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(k). Let A be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(n).</p>
+<p>By definition, A is <em title="OAI.Problem348.HFree">free of copies</em> of H if and only if <a class="label" href="#def-OAI-Problem348-copyCount" title="OAI.Problem348.copyCount"><em>number of induced ordered copies</em></a>(H, A) = 0.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">HFree</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.HFree</code><pre><code>def HFree {k n : ℕ} (H : BinaryMatrix k) (A : BinaryMatrix n) : Prop :=
+  copyCount H A = 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L22">ComparatorChallenges/MatrixRemoval.lean, line 22</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k n : ℕ ) , ∀ ( H : ( OAI.Problem348.BinaryMatrix k ) ) , ∀ ( A : ( OAI.Problem348.BinaryMatrix n ) ) , ( ( OAI.Problem348.HFree H A ) ↔ ( ( OAI.Problem348.copyCount H A ) = 0 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-hammingDistance">
+            <h3><em>Hamming distance</em> <code>OAI.Problem348.hammingDistance</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let A and B be elements of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem348.hammingDistance">Hamming distance</em>(A, B)</div><div>= the number of pairs rc in {0, …, n − 1} × {0, …, n − 1} such that A((the first component of rc), (the second component of rc)) ≠ B((the first component of rc), (the second component of rc)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">hammingDistance</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.hammingDistance</code><pre><code>def hammingDistance {n : ℕ} (A B : BinaryMatrix n) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun rc : Fin n × Fin n =&gt;
+    A rc.1 rc.2 ≠ B rc.1 rc.2)).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L25">ComparatorChallenges/MatrixRemoval.lean, line 25</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( A B : ( OAI.Problem348.BinaryMatrix n ) ) , ( ( OAI.Problem348.hammingDistance A B ) = ( Finset.card ( Finset.filter ( fun ( rc : ( ( Fin n ) × ( Fin n ) ) ) =&gt; ( ( A ( Prod.fst rc ) ( Prod.snd rc ) ) ≠ ( B ( Prod.fst rc ) ( Prod.snd rc ) ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-etaBit">
+            <h3><em>binary digit from the top</em> <code>OAI.Problem348.etaBit</code></h3>
+            <div class="reading"><p>Let a and b be natural numbers.</p>
+<p>By definition, <em title="OAI.Problem348.etaBit">binary digit from the top</em>(a, b) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> exactly when ⌊a / 2<sup>(5 − b)₊</sup>⌋ mod 2 = 1.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">etaBit</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.etaBit</code><pre><code>def etaBit (a b : ℕ) : Bool :=
+  decide (((a / (2 ^ (5 - b))) % 2) = 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L30">ComparatorChallenges/MatrixRemoval.lean, line 30</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( a b : ℕ ) , ( ( OAI.Problem348.etaBit a b ) = ( if ir_h : ( ( ( IRStatement.natDiv a ( 2 ^ ( IRStatement.natSub 5 b ) ) ) % 2 ) = 1 ) then Bool.true else Bool.false ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-anchor64">
+            <h3><em>anchor block</em> <code>OAI.Problem348.anchor64</code></h3>
+            <div class="reading"><p>Let u and v be elements of {0, …, 63}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem348.anchor64">anchor block</em>(u, v)</div><div>= (<a class="label" href="#def-OAI-Problem348-etaBit" title="OAI.Problem348.etaBit"><em>binary digit from the top</em></a>(((u : ℕ) − 32)₊, ((v : ℕ) − 58)₊) if 32 ≤ (u : ℕ) and 59 ≤ (v : ℕ), and otherwise (<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if (u : ℕ) ≠ (v : ℕ), and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">anchor64</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.anchor64</code><pre><code>def anchor64 (u v : Fin 64) : Bool :=
+  if 32 ≤ u.val ∧ 59 ≤ v.val then
+    etaBit (u.val - 32) (v.val - 58)
+  else
+    decide (u.val ≠ v.val)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L33">ComparatorChallenges/MatrixRemoval.lean, line 33</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( u v : ( Fin ( 63 + 1 ) ) ) , ( ( OAI.Problem348.anchor64 u v ) = ( if ir_h : ( ( 32 ≤ ( u : ℕ ) ) ∧ ( 59 ≤ ( v : ℕ ) ) ) then ( OAI.Problem348.etaBit ( IRStatement.natSub ( u : ℕ ) 32 ) ( IRStatement.natSub ( v : ℕ ) 58 ) ) else ( if ir_h : ( ( u : ℕ ) ≠ ( v : ℕ ) ) then Bool.true else Bool.false ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-fixedH">
+            <h3><em>explicit pattern</em> <code>OAI.Problem348.fixedH</code></h3>
+            <div class="reading"><p>Let u and v be elements of {0, …, 65}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem348.fixedH">explicit pattern</em>(u, v)</div><div>= ((<a class="label" href="#def-OAI-Problem348-anchor64" title="OAI.Problem348.anchor64"><em>anchor block</em></a>(⟨(u : ℕ)⟩, ⟨(v : ℕ)⟩) if (v : ℕ) &lt; 64, and otherwise (<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if ((v : ℕ) = 64 and (u : ℕ) = 0) or ((v : ℕ) = 65 and (u : ℕ) = 1), and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise)) if (u : ℕ) &lt; 64, and otherwise ((<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if ((u : ℕ) = 64 and (v : ℕ) = 0) or ((u : ℕ) = 65 and (v : ℕ) = 1), and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise) if (v : ℕ) &lt; 64, and otherwise (<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if (u : ℕ) = 65 or (v : ℕ) = 64, and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">fixedH</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.fixedH</code><pre><code>def fixedH : BinaryMatrix 66 := fun u v =&gt;
+  if hu : u.val &lt; 64 then
+    if hv : v.val &lt; 64 then
+      anchor64 ⟨u.val, hu⟩ ⟨v.val, hv⟩
+    else
+      decide ((v.val = 64 ∧ u.val = 0) ∨
+        (v.val = 65 ∧ u.val = 1))
+  else
+    if v.val &lt; 64 then
+      decide ((u.val = 64 ∧ v.val = 0) ∨
+        (u.val = 65 ∧ v.val = 1))
+    else
+      decide (u.val = 65 ∨ v.val = 64)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L39">ComparatorChallenges/MatrixRemoval.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( u v : ( Fin ( 65 + 1 ) ) ) , ( ( OAI.Problem348.fixedH u v ) = ( if ir_h : ( ( u : ℕ ) &lt; 64 ) then ( if ir_h : ( ( v : ℕ ) &lt; 64 ) then ( OAI.Problem348.anchor64 ( ⟨ ( u : ℕ ) , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ( ⟨ ( v : ℕ ) , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) else ( if ir_h : ( ( ( ( v : ℕ ) = 64 ) ∧ ( ( u : ℕ ) = 0 ) ) ∨ ( ( ( v : ℕ ) = 65 ) ∧ ( ( u : ℕ ) = 1 ) ) ) then Bool.true else Bool.false ) ) else ( if ir_h : ( ( v : ℕ ) &lt; 64 ) then ( if ir_h : ( ( ( ( u : ℕ ) = 64 ) ∧ ( ( v : ℕ ) = 0 ) ) ∨ ( ( ( u : ℕ ) = 65 ) ∧ ( ( v : ℕ ) = 1 ) ) ) then Bool.true else Bool.false ) else ( if ir_h : ( ( ( u : ℕ ) = 65 ) ∨ ( ( v : ℕ ) = 64 ) ) then Bool.true else Bool.false ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-fixedMinEdits">
+            <h3><em>least number of edits</em> <code>OAI.Problem348.fixedMinEdits</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let A be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem348.fixedMinEdits">least number of edits</em>(A)</div><div>= <a class="label" href="#label-Finset-min-d12cc9" title="Finset.min&#x27;"><em>minimum</em></a>(<a class="label" href="#label-Finset-image" title="Finset.image"><em>image</em></a>((B ↦ (<a class="label" href="#def-OAI-Problem348-hammingDistance" title="OAI.Problem348.hammingDistance"><em>Hamming distance</em></a>(A, B) if B is <a class="label" href="#def-OAI-Problem348-HFree" title="OAI.Problem348.HFree"><em>free of copies</em></a> of <a class="label" href="#def-OAI-Problem348-fixedH" title="OAI.Problem348.fixedH"><em>explicit pattern</em></a>, and n · n + 1 otherwise)), <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">fixedMinEdits</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.fixedMinEdits</code><pre><code>def fixedMinEdits {n : ℕ} (A : BinaryMatrix n) : ℕ := by
+  classical
+  exact
+    (Finset.univ.image (fun B : BinaryMatrix n =&gt;
+      if HFree fixedH B then hammingDistance A B else n * n + 1)).min&#x27;
+      (by simp)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L53">ComparatorChallenges/MatrixRemoval.lean, line 53</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( A : ( OAI.Problem348.BinaryMatrix n ) ) , ( ( OAI.Problem348.fixedMinEdits A ) = ( Finset.min&#x27; (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) ( Finset.image ( fun B =&gt; ( if ir_h : ( OAI.Problem348.HFree OAI.Problem348.fixedH B ) then ( OAI.Problem348.hammingDistance A B ) else ( ( n * n ) + 1 ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem348-fixedDistance">
+            <h3><em>normalized edit distance</em> <code>OAI.Problem348.fixedDistance</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let A be an element of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(n).</p>
+<p>By definition, <em title="OAI.Problem348.fixedDistance">normalized edit distance</em>(A) = <a class="label" href="#def-OAI-Problem348-fixedMinEdits" title="OAI.Problem348.fixedMinEdits"><em>least number of edits</em></a>(A) / n<sup>2</sup>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">fixedDistance</code></summary>
+              <div class="source"><code class="name">OAI.Problem348.fixedDistance</code><pre><code>def fixedDistance {n : ℕ} (A : BinaryMatrix n) : ℝ :=
+  (fixedMinEdits A : ℝ) / ((n : ℝ) ^ 2)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L60">ComparatorChallenges/MatrixRemoval.lean, line 60</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( A : ( OAI.Problem348.BinaryMatrix n ) ) , ( ( OAI.Problem348.fixedDistance A ) = ( ( OAI.Problem348.fixedMinEdits A ) / ( n ^ 2 ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="no-polynomial-removal-bound" aria-labelledby="no-polynomial-removal-bound-title">
+  <h2 id="no-polynomial-removal-bound-title"><span class="locator"><code>no_polynomial_removal_bound</code></span> <span class="title">Failure of polynomial removal for ordered binary matrices</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/190.md">lean/docs/190.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalized result disproves a polynomial removal bound for one explicit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>66</mn><mo>×</mo><mn>66</mn></mrow><annotation encoding="application/x-tex">66\times66</annotation></semantics></math> binary pattern. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c,C&gt;0</annotation></semantics></math>, there is an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math> binary matrix at normalized edit distance at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ε</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\varepsilon&gt;0</annotation></semantics></math> from being pattern-free but with fewer than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><msup><mi>ε</mi><mi>C</mi></msup><msup><mi>n</mi><mn>132</mn></msup></mrow><annotation encoding="application/x-tex">c\varepsilon^C n^{132}</annotation></semantics></math> induced ordered copies. Row and column indices are independently increasing, and every zero and one entry must match. The construction gives an explicit sequence of such matrices, allowing edits in both directions.</p></blockquote><details class="terms"><summary>The paper of result 190 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Polynomial-removal-fails-for-ordered-binary-matrices-September-25-2026/paper.pdf">Polynomial removal fails for ordered binary matrices</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Problem348.no_polynomial_removal_bound"><p>Let c and C be real numbers.</p>
+<p>Suppose that 0 &lt; c. Suppose that 0 &lt; C.</p>
+<p>Then there is n ∈ ℕ with the following properties:</p><ul><li>1 ≤ n.</li><li>There is ε ∈ ℝ with the following properties:<ul><li>0 &lt; ε.</li><li>ε &lt; 1.</li><li>There is an element A of <a class="label" href="#def-OAI-Problem348-BinaryMatrix" title="OAI.Problem348.BinaryMatrix"><em>binary matrix</em></a>(n) such that <a class="label" href="#def-OAI-Problem348-fixedDistance" title="OAI.Problem348.fixedDistance"><em>normalized edit distance</em></a>(A) ≥ ε and <a class="label" href="#def-OAI-Problem348-copyCount" title="OAI.Problem348.copyCount"><em>number of induced ordered copies</em></a>(<a class="label" href="#def-OAI-Problem348-fixedH" title="OAI.Problem348.fixedH"><em>explicit pattern</em></a>, A) &lt; c · <a class="label" href="#label-Real-rpow" title="Real.rpow"><em>real power</em></a>(ε, C) · n<sup>132</sup>.</li></ul></li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">no_polynomial_removal_bound</code></summary>
+    <div class="source"><code class="name">OAI.Problem348.no_polynomial_removal_bound</code><pre><code>theorem no_polynomial_removal_bound :
+    ∀ c C : ℝ, 0 &lt; c → 0 &lt; C →
+  ∃ n : ℕ, 1 ≤ n ∧
+    ∃ ε : ℝ, 0 &lt; ε ∧ ε &lt; 1 ∧
+      ∃ A : BinaryMatrix n,
+        fixedDistance A ≥ ε ∧
+        (copyCount fixedH A : ℝ) &lt;
+          c * Real.rpow ε C * ((n : ℝ) ^ 132)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L63">ComparatorChallenges/MatrixRemoval.lean, line 63</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( c C : ℝ ) , ∀ ( _ : ( 0 &lt; c ) ) , ∀ ( _ : ( 0 &lt; C ) ) , ( ∃ n : ℕ , ( ( 1 ≤ n ) ) ∧ ( ( ∃ ε : ℝ , ( ( 0 &lt; ε ) ) ∧ ( ( ( ε &lt; 1 ) ) ∧ ( ( ∃ A : ( OAI.Problem348.BinaryMatrix n ) , ( ( ( OAI.Problem348.fixedDistance A ) ≥ ε ) ∧ ( ( OAI.Problem348.copyCount OAI.Problem348.fixedH A ) &lt; ( ( c * ( Real.rpow ε C ) ) * ( n ^ 132 ) ) ) ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (16)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-Problem348-anchor64"><td><em>anchor block</em></td><td>the upper left 64 × 64 block of the explicit pattern</td><td><code>OAI.<wbr>Problem348.<wbr>anchor64</code></td><td><a href="#def-OAI-Problem348-anchor64">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L33">ComparatorChallenges/MatrixRemoval.lean, line 33</a></td></tr><tr id="label-OAI-Problem348-etaBit"><td><em>binary digit from the top</em></td><td>for a &lt; 64 and b ≤ 5, the digit of a at position b of its six-digit binary expansion, counted from the most significant (b = 0), as a Boolean; for b &gt; 5 the truncated 5 − b = 0 gives the least significant digit</td><td><code>OAI.<wbr>Problem348.<wbr>etaBit</code></td><td><a href="#def-OAI-Problem348-etaBit">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L30">ComparatorChallenges/MatrixRemoval.lean, line 30</a></td></tr><tr id="label-OAI-Problem348-BinaryMatrix"><td><em>binary matrix</em></td><td></td><td><code>OAI.<wbr>Problem348.<wbr>BinaryMatrix</code></td><td><a href="#def-OAI-Problem348-BinaryMatrix">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L9">ComparatorChallenges/MatrixRemoval.lean, line 9</a></td></tr><tr id="label-OAI-Problem348-fixedH"><td><em>explicit pattern</em></td><td>the explicit 66 × 66 binary pattern H of the source</td><td><code>OAI.<wbr>Problem348.<wbr>fixedH</code></td><td><a href="#def-OAI-Problem348-fixedH">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L39">ComparatorChallenges/MatrixRemoval.lean, line 39</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-Problem348-HFree"><td><em>free of copies</em></td><td>free of copies of H: no induced ordered copy of H</td><td><code>OAI.<wbr>Problem348.<wbr>HFree</code></td><td><a href="#def-OAI-Problem348-HFree">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L22">ComparatorChallenges/MatrixRemoval.lean, line 22</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-Problem348-hammingDistance"><td><em>Hamming distance</em></td><td>the number of positions at which two matrices differ</td><td><code>OAI.<wbr>Problem348.<wbr>hammingDistance</code></td><td><a href="#def-OAI-Problem348-hammingDistance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L25">ComparatorChallenges/MatrixRemoval.lean, line 25</a></td></tr><tr id="label-Finset-image"><td><em>image</em></td><td></td><td><code>Finset.<wbr>image</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Image.lean#L279">Mathlib/Data/Finset/Image.lean, line 279</a></td></tr><tr id="label-OAI-Problem348-orderedCopies"><td><em>induced ordered copies</em></td><td>the set of induced ordered copies of H in A: increasing row and column indices at which every entry of H matches</td><td><code>OAI.<wbr>Problem348.<wbr>orderedCopies</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L13">ComparatorChallenges/MatrixRemoval.lean, line 13</a></td></tr><tr id="label-OAI-Problem348-fixedMinEdits"><td><em>least number of edits</em></td><td>the least number of entries of A to change to make it free of copies of the explicit pattern</td><td><code>OAI.<wbr>Problem348.<wbr>fixedMinEdits</code></td><td><a href="#def-OAI-Problem348-fixedMinEdits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L53">ComparatorChallenges/MatrixRemoval.lean, line 53</a></td></tr><tr id="label-Finset-min-d12cc9"><td><em>minimum</em></td><td>the least element of a nonempty finite set</td><td><code>Finset.<wbr>min&#x27;</code></td><td></td></tr><tr id="label-OAI-Problem348-fixedDistance"><td><em>normalized edit distance</em></td><td>the normalized edit distance of A from being free of the explicit pattern: the least number of entries to change, divided by n²</td><td><code>OAI.<wbr>Problem348.<wbr>fixedDistance</code></td><td><a href="#def-OAI-Problem348-fixedDistance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L60">ComparatorChallenges/MatrixRemoval.lean, line 60</a></td></tr><tr id="label-OAI-Problem348-copyCount"><td><em>number of induced ordered copies</em></td><td>the number of induced ordered copies of H in A: row and column indices independently increasing, every zero and one entry matching</td><td><code>OAI.<wbr>Problem348.<wbr>copyCount</code></td><td><a href="#def-OAI-Problem348-copyCount">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixRemoval.lean#L19">ComparatorChallenges/MatrixRemoval.lean, line 19</a></td></tr><tr id="label-Real-rpow"><td><em>real power</em></td><td>x raised to a real exponent y</td><td><code>Real.<wbr>rpow</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Pow/Real.lean#L35">Mathlib/Analysis/SpecialFunctions/Pow/Real.lean, line 35</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/MatrixRemoval.md">the checked readings</a> (SHA-256 <code>705d763549e3…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/190.md">lean/docs/190.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

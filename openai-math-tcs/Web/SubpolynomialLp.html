@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SubpolynomialLp · Subpolynomial dimension reduction in Lₚ (result 094) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page SubpolynomialLp &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Subpolynomial dimension reduction in Lₚ (result 094)</h1>
+      <p class="authors">ComparatorChallenges/SubpolynomialLp.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#source-main"><span>·</span>Dimension reduction in L_(p)</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="PlanarL1.html">← PlanarL1</a><a href="index.html">All pages</a><a href="BinaryEditLower.html">BinaryEditLower →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (4)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-SubpolynomialLp-coordinateDistance">
+            <h3><em>ℓp distance</em> <code>OAI.SubpolynomialLp.coordinateDistance</code></h3>
+            <div class="reading"><p>Let p ∈ ℝ. Let d ∈ ℕ. Let x and y be functions from {0, …, d − 1} to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.SubpolynomialLp.coordinateDistance">ℓp distance</em>(p, x, y) = (<span class="bigop big" title="over all a ∈ {0, …, d − 1}"><span class="above">d − 1</span><span class="sign">∑</span><span class="below">a = 0</span></span> (|x(a) − y(a)|<sup>p</sup>))<sup>1 / p</sup>.</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">coordinateDistance</code></summary>
+              <div class="source"><code class="name">OAI.SubpolynomialLp.coordinateDistance</code><pre><code>def coordinateDistance (p : ℝ) {d : ℕ} (x y : Fin d → ℝ) : ℝ :=
+  (∑ a, |x a - y a| ^ p) ^ (1 / p)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L12">ComparatorChallenges/SubpolynomialLp.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( p : ℝ ) , ∀ ( d : ℕ ) , ∀ ( x y : ( ( Fin d ) → ℝ ) ) , ( ( OAI.SubpolynomialLp.coordinateDistance p x y ) = ( ( ∑ ( a : ( Fin d ) ) , ( ( abs ( ( x a ) - ( y a ) ) ) ^ p ) ) ^ ( 1 / p ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SubpolynomialLp-GoodDimension">
+            <h3><em>sufficient dimension</em> <code>OAI.SubpolynomialLp.GoodDimension</code></h3>
+            <div class="reading"><p>Let p ∈ ℝ. Let n ∈ ℕ. Let D ∈ ℝ. Let d ∈ ℕ.</p>
+<p>By definition, d is a <em title="OAI.SubpolynomialLp.GoodDimension">sufficient dimension</em> for n points with exponent p and distortion D if and only if the following holds.</p>
+<p>Let Ω be a type. Let mΩ be an element of <a class="label" href="#label-MeasurableSpace" title="MeasurableSpace"><em>measurable space</em></a>(Ω). Let μ be an element of <a class="label" href="#label-MeasureTheory-Measure" title="MeasureTheory.Measure"><em>measure</em></a>(Ω). Let x be a function from {0, …, n − 1} to ↥<a class="label" href="#label-MeasureTheory-Lp" title="MeasureTheory.Lp"><em>Lebesgue space</em></a>(ℝ, <a class="label" href="#label-ENNReal-ofReal" title="ENNReal.ofReal"><em>extended positive part</em></a>(p), μ).</p>
+<p>Suppose that x is injective.</p>
+<p>Then there are a function y from {0, …, n − 1} and {0, …, d − 1} to ℝ and s ∈ ℝ with the following properties:</p><ul><li>0 &lt; s.</li><li>Let i and j be elements of {0, …, n − 1}. Let C = <a class="label" href="#def-OAI-SubpolynomialLp-coordinateDistance" title="OAI.SubpolynomialLp.coordinateDistance"><em>ℓp distance</em></a>(p, y(i), y(j)). Then s · ‖x(i) − x(j)‖ ≤ C and C ≤ D · s · ‖x(i) − x(j)‖.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">GoodDimension</code></summary>
+              <div class="source"><code class="name">OAI.SubpolynomialLp.GoodDimension</code><p class="doc"><span>Docstring.</span> The universal property used in the definition of d_p(n,D).</p><pre><code>def GoodDimension (p : ℝ) (n : ℕ) (D : ℝ) (d : ℕ) : Prop :=
+  ∀ (Ω : Type u) (mΩ : MeasurableSpace Ω) (μ : @Measure Ω mΩ)
+    (x : Fin n → @Lp Ω ℝ mΩ _ (ENNReal.ofReal p) μ),
+    Function.Injective x →
+    ∃ (y : Fin n → Fin d → ℝ) (s : ℝ), 0 &lt; s ∧
+      ∀ i j, s * ‖x i - x j‖ ≤ coordinateDistance p (y i) (y j) ∧
+        coordinateDistance p (y i) (y j) ≤ D * s * ‖x i - x j‖</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L15">ComparatorChallenges/SubpolynomialLp.lean, line 15</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( p : ℝ ) , ∀ ( n : ℕ ) , ∀ ( D : ℝ ) , ∀ ( d : ℕ ) , ( ( OAI.SubpolynomialLp.GoodDimension p n D d ) ) ↔ ( ∀ ( Ω : Type _ ) , ∀ ( mΩ : ( MeasurableSpace Ω ) ) , ∀ ( μ : ( MeasureTheory.Measure Ω ) ) , ∀ ( x : ( ( Fin n ) → ( ↥ ( MeasureTheory.Lp ℝ ( ENNReal.ofReal p ) μ ) ) ) ) , ∀ ( _ : ( Function.Injective x ) ) , ( ∃ y : ( ( Fin n ) → ( Fin d ) → ℝ ) , ∃ s : ℝ , ( ( 0 &lt; s ) ) ∧ ( ∀ ( i j : ( Fin n ) ) , let C := ( OAI.SubpolynomialLp.coordinateDistance p ( y i ) ( y j ) ) ; ( ( ( s * ( Norm.norm ( ( x i ) - ( x j ) ) ) ) ≤ C ) ∧ ( C ≤ ( ( D * s ) * ( Norm.norm ( ( x i ) - ( x j ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SubpolynomialLp-dimension">
+            <h3><em>least dimension</em> <code>OAI.SubpolynomialLp.dimension</code></h3>
+            <div class="reading"><p>Let p ∈ ℝ. Let n ∈ ℕ. Let D ∈ ℝ.</p>
+<p>By definition, <em title="OAI.SubpolynomialLp.dimension">least dimension</em>(p, n, D) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {d ∈ ℕ : d is a <a class="label" href="#def-OAI-SubpolynomialLp-GoodDimension" title="OAI.SubpolynomialLp.GoodDimension"><em>sufficient dimension</em></a> for n points with exponent p and distortion D}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dimension</code></summary>
+              <div class="source"><code class="name">OAI.SubpolynomialLp.dimension</code><p class="doc"><span>Docstring.</span> The least universal coordinate dimension. The theorem also asserts that this least dimension has the defining property, ruling out an empty infimum.</p><pre><code>def dimension (p : ℝ) (n : ℕ) (D : ℝ) : ℕ :=
+  sInf {d : ℕ | GoodDimension.{u} p n D d}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L24">ComparatorChallenges/SubpolynomialLp.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( p : ℝ ) , ∀ ( n : ℕ ) , ∀ ( D : ℝ ) , ( ( OAI.SubpolynomialLp.dimension p n D ) = ( InfSet.sInf { d : ℕ | ( OAI.SubpolynomialLp.GoodDimension p n D d ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SubpolynomialLp-gamma">
+            <h3><em>γ</em> <code>OAI.SubpolynomialLp.gamma</code></h3>
+            <div class="reading"><p>Let p ∈ ℝ.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.SubpolynomialLp.gamma">γ</em>(p) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>2 − p</td><td>if p &lt; 2,</td></tr><tr><td>1 − 2 / p</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">gamma</code></summary>
+              <div class="source"><code class="name">OAI.SubpolynomialLp.gamma</code><pre><code>def gamma (p : ℝ) : ℝ := if p &lt; 2 then 2 - p else 1 - 2 / p</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L29">ComparatorChallenges/SubpolynomialLp.lean, line 29</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( p : ℝ ) , ( ( OAI.SubpolynomialLp.gamma p ) = ( if ir_h : ( p &lt; 2 ) then ( 2 - p ) else ( 1 - ( 2 / p ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="source-main" aria-labelledby="source-main-title">
+  <h2 id="source-main-title"><span class="locator"><code>source_main</code></span> <span class="title">Dimension reduction in L_(p)</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/094.md">lean/docs/094.md</a>, “Scope”</span></h3>
+    <blockquote><p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p&gt;1</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≠</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p\ne2</annotation></semantics></math>, the formalization bounds the least dimension needed to embed every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-point subset of real <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>p</mi></msub><annotation encoding="application/x-tex">L_p</annotation></semantics></math> with distortion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math>. For each fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D&gt;1</annotation></semantics></math>, there is a constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo>,</mo><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C=C(p,D)</annotation></semantics></math> such that this dimension lies between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mi>/</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>D</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log n/\log(1+2D)</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><msup><mo stretchy="false" form="postfix">)</mo><mrow><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(C(\log n)^{\gamma(p)})</annotation></semantics></math> for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>γ</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\gamma(p)=2-p</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p&lt;2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>p</mi></mrow><annotation encoding="application/x-tex">1-2/p</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>&gt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">p&gt;2</annotation></semantics></math>. At distortion <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>9</mn></mrow><annotation encoding="application/x-tex">n\ge9</annotation></semantics></math>, it lies between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>4</mn><msup><mo stretchy="false" form="postfix">⌋</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\lfloor(n-1)/4\rfloor^2</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>2</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\binom n2</annotation></semantics></math>. The least dimension is attained, and its logarithm divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">\log n</annotation></semantics></math> tends to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D&gt;1</annotation></semantics></math> and to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">D=1</annotation></semantics></math>.</p></blockquote><details class="terms"><summary>The paper of result 094 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Subpolynomial-dimension-reduction-in-Lp-September-23-2026/paper.pdf">Subpolynomial dimension reduction in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mi>p</mi></msub><annotation encoding="application/x-tex">L_p</annotation></semantics></math></a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.SubpolynomialLp.source_main"><p>Let p ∈ ℝ.</p>
+<p>Suppose that 1 &lt; p. Suppose that p ≠ 2.</p>
+<p>All of the following hold:</p><ul><li>Let D ∈ ℝ. Suppose that 1 &lt; D. Then there is C ∈ ℝ, depending only on p and D, with the following property. For every n ≥ 2, <a class="label" href="#def-OAI-SubpolynomialLp-dimension" title="OAI.SubpolynomialLp.dimension"><em>least dimension</em></a>(p, n, D) is a <a class="label" href="#def-OAI-SubpolynomialLp-GoodDimension" title="OAI.SubpolynomialLp.GoodDimension"><em>sufficient dimension</em></a> for n points with exponent p and distortion D and <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(n) / <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(1 + 2 · D) ≤ <a class="label" href="#def-OAI-SubpolynomialLp-dimension" title="OAI.SubpolynomialLp.dimension"><em>least dimension</em></a>(p, n, D) ≤ <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(C · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(n)<sup><a class="label" href="#def-OAI-SubpolynomialLp-gamma" title="OAI.SubpolynomialLp.gamma"><em>γ</em></a>(p)</sup>).</li><li>For every n ≥ 9, <a class="label" href="#def-OAI-SubpolynomialLp-dimension" title="OAI.SubpolynomialLp.dimension"><em>least dimension</em></a>(p, n, 1) is a <a class="label" href="#def-OAI-SubpolynomialLp-GoodDimension" title="OAI.SubpolynomialLp.GoodDimension"><em>sufficient dimension</em></a> for n points with exponent p and distortion 1 and ⌊(n − 1)₊ / 4⌋<sup>2</sup> ≤ <a class="label" href="#def-OAI-SubpolynomialLp-dimension" title="OAI.SubpolynomialLp.dimension"><em>least dimension</em></a>(p, n, 1) ≤ (n choose 2).</li><li>For every D ∈ ℝ with 1 ≤ D, <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(<a class="label" href="#def-OAI-SubpolynomialLp-dimension" title="OAI.SubpolynomialLp.dimension"><em>least dimension</em></a>(p, n, D)) / <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(n) → (0 if 1 &lt; D, and 2 otherwise) as n → ∞ in ℕ.</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">source_main</code></summary>
+    <div class="source"><code class="name">OAI.SubpolynomialLp.source_main</code><p class="doc"><span>Docstring.</span> The universal coordinate dimension bounds and their logarithmic limits.</p><pre><code>theorem source_main (p : ℝ) (hp : 1 &lt; p) (hp2 : p ≠ 2) :
+    (∀ D : ℝ, 1 &lt; D → ∃ C : ℝ, ∀ n : ℕ, 2 ≤ n →
+      GoodDimension.{u} p n D (dimension.{u} p n D) ∧
+      Real.log (n : ℝ) / Real.log (1 + 2 * D) ≤ (dimension.{u} p n D : ℝ) ∧
+      (dimension.{u} p n D : ℝ) ≤ Real.exp (C * Real.log (n : ℝ) ^ gamma p)) ∧
+    (∀ n : ℕ, 9 ≤ n →
+      GoodDimension.{u} p n 1 (dimension.{u} p n 1) ∧
+      ((n - 1) / 4) ^ 2 ≤ dimension.{u} p n 1 ∧
+      dimension.{u} p n 1 ≤ n.choose 2) ∧
+    (∀ D : ℝ, 1 ≤ D →
+      Tendsto (fun n : ℕ =&gt; Real.log (dimension.{u} p n D : ℝ) / Real.log (n : ℝ))
+        atTop (𝓝 (if 1 &lt; D then 0 else 2)))</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L32">ComparatorChallenges/SubpolynomialLp.lean, line 32</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( p : ℝ ) , ∀ ( _ : ( 1 &lt; p ) ) , ∀ ( _ : ( p ≠ 2 ) ) , ( ∀ ( D : ℝ ) , ∀ ( _ : ( 1 &lt; D ) ) , depends_only% [ p , D ] ( ∃ C : ℝ , ( ∀ ( n : ℕ ) , 2 ≤ n → ( ( OAI.SubpolynomialLp.GoodDimension p n D ( OAI.SubpolynomialLp.dimension p n D ) ) ∧ ( ( ( ( Real.log n ) / ( Real.log ( 1 + ( 2 * D ) ) ) ) ≤ ( OAI.SubpolynomialLp.dimension p n D ) ) ∧ ( ( OAI.SubpolynomialLp.dimension p n D ) ≤ ( Real.exp ( C * ( ( Real.log n ) ^ ( OAI.SubpolynomialLp.gamma p ) ) ) ) ) ) ) ) ) ) ∧ ( ( ( ∀ ( n : ℕ ) , 9 ≤ n → ( ( OAI.SubpolynomialLp.GoodDimension p n 1 ( OAI.SubpolynomialLp.dimension p n 1 ) ) ∧ ( ( ( ( IRStatement.natDiv ( IRStatement.natSub n 1 ) 4 ) ^ 2 ) ≤ ( OAI.SubpolynomialLp.dimension p n 1 ) ) ∧ ( ( OAI.SubpolynomialLp.dimension p n 1 ) ≤ ( Nat.choose n 2 ) ) ) ) ) ) ∧ ( ( ∀ D : ℝ , ∀ ( _ : ( 1 ≤ D ) ) , ( Filter.Tendsto ( fun ( n : ℕ ) =&gt; ( ( Real.log ( OAI.SubpolynomialLp.dimension p n D ) ) / ( Real.log n ) ) ) Filter.atTop ( nhds ( if ir_h : ( 1 &lt; D ) then 0 else 2 ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (11)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-Real-exp"><td><em>exp</em></td><td></td><td><code>Real.<wbr>exp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Exponential.lean#L80">Mathlib/Analysis/Complex/Exponential.lean, line 80</a></td></tr><tr id="label-ENNReal-ofReal"><td><em>extended positive part</em></td><td>the positive part max(x, 0) of the real number x, as an element of [0, ∞]: negative numbers give 0</td><td><code>ENNReal.<wbr>ofReal</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/ENNReal/Basic.lean#L231">Mathlib/Basic/ENNReal/Basic.lean, line 231</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-OAI-SubpolynomialLp-dimension"><td><em>least dimension</em></td><td>the least dimension d such that every n-point subset of real Lp embeds into ℓp^d with distortion D (the least good dimension; 0 if there is none)</td><td><code>OAI.<wbr>SubpolynomialLp.<wbr>dimension</code></td><td><a href="#def-OAI-SubpolynomialLp-dimension">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L26">ComparatorChallenges/SubpolynomialLp.lean, line 26</a></td></tr><tr id="label-MeasureTheory-Lp"><td><em>Lebesgue space</em></td><td>the Lebesgue space L^p(μ) of (classes of almost everywhere equal) measurable functions with finite p-th power integral, with the Lp norm</td><td><code>MeasureTheory.<wbr>Lp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean#L90">Mathlib/MeasureTheory/Function/LpSpace/Basic.lean, line 90</a></td></tr><tr id="label-MeasurableSpace"><td><em>measurable space</em></td><td></td><td><code>MeasurableSpace</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/MeasurableSpace/Defs.lean#L49">Mathlib/MeasureTheory/MeasurableSpace/Defs.lean, line 49</a></td></tr><tr id="label-MeasureTheory-Measure"><td><em>measure</em></td><td></td><td><code>MeasureTheory.<wbr>Measure</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean#L77">Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean, line 77</a></td></tr><tr id="label-Real-log"><td><em>natural logarithm</em></td><td>the natural logarithm (Lean's log, with log 0 = 0 and log |x| for negative x)</td><td><code>Real.<wbr>log</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean#L44">Mathlib/Analysis/SpecialFunctions/Log/Basic.lean, line 44</a></td></tr><tr id="label-OAI-SubpolynomialLp-GoodDimension"><td><em>sufficient dimension</em></td><td>d suffices: for every measure space and every injective n-point family x in Lp(μ) (every n-point subset, not some), there are points y of ℝ^d with s‖x_i − x_j‖ ≤ ‖y_i − y_j‖_p ≤ D · s‖x_i − x_j‖ for some scale s &gt; 0; meaningful for p ≥ 1</td><td><code>OAI.<wbr>SubpolynomialLp.<wbr>GoodDimension</code></td><td><a href="#def-OAI-SubpolynomialLp-GoodDimension">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L16">ComparatorChallenges/SubpolynomialLp.lean, line 16</a></td></tr><tr id="label-OAI-SubpolynomialLp-gamma"><td><em>γ</em></td><td>the source's exponent γ(p): 2 − p for p &lt; 2 and 1 − 2/p otherwise (not Euler's Gamma function)</td><td><code>OAI.<wbr>SubpolynomialLp.<wbr>gamma</code></td><td><a href="#def-OAI-SubpolynomialLp-gamma">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L29">ComparatorChallenges/SubpolynomialLp.lean, line 29</a></td></tr><tr id="label-OAI-SubpolynomialLp-coordinateDistance"><td><em>ℓp distance</em></td><td>the ℓp distance (Σ_a |x(a) − y(a)|^p)^(1/p) of two points of ℝ^d</td><td><code>OAI.<wbr>SubpolynomialLp.<wbr>coordinateDistance</code></td><td><a href="#def-OAI-SubpolynomialLp-coordinateDistance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SubpolynomialLp.lean#L12">ComparatorChallenges/SubpolynomialLp.lean, line 12</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/SubpolynomialLp.md">the checked readings</a> (SHA-256 <code>c7f8b1a2f9cb…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/094.md">lean/docs/094.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

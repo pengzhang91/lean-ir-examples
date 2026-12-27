@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CoboundaryExpanders · Bounded-degree coboundary expanders (result 177) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page CoboundaryExpanders &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Bounded-degree coboundary expanders (result 177)</h1>
+      <p class="authors">ComparatorChallenges/CoboundaryExpanders.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Bounded-degree coboundary expanders in dimensions at least three</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="StrongThinTree.html">← StrongThinTree</a><a href="index.html">All pages</a><a href="MatrixRemoval.html">MatrixRemoval →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let i ∈ ℕ.</p></div>
+          </div><div class="ir-setting" id="throughout-b">
+            <h3>Setting B</h3>
+            <div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let s and i be natural numbers.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (13)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-CoboundaryExpanders-Complex">
+            <h3><em>simplicial complex</em> <code>OAI.CoboundaryExpanders.Complex</code></h3>
+            <div class="reading"><p>Let vertexCount ∈ ℕ. Let faces be a finite set of finite sets of elements of {0, …, vertexCount − 1}.</p>
+<p>Suppose that <a class="label" href="#label-EmptyCollection-emptyCollection" title="EmptyCollection.emptyCollection"><em>empty set</em></a> ∈ faces. Suppose that for all finite sets σ and τ of elements of {0, …, vertexCount − 1}, if σ ∈ faces, then if τ ≤ σ, then τ ∈ faces. Suppose that {v} ∈ faces for every v ∈ {0, …, vertexCount − 1}.</p>
+<p>Together, these make the <em title="OAI.CoboundaryExpanders.Complex">simplicial complex</em> whose <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.vertexCount"><em>vertex count</em></a> is vertexCount and whose <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.faces"><em>faces</em></a> are faces.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Complex</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex</code><p class="doc"><span>Docstring.</span> A finite abstract simplicial complex with every labelled vertex present.</p><pre><code>structure Complex where
+  vertexCount : ℕ
+  faces : Finset (Finset (Fin vertexCount))
+  empty_mem : ∅ ∈ faces
+  downward : ∀ {σ τ}, σ ∈ faces → τ ⊆ σ → τ ∈ faces
+  vertex_mem : ∀ v, {v} ∈ faces</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L18">ComparatorChallenges/CoboundaryExpanders.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( vertexCount : ℕ ) , ∀ ( faces : ( Finset ( Finset ( Fin vertexCount ) ) ) ) , ∀ ( _ : ( EmptyCollection.emptyCollection ∈ faces ) ) , ∀ ( _ : ( ∀ ( σ τ : ( Finset ( Fin vertexCount ) ) ) , ( ∀ ( _ : ( σ ∈ faces ) ) , ( ∀ ( _ : ( τ ≤ σ ) ) , ( τ ∈ faces ) ) ) ) ) , ∀ ( _ : ( ∀ v : ( Fin vertexCount ) , ( ( { v } ) ∈ faces ) ) ) , ( IRStatement.Glossary.IsElement OAI.CoboundaryExpanders.Complex ( OAI.CoboundaryExpanders.Complex.mk (empty_mem := by assumption) (downward := by assumption) (vertex_mem := by assumption) ( vertexCount := vertexCount ) ( faces := faces ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>simplicial complex with</em> and its fields <em>vertex count</em> and <em>faces</em></summary>
+            <div class="definition" id="def-OAI-CoboundaryExpanders-Complex-mk">
+            <h3><em>simplicial complex with</em> <code>OAI.CoboundaryExpanders.Complex.mk</code></h3>
+            <div class="reading"><p><em title="OAI.CoboundaryExpanders.Complex.mk">simplicial complex with</em> is the constructor of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>: the entry of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.mk</code><p class="doc"><span>Docstring.</span> A finite abstract simplicial complex with every labelled vertex present.</p><pre><code>structure Complex where
+  vertexCount : ℕ
+  faces : Finset (Finset (Fin vertexCount))
+  empty_mem : ∅ ∈ faces
+  downward : ∀ {σ τ}, σ ∈ faces → τ ⊆ σ → τ ∈ faces
+  vertex_mem : ∀ v, {v} ∈ faces</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L19">ComparatorChallenges/CoboundaryExpanders.lean, line 19</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-vertexCount">
+            <h3><em>vertex count</em> <code>OAI.CoboundaryExpanders.Complex.vertexCount</code></h3>
+            <div class="reading"><p><em title="OAI.CoboundaryExpanders.Complex.vertexCount">vertex count</em> is a field of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>: the entry of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">vertexCount</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.vertexCount</code><pre><code>  vertexCount : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L20">ComparatorChallenges/CoboundaryExpanders.lean, line 20</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-faces">
+            <h3><em>faces</em> <code>OAI.CoboundaryExpanders.Complex.faces</code></h3>
+            <div class="reading"><p><em title="OAI.CoboundaryExpanders.Complex.faces">faces</em> is a field of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>: the entry of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">faces</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.faces</code><pre><code>  faces : Finset (Finset (Fin vertexCount))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L21">ComparatorChallenges/CoboundaryExpanders.lean, line 21</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-facesOf">
+            <h3><em>faces of dimension</em> <code>OAI.CoboundaryExpanders.Complex.facesOf</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, <em title="OAI.CoboundaryExpanders.Complex.facesOf">faces of dimension</em>(X, i) = {σ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.faces"><em>faces</em></a>(X) : #σ = i + 1}.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let i ∈ ℕ.</p>
+<p>By definition, <em title="OAI.CoboundaryExpanders.Complex.facesOf">faces of dimension</em>(X, i) = {σ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.faces"><em>faces</em></a>(X) : #σ = i + 1}.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">facesOf</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.facesOf</code><p class="doc"><span>Docstring.</span> Faces of dimension `i` have exactly `i + 1` vertices.</p><pre><code>def facesOf (X : Complex) (i : ℕ) : Finset (Finset (Fin X.vertexCount)) :=
+  X.faces.filter (fun σ =&gt; σ.card = i + 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L28">ComparatorChallenges/CoboundaryExpanders.lean, line 28</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( i : ℕ ) , ( ( OAI.CoboundaryExpanders.Complex.facesOf X i ) = ( Finset.filter ( fun σ =&gt; ( ( Finset.card σ ) = ( i + 1 ) ) ) ( OAI.CoboundaryExpanders.Complex.faces X ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-Face">
+            <h3><em>face of dimension</em> <code>OAI.CoboundaryExpanders.Complex.Face</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, elements of <em title="OAI.CoboundaryExpanders.Complex.Face">face of dimension</em>(X, i) are members of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, i).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let i ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.CoboundaryExpanders.Complex.Face">face of dimension</em>(X, i) are members of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, i).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Face</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.Face</code><pre><code>def Face (X : Complex) (i : ℕ) := {σ // σ ∈ X.facesOf i}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L32">ComparatorChallenges/CoboundaryExpanders.lean, line 32</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( i : ℕ ) , ( ( OAI.CoboundaryExpanders.Complex.Face X i ) = ( ↥ ( OAI.CoboundaryExpanders.Complex.facesOf X i ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-Pure">
+            <h3><em>pure</em> <code>OAI.CoboundaryExpanders.Complex.Pure</code></h3>
+            <div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let s ∈ ℕ.</p>
+<p>By definition, X is <em title="OAI.CoboundaryExpanders.Complex.Pure">pure</em> of dimension s if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, s) is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>.</li><li>Let σ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.faces"><em>faces</em></a>(X). Then there is τ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, s) such that σ ≤ τ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Pure</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.Pure</code><p class="doc"><span>Docstring.</span> Exact purity: top faces exist and every face lies in a top face.</p><pre><code>def Pure (X : Complex) (s : ℕ) : Prop :=
+  (X.facesOf s).Nonempty ∧
+  ∀ σ ∈ X.faces, ∃ τ ∈ X.facesOf s, σ ⊆ τ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L37">ComparatorChallenges/CoboundaryExpanders.lean, line 37</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( s : ℕ ) , ( ( OAI.CoboundaryExpanders.Complex.Pure X s ) ) ↔ ( ( ( Finset.Nonempty ( OAI.CoboundaryExpanders.Complex.facesOf X s ) ) ) ∧ ( ∀ σ ∈ ( OAI.CoboundaryExpanders.Complex.faces X ) , ( ∃ τ ∈ ( OAI.CoboundaryExpanders.Complex.facesOf X s ) , ( σ ≤ τ ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-Connected">
+            <h3><em>connected</em> <code>OAI.CoboundaryExpanders.Complex.Connected</code></h3>
+            <div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>.</p>
+<p>By definition, X is <em title="OAI.CoboundaryExpanders.Complex.Connected">connected</em> if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>(the type {0, …, <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.vertexCount"><em>vertex count</em></a>(X) − 1}) is <a class="label" href="#label-Nonempty" title="Nonempty"><em>Nonempty</em></a>.</li><li>For all elements of {0, …, <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.vertexCount"><em>vertex count</em></a>(X) − 1} v and w, v is related to w by the <a class="label" href="#label-Relation-ReflTransGen" title="Relation.ReflTransGen"><em>reflexive transitive closure</em></a> of (a ↦ the property b ↦ a ≠ b and {a, b} ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.faces"><em>faces</em></a>(X)).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Connected</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.Connected</code><p class="doc"><span>Docstring.</span> Connectedness of the nonempty one-skeleton.</p><pre><code>def Connected (X : Complex) : Prop :=
+  Nonempty (Fin X.vertexCount) ∧
+  ∀ v w : Fin X.vertexCount,
+    Relation.ReflTransGen (fun a b =&gt; a ≠ b ∧ {a, b} ∈ X.faces) v w</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L42">ComparatorChallenges/CoboundaryExpanders.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ( ( OAI.CoboundaryExpanders.Complex.Connected X ) ) ↔ ( ( ( Nonempty ( Fin ( OAI.CoboundaryExpanders.Complex.vertexCount X ) ) ) ) ∧ ( ( ∀ ( v w : ( Fin ( OAI.CoboundaryExpanders.Complex.vertexCount X ) ) ) , ( Relation.ReflTransGen ( fun a =&gt; ( fun b =&gt; ( ( a ≠ b ) ∧ ( { a , b } ∈ ( OAI.CoboundaryExpanders.Complex.faces X ) ) ) ) ) v w ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-Cochain">
+            <h3><em>cochain</em> <code>OAI.CoboundaryExpanders.Complex.Cochain</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, elements of <em title="OAI.CoboundaryExpanders.Complex.Cochain">cochain</em>(X, i) are functions from <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i) to <a class="label" href="#label-ZMod" title="ZMod"><em>integers modulo</em></a>(2).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let i ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.CoboundaryExpanders.Complex.Cochain">cochain</em>(X, i) are functions from <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i) to <a class="label" href="#label-ZMod" title="ZMod"><em>integers modulo</em></a>(2).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Cochain</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.Cochain</code><pre><code>abbrev Cochain (X : Complex) (i : ℕ) := X.Face i → ZMod 2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L48">ComparatorChallenges/CoboundaryExpanders.lean, line 48</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( i : ℕ ) , ( ( OAI.CoboundaryExpanders.Complex.Cochain X i ) = ( ( OAI.CoboundaryExpanders.Complex.Face X i ) → ( ZMod 2 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-weight">
+            <h3><em>face weight</em> <code>OAI.CoboundaryExpanders.Complex.weight</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let σ be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i).</p>
+<p>By definition, in ℝ, <em title="OAI.CoboundaryExpanders.Complex.weight">face weight</em>(X, s, i, σ) = #{τ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, s) : <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying element</em></a>(σ) ≤ τ} / ((s + 1 choose i + 1) · #<a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, s)).</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let s and i be natural numbers. Let σ be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i).</p>
+<p>By definition, in ℝ, <em title="OAI.CoboundaryExpanders.Complex.weight">face weight</em>(X, s, i, σ) = #{τ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, s) : <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying element</em></a>(σ) ≤ τ} / ((s + 1 choose i + 1) · #<a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, s)).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">weight</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.weight</code><p class="doc"><span>Docstring.</span> Weights are normalized counts of incident top-dimensional faces.</p><pre><code>def weight (X : Complex) (s i : ℕ) (σ : X.Face i) : ℝ :=
+  (((X.facesOf s).filter (fun τ =&gt; σ.val ⊆ τ)).card : ℝ) /
+    ((Nat.choose (s + 1) (i + 1) : ℝ) * (X.facesOf s).card)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L50">ComparatorChallenges/CoboundaryExpanders.lean, line 50</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( s i : ℕ ) , ∀ ( σ : ( OAI.CoboundaryExpanders.Complex.Face X i ) ) , ( ( ( OAI.CoboundaryExpanders.Complex.weight X s i σ ) : ℝ ) = ( ( ( Finset.card ( Finset.filter ( fun τ =&gt; ( ( Subtype.val σ ) ≤ τ ) ) ( OAI.CoboundaryExpanders.Complex.facesOf X s ) ) ) / ( ( Nat.choose ( s + 1 ) ( i + 1 ) ) * ( Finset.card ( OAI.CoboundaryExpanders.Complex.facesOf X s ) ) ) ) : ℝ ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-norm">
+            <h3><em>weighted norm</em> <code>OAI.CoboundaryExpanders.Complex.norm</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let f be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.CoboundaryExpanders.Complex.norm">weighted norm</em>(X, s, i, f) = <span class="bigop big" title="over all elements σ of face of dimension(X, i)"><span class="sign">∑</span><span class="below">σ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i)</span></span></div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td><a class="label" href="#def-OAI-CoboundaryExpanders-Complex-weight" title="OAI.CoboundaryExpanders.Complex.weight"><em>face weight</em></a>(X, s, i, σ)</td><td>if f(σ) ≠ 0,</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let s and i be natural numbers. Let f be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.CoboundaryExpanders.Complex.norm">weighted norm</em>(X, s, i, f) = <span class="bigop big" title="over all elements σ of face of dimension(X, i)"><span class="sign">∑</span><span class="below">σ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i)</span></span></div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td><a class="label" href="#def-OAI-CoboundaryExpanders-Complex-weight" title="OAI.CoboundaryExpanders.Complex.weight"><em>face weight</em></a>(X, s, i, σ)</td><td>if f(σ) ≠ 0,</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">norm</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.norm</code><p class="doc"><span>Docstring.</span> Weighted support norm.</p><pre><code>def norm (X : Complex) (s i : ℕ) (f : X.Cochain i) : ℝ :=
+  ∑ σ : X.Face i, if f σ ≠ 0 then X.weight s i σ else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L55">ComparatorChallenges/CoboundaryExpanders.lean, line 55</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( s i : ℕ ) , ∀ ( f : ( OAI.CoboundaryExpanders.Complex.Cochain X i ) ) , ( ( OAI.CoboundaryExpanders.Complex.norm X s i f ) = ( ∑ ( σ : ( OAI.CoboundaryExpanders.Complex.Face X i ) ) , ( if ir_h : ( ( f σ ) ≠ 0 ) then ( OAI.CoboundaryExpanders.Complex.weight X s i σ ) else 0 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-coboundary">
+            <h3><em>coboundary map</em> <code>OAI.CoboundaryExpanders.Complex.coboundary</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let f be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i). Let τ be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i + 1).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.CoboundaryExpanders.Complex.coboundary">coboundary map</em>(X, i, f, τ) = <span class="bigop big" title="over all elements σ of face of dimension(X, i)"><span class="sign">∑</span><span class="below">σ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i)</span></span></div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>f(σ)</td><td>if <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying element</em></a>(σ) ≤ <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying element</em></a>(τ),</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let i ∈ ℕ. Let f be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i). Let τ be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i + 1).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.CoboundaryExpanders.Complex.coboundary">coboundary map</em>(X, i, f, τ) = <span class="bigop big" title="over all elements σ of face of dimension(X, i)"><span class="sign">∑</span><span class="below">σ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Face" title="OAI.CoboundaryExpanders.Complex.Face"><em>face of dimension</em></a>(X, i)</span></span></div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>f(σ)</td><td>if <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying element</em></a>(σ) ≤ <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying element</em></a>(τ),</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">coboundary</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.coboundary</code><p class="doc"><span>Docstring.</span> Simplicial coboundary over F₂.</p><pre><code>def coboundary (X : Complex) (i : ℕ) (f : X.Cochain i) : X.Cochain (i + 1) :=
+  fun τ =&gt; ∑ σ : X.Face i, if σ.val ⊆ τ.val then f σ else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L59">ComparatorChallenges/CoboundaryExpanders.lean, line 59</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( i : ℕ ) , ∀ ( f : ( OAI.CoboundaryExpanders.Complex.Cochain X i ) ) , ∀ ( τ : ( OAI.CoboundaryExpanders.Complex.Face X ( i + 1 ) ) ) , ( ( OAI.CoboundaryExpanders.Complex.coboundary X i f τ ) = ( ∑ ( σ : ( OAI.CoboundaryExpanders.Complex.Face X i ) ) , ( if ir_h : ( ( Subtype.val σ ) ≤ ( Subtype.val τ ) ) then ( f σ ) else 0 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-coboundaries">
+            <h3><em>coboundaries</em> <code>OAI.CoboundaryExpanders.Complex.coboundaries</code></h3>
+            <div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>.</p>
+<p>All of the following hold:</p><ul><li><div class="display broken"><div><em title="OAI.CoboundaryExpanders.Complex.coboundaries">coboundaries</em>(X, 0)</div><div>= the set of elements f of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, 0) such that there is an element c of <a class="label" href="#label-ZMod" title="ZMod"><em>integers modulo</em></a>(2) such that f = (the constant function c).</div></div></li><li><em title="OAI.CoboundaryExpanders.Complex.coboundaries">coboundaries</em>(X, i + 1) = <a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(<a class="label" href="#def-OAI-CoboundaryExpanders-Complex-coboundary" title="OAI.CoboundaryExpanders.Complex.coboundary"><em>coboundary map</em></a>(X, i)) for every i ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">coboundaries</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.coboundaries</code><p class="doc"><span>Docstring.</span> Actual coboundaries, with constant cochains in degree zero.</p><pre><code>def coboundaries (X : Complex) : (i : ℕ) → Set (X.Cochain i)
+  | 0 =&gt; {f | ∃ c : ZMod 2, f = fun _ =&gt; c}
+  | i + 1 =&gt; Set.range (X.coboundary i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L63">ComparatorChallenges/CoboundaryExpanders.lean, line 63</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ( ( ( OAI.CoboundaryExpanders.Complex.coboundaries X 0 ) = { f : ( OAI.CoboundaryExpanders.Complex.Cochain X 0 ) | ( ∃ c : ( ZMod 2 ) , ( f = ( fun _ =&gt; c ) ) ) } ) ) ∧ ( ( ∀ i : ℕ , ( ( OAI.CoboundaryExpanders.Complex.coboundaries X ( i + 1 ) ) = ( Set.range ( OAI.CoboundaryExpanders.Complex.coboundary X i ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-distance">
+            <h3><em>weighted distance</em> <code>OAI.CoboundaryExpanders.Complex.distance</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let f be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i). Let A be a set of elements of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i).</p>
+<p>By definition, <em title="OAI.CoboundaryExpanders.Complex.distance">weighted distance</em>(X, s, i, f, A) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of (the image of A under (a ↦ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-norm" title="OAI.CoboundaryExpanders.Complex.norm"><em>weighted norm</em></a>(X, s, i, f − a))).</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let s and i be natural numbers. Let f be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i). Let A be a set of elements of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X, i).</p>
+<p>By definition, <em title="OAI.CoboundaryExpanders.Complex.distance">weighted distance</em>(X, s, i, f, A) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of (the image of A under (a ↦ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-norm" title="OAI.CoboundaryExpanders.Complex.norm"><em>weighted norm</em></a>(X, s, i, f − a))).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">distance</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.distance</code><p class="doc"><span>Docstring.</span> Distance in the weighted support norm; on a nonempty finite set it is a minimum.</p><pre><code>def distance (X : Complex) (s i : ℕ) (f : X.Cochain i)
+    (A : Set (X.Cochain i)) : ℝ :=
+  sInf ((fun a =&gt; X.norm s i (f - a)) &#x27;&#x27; A)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L68">ComparatorChallenges/CoboundaryExpanders.lean, line 68</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( s i : ℕ ) , ∀ ( f : ( OAI.CoboundaryExpanders.Complex.Cochain X i ) ) , ∀ ( A : ( Set ( OAI.CoboundaryExpanders.Complex.Cochain X i ) ) ) , ( ( OAI.CoboundaryExpanders.Complex.distance X s i f A ) = ( InfSet.sInf ( Set.image ( fun a =&gt; ( OAI.CoboundaryExpanders.Complex.norm X s i ( f - a ) ) ) A ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-Complex-topDegree">
+            <h3><em>top-dimensional degree</em> <code>OAI.CoboundaryExpanders.Complex.topDegree</code></h3>
+            <div class="reading"><p>Let X be a <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complex</em></a>. Let s ∈ ℕ. Let v ∈ {0, …, <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.vertexCount"><em>vertex count</em></a>(X) − 1}.</p>
+<p>By definition,</p><div class="display"><em title="OAI.CoboundaryExpanders.Complex.topDegree">top-dimensional degree</em>(X, s, v) = #{τ ∈ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X, s) : v ∈ τ}.</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">topDegree</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.Complex.topDegree</code><p class="doc"><span>Docstring.</span> Number of top-dimensional faces incident to a vertex.</p><pre><code>def topDegree (X : Complex) (s : ℕ) (v : Fin X.vertexCount) : ℕ :=
+  ((X.facesOf s).filter (fun τ =&gt; v ∈ τ)).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L73">ComparatorChallenges/CoboundaryExpanders.lean, line 73</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : OAI.CoboundaryExpanders.Complex ) , ∀ ( s : ℕ ) , ∀ ( v : ( Fin ( OAI.CoboundaryExpanders.Complex.vertexCount X ) ) ) , ( ( OAI.CoboundaryExpanders.Complex.topDegree X s v ) = ( Finset.card ( Finset.filter ( fun τ =&gt; ( v ∈ τ ) ) ( OAI.CoboundaryExpanders.Complex.facesOf X s ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CoboundaryExpanders-MainStatement">
+            <h3><em>existence of bounded-degree coboundary expanders</em> <code>OAI.CoboundaryExpanders.MainStatement</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.CoboundaryExpanders.MainStatement">existence of bounded-degree coboundary expanders</em> holds if and only if the following holds.</p>
+<p>Let d ≥ 3.</p>
+<p>There are D ∈ ℕ and ε ∈ ℝ with the following properties:</p><ul><li>0 &lt; ε.</li><li>There is a sequence X of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex"><em>simplicial complexes</em></a> with the following properties:<ul><li>Let m ∈ ℕ. Then X(m) is <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Pure" title="OAI.CoboundaryExpanders.Complex.Pure"><em>pure</em></a> of dimension d and X(m) is <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Connected" title="OAI.CoboundaryExpanders.Complex.Connected"><em>connected</em></a>.</li><li>#<a class="label" href="#def-OAI-CoboundaryExpanders-Complex-facesOf" title="OAI.CoboundaryExpanders.Complex.facesOf"><em>faces of dimension</em></a>(X(m), 0) → ∞ as m → ∞ in ℕ.</li><li>Let m ∈ ℕ. Let v ∈ {0, …, <a class="label" href="#def-OAI-CoboundaryExpanders-Complex" title="OAI.CoboundaryExpanders.Complex.vertexCount"><em>vertex count</em></a>(X(m)) − 1}. Then <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-topDegree" title="OAI.CoboundaryExpanders.Complex.topDegree"><em>top-dimensional degree</em></a>(X(m), d, v) ≤ D.</li><li>Let m and i be natural numbers. Suppose that i &lt; d. Let f be an element of <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-Cochain" title="OAI.CoboundaryExpanders.Complex.Cochain"><em>cochain</em></a>(X(m), i). Then<div class="display broken"><div>ε · <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-distance" title="OAI.CoboundaryExpanders.Complex.distance"><em>weighted distance</em></a>(X(m), d, i, f, <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-coboundaries" title="OAI.CoboundaryExpanders.Complex.coboundaries"><em>coboundaries</em></a>(X(m), i))</div><div>≤ <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-norm" title="OAI.CoboundaryExpanders.Complex.norm"><em>weighted norm</em></a>(X(m), d, i + 1, <a class="label" href="#def-OAI-CoboundaryExpanders-Complex-coboundary" title="OAI.CoboundaryExpanders.Complex.coboundary"><em>coboundary map</em></a>(X(m), i, f)).</div></div></li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MainStatement</code></summary>
+              <div class="source"><code class="name">OAI.CoboundaryExpanders.MainStatement</code><p class="doc"><span>Docstring.</span> Both constants are uniform over the sequence, all degrees below `d`, and all cochains.</p><pre><code>def MainStatement : Prop :=
+  ∀ d : ℕ, 3 ≤ d →
+    ∃ (D : ℕ) (ε : ℝ), 0 &lt; ε ∧
+      ∃ X : ℕ → Complex,
+        (∀ m, (X m).Pure d ∧ (X m).Connected) ∧
+        Tendsto (fun m =&gt; ((X m).facesOf 0).card) atTop atTop ∧
+        (∀ m (v : Fin (X m).vertexCount), (X m).topDegree d v ≤ D) ∧
+        ∀ m i, i &lt; d → ∀ f : (X m).Cochain i,
+          ε * (X m).distance d i f ((X m).coboundaries i) ≤
+            (X m).norm d (i + 1) ((X m).coboundary i f)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L79">ComparatorChallenges/CoboundaryExpanders.lean, line 79</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.CoboundaryExpanders.MainStatement ) ↔ ( ∀ ( d : ℕ ) , ∀ ( _ : 3 ≤ d ) , ( ∃ D : ℕ , ∃ ε : ℝ , ( ( 0 &lt; ε ) ) ∧ ( ( ∃ X : ( ℕ → OAI.CoboundaryExpanders.Complex ) , ( ∀ ( m : ℕ ) , ( ( OAI.CoboundaryExpanders.Complex.Pure ( X m ) d ) ∧ ( OAI.CoboundaryExpanders.Complex.Connected ( X m ) ) ) ) ∧ ( ( ( Filter.Tendsto ( fun ( m : ℕ ) =&gt; ( Finset.card ( OAI.CoboundaryExpanders.Complex.facesOf ( X m ) 0 ) ) ) Filter.atTop Filter.atTop ) ) ∧ ( ( ∀ ( m : ℕ ) , ∀ ( v : ( Fin ( OAI.CoboundaryExpanders.Complex.vertexCount ( X m ) ) ) ) , ( ( OAI.CoboundaryExpanders.Complex.topDegree ( X m ) d v ) ≤ D ) ) ∧ ( ∀ ( m i : ℕ ) , ∀ ( _ : ( i &lt; d ) ) , ∀ ( f : ( OAI.CoboundaryExpanders.Complex.Cochain ( X m ) i ) ) , ( ( ε * ( OAI.CoboundaryExpanders.Complex.distance ( X m ) d i f ( OAI.CoboundaryExpanders.Complex.coboundaries ( X m ) i ) ) ) ≤ ( OAI.CoboundaryExpanders.Complex.norm ( X m ) d ( i + 1 ) ( OAI.CoboundaryExpanders.Complex.coboundary ( X m ) i f ) ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Bounded-degree coboundary expanders in dimensions at least three</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/177.md">lean/docs/177.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization constructs bounded-degree <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝔽</mi><mn>2</mn></msub><annotation encoding="application/x-tex">\mathbb F_2</annotation></semantics></math> coboundary expanders in every dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\ge3</annotation></semantics></math>. For each such <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, it gives finite pure connected <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>-dimensional simplicial complexes with vertex counts tending to infinity, one uniform bound on top-dimensional degree at each vertex, and one positive coboundary-expansion constant in every degree below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. The constants may depend on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. The graph and two-dimensional cases used for the paper's all-positive-dimensions conclusion are separate.</p></blockquote><details class="terms"><summary>The paper of result 177 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Bounded-degree-coboundary-expanders-in-every-dimension-September-24-2026/paper.pdf">Bounded-degree coboundary expanders in every dimension</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.CoboundaryExpanders.main"><p><a class="label" href="#def-OAI-CoboundaryExpanders-MainStatement" title="OAI.CoboundaryExpanders.MainStatement"><em>existence of bounded-degree coboundary expanders</em></a> holds.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.CoboundaryExpanders.main</code><pre><code>theorem main : MainStatement</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L91">ComparatorChallenges/CoboundaryExpanders.lean, line 91</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>OAI.CoboundaryExpanders.MainStatement</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (24)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-CoboundaryExpanders-Complex-coboundaries"><td><em>coboundaries</em></td><td>the coboundaries of degree i: in degree 0 the constant cochains, in degree i + 1 the image of the coboundary map from degree i</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>coboundaries</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-coboundaries">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L64">ComparatorChallenges/CoboundaryExpanders.lean, line 64</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-coboundary"><td><em>coboundary map</em></td><td>the simplicial coboundary over F₂ of an i-cochain, an (i + 1)-cochain</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>coboundary</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-coboundary">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L60">ComparatorChallenges/CoboundaryExpanders.lean, line 60</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-Cochain"><td><em>cochain</em></td><td></td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>Cochain</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-Cochain">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L48">ComparatorChallenges/CoboundaryExpanders.lean, line 48</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-Connected"><td><em>connected</em></td><td></td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>Connected</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-Connected">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L43">ComparatorChallenges/CoboundaryExpanders.lean, line 43</a></td></tr><tr id="label-EmptyCollection-emptyCollection"><td><em>empty set</em></td><td>the empty set (the empty collection of the type: set, finite set, list, …)</td><td><code>EmptyCollection.<wbr>emptyCollection</code></td><td></td></tr><tr id="label-OAI-CoboundaryExpanders-MainStatement"><td><em>existence of bounded-degree coboundary expanders</em></td><td>the claim that in every dimension d ≥ 3 there are finite pure connected d-dimensional simplicial complexes with vertex counts tending to infinity, one uniform bound on top-dimensional degree and one positive coboundary-expansion constant in every degree below d ("bounded-degree F2 coboundary expanders")</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>MainStatement</code></td><td><a href="#def-OAI-CoboundaryExpanders-MainStatement">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L80">ComparatorChallenges/CoboundaryExpanders.lean, line 80</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-Face"><td><em>face of dimension</em></td><td>an i-dimensional face of a complex, as an element of a type</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>Face</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-Face">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L32">ComparatorChallenges/CoboundaryExpanders.lean, line 32</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-weight"><td><em>face weight</em></td><td>the number of s-dimensional faces that contain the face σ, divided by the binomial coefficient (s + 1 choose i + 1) times the number of s-dimensional faces</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>weight</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-weight">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L51">ComparatorChallenges/CoboundaryExpanders.lean, line 51</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-faces"><td><em>faces</em></td><td></td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>faces</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-faces">IR definition</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-facesOf"><td><em>faces of dimension</em></td><td>the faces of a complex with i + 1 vertices (its i-dimensional faces)</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>facesOf</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-facesOf">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L29">ComparatorChallenges/CoboundaryExpanders.lean, line 29</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-ZMod"><td><em>integers modulo</em></td><td>the integers modulo n, ℤ/nℤ (ℤ itself for n = 0)</td><td><code>ZMod</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/ZMod/Defs.lean#L142">Mathlib/Data/ZMod/Defs.lean, line 142</a></td></tr><tr id="label-Nonempty"><td><em>Nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-Finset-Nonempty"><td><em>nonempty</em></td><td>having an element</td><td><code>Finset.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Empty.lean#L47">Mathlib/Data/Finset/Empty.lean, line 47</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-Pure"><td><em>pure</em></td><td>pure of dimension s: there is a face with s + 1 vertices and every face lies in one</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>Pure</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-Pure">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L38">ComparatorChallenges/CoboundaryExpanders.lean, line 38</a></td></tr><tr id="label-Set-range"><td><em>range</em></td><td></td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr><tr id="label-Relation-ReflTransGen"><td><em>reflexive transitive closure</em></td><td>related by a chain of zero or more steps</td><td><code>Relation.<wbr>ReflTransGen</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Relation.lean#L388">Mathlib/Logic/Relation.lean, line 388</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex"><td><em>simplicial complex</em></td><td>a finite simplicial complex on the vertices 0, …, n − 1: a downward-closed family of finite sets of vertices that contains the empty set and every singleton</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L19">ComparatorChallenges/CoboundaryExpanders.lean, line 19</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-mk"><td><em>simplicial complex with</em></td><td>the simplicial complex with the given number of vertices and faces</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>mk</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-mk">IR definition</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-topDegree"><td><em>top-dimensional degree</em></td><td>the number of s-dimensional faces that contain the vertex v</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>topDegree</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-topDegree">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L74">ComparatorChallenges/CoboundaryExpanders.lean, line 74</a></td></tr><tr id="label-Subtype-val"><td><em>underlying element</em></td><td>the element itself, forgetting the proof that it has the property</td><td><code>Subtype.<wbr>val</code></td><td></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-vertexCount"><td><em>vertex count</em></td><td></td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>vertexCount</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-vertexCount">IR definition</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-distance"><td><em>weighted distance</em></td><td>the infimum of the weighted norms of f − a over the cochains a of the set A</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>distance</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-distance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L69">ComparatorChallenges/CoboundaryExpanders.lean, line 69</a></td></tr><tr id="label-OAI-CoboundaryExpanders-Complex-norm"><td><em>weighted norm</em></td><td>the sum of the weights of the i-dimensional faces on which the cochain is not zero</td><td><code>OAI.<wbr>CoboundaryExpanders.<wbr>Complex.<wbr>norm</code></td><td><a href="#def-OAI-CoboundaryExpanders-Complex-norm">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/CoboundaryExpanders.lean#L56">ComparatorChallenges/CoboundaryExpanders.lean, line 56</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/CoboundaryExpanders.md">the checked readings</a> (SHA-256 <code>bfbba9f36ae9…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/177.md">lean/docs/177.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

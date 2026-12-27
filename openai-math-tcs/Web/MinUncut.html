@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MinUncut · The Unique Games Conjecture and optimal approximation thresholds (result 102) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page MinUncut &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The Unique Games Conjecture and optimal approximation thresholds (result 102)</h1>
+      <p class="authors">ComparatorChallenges/MinUncut.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Arbitrary constant-factor hardness of Min-UnCut</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="DirectedFeedback.html">← DirectedFeedback</a><a href="index.html">All pages</a><a href="OptimalMaxCut.html">OptimalMaxCut →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (18)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Literal">
+            <h3><em>literal</em> <code>OAI.MinUncutGames.BinaryFormula.Literal</code></h3>
+            <div class="reading"><p>Let name ∈ ℕ. Let positive be a Boolean.</p>
+<p>Together, these make the <em title="OAI.MinUncutGames.BinaryFormula.Literal">literal</em> whose <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal.name"><em>variable index</em></a> is name and whose <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal.positive"><em>positivity flag</em></a> is positive.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Literal</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Literal</code><pre><code>structure Literal where
+  name : Nat
+  positive : Bool
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L16">ComparatorChallenges/MinUncut.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( name : ℕ ) , ∀ ( positive : Bool ) , ( IRStatement.Glossary.IsElement OAI.MinUncutGames.BinaryFormula.Literal ( OAI.MinUncutGames.BinaryFormula.Literal.mk ( name := name ) ( positive := positive ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>literal mk</em> and its fields <em>variable index</em> and <em>positivity flag</em></summary>
+            <div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Literal-mk">
+            <h3><em>literal mk</em> <code>OAI.MinUncutGames.BinaryFormula.Literal.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncutGames.BinaryFormula.Literal.mk">literal mk</em> is the constructor of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a>: the entry of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Literal.mk</code><pre><code>structure Literal where
+  name : Nat
+  positive : Bool
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L16">ComparatorChallenges/MinUncut.lean, line 16</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Literal-name">
+            <h3><em>variable index</em> <code>OAI.MinUncutGames.BinaryFormula.Literal.name</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncutGames.BinaryFormula.Literal.name">variable index</em> is a field of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a>: the entry of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">name</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Literal.name</code><pre><code>  name : Nat</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L17">ComparatorChallenges/MinUncut.lean, line 17</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Literal-positive">
+            <h3><em>positivity flag</em> <code>OAI.MinUncutGames.BinaryFormula.Literal.positive</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncutGames.BinaryFormula.Literal.positive">positivity flag</em> is a field of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a>: the entry of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">positive</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Literal.positive</code><pre><code>  positive : Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L18">ComparatorChallenges/MinUncut.lean, line 18</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Literal-eval">
+            <h3><em>literal value</em> <code>OAI.MinUncutGames.BinaryFormula.Literal.eval</code></h3>
+            <div class="reading"><p>Let ℓ be a <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a>. Let assignment be a sequence of Booleans.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.MinUncutGames.BinaryFormula.Literal.eval">literal value</em>(ℓ, assignment) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>assignment(<a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal.name"><em>variable index</em></a>(ℓ))</td><td>if <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal.positive"><em>positivity flag</em></a>(ℓ) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>,</td></tr><tr><td>¬assignment(<a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal.name"><em>variable index</em></a>(ℓ))</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">eval</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Literal.eval</code><pre><code>def Literal.eval (literal : Literal) (assignment : Nat → Bool) : Bool :=
+  if literal.positive then assignment literal.name else !(assignment literal.name)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L21">ComparatorChallenges/MinUncut.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( «ℓ» : OAI.MinUncutGames.BinaryFormula.Literal ) , ∀ ( assignment : ( ℕ → Bool ) ) , ( ( OAI.MinUncutGames.BinaryFormula.Literal.eval «ℓ» assignment ) = ( if ir_h : ( ( OAI.MinUncutGames.BinaryFormula.Literal.positive «ℓ» ) = Bool.true ) then ( assignment ( OAI.MinUncutGames.BinaryFormula.Literal.name «ℓ» ) ) else ( Bool.not ( assignment ( OAI.MinUncutGames.BinaryFormula.Literal.name «ℓ» ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Clause">
+            <h3><em>clause</em> <code>OAI.MinUncutGames.BinaryFormula.Clause</code></h3>
+            <div class="reading"><p>By definition, <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula.clauses"><em>clauses</em></a> are elements of <a class="label" href="#label-Vector" title="Vector"><em>fixed-length list</em></a>(<a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a>, 3).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Clause</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Clause</code><pre><code>abbrev Clause := Vector Literal 3</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L24">ComparatorChallenges/MinUncut.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.MinUncutGames.BinaryFormula.Clause = ( Vector OAI.MinUncutGames.BinaryFormula.Literal 3 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Clause-eval">
+            <h3><em>clause value</em> <code>OAI.MinUncutGames.BinaryFormula.Clause.eval</code></h3>
+            <div class="reading"><p>Let clause be a <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Clause" title="OAI.MinUncutGames.BinaryFormula.Clause"><em>clause</em></a>. Let assignment be a sequence of Booleans.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MinUncutGames.BinaryFormula.Clause.eval">clause value</em>(clause, assignment)</div><div>= <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal-eval" title="OAI.MinUncutGames.BinaryFormula.Literal.eval"><em>literal value</em></a>(<a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(clause, 0), assignment) ∨ <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal-eval" title="OAI.MinUncutGames.BinaryFormula.Literal.eval"><em>literal value</em></a>(<a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(clause, 1), assignment) ∨ <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal-eval" title="OAI.MinUncutGames.BinaryFormula.Literal.eval"><em>literal value</em></a>(<a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(clause, 2), assignment).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">eval</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Clause.eval</code><pre><code>def Clause.eval (clause : Clause) (assignment : Nat → Bool) : Bool :=
+  (clause[0].eval assignment || clause[1].eval assignment) || clause[2].eval assignment</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L26">ComparatorChallenges/MinUncut.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( clause : OAI.MinUncutGames.BinaryFormula.Clause ) , ∀ ( assignment : ( ℕ → Bool ) ) , ( ( OAI.MinUncutGames.BinaryFormula.Clause.eval clause assignment ) = ( Bool.or ( Bool.or ( OAI.MinUncutGames.BinaryFormula.Literal.eval ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) clause 0 ) assignment ) ( OAI.MinUncutGames.BinaryFormula.Literal.eval ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) clause 1 ) assignment ) ) ( OAI.MinUncutGames.BinaryFormula.Literal.eval ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) clause 2 ) assignment ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Formula">
+            <h3><em>formula</em> <code>OAI.MinUncutGames.BinaryFormula.Formula</code></h3>
+            <div class="reading"><p>Let clauses be a list of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula.clauses"><em>clauses</em></a>.</p>
+<p>Together, these make the <em title="OAI.MinUncutGames.BinaryFormula.Formula">formula</em> whose <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula.clauses"><em>clauses</em></a> are clauses.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Formula</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Formula</code><pre><code>structure Formula where
+  clauses : List Clause</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L29">ComparatorChallenges/MinUncut.lean, line 29</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( clauses : ( List OAI.MinUncutGames.BinaryFormula.Clause ) ) , ( IRStatement.Glossary.IsElement OAI.MinUncutGames.BinaryFormula.Formula ( OAI.MinUncutGames.BinaryFormula.Formula.mk ( clauses := clauses ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>formula mk</em> and its field <em>clauses</em></summary>
+            <div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Formula-mk">
+            <h3><em>formula mk</em> <code>OAI.MinUncutGames.BinaryFormula.Formula.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncutGames.BinaryFormula.Formula.mk">formula mk</em> is the constructor of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a>: the entry of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Formula.mk</code><pre><code>structure Formula where
+  clauses : List Clause</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L29">ComparatorChallenges/MinUncut.lean, line 29</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Formula-clauses">
+            <h3><em>clauses</em> <code>OAI.MinUncutGames.BinaryFormula.Formula.clauses</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncutGames.BinaryFormula.Formula.clauses">clauses</em> is a field of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a>: the entry of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">clauses</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Formula.clauses</code><pre><code>  clauses : List Clause</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L30">ComparatorChallenges/MinUncut.lean, line 30</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryFormula-Formula-Satisfiable">
+            <h3><em>satisfiable</em> <code>OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable</code></h3>
+            <div class="reading"><p>Let F be a <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a>.</p>
+<p>By definition, F is <em title="OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable">satisfiable</em> if and only if the following holds.</p>
+<p>There is a sequence assignment of Booleans, depending only on F, with the following property.</p>
+<p>Let clause ∈ <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula.clauses"><em>clauses</em></a>(F).</p>
+<p>Then <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Clause-eval" title="OAI.MinUncutGames.BinaryFormula.Clause.eval"><em>clause value</em></a>(clause, assignment) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Satisfiable</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable</code><pre><code>def Formula.Satisfiable (F : Formula) : Prop :=
+  ∃ assignment : Nat → Bool, ∀ clause ∈ F.clauses, clause.eval assignment = true</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L32">ComparatorChallenges/MinUncut.lean, line 32</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : OAI.MinUncutGames.BinaryFormula.Formula ) , ( ( OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable F ) ) ↔ ( depends_only% [ F ] ( ∃ assignment : ( ℕ → Bool ) , ∀ clause ∈ ( OAI.MinUncutGames.BinaryFormula.Formula.clauses F ) , ( ( OAI.MinUncutGames.BinaryFormula.Clause.eval clause assignment ) = Bool.true ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryEncoding-frame">
+            <h3><em>framed code</em> <code>OAI.MinUncutGames.BinaryEncoding.frame</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><em title="OAI.MinUncutGames.BinaryEncoding.frame">framed code</em>([]) = [<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>].</li><li>Let b be a Boolean. Let bits be a list of Booleans. Then<div class="display"><em title="OAI.MinUncutGames.BinaryEncoding.frame">framed code</em>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(b, bits)) = <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>, <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(b, <em title="OAI.MinUncutGames.BinaryEncoding.frame">framed code</em>(bits))).</div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">frame</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryEncoding.frame</code><pre><code>def frame : List Bool → List Bool
+  | [] =&gt; [false]
+  | b :: bits =&gt; true :: b :: frame bits</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L40">ComparatorChallenges/MinUncut.lean, line 40</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ( OAI.MinUncutGames.BinaryEncoding.frame [] ) = [ Bool.false ] ) ) ∧ ( ∀ ( b : Bool ) , ∀ ( bits : ( List Bool ) ) , ( ( OAI.MinUncutGames.BinaryEncoding.frame ( List.cons b bits ) ) = ( List.cons Bool.true ( List.cons b ( OAI.MinUncutGames.BinaryEncoding.frame bits ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryEncoding-nameBits">
+            <h3><em>number code</em> <code>OAI.MinUncutGames.BinaryEncoding.nameBits</code></h3>
+            <div class="reading"><p>Let name ∈ ℕ.</p>
+<p>By definition, <em title="OAI.MinUncutGames.BinaryEncoding.nameBits">number code</em>(name) = <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-frame" title="OAI.MinUncutGames.BinaryEncoding.frame"><em>framed code</em></a>(the <a class="label" href="#label-Nat-bits" title="Nat.bits"><em>binary digits</em></a> of name).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">nameBits</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryEncoding.nameBits</code><pre><code>def nameBits (name : Nat) : List Bool := frame name.bits</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L44">ComparatorChallenges/MinUncut.lean, line 44</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( name : ℕ ) , ( ( OAI.MinUncutGames.BinaryEncoding.nameBits name ) = ( OAI.MinUncutGames.BinaryEncoding.frame ( Nat.bits name ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryEncoding-literalBits">
+            <h3><em>literal encoding</em> <code>OAI.MinUncutGames.BinaryEncoding.literalBits</code></h3>
+            <div class="reading"><p>Let ℓ be a <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal"><em>literal</em></a>.</p>
+<p>By definition,</p><div class="display"><em title="OAI.MinUncutGames.BinaryEncoding.literalBits">literal encoding</em>(ℓ) = <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal.positive"><em>positivity flag</em></a>(ℓ), <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-nameBits" title="OAI.MinUncutGames.BinaryEncoding.nameBits"><em>number code</em></a>(<a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Literal" title="OAI.MinUncutGames.BinaryFormula.Literal.name"><em>variable index</em></a>(ℓ))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">literalBits</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryEncoding.literalBits</code><pre><code>def literalBits (literal : Literal) : List Bool :=
+  literal.positive :: nameBits literal.name</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L46">ComparatorChallenges/MinUncut.lean, line 46</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( «ℓ» : OAI.MinUncutGames.BinaryFormula.Literal ) , ( ( OAI.MinUncutGames.BinaryEncoding.literalBits «ℓ» ) = ( List.cons ( OAI.MinUncutGames.BinaryFormula.Literal.positive «ℓ» ) ( OAI.MinUncutGames.BinaryEncoding.nameBits ( OAI.MinUncutGames.BinaryFormula.Literal.name «ℓ» ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryEncoding-clauseBits">
+            <h3><em>clause encoding</em> <code>OAI.MinUncutGames.BinaryEncoding.clauseBits</code></h3>
+            <div class="reading"><p>Let clause be a <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Clause" title="OAI.MinUncutGames.BinaryFormula.Clause"><em>clause</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MinUncutGames.BinaryEncoding.clauseBits">clause encoding</em>(clause)</div><div>= (<a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-literalBits" title="OAI.MinUncutGames.BinaryEncoding.literalBits"><em>literal encoding</em></a>(<a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(clause, 0)) ++ <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-literalBits" title="OAI.MinUncutGames.BinaryEncoding.literalBits"><em>literal encoding</em></a>(<a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(clause, 1))) ++ <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-literalBits" title="OAI.MinUncutGames.BinaryEncoding.literalBits"><em>literal encoding</em></a>(<a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(clause, 2)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">clauseBits</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryEncoding.clauseBits</code><pre><code>def clauseBits (clause : Clause) : List Bool :=
+  literalBits clause[0] ++ literalBits clause[1] ++ literalBits clause[2]</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L49">ComparatorChallenges/MinUncut.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( clause : OAI.MinUncutGames.BinaryFormula.Clause ) , ( ( OAI.MinUncutGames.BinaryEncoding.clauseBits clause ) = ( ( ( OAI.MinUncutGames.BinaryEncoding.literalBits ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) clause 0 ) ) ++ ( OAI.MinUncutGames.BinaryEncoding.literalBits ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) clause 1 ) ) ) ++ ( OAI.MinUncutGames.BinaryEncoding.literalBits ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) clause 2 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryEncoding-clausesBits">
+            <h3><em>clause list encoding</em> <code>OAI.MinUncutGames.BinaryEncoding.clausesBits</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><em title="OAI.MinUncutGames.BinaryEncoding.clausesBits">clause list encoding</em>([]) = [<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>].</li><li>Let clause be a <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Clause" title="OAI.MinUncutGames.BinaryFormula.Clause"><em>clause</em></a>. Let clauses be a list of <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula.clauses"><em>clauses</em></a>. Then<div class="display broken"><div><em title="OAI.MinUncutGames.BinaryEncoding.clausesBits">clause list encoding</em>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(clause, clauses))</div><div>= <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>, <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-clauseBits" title="OAI.MinUncutGames.BinaryEncoding.clauseBits"><em>clause encoding</em></a>(clause) ++ <em title="OAI.MinUncutGames.BinaryEncoding.clausesBits">clause list encoding</em>(clauses)).</div></div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">clausesBits</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryEncoding.clausesBits</code><pre><code>def clausesBits : List Clause → List Bool
+  | [] =&gt; [false]
+  | clause :: clauses =&gt; true :: (clauseBits clause ++ clausesBits clauses)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L52">ComparatorChallenges/MinUncut.lean, line 52</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ( OAI.MinUncutGames.BinaryEncoding.clausesBits [] ) = [ Bool.false ] ) ) ∧ ( ∀ ( clause : OAI.MinUncutGames.BinaryFormula.Clause ) , ∀ ( clauses : ( List OAI.MinUncutGames.BinaryFormula.Clause ) ) , ( ( OAI.MinUncutGames.BinaryEncoding.clausesBits ( List.cons clause clauses ) ) = ( List.cons Bool.true ( ( OAI.MinUncutGames.BinaryEncoding.clauseBits clause ) ++ ( OAI.MinUncutGames.BinaryEncoding.clausesBits clauses ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncutGames-BinaryEncoding-formulaBits">
+            <h3><em>formula encoding</em> <code>OAI.MinUncutGames.BinaryEncoding.formulaBits</code></h3>
+            <div class="reading"><p>Let φ be a <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a>.</p>
+<p>By definition, <em title="OAI.MinUncutGames.BinaryEncoding.formulaBits">formula encoding</em>(φ) = <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-clausesBits" title="OAI.MinUncutGames.BinaryEncoding.clausesBits"><em>clause list encoding</em></a>(<a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula.clauses"><em>clauses</em></a>(φ)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">formulaBits</code></summary>
+              <div class="source"><code class="name">OAI.MinUncutGames.BinaryEncoding.formulaBits</code><pre><code>def formulaBits (formula : Formula) : List Bool := clausesBits formula.clauses</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L56">ComparatorChallenges/MinUncut.lean, line 56</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( φ : OAI.MinUncutGames.BinaryFormula.Formula ) , ( ( OAI.MinUncutGames.BinaryEncoding.formulaBits φ ) = ( OAI.MinUncutGames.BinaryEncoding.clausesBits ( OAI.MinUncutGames.BinaryFormula.Formula.clauses φ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Output">
+            <h3><em>graph with threshold</em> <code>OAI.MinUncut.Output</code></h3>
+            <div class="reading"><p>Let vertices ∈ ℕ. Let adjacent be a function from {0, …, vertices − 1} and {0, …, vertices − 1} to Bool.</p>
+<p>Suppose that for all elements of {0, …, vertices − 1} u and v, adjacent(u, v) = adjacent(v, u). Suppose that adjacent(u, u) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> for every u ∈ {0, …, vertices − 1}.</p>
+<p>Let threshold ∈ ℕ.</p>
+<p>Suppose that 1 ≤ threshold.</p>
+<p>Together, these make the <em title="OAI.MinUncut.Output">graph with threshold</em> whose <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.vertices"><em>vertex count</em></a> is vertices, whose <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.adjacent"><em>adjacency entry</em></a> is adjacent and whose <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.threshold"><em>threshold</em></a> is threshold.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Output</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output</code><pre><code>structure Output where
+  vertices : ℕ
+  adjacent : Fin vertices → Fin vertices → Bool
+  symmetric : ∀ u v, adjacent u v = adjacent v u
+  loopless : ∀ u, adjacent u u = false
+  threshold : ℕ
+  threshold_pos : 1 ≤ threshold</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L65">ComparatorChallenges/MinUncut.lean, line 65</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( vertices : ℕ ) , ∀ ( adjacent : ( ( Fin vertices ) → ( Fin vertices ) → Bool ) ) , ∀ ( _ : ( ∀ ( u v : ( Fin vertices ) ) , ( ( adjacent u v ) = ( adjacent v u ) ) ) ) , ∀ ( _ : ( ∀ u : ( Fin vertices ) , ( ( adjacent u u ) = Bool.false ) ) ) , ∀ ( threshold : ℕ ) , ∀ ( _ : ( 1 ≤ threshold ) ) , ( IRStatement.Glossary.IsElement OAI.MinUncut.Output ( OAI.MinUncut.Output.mk (symmetric := by assumption) (loopless := by assumption) (threshold_pos := by assumption) ( vertices := vertices ) ( adjacent := adjacent ) ( threshold := threshold ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>output mk</em> and its fields <em>vertex count</em>, <em>adjacency entry</em> and <em>threshold</em></summary>
+            <div class="definition" id="def-OAI-MinUncut-Output-mk">
+            <h3><em>output mk</em> <code>OAI.MinUncut.Output.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Output.mk">output mk</em> is the constructor of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output.mk</code><pre><code>structure Output where
+  vertices : ℕ
+  adjacent : Fin vertices → Fin vertices → Bool
+  symmetric : ∀ u v, adjacent u v = adjacent v u
+  loopless : ∀ u, adjacent u u = false
+  threshold : ℕ
+  threshold_pos : 1 ≤ threshold</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L65">ComparatorChallenges/MinUncut.lean, line 65</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Output-vertices">
+            <h3><em>vertex count</em> <code>OAI.MinUncut.Output.vertices</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Output.vertices">vertex count</em> is a field of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">vertices</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output.vertices</code><pre><code>  vertices : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L66">ComparatorChallenges/MinUncut.lean, line 66</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Output-adjacent">
+            <h3><em>adjacency entry</em> <code>OAI.MinUncut.Output.adjacent</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Output.adjacent">adjacency entry</em> is a field of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">adjacent</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output.adjacent</code><pre><code>  adjacent : Fin vertices → Fin vertices → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L67">ComparatorChallenges/MinUncut.lean, line 67</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Output-threshold">
+            <h3><em>threshold</em> <code>OAI.MinUncut.Output.threshold</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Output.threshold">threshold</em> is a field of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">threshold</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output.threshold</code><pre><code>  threshold : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L70">ComparatorChallenges/MinUncut.lean, line 70</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Output-uncut">
+            <h3><em>number of uncut edges</em> <code>OAI.MinUncut.Output.uncut</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>. Let cut be a function from {0, …, (the <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.vertices"><em>vertex count</em></a> of G) − 1} to Bool.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MinUncut.Output.uncut">number of uncut edges</em>(G, cut)</div><div>= the number of pairs uv in {0, …, (the <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.vertices"><em>vertex count</em></a> of G) − 1} × {0, …, (the <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.vertices"><em>vertex count</em></a> of G) − 1} such that (the first component of uv) &lt; (the second component of uv) and <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.adjacent"><em>adjacency entry</em></a>(G, (the first component of uv), (the second component of uv)) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> and cut((the first component of uv)) = cut((the second component of uv)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">uncut</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output.uncut</code><pre><code>def Output.uncut (G : Output) (cut : Fin G.vertices → Bool) : ℕ :=
+  (Finset.univ.filter fun uv : Fin G.vertices × Fin G.vertices =&gt;
+    uv.1 &lt; uv.2 ∧ G.adjacent uv.1 uv.2 = true ∧ cut uv.1 = cut uv.2).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L75">ComparatorChallenges/MinUncut.lean, line 75</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MinUncut.Output ) , ∀ ( cut : ( ( Fin ( OAI.MinUncut.Output.vertices G ) ) → Bool ) ) , ( ( OAI.MinUncut.Output.uncut G cut ) = ( Finset.card ( Finset.filter ( fun ( uv : ( ( Fin ( OAI.MinUncut.Output.vertices G ) ) × ( Fin ( OAI.MinUncut.Output.vertices G ) ) ) ) =&gt; ( ( ( Prod.fst uv ) &lt; ( Prod.snd uv ) ) ∧ ( ( ( OAI.MinUncut.Output.adjacent G ( Prod.fst uv ) ( Prod.snd uv ) ) = Bool.true ) ∧ ( ( cut ( Prod.fst uv ) ) = ( cut ( Prod.snd uv ) ) ) ) ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Output-opt">
+            <h3><em>minimum uncut</em> <code>OAI.MinUncut.Output.opt</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>.</p>
+<p>By definition, the <em title="OAI.MinUncut.Output.opt">minimum uncut</em> of G = <a class="label" href="#label-Finset-min-d12cc9" title="Finset.min&#x27;"><em>minimum</em></a>(<a class="label" href="#label-Finset-image" title="Finset.image"><em>image</em></a>(<a class="label" href="#def-OAI-MinUncut-Output-uncut" title="OAI.MinUncut.Output.uncut"><em>number of uncut edges</em></a>(G), <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">opt</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output.opt</code><pre><code>noncomputable def Output.opt (G : Output) : ℕ :=
+  (Finset.univ.image G.uncut).min&#x27; (by
+    exact Finset.image_nonempty.mpr Finset.univ_nonempty)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L81">ComparatorChallenges/MinUncut.lean, line 81</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MinUncut.Output ) , ( ( OAI.MinUncut.Output.opt G ) = ( Finset.min&#x27; (H := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) ( Finset.image ( OAI.MinUncut.Output.uncut G ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Output-bits">
+            <h3><em>graph encoding</em> <code>OAI.MinUncut.Output.bits</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>. Let N = <a class="label" href="#label-List-finRange" title="List.finRange"><em>index list</em></a>(the <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.vertices"><em>vertex count</em></a> of G).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MinUncut.Output.bits">graph encoding</em>(G)</div><div>= (<a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-nameBits" title="OAI.MinUncutGames.BinaryEncoding.nameBits"><em>number code</em></a>(the <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.vertices"><em>vertex count</em></a> of G) ++ <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((u ↦ the list of <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.adjacent"><em>adjacency entry</em></a>(G, u, v) for the entries v of N), N)) ++ <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-nameBits" title="OAI.MinUncutGames.BinaryEncoding.nameBits"><em>number code</em></a>(<a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.threshold"><em>threshold</em></a>(G)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bits</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Output.bits</code><pre><code>def Output.bits (G : Output) : List Bool :=
+  nameBits G.vertices ++
+    ((List.finRange G.vertices).flatMap fun u =&gt;
+      (List.finRange G.vertices).map fun v =&gt; G.adjacent u v) ++
+    nameBits G.threshold</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L87">ComparatorChallenges/MinUncut.lean, line 87</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.MinUncut.Output ) , let N := ( List.finRange ( OAI.MinUncut.Output.vertices G ) ) ; ( ( OAI.MinUncut.Output.bits G ) = ( ( ( OAI.MinUncutGames.BinaryEncoding.nameBits ( OAI.MinUncut.Output.vertices G ) ) ++ ( List.flatMap ( fun u =&gt; ( List.map ( fun v =&gt; ( OAI.MinUncut.Output.adjacent G u v ) ) N ) ) N ) ) ++ ( OAI.MinUncutGames.BinaryEncoding.nameBits ( OAI.MinUncut.Output.threshold G ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-inputBits">
+            <h3><em>input encoding</em> <code>OAI.MinUncut.inputBits</code></h3>
+            <div class="reading"><p>Let w be a pair in ℕ × <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a>.</p>
+<p>By definition,</p><div class="display"><em title="OAI.MinUncut.inputBits">input encoding</em>(w) = <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-nameBits" title="OAI.MinUncutGames.BinaryEncoding.nameBits"><em>number code</em></a>((the first component of w)) ++ <a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-formulaBits" title="OAI.MinUncutGames.BinaryEncoding.formulaBits"><em>formula encoding</em></a>((the second component of w)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inputBits</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.inputBits</code><pre><code>def inputBits (input : ℕ × Formula) : List Bool :=
+  nameBits input.1 ++ formulaBits input.2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L95">ComparatorChallenges/MinUncut.lean, line 95</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( w : ( ℕ × OAI.MinUncutGames.BinaryFormula.Formula ) ) , ( ( OAI.MinUncut.inputBits w ) = ( ( OAI.MinUncutGames.BinaryEncoding.nameBits ( Prod.fst w ) ) ++ ( OAI.MinUncutGames.BinaryEncoding.formulaBits ( Prod.snd w ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Reduction">
+            <h3><em>reduction</em> <code>OAI.MinUncut.Reduction</code></h3>
+            <div class="reading"><p>Let reduce be a sequence of functions from <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a> to <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output"><em>graph with threshold</em></a>. Let M be an element of <a class="label" href="#label-Turing-TM2Computable" title="Turing.TM2Computable"><em>Turing computation</em></a>(<a class="label" href="#def-OAI-MinUncut-inputBits" title="OAI.MinUncut.inputBits"><em>input encoding</em></a>, <a class="label" href="#def-OAI-MinUncut-Output-bits" title="OAI.MinUncut.Output.bits"><em>graph encoding</em></a>, ((p₁, p₂) ↦ reduce(p₁, p₂))).</p>
+<p>Suppose that <a class="label" href="#label-Turing-FinTM2-5d2cd3" title="Turing.FinTM2.Γ"><em>stack alphabet</em></a>(the <a class="label" href="#label-Turing-TM2ComputableAux-tm" title="Turing.TM2ComputableAux.tm"><em>underlying machine</em></a> of (the <a class="label" href="#label-Turing-TM2Computable-toTM2ComputableAux" title="Turing.TM2Computable.toTM2ComputableAux"><em>machine data</em></a> of M), k) is <a class="label" href="#label-Finite" title="Finite"><em>finite</em></a> for every element k of <a class="label" href="#label-Turing-FinTM2-K" title="Turing.FinTM2.K"><em>stack index</em></a>(the <a class="label" href="#label-Turing-TM2ComputableAux-tm" title="Turing.TM2ComputableAux.tm"><em>underlying machine</em></a> of (the <a class="label" href="#label-Turing-TM2Computable-toTM2ComputableAux" title="Turing.TM2Computable.toTM2ComputableAux"><em>machine data</em></a> of M)).</p>
+<p>Let time be a sequence of <a class="label" href="#label-Polynomial" title="Polynomial"><em>polynomials</em></a> over ℕ. Let runtime be a function assigning to each K ∈ ℕ a function assigning to each <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a> φ an element of <a class="label" href="#label-Turing-TM2OutputsInTime" title="Turing.TM2OutputsInTime"><em>output within time</em></a>(the <a class="label" href="#label-Turing-TM2ComputableAux-tm" title="Turing.TM2ComputableAux.tm"><em>underlying machine</em></a> of (the <a class="label" href="#label-Turing-TM2Computable-toTM2ComputableAux" title="Turing.TM2Computable.toTM2ComputableAux"><em>machine data</em></a> of M), (the list of <a class="label" href="#label-Equiv-symm" title="Equiv.symm"><em>inverse</em></a>(<a class="label" href="#label-Turing-TM2ComputableAux-inputAlphabet" title="Turing.TM2ComputableAux.inputAlphabet"><em>input alphabet bijection</em></a>(the <a class="label" href="#label-Turing-TM2Computable-toTM2ComputableAux" title="Turing.TM2Computable.toTM2ComputableAux"><em>machine data</em></a> of M))(x) for the entries x of <a class="label" href="#def-OAI-MinUncut-inputBits" title="OAI.MinUncut.inputBits"><em>input encoding</em></a>((K, φ))), <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>((the list of <a class="label" href="#label-Equiv-symm" title="Equiv.symm"><em>inverse</em></a>(<a class="label" href="#label-Turing-TM2ComputableAux-outputAlphabet" title="Turing.TM2ComputableAux.outputAlphabet"><em>output alphabet bijection</em></a>(the <a class="label" href="#label-Turing-TM2Computable-toTM2ComputableAux" title="Turing.TM2Computable.toTM2ComputableAux"><em>machine data</em></a> of M))(y) for the entries y of <a class="label" href="#def-OAI-MinUncut-Output-bits" title="OAI.MinUncut.Output.bits"><em>graph encoding</em></a>(reduce(K, φ)))), the value of time(K) at <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-formulaBits" title="OAI.MinUncutGames.BinaryEncoding.formulaBits"><em>formula encoding</em></a>(φ))). Let size be a sequence of <a class="label" href="#label-Polynomial" title="Polynomial"><em>polynomials</em></a> over ℕ.</p>
+<p>Suppose that for every K ∈ ℕ, (the <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.vertices"><em>vertex count</em></a> of reduce(K, φ)) + <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#def-OAI-MinUncut-Output-bits" title="OAI.MinUncut.Output.bits"><em>graph encoding</em></a>(reduce(K, φ))) ≤ (the value of size(K) at <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#def-OAI-MinUncutGames-BinaryEncoding-formulaBits" title="OAI.MinUncutGames.BinaryEncoding.formulaBits"><em>formula encoding</em></a>(φ))) for every <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a> φ. Suppose that for every K ≥ 2, for every <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a> φ, if φ is <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula-Satisfiable" title="OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable"><em>satisfiable</em></a>, then the <a class="label" href="#def-OAI-MinUncut-Output-opt" title="OAI.MinUncut.Output.opt"><em>minimum uncut</em></a> of reduce(K, φ) ≤ <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.threshold"><em>threshold</em></a>(reduce(K, φ)). Suppose that for every K ≥ 2, for every <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula" title="OAI.MinUncutGames.BinaryFormula.Formula"><em>formula</em></a> φ, if φ is not <a class="label" href="#def-OAI-MinUncutGames-BinaryFormula-Formula-Satisfiable" title="OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable"><em>satisfiable</em></a>, then K · <a class="label" href="#def-OAI-MinUncut-Output" title="OAI.MinUncut.Output.threshold"><em>threshold</em></a>(reduce(K, φ)) &lt; the <a class="label" href="#def-OAI-MinUncut-Output-opt" title="OAI.MinUncut.Output.opt"><em>minimum uncut</em></a> of reduce(K, φ).</p>
+<p>Together, these make the <em title="OAI.MinUncut.Reduction">reduction</em> whose <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction.reduce"><em>reduction map</em></a> is reduce, whose <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction.machine"><em>machine</em></a> is M, whose <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction.time"><em>time bound</em></a> is time, whose <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction.runtime"><em>runtime certificate</em></a> is runtime and whose <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction.size"><em>size bound</em></a> is size.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Reduction</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Reduction</code><pre><code>structure Reduction where
+  reduce : ℕ → Formula → Output
+  machine : Turing.TM2Computable inputBits Output.bits (fun p =&gt; reduce p.1 p.2)
+  finiteAlphabet : ∀ k : machine.tm.K, Finite (machine.tm.Γ k)
+  time : ℕ → Polynomial ℕ
+  runtime : ∀ K φ,
+    Turing.TM2OutputsInTime machine.tm
+      ((inputBits (K, φ)).map machine.inputAlphabet.symm)
+      (some (((reduce K φ).bits).map machine.outputAlphabet.symm))
+      ((time K).eval (formulaBits φ).length)
+  size : ℕ → Polynomial ℕ
+  output_size : ∀ K φ,
+    (reduce K φ).vertices + (reduce K φ).bits.length ≤
+      (size K).eval (formulaBits φ).length
+  yes : ∀ K, 2 ≤ K → ∀ φ, φ.Satisfiable →
+    (reduce K φ).opt ≤ (reduce K φ).threshold
+  no : ∀ K, 2 ≤ K → ∀ φ, ¬ φ.Satisfiable →
+    K * (reduce K φ).threshold &lt; (reduce K φ).opt</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L102">ComparatorChallenges/MinUncut.lean, line 102</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( reduce : ( ℕ → ( OAI.MinUncutGames.BinaryFormula.Formula → OAI.MinUncut.Output ) ) ) , ∀ ( M : ( Turing.TM2Computable OAI.MinUncut.inputBits OAI.MinUncut.Output.bits (Function.uncurry (fun p₁ =&gt; (fun p₂ =&gt; ( reduce p₁ p₂ ) ) ) ) ) ) , ∀ ( _ : ( ∀ k : ( Turing.FinTM2.K ( Turing.TM2ComputableAux.tm ( Turing.TM2Computable.toTM2ComputableAux M ) ) ) , ( Finite ( Turing.FinTM2.Γ ( Turing.TM2ComputableAux.tm ( Turing.TM2Computable.toTM2ComputableAux M ) ) k ) ) ) ) , ∀ ( time : ( ℕ → ( Polynomial ℕ ) ) ) , ∀ ( runtime : ( ( K : ℕ ) → ( ( φ : OAI.MinUncutGames.BinaryFormula.Formula ) → ( Turing.TM2OutputsInTime ( Turing.TM2ComputableAux.tm ( Turing.TM2Computable.toTM2ComputableAux M ) ) ( List.map ( fun x =&gt; ( ( Equiv.symm ( Turing.TM2ComputableAux.inputAlphabet ( Turing.TM2Computable.toTM2ComputableAux M ) ) ) x ) ) ( OAI.MinUncut.inputBits ( K , φ ) ) ) ( Option.some ( List.map ( fun y =&gt; ( ( Equiv.symm ( Turing.TM2ComputableAux.outputAlphabet ( Turing.TM2Computable.toTM2ComputableAux M ) ) ) y ) ) ( OAI.MinUncut.Output.bits ( reduce K φ ) ) ) ) ( Polynomial.eval ( List.length ( OAI.MinUncutGames.BinaryEncoding.formulaBits φ ) ) ( time K ) ) ) ) ) ) , ∀ ( size : ( ℕ → ( Polynomial ℕ ) ) ) , ∀ ( _ : ( ∀ K : ℕ , ( ∀ φ : OAI.MinUncutGames.BinaryFormula.Formula , ( ( ( OAI.MinUncut.Output.vertices ( reduce K φ ) ) + ( List.length ( OAI.MinUncut.Output.bits ( reduce K φ ) ) ) ) ≤ ( Polynomial.eval ( List.length ( OAI.MinUncutGames.BinaryEncoding.formulaBits φ ) ) ( size K ) ) ) ) ) ) , ∀ ( _ : ( ∀ ( K : ℕ ) , 2 ≤ K → ( ∀ φ : OAI.MinUncutGames.BinaryFormula.Formula , ( ∀ ( _ : ( OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable φ ) ) , ( ( OAI.MinUncut.Output.opt ( reduce K φ ) ) ≤ ( OAI.MinUncut.Output.threshold ( reduce K φ ) ) ) ) ) ) ) , ∀ ( _ : ( ∀ ( K : ℕ ) , 2 ≤ K → ( ∀ φ : OAI.MinUncutGames.BinaryFormula.Formula , ( ∀ ( _ : ( ¬ ( OAI.MinUncutGames.BinaryFormula.Formula.Satisfiable φ ) ) ) , ( ( K * ( OAI.MinUncut.Output.threshold ( reduce K φ ) ) ) &lt; ( OAI.MinUncut.Output.opt ( reduce K φ ) ) ) ) ) ) ) , ( IRStatement.Glossary.IsElement OAI.MinUncut.Reduction ( OAI.MinUncut.Reduction.mk (finiteAlphabet := by assumption) (output_size := by assumption) (yes := by assumption) (no := by assumption) ( reduce := reduce ) ( machine := M ) ( time := time ) ( runtime := runtime ) ( size := size ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>reduction mk</em> and its fields <em>reduction map</em>, <em>machine</em>, <em>time bound</em>, <em>runtime certificate</em> and <em>size bound</em></summary>
+            <div class="definition" id="def-OAI-MinUncut-Reduction-mk">
+            <h3><em>reduction mk</em> <code>OAI.MinUncut.Reduction.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Reduction.mk">reduction mk</em> is the constructor of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Reduction.mk</code><pre><code>structure Reduction where
+  reduce : ℕ → Formula → Output
+  machine : Turing.TM2Computable inputBits Output.bits (fun p =&gt; reduce p.1 p.2)
+  finiteAlphabet : ∀ k : machine.tm.K, Finite (machine.tm.Γ k)
+  time : ℕ → Polynomial ℕ
+  runtime : ∀ K φ,
+    Turing.TM2OutputsInTime machine.tm
+      ((inputBits (K, φ)).map machine.inputAlphabet.symm)
+      (some (((reduce K φ).bits).map machine.outputAlphabet.symm))
+      ((time K).eval (formulaBits φ).length)
+  size : ℕ → Polynomial ℕ
+  output_size : ∀ K φ,
+    (reduce K φ).vertices + (reduce K φ).bits.length ≤
+      (size K).eval (formulaBits φ).length
+  yes : ∀ K, 2 ≤ K → ∀ φ, φ.Satisfiable →
+    (reduce K φ).opt ≤ (reduce K φ).threshold
+  no : ∀ K, 2 ≤ K → ∀ φ, ¬ φ.Satisfiable →
+    K * (reduce K φ).threshold &lt; (reduce K φ).opt</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L102">ComparatorChallenges/MinUncut.lean, line 102</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Reduction-reduce">
+            <h3><em>reduction map</em> <code>OAI.MinUncut.Reduction.reduce</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Reduction.reduce">reduction map</em> is a field of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">reduce</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Reduction.reduce</code><pre><code>  reduce : ℕ → Formula → Output</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L103">ComparatorChallenges/MinUncut.lean, line 103</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Reduction-machine">
+            <h3><em>machine</em> <code>OAI.MinUncut.Reduction.machine</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Reduction.machine">machine</em> is a field of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">machine</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Reduction.machine</code><pre><code>  machine : Turing.TM2Computable inputBits Output.bits (fun p =&gt; reduce p.1 p.2)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L104">ComparatorChallenges/MinUncut.lean, line 104</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Reduction-time">
+            <h3><em>time bound</em> <code>OAI.MinUncut.Reduction.time</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Reduction.time">time bound</em> is a field of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">time</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Reduction.time</code><pre><code>  time : ℕ → Polynomial ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L106">ComparatorChallenges/MinUncut.lean, line 106</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Reduction-runtime">
+            <h3><em>runtime certificate</em> <code>OAI.MinUncut.Reduction.runtime</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Reduction.runtime">runtime certificate</em> is a field of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">runtime</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Reduction.runtime</code><pre><code>  runtime : ∀ K φ,
+    Turing.TM2OutputsInTime machine.tm
+      ((inputBits (K, φ)).map machine.inputAlphabet.symm)
+      (some (((reduce K φ).bits).map machine.outputAlphabet.symm))
+      ((time K).eval (formulaBits φ).length)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L107">ComparatorChallenges/MinUncut.lean, line 107</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MinUncut-Reduction-size">
+            <h3><em>size bound</em> <code>OAI.MinUncut.Reduction.size</code></h3>
+            <div class="reading"><p><em title="OAI.MinUncut.Reduction.size">size bound</em> is a field of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a>: the entry of <a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">size</code></summary>
+              <div class="source"><code class="name">OAI.MinUncut.Reduction.size</code><pre><code>  size : ℕ → Polynomial ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L112">ComparatorChallenges/MinUncut.lean, line 112</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Arbitrary constant-factor hardness of Min-UnCut</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/102.md">lean/docs/102.md</a>, “Scope”</span></h3>
+    <blockquote><p>The Unique Games conjecture asks for hardness of distinguishing nearly satisfiable unique games from games of very small value. The formalized result gives, for every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>,</mo><mi>δ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon,\delta&lt;1/2</annotation></semantics></math>, a deterministic polynomial-time reduction from binary 3SAT to nonempty unweighted simple bipartite unique games. Satisfiable inputs have value at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">1-\varepsilon</annotation></semantics></math> and unsatisfiable inputs have value at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>. The alphabet is a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>2</mn><mi>s</mi></msubsup><annotation encoding="application/x-tex">\mathbb F_2^s</annotation></semantics></math> depending only on the errors, and every constraint is a translation.</p>
+<p>The formalized result establishes hardness of approximating Max-Cut beyond the Goemans–Williamson constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">W</mi></mrow></msub><annotation encoding="application/x-tex">\alpha_{\mathrm{GW}}</annotation></semantics></math>. For every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">W</mi></mrow></msub><mo>&lt;</mo><mi>α</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha_{\mathrm{GW}}&lt;\alpha\le1</annotation></semantics></math>, it gives a deterministic polynomial-time reduction from binary 3SAT to a strictly separated Max-Cut gap on finite simple unweighted graphs. The reduction includes the explicit positive integer scaling used in the gap statement.</p>
+<p>The formalized result gives the factor-two hardness threshold for Vertex Cover. For each integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m\ge4</annotation></semantics></math>, a polynomial-time reduction from binary 3SAT produces simple unweighted graphs with cover density below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/2+1/m</annotation></semantics></math> on satisfiable inputs and above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1-1/m</annotation></semantics></math> on unsatisfiable inputs. Consequently, any polynomial-time approximation with a fixed factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>α</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\le\alpha&lt;2</annotation></semantics></math> would give a polynomial-time decision algorithm for 3SAT. No assumption that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≠</mo><mi>N</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P\ne NP</annotation></semantics></math> is built into the statement.</p>
+<p>Min-UnCut minimizes the number of edges left uncut by a bipartition. The formalization constructs a deterministic reduction from encoded <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-SAT formulas to finite simple unweighted Min-UnCut instances with arbitrarily large fixed multiplicative gaps. For every integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K\ge2</annotation></semantics></math>, satisfiable formulas give optimum at most the output threshold, while unsatisfiable formulas give optimum strictly greater than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> times that threshold. Runtime and output length are polynomial for each fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, establishing hardness for every fixed approximation factor greater than one.</p>
+<p>A directed feedback vertex set meets every directed cycle. The formalization proves hardness of approximating the minimum such set within any fixed constant factor. For every real factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A\ge1</annotation></semantics></math> and every language in NP, it constructs a polynomial-time gap reduction to unweighted directed graphs with the stated completeness and soundness separation. Thus a fixed-factor polynomial-time approximation would imply a polynomial-time algorithm for every NP language.</p></blockquote><details class="terms"><summary>The papers of result 102 (5)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf">The Unique Games Theorem</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf">A Direct Proof of Optimal Max-Cut Hardness</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026/paper.pdf">The Factor-Two Hardness Threshold for Vertex Cover</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Constant-factor-hardness-of-Min-UnCut-September-23-2026/paper.pdf">Constant-factor hardness of Min-UnCut</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Constant-factor-hardness-of-directed-feedback-vertex-set-September-23-2026/paper.pdf">Constant-factor hardness of directed feedback vertex set</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.MinUncut.main"><p><a class="label" href="#def-OAI-MinUncut-Reduction" title="OAI.MinUncut.Reduction"><em>reduction</em></a> is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.MinUncut.main</code><pre><code>theorem main : Nonempty Reduction</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L125">ComparatorChallenges/MinUncut.lean, line 125</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( Nonempty OAI.MinUncut.Reduction )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (58)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-MinUncut-Output-adjacent"><td><em>adjacency entry</em></td><td>the entry of the adjacency matrix: true when u and v are adjacent</td><td><code>OAI.<wbr>MinUncut.<wbr>Output.<wbr>adjacent</code></td><td><a href="#def-OAI-MinUncut-Output-adjacent">IR definition</a></td></tr><tr id="label-Nat-bits"><td><em>binary digits</em></td><td>the binary digits of n, least significant first</td><td><code>Nat.<wbr>bits</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Bits.lean#L141">Mathlib/Data/Nat/Bits.lean, line 141</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Clause"><td><em>clause</em></td><td></td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Clause</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Clause">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L24">ComparatorChallenges/MinUncut.lean, line 24</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryEncoding-clauseBits"><td><em>clause encoding</em></td><td>the encodings of the three literals of the clause, one after the other</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryEncoding.<wbr>clauseBits</code></td><td><a href="#def-OAI-MinUncutGames-BinaryEncoding-clauseBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L49">ComparatorChallenges/MinUncut.lean, line 49</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryEncoding-clausesBits"><td><em>clause list encoding</em></td><td>the bit list of a list of clauses: each clause encoding preceded by true, and false at the end</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryEncoding.<wbr>clausesBits</code></td><td><a href="#def-OAI-MinUncutGames-BinaryEncoding-clausesBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L52">ComparatorChallenges/MinUncut.lean, line 52</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Clause-eval"><td><em>clause value</em></td><td>the truth value of the clause under the assignment: true when one of its three literals is true</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Clause.<wbr>eval</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Clause-eval">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L26">ComparatorChallenges/MinUncut.lean, line 26</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Formula-clauses"><td><em>clauses</em></td><td></td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Formula.<wbr>clauses</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Formula-clauses">IR definition</a></td></tr><tr id="label-List-flatMap"><td><em>concatenated images</em></td><td>the concatenation of the lists f(a) over the entries a of the list, in order</td><td><code>List.<wbr>flatMap</code></td><td></td></tr><tr id="label-GetElem-getElem"><td><em>entry</em></td><td>the entry of a list or array at a valid index i</td><td><code>GetElem.<wbr>getElem</code></td><td></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-Finite"><td><em>finite</em></td><td></td><td><code>Finite</code></td><td></td></tr><tr id="label-Vector"><td><em>fixed-length list</em></td><td>a list of exactly n entries</td><td><code>Vector</code></td><td></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Formula"><td><em>formula</em></td><td></td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Formula</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Formula">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L29">ComparatorChallenges/MinUncut.lean, line 29</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryEncoding-formulaBits"><td><em>formula encoding</em></td><td>the bit list of a formula: the encoding of its clause list</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryEncoding.<wbr>formulaBits</code></td><td><a href="#def-OAI-MinUncutGames-BinaryEncoding-formulaBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L56">ComparatorChallenges/MinUncut.lean, line 56</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Formula-mk"><td><em>formula mk</em></td><td></td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Formula.<wbr>mk</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Formula-mk">IR definition</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryEncoding-frame"><td><em>framed code</em></td><td>the bit list with true written before each bit and false at the end, so that its end can be read</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryEncoding.<wbr>frame</code></td><td><a href="#def-OAI-MinUncutGames-BinaryEncoding-frame">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L40">ComparatorChallenges/MinUncut.lean, line 40</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-MinUncut-Output-bits"><td><em>graph encoding</em></td><td>the bit list of the output: the number code of the vertex count, the adjacency entries row by row, the number code of the threshold</td><td><code>OAI.<wbr>MinUncut.<wbr>Output.<wbr>bits</code></td><td><a href="#def-OAI-MinUncut-Output-bits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L87">ComparatorChallenges/MinUncut.lean, line 87</a></td></tr><tr id="label-OAI-MinUncut-Output"><td><em>graph with threshold</em></td><td>a finite simple graph on {0, …, vertices − 1}, given by a symmetric irreflexive adjacency function, with a threshold at least 1</td><td><code>OAI.<wbr>MinUncut.<wbr>Output</code></td><td><a href="#def-OAI-MinUncut-Output">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L65">ComparatorChallenges/MinUncut.lean, line 65</a></td></tr><tr id="label-Finset-image"><td><em>image</em></td><td></td><td><code>Finset.<wbr>image</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Image.lean#L279">Mathlib/Data/Finset/Image.lean, line 279</a></td></tr><tr id="label-List-finRange"><td><em>index list</em></td><td>the list 0, 1, …, n − 1 of the elements of {0, …, n − 1}</td><td><code>List.<wbr>finRange</code></td><td></td></tr><tr id="label-Turing-TM2ComputableAux-inputAlphabet"><td><em>input alphabet bijection</em></td><td>the bijection between the machine's input stack alphabet and the alphabet of the input encoding</td><td><code>Turing.<wbr>TM2ComputableAux.<wbr>inputAlphabet</code></td><td></td></tr><tr id="label-OAI-MinUncut-inputBits"><td><em>input encoding</em></td><td>the bit list of (K, formula): the number code of K followed by the formula encoding</td><td><code>OAI.<wbr>MinUncut.<wbr>inputBits</code></td><td><a href="#def-OAI-MinUncut-inputBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L95">ComparatorChallenges/MinUncut.lean, line 95</a></td></tr><tr id="label-Equiv-symm"><td><em>inverse</em></td><td>the inverse of a bijection</td><td><code>Equiv.<wbr>symm</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Equiv/Defs.lean#L146">Mathlib/Logic/Equiv/Defs.lean, line 146</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-List-cons"><td><em>list with head</em></td><td>the list whose first entry is a, followed by the entries of l</td><td><code>List.<wbr>cons</code></td><td></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Literal"><td><em>literal</em></td><td></td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Literal</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Literal">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L16">ComparatorChallenges/MinUncut.lean, line 16</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryEncoding-literalBits"><td><em>literal encoding</em></td><td>the positivity flag of the literal followed by the number code of its variable index</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryEncoding.<wbr>literalBits</code></td><td><a href="#def-OAI-MinUncutGames-BinaryEncoding-literalBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L46">ComparatorChallenges/MinUncut.lean, line 46</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Literal-mk"><td><em>literal mk</em></td><td></td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Literal.<wbr>mk</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Literal-mk">IR definition</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Literal-eval"><td><em>literal value</em></td><td>the truth value of the literal under the assignment: the variable's value, negated when the literal is negative</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Literal.<wbr>eval</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Literal-eval">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L21">ComparatorChallenges/MinUncut.lean, line 21</a></td></tr><tr id="label-OAI-MinUncut-Reduction-machine"><td><em>machine</em></td><td></td><td><code>OAI.<wbr>MinUncut.<wbr>Reduction.<wbr>machine</code></td><td><a href="#def-OAI-MinUncut-Reduction-machine">IR definition</a></td></tr><tr id="label-Turing-TM2Computable-toTM2ComputableAux"><td><em>machine data</em></td><td>the machine and alphabets of a computation</td><td><code>Turing.<wbr>TM2Computable.<wbr>toTM2ComputableAux</code></td><td></td></tr><tr id="label-Finset-min-d12cc9"><td><em>minimum</em></td><td>the least element of a nonempty finite set</td><td><code>Finset.<wbr>min&#x27;</code></td><td></td></tr><tr id="label-OAI-MinUncut-Output-opt"><td><em>minimum uncut</em></td><td>the least number of edges left uncut by a bipartition of the vertices (the Min-UnCut optimum)</td><td><code>OAI.<wbr>MinUncut.<wbr>Output.<wbr>opt</code></td><td><a href="#def-OAI-MinUncut-Output-opt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L81">ComparatorChallenges/MinUncut.lean, line 81</a></td></tr><tr id="label-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-OAI-MinUncutGames-BinaryEncoding-nameBits"><td><em>number code</em></td><td>the self-delimiting code of a natural number: the framed binary digits</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryEncoding.<wbr>nameBits</code></td><td><a href="#def-OAI-MinUncutGames-BinaryEncoding-nameBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L44">ComparatorChallenges/MinUncut.lean, line 44</a></td></tr><tr id="label-OAI-MinUncut-Output-uncut"><td><em>number of uncut edges</em></td><td>the number of edges uv whose ends the bipartition cut puts on the same side</td><td><code>OAI.<wbr>MinUncut.<wbr>Output.<wbr>uncut</code></td><td><a href="#def-OAI-MinUncut-Output-uncut">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L75">ComparatorChallenges/MinUncut.lean, line 75</a></td></tr><tr id="label-Turing-TM2ComputableAux-outputAlphabet"><td><em>output alphabet bijection</em></td><td>the bijection between the machine's output stack alphabet and the alphabet of the output encoding</td><td><code>Turing.<wbr>TM2ComputableAux.<wbr>outputAlphabet</code></td><td></td></tr><tr id="label-OAI-MinUncut-Output-mk"><td><em>output mk</em></td><td></td><td><code>OAI.<wbr>MinUncut.<wbr>Output.<wbr>mk</code></td><td><a href="#def-OAI-MinUncut-Output-mk">IR definition</a></td></tr><tr id="label-Turing-TM2OutputsInTime"><td><em>output within time</em></td><td>a certificate that the machine, started on the input list, halts with the output list within the given number of steps</td><td><code>Turing.<wbr>TM2OutputsInTime</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/Computable.lean#L135">Mathlib/Computability/TuringMachine/Computable.lean, line 135</a></td></tr><tr id="label-Polynomial"><td><em>polynomial</em></td><td>a polynomial in one variable with coefficients in the given ring R (an element of R[X])</td><td><code>Polynomial</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Polynomial/Basic.lean#L73">Mathlib/Algebra/Polynomial/Basic.lean, line 73</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Literal-positive"><td><em>positivity flag</em></td><td>true for a positive literal, false for a negated one</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Literal.<wbr>positive</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Literal-positive">IR definition</a></td></tr><tr id="label-OAI-MinUncut-Reduction"><td><em>reduction</em></td><td></td><td><code>OAI.<wbr>MinUncut.<wbr>Reduction</code></td><td><a href="#def-OAI-MinUncut-Reduction">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L102">ComparatorChallenges/MinUncut.lean, line 102</a></td></tr><tr id="label-OAI-MinUncut-Reduction-reduce"><td><em>reduction map</em></td><td>the map from (K, formula) to the output graph with threshold that the reduction computes</td><td><code>OAI.<wbr>MinUncut.<wbr>Reduction.<wbr>reduce</code></td><td><a href="#def-OAI-MinUncut-Reduction-reduce">IR definition</a></td></tr><tr id="label-OAI-MinUncut-Reduction-mk"><td><em>reduction mk</em></td><td></td><td><code>OAI.<wbr>MinUncut.<wbr>Reduction.<wbr>mk</code></td><td><a href="#def-OAI-MinUncut-Reduction-mk">IR definition</a></td></tr><tr id="label-OAI-MinUncut-Reduction-runtime"><td><em>runtime certificate</em></td><td>for each K and formula, a certificate that the machine outputs the encoded graph within the time bound</td><td><code>OAI.<wbr>MinUncut.<wbr>Reduction.<wbr>runtime</code></td><td><a href="#def-OAI-MinUncut-Reduction-runtime">IR definition</a></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Formula-Satisfiable"><td><em>satisfiable</em></td><td></td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Formula.<wbr>Satisfiable</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Formula-Satisfiable">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MinUncut.lean#L32">ComparatorChallenges/MinUncut.lean, line 32</a></td></tr><tr id="label-OAI-MinUncut-Reduction-size"><td><em>size bound</em></td><td>for each K, a polynomial bounding the number of vertices plus the output length</td><td><code>OAI.<wbr>MinUncut.<wbr>Reduction.<wbr>size</code></td><td><a href="#def-OAI-MinUncut-Reduction-size">IR definition</a></td></tr><tr id="label-Option-some"><td><em>some</em></td><td></td><td><code>Option.<wbr>some</code></td><td></td></tr><tr id="label-Turing-FinTM2-5d2cd3"><td><em>stack alphabet</em></td><td>the alphabet Γ(k) of the stack k of the machine</td><td><code>Turing.<wbr>FinTM2.<wbr>Γ</code></td><td></td></tr><tr id="label-Turing-FinTM2-K"><td><em>stack index</em></td><td>the type K of the stack indices of the machine</td><td><code>Turing.<wbr>FinTM2.<wbr>K</code></td><td></td></tr><tr id="label-OAI-MinUncut-Output-threshold"><td><em>threshold</em></td><td></td><td><code>OAI.<wbr>MinUncut.<wbr>Output.<wbr>threshold</code></td><td><a href="#def-OAI-MinUncut-Output-threshold">IR definition</a></td></tr><tr id="label-OAI-MinUncut-Reduction-time"><td><em>time bound</em></td><td>for each K, a polynomial bounding the running time in the length of the formula encoding</td><td><code>OAI.<wbr>MinUncut.<wbr>Reduction.<wbr>time</code></td><td><a href="#def-OAI-MinUncut-Reduction-time">IR definition</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-Turing-TM2Computable"><td><em>Turing computation</em></td><td>a multi-stack Turing machine that, on the input encoding of x, halts with the output encoding of f(x)</td><td><code>Turing.<wbr>TM2Computable</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/Computable.lean#L156">Mathlib/Computability/TuringMachine/Computable.lean, line 156</a></td></tr><tr id="label-Turing-TM2ComputableAux-tm"><td><em>underlying machine</em></td><td>the Turing machine of a computation</td><td><code>Turing.<wbr>TM2ComputableAux.<wbr>tm</code></td><td></td></tr><tr id="label-OAI-MinUncutGames-BinaryFormula-Literal-name"><td><em>variable index</em></td><td>the index of the literal's variable</td><td><code>OAI.<wbr>MinUncutGames.<wbr>BinaryFormula.<wbr>Literal.<wbr>name</code></td><td><a href="#def-OAI-MinUncutGames-BinaryFormula-Literal-name">IR definition</a></td></tr><tr id="label-OAI-MinUncut-Output-vertices"><td><em>vertex count</em></td><td>the number of vertices; the vertices are 0, …, n − 1</td><td><code>OAI.<wbr>MinUncut.<wbr>Output.<wbr>vertices</code></td><td><a href="#def-OAI-MinUncut-Output-vertices">IR definition</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/MinUncut.md">the checked readings</a> (SHA-256 <code>d9a4190f19f9…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/102.md">lean/docs/102.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

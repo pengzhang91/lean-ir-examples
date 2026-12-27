@@ -1,0 +1,1046 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TestAlgebra2 · Test set: MATH dataset, algebra (2 of 2), 35 problems · miniF2F in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">miniF2F in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/google-deepmind/miniF2F/tree/f0a20e14c1eeccd859d51bb4c2b3ee487889c303">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page TestAlgebra2 &nbsp; / &nbsp; google-deepmind/miniF2F at f0a20e1</p>
+      <h1>Test set: MATH dataset, algebra (2 of 2), 35 problems</h1>
+      <p class="authors">MiniF2F/Test.lean</p>
+      <p class="lede">34 statements, each as an IR statement checked by Lean and in Lean.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#mathd-algebra-288"><span>·</span><code>mathd_algebra_288</code></a>
+<a href="#mathd-algebra-289"><span>·</span><code>mathd_algebra_289</code></a>
+<a href="#mathd-algebra-293"><span>·</span><code>mathd_algebra_293</code></a>
+<a href="#mathd-algebra-296"><span>·</span><code>mathd_algebra_296</code></a>
+<a href="#mathd-algebra-302"><span>·</span><code>mathd_algebra_302</code></a>
+<a href="#mathd-algebra-304"><span>·</span><code>mathd_algebra_304</code></a>
+<a href="#mathd-algebra-313"><span>·</span><code>mathd_algebra_313</code></a>
+<a href="#mathd-algebra-314"><span>·</span><code>mathd_algebra_314</code></a>
+<a href="#mathd-algebra-320"><span>·</span><code>mathd_algebra_320</code></a>
+<a href="#mathd-algebra-329"><span>·</span><code>mathd_algebra_329</code></a>
+<a href="#mathd-algebra-332"><span>·</span><code>mathd_algebra_332</code></a>
+<a href="#mathd-algebra-338"><span>·</span><code>mathd_algebra_338</code></a>
+<a href="#mathd-algebra-342"><span>·</span><code>mathd_algebra_342</code></a>
+<a href="#mathd-algebra-346"><span>·</span><code>mathd_algebra_346</code></a>
+<a href="#mathd-algebra-354"><span>·</span><code>mathd_algebra_354</code></a>
+<a href="#mathd-algebra-359"><span>·</span><code>mathd_algebra_359</code></a>
+<a href="#mathd-algebra-362"><span>·</span><code>mathd_algebra_362</code></a>
+<a href="#mathd-algebra-388"><span>·</span><code>mathd_algebra_388</code></a>
+<a href="#mathd-algebra-398"><span>·</span><code>mathd_algebra_398</code></a>
+<a href="#mathd-algebra-400"><span>·</span><code>mathd_algebra_400</code></a>
+<a href="#mathd-algebra-412"><span>·</span><code>mathd_algebra_412</code></a>
+<a href="#mathd-algebra-419"><span>·</span><code>mathd_algebra_419</code></a>
+<a href="#mathd-algebra-427"><span>·</span><code>mathd_algebra_427</code></a>
+<a href="#mathd-algebra-432"><span>·</span><code>mathd_algebra_432</code></a>
+<a href="#mathd-algebra-440"><span>·</span><code>mathd_algebra_440</code></a>
+<a href="#mathd-algebra-441"><span>·</span><code>mathd_algebra_441</code></a>
+<a href="#mathd-algebra-452"><span>·</span><code>mathd_algebra_452</code></a>
+<a href="#mathd-algebra-459"><span>·</span><code>mathd_algebra_459</code></a>
+<a href="#mathd-algebra-478"><span>·</span><code>mathd_algebra_478</code></a>
+<a href="#mathd-algebra-484"><span>·</span><code>mathd_algebra_484</code></a>
+<a href="#mathd-algebra-487"><span>·</span><code>mathd_algebra_487</code></a>
+<a href="#mathd-algebra-513"><span>·</span><code>mathd_algebra_513</code></a>
+<a href="#mathd-algebra-598"><span>·</span><code>mathd_algebra_598</code></a>
+<a href="#mathd-algebra-756"><span>·</span><code>mathd_algebra_756</code></a>
+<a href="#unread"><span>–</span>Without an IR statement</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="TestAlgebra1.html">← TestAlgebra1</a><a href="index.html">All pages</a><a href="TestNumberTheory1.html">TestNumberTheory1 →</a></nav>
+        <div class="scope"><p>34 of 35 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+            <li>In this project ℤ/nℤ, the integers modulo n, appears as the label <em>integers modulo</em>(n), not <em>Z mod</em>(n).</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<article id="mathd-algebra-288" aria-labelledby="mathd-algebra-288-title">
+  <h2 id="mathd-algebra-288-title"><span class="locator">mathd_algebra_288</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1364">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_288"><p>Let x and y be real numbers. Let n ∈ [0, ∞).</p>
+<p>Suppose that x, y &lt; 0. Suppose that |y| = 6. Suppose that √((x − 8)<sup>2</sup> + (y − 3)<sup>2</sup>) = 15. Suppose that √(x<sup>2</sup> + y<sup>2</sup>) = √<a class="label" href="#label-NNReal-toReal" title="NNReal.toReal"><em>real value</em></a>(n).</p>
+<p>Then n = 52.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_288</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_288</code><pre><code>theorem mathd_algebra_288 (x y : ℝ) (n : NNReal) (h₀ : x &lt; 0 ∧ y &lt; 0) (h₁ : abs y = 6)
+    (h₂ : Real.sqrt ((x - 8) ^ 2 + (y - 3) ^ 2) = 15)
+    (h₃ : Real.sqrt (x ^ 2 + y ^ 2) = Real.sqrt n) : n = 52</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1676">MiniF2F/Test.lean, line 1676</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x y : ℝ ) , ∀ ( n : NNReal ) , ∀ ( _ : ( ( x &lt; 0 ) ∧ ( y &lt; 0 ) ) ) , ∀ ( _ : ( ( abs y ) = 6 ) ) , ∀ ( _ : ( ( Real.sqrt ( ( ( x - 8 ) ^ 2 ) + ( ( y - 3 ) ^ 2 ) ) ) = 15 ) ) , ∀ ( _ : ( ( Real.sqrt ( ( x ^ 2 ) + ( y ^ 2 ) ) ) = ( Real.sqrt ( NNReal.toReal n ) ) ) ) , ( n = 52 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-289" aria-labelledby="mathd-algebra-289-title">
+  <h2 id="mathd-algebra-289-title"><span class="locator">mathd_algebra_289</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1237">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_289"><p>Let k, t, m and n be natural numbers.</p>
+<p>Suppose that m is <a class="label" href="#label-Nat-Prime" title="Nat.Prime"><em>prime</em></a> and n is <a class="label" href="#label-Nat-Prime" title="Nat.Prime"><em>prime</em></a>. Suppose that t &lt; k. Suppose that in ℤ, k<sup>2</sup> − m · k + n = 0. Suppose that in ℤ, t<sup>2</sup> − m · t + n = 0.</p>
+<p>Then m<sup>n</sup> + n<sup>m</sup> + k<sup>t</sup> + t<sup>k</sup> = 20.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_289</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_289</code><pre><code>theorem mathd_algebra_289 (k t m n : ℕ) (h₀ : Nat.Prime m ∧ Nat.Prime n) (h₁ : t &lt; k)
+    (h₂ : (k ^ 2 : ℤ) - m * k + n = 0) (h₃ : (t ^ 2 : ℤ) - m * t + n = 0) :
+    m ^ n + n ^ m + k ^ t + t ^ k = 20</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1596">MiniF2F/Test.lean, line 1596</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( k t m n : ℕ ) , ∀ ( _ : ( ( Nat.Prime m ) ∧ ( Nat.Prime n ) ) ) , ∀ ( _ : ( t &lt; k ) ) , ∀ ( _ : ( ( ( ( ( k ^ 2 ) - ( m * k ) ) + n ) : ℤ ) = ( 0 : ℤ ) ) ) , ∀ ( _ : ( ( ( ( ( t ^ 2 ) - ( m * t ) ) + n ) : ℤ ) = ( 0 : ℤ ) ) ) , ( ( ( ( ( m ^ n ) + ( n ^ m ) ) + ( k ^ t ) ) + ( t ^ k ) ) = 20 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-293" aria-labelledby="mathd-algebra-293-title">
+  <h2 id="mathd-algebra-293-title"><span class="locator">mathd_algebra_293</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1056">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_293"><p>Let x ∈ [0, ∞). Let T = <a class="label" href="#label-NNReal-toReal" title="NNReal.toReal"><em>real value</em></a>(x).</p>
+<p>Then √(60 · T) · √(12 · T) · √(63 · T) = 36 · T · √(35 · T).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_293</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_293</code><pre><code>theorem mathd_algebra_293 (x : NNReal) :
+    Real.sqrt (60 * x) * Real.sqrt (12 * x) * Real.sqrt (63 * x) = 36 * x * Real.sqrt (35 * x)</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1485">MiniF2F/Test.lean, line 1485</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x : NNReal ) , let T := ( NNReal.toReal x ) ; ( ( ( ( Real.sqrt ( 60 * T ) ) * ( Real.sqrt ( 12 * T ) ) ) * ( Real.sqrt ( 63 * T ) ) ) = ( ( 36 * T ) * ( Real.sqrt ( 35 * T ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-296" aria-labelledby="mathd-algebra-296-title">
+  <h2 id="mathd-algebra-296-title"><span class="locator">mathd_algebra_296</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L465">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_296"><p>In ℤ, |((3491 : ℤ) − 60) · (3491 + 60) − 3491<sup>2</sup>| = 3600.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_296</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_296</code><pre><code>theorem mathd_algebra_296 : abs ((3491 - 60) * (3491 + 60) - 3491 ^ 2 : ℤ) = 3600</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1100">MiniF2F/Test.lean, line 1100</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ( ( abs ( ( ( ( 3491 : ℤ ) - 60 ) * ( 3491 + 60 ) ) - ( 3491 ^ 2 ) ) ) : ℤ ) = ( 3600 : ℤ ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-302" aria-labelledby="mathd-algebra-302-title">
+  <h2 id="mathd-algebra-302-title"><span class="locator">mathd_algebra_302</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1436">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_302"><p>(<a class="label" href="#label-Complex-I" title="Complex.I"><em>i</em></a> / 2)<sup>2</sup> = −(1 / 4).</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_302</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_302</code><pre><code>theorem mathd_algebra_302 : (Complex.I / 2) ^ 2 = -(1 / 4)</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1722">MiniF2F/Test.lean, line 1722</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ( ( Complex.I / 2 ) ^ 2 ) = ( - ( 1 / 4 ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-304" aria-labelledby="mathd-algebra-304-title">
+  <h2 id="mathd-algebra-304-title"><span class="locator">mathd_algebra_304</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L885">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_304"><p>91<sup>2</sup> = 8281.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_304</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_304</code><pre><code>theorem mathd_algebra_304 : 91 ^ 2 = 8281</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1369">MiniF2F/Test.lean, line 1369</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ( 91 ^ 2 ) = 8281 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-313" aria-labelledby="mathd-algebra-313-title">
+  <h2 id="mathd-algebra-313-title"><span class="locator">mathd_algebra_313</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L830">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_313"><p>Let V, I and z be complex numbers.</p>
+<p>Suppose that V = I · z. Suppose that V = 1 + <a class="label" href="#label-Complex-I" title="Complex.I"><em>i</em></a>. Suppose that z = 2 − <a class="label" href="#label-Complex-I" title="Complex.I"><em>i</em></a>.</p>
+<p>Then I = 1 / 5 + (3 / 5) · <a class="label" href="#label-Complex-I" title="Complex.I"><em>i</em></a>.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_313</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_313</code><pre><code>theorem mathd_algebra_313 (v i z : ℂ) (h₀ : v = i * z) (h₁ : v = 1 + Complex.I)
+    (h₂ : z = 2 - Complex.I) : i = 1 / 5 + 3 / 5 * Complex.I</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1340">MiniF2F/Test.lean, line 1340</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( V I z : ℂ ) , ∀ ( _ : ( V = ( I * z ) ) ) , ∀ ( _ : ( V = ( 1 + Complex.I ) ) ) , ∀ ( _ : ( z = ( 2 - Complex.I ) ) ) , ( I = ( ( 1 / 5 ) + ( ( 3 / 5 ) * Complex.I ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-314" aria-labelledby="mathd-algebra-314-title">
+  <h2 id="mathd-algebra-314-title"><span class="locator">mathd_algebra_314</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1424">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_314"><p>Let n ∈ ℕ be 11.</p>
+<p>Then ((1 : ℚ) / 4)<sup>n + 1</sup> · 2<sup>2 · n</sup> = 1 / 4.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_314</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_314</code><pre><code>theorem mathd_algebra_314 (n : ℕ) (h₀ : n = 11) : (1 / 4 : ℚ) ^ (n + 1) * 2 ^ (2 * n) = 1 / 4</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1715">MiniF2F/Test.lean, line 1715</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( _ : @Eq ℕ n ( 11 ) ) , ( ( ( ( ( 1 : ℚ ) / 4 ) ^ ( n + 1 ) ) * ( 2 ^ ( 2 * n ) ) ) = ( 1 / 4 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-320" aria-labelledby="mathd-algebra-320-title">
+  <h2 id="mathd-algebra-320-title"><span class="locator">mathd_algebra_320</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L176">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_320"><p>Let x ∈ [0, ∞). Let a, b and c be natural numbers.</p>
+<p>Suppose that a, b, c &gt; 0. Suppose that 2 · x<sup>2</sup> = 4 · x + 9. Suppose that x = (a + (<a class="label" href="#label-NNReal-sqrt" title="NNReal.sqrt"><em>square root</em></a>)(b)) / c. Suppose that (there is no n ∈ ℕ such that n &gt; 1 and n ∣ a and n<sup>2</sup> ∣ b and n ∣ c) and it is false that b <a class="label" href="#label-IsSquare" title="IsSquare"><em>is a square</em></a>.</p>
+<p>Then a + b + c = 26.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_320</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_320</code><pre><code>theorem mathd_algebra_320 (x : NNReal) (a b c : ℕ) (h₀ : 0 &lt; a ∧ 0 &lt; b ∧ 0 &lt; c)
+    (h₁ : 2 * x ^ 2 = 4 * x + 9) (h₂ : x = (a + NNReal.sqrt b) / c)
+    (h₃ : (¬∃ n &gt; 1, n ∣ a ∧ n ^ 2 ∣ b ∧ n ∣ c) ∧ ¬IsSquare b) : a + b + c = 26</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L893">MiniF2F/Test.lean, line 893</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x : NNReal ) , ∀ ( a b c : ℕ ) , ∀ ( _ : ( ( a &gt; 0 ) ∧ ( b &gt; 0 ) ∧ ( c &gt; 0 ) ) ) , ∀ ( _ : ( ( 2 * ( x ^ 2 ) ) = ( ( 4 * x ) + 9 ) ) ) , ∀ ( _ : ( x = ( ( a + ( NNReal.sqrt b ) ) / c ) ) ) , ∀ ( _ : ( ( ¬ ( ∃ n : ℕ , ( ( n &gt; 1 ) ∧ ( ( n ∣ a ) ∧ ( ( ( n ^ 2 ) ∣ b ) ∧ ( n ∣ c ) ) ) ) ) ) ∧ ( ¬ ( IsSquare b ) ) ) ) , ( ( ( a + b ) + c ) = 26 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-329" aria-labelledby="mathd-algebra-329-title">
+  <h2 id="mathd-algebra-329-title"><span class="locator">mathd_algebra_329</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L789">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_329"><p>Let x and y be real numbers.</p>
+<p>Suppose that 3 · y = x. Suppose that 2 · x + 5 · y = 11.</p>
+<p>Then x + y = 4.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_329</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_329</code><pre><code>theorem mathd_algebra_329 (x y : ℝ) (h₀ : 3 * y = x) (h₁ : 2 * x + 5 * y = 11) : x + y = 4</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1313">MiniF2F/Test.lean, line 1313</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x y : ℝ ) , ∀ ( _ : ( ( 3 * y ) = x ) ) , ∀ ( _ : ( ( ( 2 * x ) + ( 5 * y ) ) = 11 ) ) , ( ( x + y ) = 4 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-332" aria-labelledby="mathd-algebra-332-title">
+  <h2 id="mathd-algebra-332-title"><span class="locator">mathd_algebra_332</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1045">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_332"><p>Let x and y be real numbers.</p>
+<p>Suppose that (x + y) / 2 = 7. Suppose that √(x · y) = √19.</p>
+<p>Then x<sup>2</sup> + y<sup>2</sup> = 158.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_332</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_332</code><pre><code>theorem mathd_algebra_332 (x y : ℝ) (h₀ : (x + y) / 2 = 7) (h₁ : Real.sqrt (x * y) = Real.sqrt 19) :
+    x ^ 2 + y ^ 2 = 158</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1476">MiniF2F/Test.lean, line 1476</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x y : ℝ ) , ∀ ( _ : ( ( ( x + y ) / 2 ) = 7 ) ) , ∀ ( _ : ( ( Real.sqrt ( x * y ) ) = ( Real.sqrt 19 ) ) ) , ( ( ( x ^ 2 ) + ( y ^ 2 ) ) = 158 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-338" aria-labelledby="mathd-algebra-338-title">
+  <h2 id="mathd-algebra-338-title"><span class="locator">mathd_algebra_338</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1526">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_338"><p>Let a, b and c be real numbers.</p>
+<p>Suppose that 3 · a + b + c = −3. Suppose that a + 3 · b + c = 9. Suppose that a + b + 3 · c = 19.</p>
+<p>Then a · b · c = −56.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_338</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_338</code><pre><code>theorem mathd_algebra_338 (a b c : ℝ) (h₀ : 3 * a + b + c = -3) (h₁ : a + 3 * b + c = 9)
+    (h₂ : a + b + 3 * c = 19) : a * b * c = -56</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1783">MiniF2F/Test.lean, line 1783</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b c : ℝ ) , ∀ ( _ : ( ( ( ( 3 * a ) + b ) + c ) = ( - 3 ) ) ) , ∀ ( _ : ( ( ( a + ( 3 * b ) ) + c ) = 9 ) ) , ∀ ( _ : ( ( ( a + b ) + ( 3 * c ) ) = 19 ) ) , ( ( ( a * b ) * c ) = ( - 56 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-342" aria-labelledby="mathd-algebra-342-title">
+  <h2 id="mathd-algebra-342-title"><span class="locator">mathd_algebra_342</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1173">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_342"><p>Let a and d be real numbers.</p>
+<p>Suppose that <span class="bigop" title="over all k ∈ {0, 1, …, 4}"><span class="sign">∑</span><span class="limits"><span class="above">4</span><span class="below">k = 0</span></span></span> (a + k · d) = 70. Suppose that <span class="bigop" title="over all k ∈ {0, 1, …, 9}"><span class="sign">∑</span><span class="limits"><span class="above">9</span><span class="below">k = 0</span></span></span> (a + k · d) = 210.</p>
+<p>Then a = 42 / 5.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_342</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_342</code><pre><code>theorem mathd_algebra_342 (a d : ℝ) (h₀ : ∑ k ∈ Finset.range 5, (a + k * d) = 70)
+    (h₁ : ∑ k ∈ Finset.range 10, (a + k * d) = 210) : a = 42 / 5</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1558">MiniF2F/Test.lean, line 1558</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a d : ℝ ) , ∀ ( _ : ( ( ∑ k ∈ ( Finset.range ( 4 + 1 ) ) , ( a + ( k * d ) ) ) = 70 ) ) , ∀ ( _ : ( ( ∑ k ∈ ( Finset.range ( 9 + 1 ) ) , ( a + ( k * d ) ) ) = 210 ) ) , ( a = ( 42 / 5 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-346" aria-labelledby="mathd-algebra-346-title">
+  <h2 id="mathd-algebra-346-title"><span class="locator">mathd_algebra_346</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L343">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_346"><p>Let f and g be functions from ℝ to ℝ.</p>
+<p>Suppose that f(x) = 2 · x − 3 for every x ∈ ℝ. Suppose that g(x) = x + 1 for every x ∈ ℝ.</p>
+<p>Then g(f(5) − 1) = 7.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_346</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_346</code><pre><code>theorem mathd_algebra_346 (f g : ℝ → ℝ) (h₀ : ∀ x, f x = 2 * x - 3) (h₁ : ∀ x, g x = x + 1) :
+    g (f 5 - 1) = 7</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1019">MiniF2F/Test.lean, line 1019</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( f g : ( ℝ → ℝ ) ) , ∀ ( _ : ( ∀ x : ℝ , ( ( f x ) = ( ( 2 * x ) - 3 ) ) ) ) , ∀ ( _ : ( ∀ x : ℝ , ( ( g x ) = ( x + 1 ) ) ) ) , ( ( g ( ( f 5 ) - 1 ) ) = 7 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-354" aria-labelledby="mathd-algebra-354-title">
+  <h2 id="mathd-algebra-354-title"><span class="locator">mathd_algebra_354</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1112">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_354"><p>Let a and d be real numbers.</p>
+<p>Suppose that a + 6 · d = 30. Suppose that a + 10 · d = 60.</p>
+<p>Then a + 20 · d = 135.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_354</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_354</code><pre><code>theorem mathd_algebra_354 (a d : ℝ) (h₀ : a + 6 * d = 30) (h₁ : a + 10 * d = 60) :
+    a + 20 * d = 135</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1519">MiniF2F/Test.lean, line 1519</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a d : ℝ ) , ∀ ( _ : ( ( a + ( 6 * d ) ) = 30 ) ) , ∀ ( _ : ( ( a + ( 10 * d ) ) = 60 ) ) , ( ( a + ( 20 * d ) ) = 135 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-359" aria-labelledby="mathd-algebra-359-title">
+  <h2 id="mathd-algebra-359-title"><span class="locator">mathd_algebra_359</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1343">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_359"><p>Let y ∈ ℝ.</p>
+<p>Suppose that y + 6 + y = 2 · 12.</p>
+<p>Then y = 9.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_359</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_359</code><pre><code>theorem mathd_algebra_359 (y : ℝ) (h₀ : y + 6 + y = 2 * 12) : y = 9</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1666">MiniF2F/Test.lean, line 1666</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( y : ℝ ) , ∀ ( _ : ( ( ( y + 6 ) + y ) = ( 2 * 12 ) ) ) , ( y = 9 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-362" aria-labelledby="mathd-algebra-362-title">
+  <h2 id="mathd-algebra-362-title"><span class="locator">mathd_algebra_362</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1210">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_362"><p>Let a and b be real numbers.</p>
+<p>Suppose that a<sup>2</sup> · b<sup>3</sup> = 32 / 27. Suppose that a / b<sup>3</sup> = 27 / 4.</p>
+<p>Then a + b = 8 / 3.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_362</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_362</code><pre><code>theorem mathd_algebra_362 (a b : ℝ) (h₀ : a ^ 2 * b ^ 3 = 32 / 27) (h₁ : a / b ^ 3 = 27 / 4) :
+    a + b = 8 / 3</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1579">MiniF2F/Test.lean, line 1579</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b : ℝ ) , ∀ ( _ : ( ( ( a ^ 2 ) * ( b ^ 3 ) ) = ( 32 / 27 ) ) ) , ∀ ( _ : ( ( a / ( b ^ 3 ) ) = ( 27 / 4 ) ) ) , ( ( a + b ) = ( 8 / 3 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-388" aria-labelledby="mathd-algebra-388-title">
+  <h2 id="mathd-algebra-388-title"><span class="locator">mathd_algebra_388</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L582">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_388"><p>Let x, y and z be real numbers.</p>
+<p>Suppose that 3 · x + 4 · y − 12 · z = 10. Suppose that −2 · x − 3 · y + 9 · z = −4.</p>
+<p>Then x = 14.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_388</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_388</code><pre><code>theorem mathd_algebra_388 (x y z : ℝ) (h₀ : 3 * x + 4 * y - 12 * z = 10)
+    (h₁ : -2 * x - 3 * y + 9 * z = -4) : x = 14</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1178">MiniF2F/Test.lean, line 1178</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x y z : ℝ ) , ∀ ( _ : ( ( ( ( 3 * x ) + ( 4 * y ) ) - ( 12 * z ) ) = 10 ) ) , ∀ ( _ : ( ( ( ( ( - 2 ) * x ) - ( 3 * y ) ) + ( 9 * z ) ) = ( - 4 ) ) ) , ( x = 14 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-398" aria-labelledby="mathd-algebra-398-title">
+  <h2 id="mathd-algebra-398-title"><span class="locator">mathd_algebra_398</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L149">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_398"><p>Let a, b and c be real numbers.</p>
+<p>Suppose that a, b, c &gt; 0. Suppose that 9 · b = 20 · c. Suppose that 7 · a = 4 · b.</p>
+<p>Then 63 · a = 80 · c.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_398</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_398</code><pre><code>theorem mathd_algebra_398 (a b c : ℝ) (h₀ : 0 &lt; a ∧ 0 &lt; b ∧ 0 &lt; c) (h₁ : 9 * b = 20 * c)
+    (h₂ : 7 * a = 4 * b) : 63 * a = 80 * c</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L874">MiniF2F/Test.lean, line 874</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b c : ℝ ) , ∀ ( _ : ( ( a &gt; 0 ) ∧ ( b &gt; 0 ) ∧ ( c &gt; 0 ) ) ) , ∀ ( _ : ( ( 9 * b ) = ( 20 * c ) ) ) , ∀ ( _ : ( ( 7 * a ) = ( 4 * b ) ) ) , ( ( 63 * a ) = ( 80 * c ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-400" aria-labelledby="mathd-algebra-400-title">
+  <h2 id="mathd-algebra-400-title"><span class="locator">mathd_algebra_400</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1499">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_400"><p>Let x ∈ ℝ.</p>
+<p>Suppose that 5 + (500 / 100) · 10 = (110 / 100) · x.</p>
+<p>Then x = 50.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_400</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_400</code><pre><code>theorem mathd_algebra_400 (x : ℝ) (h₀ : 5 + 500 / 100 * 10 = 110 / 100 * x) : x = 50</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1764">MiniF2F/Test.lean, line 1764</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x : ℝ ) , ∀ ( _ : ( ( 5 + ( ( 500 / 100 ) * 10 ) ) = ( ( 110 / 100 ) * x ) ) ) , ( x = 50 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-412" aria-labelledby="mathd-algebra-412-title">
+  <h2 id="mathd-algebra-412-title"><span class="locator">mathd_algebra_412</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L497">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_412"><p>Let x and y be real numbers.</p>
+<p>Suppose that x + y = 25. Suppose that x − y = 11.</p>
+<p>Then x = 18.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_412</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_412</code><pre><code>theorem mathd_algebra_412 (x y : ℝ) (h₀ : x + y = 25) (h₁ : x - y = 11) : x = 18</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1127">MiniF2F/Test.lean, line 1127</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x y : ℝ ) , ∀ ( _ : ( ( x + y ) = 25 ) ) , ∀ ( _ : ( ( x - y ) = 11 ) ) , ( x = 18 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-419" aria-labelledby="mathd-algebra-419-title">
+  <h2 id="mathd-algebra-419-title"><span class="locator">mathd_algebra_419</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L108">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_419"><p>Let a and b be real numbers.</p>
+<p>Suppose that a = −1. Suppose that b = 5.</p>
+<p>Then −a − b<sup>2</sup> + 3 · (a · b) = −39.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_419</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_419</code><pre><code>theorem mathd_algebra_419 (a b : ℝ) (h₀ : a = -1) (h₁ : b = 5) : -a - b ^ 2 + 3 * (a * b) = -39</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L848">MiniF2F/Test.lean, line 848</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b : ℝ ) , ∀ ( _ : ( a = ( - 1 ) ) ) , ∀ ( _ : ( b = 5 ) ) , ( ( ( ( - a ) - ( b ^ 2 ) ) + ( 3 * ( a * b ) ) ) = ( - 39 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-427" aria-labelledby="mathd-algebra-427-title">
+  <h2 id="mathd-algebra-427-title"><span class="locator">mathd_algebra_427</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L712">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_427"><p>Let x, y and z be real numbers.</p>
+<p>Suppose that 3 · x + y = 17. Suppose that 5 · y + z = 14. Suppose that 3 · x + 5 · z = 41.</p>
+<p>Then x + y + z = 12.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_427</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_427</code><pre><code>theorem mathd_algebra_427 (x y z : ℝ) (h₀ : 3 * x + y = 17) (h₁ : 5 * y + z = 14)
+    (h₂ : 3 * x + 5 * z = 41) : x + y + z = 12</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1260">MiniF2F/Test.lean, line 1260</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x y z : ℝ ) , ∀ ( _ : ( ( ( 3 * x ) + y ) = 17 ) ) , ∀ ( _ : ( ( ( 5 * y ) + z ) = 14 ) ) , ∀ ( _ : ( ( ( 3 * x ) + ( 5 * z ) ) = 41 ) ) , ( ( ( x + y ) + z ) = 12 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-432" aria-labelledby="mathd-algebra-432-title">
+  <h2 id="mathd-algebra-432-title"><span class="locator">mathd_algebra_432</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L645">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_432"><p>Let x ∈ ℝ.</p>
+<p>Then (x + 3) · (2 · x − 6) = 2 · x<sup>2</sup> − 18.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_432</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_432</code><pre><code>theorem mathd_algebra_432 (x : ℝ) : (x + 3) * (2 * x - 6) = 2 * x ^ 2 - 18</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1215">MiniF2F/Test.lean, line 1215</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x : ℝ ) , ( ( ( x + 3 ) * ( ( 2 * x ) - 6 ) ) = ( ( 2 * ( x ^ 2 ) ) - 18 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-440" aria-labelledby="mathd-algebra-440-title">
+  <h2 id="mathd-algebra-440-title"><span class="locator">mathd_algebra_440</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1064">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_440"><p>Let x ∈ ℝ.</p>
+<p>Suppose that (3 / 2) / 3 = x / 10.</p>
+<p>Then x = 5.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_440</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_440</code><pre><code>theorem mathd_algebra_440 (x : ℝ) (h₀ : 3 / 2 / 3 = x / 10) : x = 5</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1489">MiniF2F/Test.lean, line 1489</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x : ℝ ) , ∀ ( _ : ( ( ( 3 / 2 ) / 3 ) = ( x / 10 ) ) ) , ( x = 5 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-441" aria-labelledby="mathd-algebra-441-title">
+  <h2 id="mathd-algebra-441-title"><span class="locator">mathd_algebra_441</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1515">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_441"><p>Let x ∈ ℝ.</p>
+<p>Suppose that x ≠ 0.</p>
+<p>Then (12 / (x · x)) · (x<sup>4</sup> / (14 · x)) · (35 / (3 · x)) = 10.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_441</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_441</code><pre><code>theorem mathd_algebra_441 (x : ℝ) (h₀ : x ≠ 0) :
+    12 / (x * x) * (x ^ 4 / (14 * x)) * (35 / (3 * x)) = 10</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1775">MiniF2F/Test.lean, line 1775</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( x : ℝ ) , ∀ ( _ : ( x ≠ 0 ) ) , ( ( ( ( 12 / ( x * x ) ) * ( ( x ^ 4 ) / ( 14 * x ) ) ) * ( 35 / ( 3 * x ) ) ) = 10 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-452" aria-labelledby="mathd-algebra-452-title">
+  <h2 id="mathd-algebra-452-title"><span class="locator">mathd_algebra_452</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L404">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_452"><p>Let a be a sequence of real numbers.</p>
+<p>Suppose that a(n + 2) − a(n + 1) = a(n + 1) − a(n) for every n ∈ ℕ. Suppose that a(1) = 2 / 3. Suppose that a(9) = 4 / 5.</p>
+<p>Then a(5) = 11 / 15.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_452</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_452</code><pre><code>theorem mathd_algebra_452 (a : ℕ → ℝ) (h₀ : ∀ n, a (n + 2) - a (n + 1) = a (n + 1) - a n)
+    (h₁ : a 1 = 2 / 3) (h₂ : a 9 = 4 / 5) : a 5 = 11 / 15</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1062">MiniF2F/Test.lean, line 1062</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a : ( ℕ → ℝ ) ) , ∀ ( _ : ( ∀ n : ℕ , ( ( ( a ( n + 2 ) ) - ( a ( n + 1 ) ) ) = ( ( a ( n + 1 ) ) - ( a n ) ) ) ) ) , ∀ ( _ : ( ( a 1 ) = ( 2 / 3 ) ) ) , ∀ ( _ : ( ( a 9 ) = ( 4 / 5 ) ) ) , ( ( a 5 ) = ( 11 / 15 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-459" aria-labelledby="mathd-algebra-459-title">
+  <h2 id="mathd-algebra-459-title"><span class="locator">mathd_algebra_459</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L166">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_459"><p>Let a, b, c and d be rational numbers.</p>
+<p>Suppose that 3 · a = b + c + d. Suppose that 4 · b = a + c + d. Suppose that 2 · c = a + b + d. Suppose that 8 · a + 10 · b + 6 · c = 24.</p>
+<p>Then (the <a class="label" href="#label-Rat-den" title="Rat.den"><em>denominator</em></a> of d) + (the <a class="label" href="#label-Rat-num" title="Rat.num"><em>numerator</em></a> of d) = 28.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_459</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_459</code><pre><code>theorem mathd_algebra_459 (a b c d : ℚ) (h₀ : 3 * a = b + c + d) (h₁ : 4 * b = a + c + d)
+    (h₂ : 2 * c = a + b + d) (h₃ : 8 * a + 10 * b + 6 * c = 24) : ↑d.den + d.num = 28</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L886">MiniF2F/Test.lean, line 886</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b c d : ℚ ) , ∀ ( _ : ( ( 3 * a ) = ( ( b + c ) + d ) ) ) , ∀ ( _ : ( ( 4 * b ) = ( ( a + c ) + d ) ) ) , ∀ ( _ : ( ( 2 * c ) = ( ( a + b ) + d ) ) ) , ∀ ( _ : ( ( ( ( 8 * a ) + ( 10 * b ) ) + ( 6 * c ) ) = 24 ) ) , ( ( ( Rat.den d ) + ( Rat.num d ) ) = 28 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-478" aria-labelledby="mathd-algebra-478-title">
+  <h2 id="mathd-algebra-478-title"><span class="locator">mathd_algebra_478</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L11">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_478"><p>Let b, h and V be real numbers.</p>
+<p>Suppose that b, h, V &gt; 0. Suppose that V = (1 / 3) · (b · h). Suppose that b = 30. Suppose that h = 13 / 2.</p>
+<p>Then V = 65.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_478</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_478</code><pre><code>theorem mathd_algebra_478 (b h v : ℝ) (h₀ : 0 &lt; b ∧ 0 &lt; h ∧ 0 &lt; v) (h₁ : v = 1 / 3 * (b * h))
+    (h₂ : b = 30) (h₃ : h = 13 / 2) : v = 65</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L782">MiniF2F/Test.lean, line 782</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( b h V : ℝ ) , ∀ ( _ : ( ( b &gt; 0 ) ∧ ( h &gt; 0 ) ∧ ( V &gt; 0 ) ) ) , ∀ ( _ : ( V = ( ( 1 / 3 ) * ( b * h ) ) ) ) , ∀ ( _ : ( b = 30 ) ) , ∀ ( _ : ( h = ( 13 / 2 ) ) ) , ( V = 65 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-484" aria-labelledby="mathd-algebra-484-title">
+  <h2 id="mathd-algebra-484-title"><span class="locator">mathd_algebra_484</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L877">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_484"><p><a class="label" href="#label-Real-log" title="Real.log"><em>log</em></a>(27) / <a class="label" href="#label-Real-log" title="Real.log"><em>log</em></a>(3) = 3.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_484</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_484</code><pre><code>theorem mathd_algebra_484 : Real.log 27 / Real.log 3 = 3</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1363">MiniF2F/Test.lean, line 1363</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ( ( Real.log 27 ) / ( Real.log 3 ) ) = 3 )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-487" aria-labelledby="mathd-algebra-487-title">
+  <h2 id="mathd-algebra-487-title"><span class="locator">mathd_algebra_487</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L348">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_487"><p>Let a, b, c and d be real numbers.</p>
+<p>Suppose that b = a<sup>2</sup>. Suppose that a + b = 1. Suppose that d = c<sup>2</sup>. Suppose that c + d = 1. Suppose that a ≠ c.</p>
+<p>Then √((a − c)<sup>2</sup> + (b − d)<sup>2</sup>) = √10.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_487</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_487</code><pre><code>theorem mathd_algebra_487 (a b c d : ℝ) (h₀ : b = a ^ 2) (h₁ : a + b = 1) (h₂ : d = c ^ 2)
+    (h₃ : c + d = 1) (h₄ : a ≠ c) : Real.sqrt ((a - c) ^ 2 + (b - d) ^ 2) = Real.sqrt 10</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1023">MiniF2F/Test.lean, line 1023</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b c d : ℝ ) , ∀ ( _ : ( b = ( a ^ 2 ) ) ) , ∀ ( _ : ( ( a + b ) = 1 ) ) , ∀ ( _ : ( d = ( c ^ 2 ) ) ) , ∀ ( _ : ( ( c + d ) = 1 ) ) , ∀ ( _ : ( a ≠ c ) ) , ( ( Real.sqrt ( ( ( a - c ) ^ 2 ) + ( ( b - d ) ^ 2 ) ) ) = ( Real.sqrt 10 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-513" aria-labelledby="mathd-algebra-513-title">
+  <h2 id="mathd-algebra-513-title"><span class="locator">mathd_algebra_513</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L1103">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_513"><p>Let a and b be real numbers.</p>
+<p>Suppose that 3 · a + 2 · b = 5. Suppose that a + b = 2.</p>
+<p>Then a = 1 and b = 1.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_513</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_513</code><pre><code>theorem mathd_algebra_513 (a b : ℝ) (h₀ : 3 * a + 2 * b = 5) (h₁ : a + b = 2) : a = 1 ∧ b = 1</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1512">MiniF2F/Test.lean, line 1512</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b : ℝ ) , ∀ ( _ : ( ( ( 3 * a ) + ( 2 * b ) ) = 5 ) ) , ∀ ( _ : ( ( a + b ) = 2 ) ) , ( ( a = 1 ) ∧ ( b = 1 ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-598" aria-labelledby="mathd-algebra-598-title">
+  <h2 id="mathd-algebra-598-title"><span class="locator">mathd_algebra_598</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L649">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_598"><p>Let a, b, c and d be real numbers.</p>
+<p>Suppose that in ℝ, 4<sup>a</sup> = 5. Suppose that in ℝ, 5<sup>b</sup> = 6. Suppose that in ℝ, 6<sup>c</sup> = 7. Suppose that in ℝ, 7<sup>d</sup> = 8.</p>
+<p>Then in ℝ, a · b · c · d = 3 / 2.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_598</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_598</code><pre><code>theorem mathd_algebra_598 (a b c d : ℝ) (h₁ : (4 : ℝ) ^ a = 5) (h₂ : (5 : ℝ) ^ b = 6)
+    (h₃ : (6 : ℝ) ^ c = 7) (h₄ : (7 : ℝ) ^ d = 8) : a * b * c * d = 3 / 2</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1218">MiniF2F/Test.lean, line 1218</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b c d : ℝ ) , ∀ ( _ : ( ( ( 4 ^ a ) : ℝ ) = ( 5 : ℝ ) ) ) , ∀ ( _ : ( ( ( 5 ^ b ) : ℝ ) = ( 6 : ℝ ) ) ) , ∀ ( _ : ( ( ( 6 ^ c ) : ℝ ) = ( 7 : ℝ ) ) ) , ∀ ( _ : ( ( ( 7 ^ d ) : ℝ ) = ( 8 : ℝ ) ) ) , ( ( ( ( ( a * b ) * c ) * d ) : ℝ ) = ( ( 3 / 2 ) : ℝ ) )</code></pre></div>
+  </details>
+</article>
+<article id="mathd-algebra-756" aria-labelledby="mathd-algebra-756-title">
+  <h2 id="mathd-algebra-756-title"><span class="locator">mathd_algebra_756</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the problem <span class="where">MATH dataset, algebra, <a href="https://github.com/google-deepmind/miniF2F/blob/f0a20e14c1eeccd859d51bb4c2b3ee487889c303/MiniF2F/Test.lean#L534">google-deepmind/miniF2F</a></span></h3>
+    
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="MiniF2F.Test.mathd_algebra_756"><p>Let a and b be real numbers.</p>
+<p>Suppose that in ℝ, 2<sup>a</sup> = 32. Suppose that in ℝ, a<sup>b</sup> = 125.</p>
+<p>Then in ℝ, b<sup>a</sup> = 243.</p></div>
+    
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">mathd_algebra_756</code></summary>
+    <div class="source"><code class="name">MiniF2F.Test.mathd_algebra_756</code><pre><code>theorem mathd_algebra_756 (a b : ℝ) (h₀ : (2 : ℝ) ^ a = 32) (h₁ : a ^ b = 125) : b ^ a = 243</code></pre>
+      <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/MiniF2F/Test.lean#L1149">MiniF2F/Test.lean, line 1149</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b : ℝ ) , ∀ ( _ : ( ( ( 2 ^ a ) : ℝ ) = ( 32 : ℝ ) ) ) , ∀ ( _ : ( ( ( a ^ b ) : ℝ ) = ( 125 : ℝ ) ) ) , ( ( ( b ^ a ) : ℝ ) = ( 243 : ℝ ) )</code></pre></div>
+  </details>
+</article>
+<section class="setting" id="unread" aria-labelledby="unread-title">
+          <h2 id="unread-title">Declarations without an IR statement</h2>
+          <p class="hint">These declarations of the page have no checked IR statement yet, for the reason given.</p>
+          <ul><li><code>MiniF2F.Test.mathd_algebra_392</code>: no reading yet (ValueError: / on Int is not known to be exact arithmetic, which a reading does not write yet)</li></ul>
+        </section>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (8)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-Rat-den"><td><em>denominator</em></td><td>the denominator of the rational number q written in lowest terms; it is always positive</td><td><code>Rat.<wbr>den</code></td><td></td></tr><tr id="label-Complex-I"><td><em>i</em></td><td>the imaginary unit i, with i² = −1</td><td><code>Complex.<wbr>I</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/Complex/Basic.lean#L240">Mathlib/Basic/Complex/Basic.lean, line 240</a></td></tr><tr id="label-IsSquare"><td><em>is a square</em></td><td>x is a square: x = r · r for some r of the same type (for natural numbers and integers, a perfect square).</td><td><code>IsSquare</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Group/Even.lean#L57">Mathlib/Algebra/Group/Even.lean, line 57</a></td></tr><tr id="label-Real-log"><td><em>log</em></td><td></td><td><code>Real.<wbr>log</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean#L44">Mathlib/Analysis/SpecialFunctions/Log/Basic.lean, line 44</a></td></tr><tr id="label-Rat-num"><td><em>numerator</em></td><td>the numerator of the rational number q written in lowest terms; it carries the sign of q</td><td><code>Rat.<wbr>num</code></td><td></td></tr><tr id="label-Nat-Prime"><td><em>prime</em></td><td></td><td><code>Nat.<wbr>Prime</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Prime/Defs.lean#L42">Mathlib/Data/Nat/Prime/Defs.lean, line 42</a></td></tr><tr id="label-NNReal-toReal"><td><em>real value</em></td><td>the nonnegative real number x regarded as a real number: the same number, which a paper writes x</td><td><code>NNReal.<wbr>toReal</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/NNReal/Defs.lean#L65">Mathlib/Basic/NNReal/Defs.lean, line 65</a></td></tr><tr id="label-NNReal-sqrt"><td><em>square root</em></td><td>The nonnegative square root of a nonnegative real number.</td><td><code>NNReal.<wbr>sqrt</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Real/Sqrt.lean#L46">Mathlib/Analysis/Real/Sqrt.lean, line 46</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/minif2f/Readings/TestAlgebra2.md">the checked readings</a> (SHA-256 <code>0180bd261ddd…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 3381 of 3381 random sentences made from the same rules parse back to their own tree and to no other. The links under “In the problem” go to google-deepmind/miniF2F at commit f0a20e1, where a docstring above the statement gives most problems in words; neither the tool nor Lean checks it. The statement in Lean may differ from the problem in words: it states the answer, or a part or a variant of the problem.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

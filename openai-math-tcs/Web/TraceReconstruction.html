@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TraceReconstruction · Quantitative trace-reconstruction bounds with a uniform decoder (result 122) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page TraceReconstruction &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Quantitative trace-reconstruction bounds with a uniform decoder (result 122)</h1>
+      <p class="authors">ComparatorChallenges/TraceReconstruction.lean</p>
+      <p class="lede">3 statements, each as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#quantitative-sample-lower-bound"><span>·</span>Quantitative and superpolynomial sample lower bounds for trace reconstruction</a>
+<a href="#superpolynomial-one-trace"><span>·</span>Quantitative and superpolynomial sample lower bounds for trace reconstruction</a>
+<a href="#superpolynomial-sample-complexity"><span>·</span>Quantitative and superpolynomial sample lower bounds for trace reconstruction</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="BinPackingGap.html">← BinPackingGap</a><a href="index.html">All pages</a><a href="ThreeMachine.html">ThreeMachine →</a></nav>
+        <div class="scope"><p>3 of 3 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (13)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-TraceReconstruction-Word">
+            <h3><em>binary word</em> <code>OAI.TraceReconstruction.Word</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.TraceReconstruction.Word">binary word</em>(n) are functions from {0, …, n − 1} to Bool.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Word</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.Word</code><pre><code>abbrev Word (n : ℕ) := Fin n → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L10">ComparatorChallenges/TraceReconstruction.lean, line 10</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.TraceReconstruction.Word n ) = ( ( Fin n ) → Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-Mask">
+            <h3><em>deletion mask</em> <code>OAI.TraceReconstruction.Mask</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.TraceReconstruction.Mask">deletion mask</em>(n) are functions from {0, …, n − 1} to Bool.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Mask</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.Mask</code><pre><code>abbrev Mask (n : ℕ) := Fin n → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L11">ComparatorChallenges/TraceReconstruction.lean, line 11</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.TraceReconstruction.Mask n ) = ( ( Fin n ) → Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-Trace">
+            <h3><em>trace</em> <code>OAI.TraceReconstruction.Trace</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.TraceReconstruction.Trace">traces</em> are lists of Booleans.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Trace</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.Trace</code><pre><code>abbrev Trace := List Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L12">ComparatorChallenges/TraceReconstruction.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.TraceReconstruction.Trace = ( List Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-traceOfMask">
+            <h3><em>kept subsequence</em> <code>OAI.TraceReconstruction.traceOfMask</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let x be an element of <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n). Let a be an element of <a class="label" href="#def-OAI-TraceReconstruction-Mask" title="OAI.TraceReconstruction.Mask"><em>deletion mask</em></a>(n).</p>
+<p>By definition,</p><div class="display"><em title="OAI.TraceReconstruction.traceOfMask">kept subsequence</em>(x, a) = the list of x(y) for the entries y of <a class="label" href="#label-List-filter" title="List.filter"><em>filter</em></a>((i ↦ a(i)), <a class="label" href="#label-List-finRange" title="List.finRange"><em>index list</em></a>(n)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">traceOfMask</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.traceOfMask</code><p class="doc"><span>Docstring.</span> `true` retains the bit. The observer gets only the resulting list.</p><pre><code>def traceOfMask {n : ℕ} (x : Word n) (a : Mask n) : Trace :=
+  ((List.finRange n).filter fun i =&gt; a i).map x</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L14">ComparatorChallenges/TraceReconstruction.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( x : ( OAI.TraceReconstruction.Word n ) ) , ∀ ( a : ( OAI.TraceReconstruction.Mask n ) ) , ( ( OAI.TraceReconstruction.traceOfMask x a ) = ( List.map ( fun y =&gt; ( x y ) ) ( List.filter ( fun i =&gt; ( a i ) ) ( List.finRange n ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-maskWeight">
+            <h3><em>mask probability</em> <code>OAI.TraceReconstruction.maskWeight</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let q ∈ ℝ. Let a be an element of <a class="label" href="#def-OAI-TraceReconstruction-Mask" title="OAI.TraceReconstruction.Mask"><em>deletion mask</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TraceReconstruction.maskWeight">mask probability</em>(q, a) = <span class="bigop big" title="over all i ∈ {0, …, n − 1}"><span class="above">n − 1</span><span class="sign">∏</span><span class="below">i = 0</span></span></div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1 − q</td><td>if a(i) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>,</td></tr><tr><td>q</td><td>otherwise.</td></tr></table></div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">maskWeight</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.maskWeight</code><p class="doc"><span>Docstring.</span> The deletion-mask probability, with deletion probability `q`.</p><pre><code>def maskWeight {n : ℕ} (q : ℝ) (a : Mask n) : ℝ :=
+  ∏ i, if a i then 1 - q else q</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L18">ComparatorChallenges/TraceReconstruction.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( q : ℝ ) , ∀ ( a : ( OAI.TraceReconstruction.Mask n ) ) , ( ( OAI.TraceReconstruction.maskWeight q a ) = ( ∏ ( i : ( Fin n ) ) , ( if ir_h : ( ( a i ) = Bool.true ) then ( 1 - q ) else q ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-traceMass">
+            <h3><em>trace probability</em> <code>OAI.TraceReconstruction.traceMass</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let q ∈ ℝ. Let x be an element of <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n). Let w be a <a class="label" href="#def-OAI-TraceReconstruction-Trace" title="OAI.TraceReconstruction.Trace"><em>trace</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TraceReconstruction.traceMass">trace probability</em>(q, x, w) = <span class="bigop big" title="over all elements a of deletion mask(n)"><span class="sign">∑</span><span class="below">a ∈ <a class="label" href="#def-OAI-TraceReconstruction-Mask" title="OAI.TraceReconstruction.Mask"><em>deletion mask</em></a>(n)</span></span></div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td><a class="label" href="#def-OAI-TraceReconstruction-maskWeight" title="OAI.TraceReconstruction.maskWeight"><em>mask probability</em></a>(q, a)</td><td>if <a class="label" href="#def-OAI-TraceReconstruction-traceOfMask" title="OAI.TraceReconstruction.traceOfMask"><em>kept subsequence</em></a>(x, a) = w,</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">traceMass</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.traceMass</code><p class="doc"><span>Docstring.</span> Law of a single complete trace.</p><pre><code>def traceMass {n : ℕ} (q : ℝ) (x : Word n) (w : Trace) : ℝ :=
+  ∑ a : Mask n, if traceOfMask x a = w then maskWeight q a else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L22">ComparatorChallenges/TraceReconstruction.lean, line 22</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( q : ℝ ) , ∀ ( x : ( OAI.TraceReconstruction.Word n ) ) , ∀ ( w : OAI.TraceReconstruction.Trace ) , ( ( OAI.TraceReconstruction.traceMass q x w ) = ( ∑ ( a : ( OAI.TraceReconstruction.Mask n ) ) , ( if ir_h : ( ( OAI.TraceReconstruction.traceOfMask x a ) = w ) then ( OAI.TraceReconstruction.maskWeight q a ) else 0 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-traceSpace">
+            <h3><em>traces up to length</em> <code>OAI.TraceReconstruction.traceSpace</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TraceReconstruction.traceSpace">traces up to length</em>(n)</div><div>= <a class="label" href="#label-Finset-biUnion" title="Finset.biUnion"><em>union over</em></a>(<a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>({0, …, n}), (k ∈ {0, …, n} ↦ <a class="label" href="#label-Finset-image" title="Finset.image"><em>image</em></a>((x ↦ <a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(x)), <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>(<a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(k))))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">traceSpace</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.traceSpace</code><p class="doc"><span>Docstring.</span> All possible complete outputs from length-n inputs, with lengths included.</p><pre><code>def traceSpace (n : ℕ) : Finset Trace :=
+  Finset.univ.biUnion fun k : Fin (n + 1) =&gt;
+    Finset.univ.image fun x : Word k.val =&gt; List.ofFn x</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L26">ComparatorChallenges/TraceReconstruction.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.TraceReconstruction.traceSpace n ) = ( Finset.biUnion ( ir_named% Finset.univ [α] ( Fin ( n + 1 ) ) ) ( fun ( k : ( Fin ( n + 1 ) ) ) =&gt; ( Finset.image ( fun x =&gt; ( List.ofFn x ) ) ( ir_named% Finset.univ [α] ( OAI.TraceReconstruction.Word k ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-traceTV">
+            <h3><em>trace-law distance</em> <code>OAI.TraceReconstruction.traceTV</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let q ∈ ℝ. Let x and y be elements of <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TraceReconstruction.traceTV">trace-law distance</em>(q, x, y)</div><div>= (1 / 2) · <span class="bigop big" title="over all w ∈ traces up to length(n)"><span class="sign">∑</span><span class="below">w ∈ <a class="label" href="#def-OAI-TraceReconstruction-traceSpace" title="OAI.TraceReconstruction.traceSpace"><em>traces up to length</em></a>(n)</span></span> |<a class="label" href="#def-OAI-TraceReconstruction-traceMass" title="OAI.TraceReconstruction.traceMass"><em>trace probability</em></a>(q, x, w) − <a class="label" href="#def-OAI-TraceReconstruction-traceMass" title="OAI.TraceReconstruction.traceMass"><em>trace probability</em></a>(q, y, w)|.</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">traceTV</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.traceTV</code><p class="doc"><span>Docstring.</span> 1/2 sum of absolute differences, on the full finite output space.</p><pre><code>def traceTV {n : ℕ} (q : ℝ) (x y : Word n) : ℝ :=
+  (1 / 2 : ℝ) * ∑ w ∈ traceSpace n, |traceMass q x w - traceMass q y w|</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L31">ComparatorChallenges/TraceReconstruction.lean, line 31</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( q : ℝ ) , ∀ ( x y : ( OAI.TraceReconstruction.Word n ) ) , ( ( OAI.TraceReconstruction.traceTV q x y ) = ( ( 1 / 2 ) * ( ∑ w ∈ ( OAI.TraceReconstruction.traceSpace n ) , ( abs ( ( OAI.TraceReconstruction.traceMass q x w ) - ( OAI.TraceReconstruction.traceMass q y w ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-IsEstimator">
+            <h3><em>a randomized decoder</em> <code>OAI.TraceReconstruction.IsEstimator</code></h3>
+            <div class="reading"><p>Let n and m be natural numbers. Let A be a function from ({0, …, m − 1} → <a class="label" href="#def-OAI-TraceReconstruction-Trace" title="OAI.TraceReconstruction.Trace"><em>trace</em></a>) and <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n) to ℝ.</p>
+<p>By definition, A is <em title="OAI.TraceReconstruction.IsEstimator">a randomized decoder</em> if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>Let z be a function from {0, …, m − 1} to <a class="label" href="#def-OAI-TraceReconstruction-Trace" title="OAI.TraceReconstruction.Trace"><em>trace</em></a>. Let x be an element of <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n). Then 0 ≤ A(z, x).</li><li><span class="bigop" title="over all elements x of binary word(n)"><span class="sign">∑</span><span class="limits"><span class="below">x ∈ <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n)</span></span></span> A(z, x) = 1 for every function z from {0, …, m − 1} to <a class="label" href="#def-OAI-TraceReconstruction-Trace" title="OAI.TraceReconstruction.Trace"><em>trace</em></a>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">IsEstimator</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.IsEstimator</code><p class="doc"><span>Docstring.</span> The estimator may depend arbitrarily on n, q and every complete sample. Its value is its conditional probability of reporting the given input.</p><pre><code>def IsEstimator {n m : ℕ} (A : (Fin m → Trace) → Word n → ℝ) : Prop :=
+  (∀ z x, 0 ≤ A z x) ∧ (∀ z, ∑ x : Word n, A z x = 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L35">ComparatorChallenges/TraceReconstruction.lean, line 35</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( A : ( ( ( Fin m ) → OAI.TraceReconstruction.Trace ) → ( OAI.TraceReconstruction.Word n ) → ℝ ) ) , ( ( OAI.TraceReconstruction.IsEstimator A ) ) ↔ ( ( ∀ ( z : ( ( Fin m ) → OAI.TraceReconstruction.Trace ) ) , ∀ ( x : ( OAI.TraceReconstruction.Word n ) ) , ( 0 ≤ ( A z x ) ) ) ∧ ( ( ∀ z : ( ( Fin m ) → OAI.TraceReconstruction.Trace ) , ( ( ∑ ( x : ( OAI.TraceReconstruction.Word n ) ) , ( A z x ) ) = 1 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-reconstructionSuccess">
+            <h3><em>success probability</em> <code>OAI.TraceReconstruction.reconstructionSuccess</code></h3>
+            <div class="reading"><p>Let n and m be natural numbers. Let q ∈ ℝ. Let A be a function from ({0, …, m − 1} → <a class="label" href="#def-OAI-TraceReconstruction-Trace" title="OAI.TraceReconstruction.Trace"><em>trace</em></a>) and <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n) to ℝ. Let x be an element of <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TraceReconstruction.reconstructionSuccess">success probability</em>(q, A, x)</div><div>= the sum of ((<span class="bigop big" title="over all j ∈ {0, …, m − 1}"><span class="above">m − 1</span><span class="sign">∏</span><span class="below">j = 0</span></span> <a class="label" href="#def-OAI-TraceReconstruction-maskWeight" title="OAI.TraceReconstruction.maskWeight"><em>mask probability</em></a>(q, a(j))) · A((j ↦ <a class="label" href="#def-OAI-TraceReconstruction-traceOfMask" title="OAI.TraceReconstruction.traceOfMask"><em>kept subsequence</em></a>(x, a(j))), x)) over all functions a from {0, …, m − 1} to <a class="label" href="#def-OAI-TraceReconstruction-Mask" title="OAI.TraceReconstruction.Mask"><em>deletion mask</em></a>(n).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">reconstructionSuccess</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.reconstructionSuccess</code><p class="doc"><span>Docstring.</span> Independent masks generate independent complete traces; no retained positions, boundaries or other latent variables are revealed to A.</p><pre><code>def reconstructionSuccess {n m : ℕ} (q : ℝ)
+    (A : (Fin m → Trace) → Word n → ℝ) (x : Word n) : ℝ :=
+  ∑ a : Fin m → Mask n,
+    (∏ j, maskWeight q (a j)) * A (fun j =&gt; traceOfMask x (a j)) x</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L40">ComparatorChallenges/TraceReconstruction.lean, line 40</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( q : ℝ ) , ∀ ( A : ( ( ( Fin m ) → OAI.TraceReconstruction.Trace ) → ( OAI.TraceReconstruction.Word n ) → ℝ ) ) , ∀ ( x : ( OAI.TraceReconstruction.Word n ) ) , ( ( OAI.TraceReconstruction.reconstructionSuccess q A x ) = ( ∑ ( a : ( ( Fin m ) → ( OAI.TraceReconstruction.Mask n ) ) ) , ( ( ∏ ( j : ( Fin m ) ) , ( OAI.TraceReconstruction.maskWeight q ( a j ) ) ) * ( A ( fun j =&gt; ( OAI.TraceReconstruction.traceOfMask x ( a j ) ) ) x ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-SufficientBudget">
+            <h3><em>suffice</em> <code>OAI.TraceReconstruction.SufficientBudget</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let q and s be real numbers. Let m ∈ ℕ.</p>
+<p>By definition, m traces <em title="OAI.TraceReconstruction.SufficientBudget">suffice</em> for words of length n with deletion probability q and success probability at least s if and only if the following holds.</p>
+<p>There is a function A from ({0, …, m − 1} → <a class="label" href="#def-OAI-TraceReconstruction-Trace" title="OAI.TraceReconstruction.Trace"><em>trace</em></a>) and <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n) to ℝ with the following properties:</p><ul><li>A is <a class="label" href="#def-OAI-TraceReconstruction-IsEstimator" title="OAI.TraceReconstruction.IsEstimator"><em>a randomized decoder</em></a>.</li><li>s ≤ <a class="label" href="#def-OAI-TraceReconstruction-reconstructionSuccess" title="OAI.TraceReconstruction.reconstructionSuccess"><em>success probability</em></a>(q, A, x) for every element x of <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">SufficientBudget</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.SufficientBudget</code><pre><code>def SufficientBudget (n : ℕ) (q s : ℝ) (m : ℕ) : Prop :=
+  ∃ A : (Fin m → Trace) → Word n → ℝ,
+    IsEstimator A ∧ ∀ x, s ≤ reconstructionSuccess q A x</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L47">ComparatorChallenges/TraceReconstruction.lean, line 47</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( q s : ℝ ) , ∀ ( m : ℕ ) , ( ( OAI.TraceReconstruction.SufficientBudget n q s m ) ) ↔ ( ( ∃ A : ( ( ( Fin m ) → OAI.TraceReconstruction.Trace ) → ( OAI.TraceReconstruction.Word n ) → ℝ ) , ( ( OAI.TraceReconstruction.IsEstimator A ) ) ∧ ( ( ∀ x : ( OAI.TraceReconstruction.Word n ) , ( s ≤ ( OAI.TraceReconstruction.reconstructionSuccess q A x ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-sampleComplexity">
+            <h3><em>sample complexity</em> <code>OAI.TraceReconstruction.sampleComplexity</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let q and s be real numbers.</p>
+<p>By definition, <em title="OAI.TraceReconstruction.sampleComplexity">sample complexity</em>(n, q, s) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {t ∈ [0, ∞] : there is m ∈ ℕ such that m traces <a class="label" href="#def-OAI-TraceReconstruction-SufficientBudget" title="OAI.TraceReconstruction.SufficientBudget"><em>suffice</em></a> for words of length n with deletion probability q and success probability at least s and t = m}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sampleComplexity</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.sampleComplexity</code><p class="doc"><span>Docstring.</span> Natural fixed sample budget; infimum of the empty set is infinity.</p><pre><code>noncomputable def sampleComplexity (n : ℕ) (q s : ℝ) : ℝ≥0∞ :=
+  sInf {t | ∃ m : ℕ, SufficientBudget n q s m ∧ t = (m : ℝ≥0∞)}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L51">ComparatorChallenges/TraceReconstruction.lean, line 51</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( q s : ℝ ) , ( ( OAI.TraceReconstruction.sampleComplexity n q s ) = ( InfSet.sInf { t : ENNReal | ( ∃ m : ℕ , ( ( OAI.TraceReconstruction.SufficientBudget n q s m ) ∧ ( t = m ) ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TraceReconstruction-minTraceTV">
+            <h3><em>minimum trace-law distance</em> <code>OAI.TraceReconstruction.minTraceTV</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let q ∈ ℝ.</p>
+<p>By definition, <em title="OAI.TraceReconstruction.minTraceTV">minimum trace-law distance</em>(n, q) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {t ∈ ℝ : there are elements x and y of <a class="label" href="#def-OAI-TraceReconstruction-Word" title="OAI.TraceReconstruction.Word"><em>binary word</em></a>(n) such that x ≠ y and t = <a class="label" href="#def-OAI-TraceReconstruction-traceTV" title="OAI.TraceReconstruction.traceTV"><em>trace-law distance</em></a>(q, x, y)}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">minTraceTV</code></summary>
+              <div class="source"><code class="name">OAI.TraceReconstruction.minTraceTV</code><p class="doc"><span>Docstring.</span> The real infimum is a minimum for n&gt;0 (a nonempty finite set).</p><pre><code>noncomputable def minTraceTV (n : ℕ) (q : ℝ) : ℝ :=
+  sInf {t | ∃ x y : Word n, x ≠ y ∧ t = traceTV q x y}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L55">ComparatorChallenges/TraceReconstruction.lean, line 55</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( q : ℝ ) , ( ( OAI.TraceReconstruction.minTraceTV n q ) = ( InfSet.sInf { t : ℝ | ( ∃ x y : ( OAI.TraceReconstruction.Word n ) , ( ( x ≠ y ) ∧ ( t = ( OAI.TraceReconstruction.traceTV q x y ) ) ) ) } ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="quantitative-sample-lower-bound" aria-labelledby="quantitative-sample-lower-bound-title">
+  <h2 id="quantitative-sample-lower-bound-title"><span class="locator"><code>quantitative_sample_lower_bound</code></span> <span class="title">Quantitative and superpolynomial sample lower bounds for trace reconstruction</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/122.md">lean/docs/122.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization proves superpolynomial sample lower bounds for exact worst-case reconstruction of binary words from independent deletion traces, with unrestricted computation and any fixed positive success probability. For every fixed deletion probability <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi><mo>∈</mo><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">q\in(0,1)</annotation></semantics></math>, sample complexity grows faster than every fixed power of the word length; the minimum total-variation distance between two one-trace laws decays faster than every inverse power.</p>
+<p>More quantitatively, along sequences with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>q</mi><mn>3</mn></msup><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow><annotation encoding="application/x-tex">q^3\log n\to\infty</annotation></semantics></math>, the required number of samples is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>c</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>q</mi><mn>3</mn></msup><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">n^{c\log(q^3\log n)}</annotation></semantics></math> eventually for every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>c</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mn>2</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">0&lt;c&lt;1/(4\log2)</annotation></semantics></math>. All logarithms are natural.</p></blockquote><details class="terms"><summary>The paper of result 122 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/quantitative-lower-bounds-for-trace-reconstruction-September-24-2026/paper.pdf">Quantitative lower bounds for trace reconstruction</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.TraceReconstruction.quantitative_sample_lower_bound"><p>Let s and c be real numbers.</p>
+<p>Suppose that s ∈ the interval (0, 1]. Suppose that c ∈ the open interval (0, 1 / (4 · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(2))).</p>
+<p>Let n be a sequence of natural numbers. Let q be a sequence of real numbers.</p>
+<p>Suppose that n <a class="label" href="#label-Filter-Tendsto" title="Filter.Tendsto"><em>tends to</em></a> (<a class="label" href="#label-Filter-atTop" title="Filter.atTop"><em>filter at infinity</em></a>) along <a class="label" href="#label-Filter-atTop" title="Filter.atTop"><em>filter at infinity</em></a>. Suppose that q(k) ∈ the open interval (0, 1) for every k ∈ ℕ. Suppose that q(k)<sup>3</sup> · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(n(k)) → ∞ as k → ∞ in ℕ.</p>
+<p>Then for all sufficiently large k ∈ ℕ, <a class="label" href="#label-ENNReal-ofReal" title="ENNReal.ofReal"><em>extended positive part</em></a>(n(k)<sup>c · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(q(k)<sup>3</sup> · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(n(k)))</sup>) ≤ <a class="label" href="#def-OAI-TraceReconstruction-sampleComplexity" title="OAI.TraceReconstruction.sampleComplexity"><em>sample complexity</em></a>(n(k), q(k), s).</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">quantitative_sample_lower_bound</code></summary>
+    <div class="source"><code class="name">OAI.TraceReconstruction.quantitative_sample_lower_bound</code><pre><code>theorem quantitative_sample_lower_bound
+    (s c : ℝ) (hs : s ∈ Set.Ioc 0 1)
+    (hc : c ∈ Set.Ioo 0 (1 / (4 * Real.log 2)))
+    (n : ℕ → ℕ) (q : ℕ → ℝ)
+    (hn : Tendsto n atTop atTop)
+    (hq : ∀ k, q k ∈ Set.Ioo 0 1)
+    (hscale : Tendsto (fun k =&gt; (q k) ^ 3 * Real.log (n k)) atTop atTop) :
+    ∀ᶠ k in atTop,
+      ENNReal.ofReal ((n k : ℝ) ^ (c * Real.log ((q k) ^ 3 * Real.log (n k)))) ≤
+        sampleComplexity (n k) (q k) s</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L62">ComparatorChallenges/TraceReconstruction.lean, line 62</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( s c : ℝ ) , ∀ ( _ : ( s ∈ ( Set.Ioc 0 1 ) ) ) , ∀ ( _ : ( c ∈ ( Set.Ioo 0 ( 1 / ( 4 * ( Real.log 2 ) ) ) ) ) ) , ∀ ( n : ( ℕ → ℕ ) ) , ∀ ( q : ( ℕ → ℝ ) ) , ∀ ( _ : ( Filter.Tendsto n Filter.atTop Filter.atTop ) ) , ∀ ( _ : ( ∀ k : ℕ , ( ( q k ) ∈ ( Set.Ioo 0 1 ) ) ) ) , ∀ ( _ : ( Filter.Tendsto ( fun ( k : ℕ ) =&gt; ( ( ( q k ) ^ 3 ) * ( Real.log ( n k ) ) ) ) Filter.atTop Filter.atTop ) ) , ( ∀ᶠ ( k : ℕ ) in Filter.atTop , ( ( ENNReal.ofReal ( ( n k ) ^ ( c * ( Real.log ( ( ( q k ) ^ 3 ) * ( Real.log ( n k ) ) ) ) ) ) ) ≤ ( OAI.TraceReconstruction.sampleComplexity ( n k ) ( q k ) s ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="superpolynomial-one-trace" aria-labelledby="superpolynomial-one-trace-title">
+  <h2 id="superpolynomial-one-trace-title"><span class="locator"><code>superpolynomial_one_trace</code></span> <span class="title">Quantitative and superpolynomial sample lower bounds for trace reconstruction</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/122.md">lean/docs/122.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 122 is quoted under <a href="#quantitative-sample-lower-bound"><code>quantitative_sample_lower_bound</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.TraceReconstruction.superpolynomial_one_trace"><p>Let q ∈ the open interval (0, 1). Let C ∈ ℝ.</p>
+<p>Suppose that 0 &lt; C.</p>
+<p>Then n<sup>C</sup> · <a class="label" href="#def-OAI-TraceReconstruction-minTraceTV" title="OAI.TraceReconstruction.minTraceTV"><em>minimum trace-law distance</em></a>(n, q) → 0 as n → ∞ in ℕ.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">superpolynomial_one_trace</code></summary>
+    <div class="source"><code class="name">OAI.TraceReconstruction.superpolynomial_one_trace</code><pre><code>theorem superpolynomial_one_trace
+    (q : ℝ) (hq : q ∈ Set.Ioo 0 1) (C : ℝ) (hC : 0 &lt; C) :
+    Tendsto (fun n : ℕ =&gt; (n : ℝ) ^ C * minTraceTV n q) atTop (𝓝 0)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L74">ComparatorChallenges/TraceReconstruction.lean, line 74</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ q ∈ ( Set.Ioo 0 1 ) , ∀ ( C : ℝ ) , ∀ ( _ : ( 0 &lt; C ) ) , ( Filter.Tendsto ( fun ( n : ℕ ) =&gt; ( ( n ^ C ) * ( OAI.TraceReconstruction.minTraceTV n q ) ) ) Filter.atTop ( nhds 0 ) )</code></pre></div>
+  </details>
+</article>
+<article id="superpolynomial-sample-complexity" aria-labelledby="superpolynomial-sample-complexity-title">
+  <h2 id="superpolynomial-sample-complexity-title"><span class="locator"><code>superpolynomial_sample_complexity</code></span> <span class="title">Quantitative and superpolynomial sample lower bounds for trace reconstruction</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/122.md">lean/docs/122.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 122 is quoted under <a href="#quantitative-sample-lower-bound"><code>quantitative_sample_lower_bound</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.TraceReconstruction.superpolynomial_sample_complexity"><p>Let q ∈ the open interval (0, 1). Let s ∈ the interval (0, 1]. Let C ∈ ℝ.</p>
+<p>Suppose that 0 &lt; C.</p>
+<p>Then <a class="label" href="#def-OAI-TraceReconstruction-sampleComplexity" title="OAI.TraceReconstruction.sampleComplexity"><em>sample complexity</em></a>(n, q, s) / <a class="label" href="#label-ENNReal-ofReal" title="ENNReal.ofReal"><em>extended positive part</em></a>(n<sup>C</sup>) → ⊤ as n → ∞ in ℕ.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">superpolynomial_sample_complexity</code></summary>
+    <div class="source"><code class="name">OAI.TraceReconstruction.superpolynomial_sample_complexity</code><pre><code>theorem superpolynomial_sample_complexity
+    (q : ℝ) (hq : q ∈ Set.Ioo 0 1) (s : ℝ) (hs : s ∈ Set.Ioc 0 1)
+    (C : ℝ) (hC : 0 &lt; C) :
+    Tendsto
+      (fun n : ℕ =&gt; sampleComplexity n q s / ENNReal.ofReal ((n : ℝ) ^ C))
+      atTop (𝓝 ⊤)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L79">ComparatorChallenges/TraceReconstruction.lean, line 79</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ q ∈ ( Set.Ioo 0 1 ) , ∀ s ∈ ( Set.Ioc 0 1 ) , ∀ ( C : ℝ ) , ∀ ( _ : ( 0 &lt; C ) ) , ( Filter.Tendsto ( fun ( n : ℕ ) =&gt; ( ( OAI.TraceReconstruction.sampleComplexity n q s ) / ( ENNReal.ofReal ( n ^ C ) ) ) ) Filter.atTop ( nhds ⊤ ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (25)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-TraceReconstruction-IsEstimator"><td><em>a randomized decoder</em></td><td>for each list z of m traces, A(z, ·) is a probability distribution on the words of length n</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>IsEstimator</code></td><td><a href="#def-OAI-TraceReconstruction-IsEstimator">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L37">ComparatorChallenges/TraceReconstruction.lean, line 37</a></td></tr><tr id="label-OAI-TraceReconstruction-Word"><td><em>binary word</em></td><td>a word of length n over {false, true}, as a function on positions</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>Word</code></td><td><a href="#def-OAI-TraceReconstruction-Word">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L10">ComparatorChallenges/TraceReconstruction.lean, line 10</a></td></tr><tr id="label-OAI-TraceReconstruction-Mask"><td><em>deletion mask</em></td><td>a choice of the kept positions of a word of length n (true = kept)</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>Mask</code></td><td><a href="#def-OAI-TraceReconstruction-Mask">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L11">ComparatorChallenges/TraceReconstruction.lean, line 11</a></td></tr><tr id="label-ENNReal-ofReal"><td><em>extended positive part</em></td><td>the positive part max(x, 0) of the real number x, as an element of [0, ∞]: negative numbers give 0</td><td><code>ENNReal.<wbr>ofReal</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/ENNReal/Basic.lean#L231">Mathlib/Basic/ENNReal/Basic.lean, line 231</a></td></tr><tr id="label-List-filter"><td><em>filter</em></td><td></td><td><code>List.<wbr>filter</code></td><td></td></tr><tr id="label-Filter-atTop"><td><em>filter at infinity</em></td><td>the filter of the sets that contain all large enough elements (n → ∞)</td><td><code>Filter.<wbr>atTop</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Filter/AtTopBot/Defs.lean#L39">Mathlib/Order/Filter/AtTopBot/Defs.lean, line 39</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-Finset-image"><td><em>image</em></td><td></td><td><code>Finset.<wbr>image</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Image.lean#L279">Mathlib/Data/Finset/Image.lean, line 279</a></td></tr><tr id="label-List-finRange"><td><em>index list</em></td><td>the list 0, 1, …, n − 1 of the elements of {0, …, n − 1}</td><td><code>List.<wbr>finRange</code></td><td></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-OAI-TraceReconstruction-traceOfMask"><td><em>kept subsequence</em></td><td>the subsequence of x at the positions that the mask a keeps</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>traceOfMask</code></td><td><a href="#def-OAI-TraceReconstruction-traceOfMask">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L15">ComparatorChallenges/TraceReconstruction.lean, line 15</a></td></tr><tr id="label-List-ofFn"><td><em>list of values</em></td><td>the list f(0), f(1), …, f(n − 1)</td><td><code>List.<wbr>ofFn</code></td><td></td></tr><tr id="label-OAI-TraceReconstruction-maskWeight"><td><em>mask probability</em></td><td>the probability of the mask a when each position is kept with probability 1 − q and deleted with probability q, independently</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>maskWeight</code></td><td><a href="#def-OAI-TraceReconstruction-maskWeight">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L19">ComparatorChallenges/TraceReconstruction.lean, line 19</a></td></tr><tr id="label-OAI-TraceReconstruction-minTraceTV"><td><em>minimum trace-law distance</em></td><td>the least total-variation distance between the trace laws of two distinct words of length n, for n ≥ 1; 0 when n = 0 (there are no two distinct words, and Lean takes the infimum of the empty set to be 0)</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>minTraceTV</code></td><td><a href="#def-OAI-TraceReconstruction-minTraceTV">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L56">ComparatorChallenges/TraceReconstruction.lean, line 56</a></td></tr><tr id="label-Real-log"><td><em>natural logarithm</em></td><td>the natural logarithm (Lean's log, with log 0 = 0 and log |x| for negative x)</td><td><code>Real.<wbr>log</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean#L44">Mathlib/Analysis/SpecialFunctions/Log/Basic.lean, line 44</a></td></tr><tr id="label-OAI-TraceReconstruction-sampleComplexity"><td><em>sample complexity</em></td><td></td><td><code>OAI.<wbr>TraceReconstruction.<wbr>sampleComplexity</code></td><td><a href="#def-OAI-TraceReconstruction-sampleComplexity">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L52">ComparatorChallenges/TraceReconstruction.lean, line 52</a></td></tr><tr id="label-OAI-TraceReconstruction-reconstructionSuccess"><td><em>success probability</em></td><td>the probability that the decoder A, given m independent traces of x, outputs x</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>reconstructionSuccess</code></td><td><a href="#def-OAI-TraceReconstruction-reconstructionSuccess">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L42">ComparatorChallenges/TraceReconstruction.lean, line 42</a></td></tr><tr id="label-OAI-TraceReconstruction-SufficientBudget"><td><em>suffice</em></td><td>some randomized decoder, given m independent traces, outputs the right word with probability at least s, for every word of length n</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>SufficientBudget</code></td><td><a href="#def-OAI-TraceReconstruction-SufficientBudget">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L47">ComparatorChallenges/TraceReconstruction.lean, line 47</a></td></tr><tr id="label-Filter-Tendsto"><td><em>tends to</em></td><td>f tends to the filter l₂ along the filter l₁: the preimage under f of every set of l₂ is a set of l₁ (for l₁ the filter at infinity and l₂ the neighbourhood filter of y: f(n) → y as n → ∞)</td><td><code>Filter.<wbr>Tendsto</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Filter/Defs.lean#L422">Mathlib/Order/Filter/Defs.lean, line 422</a></td></tr><tr id="label-OAI-TraceReconstruction-Trace"><td><em>trace</em></td><td></td><td><code>OAI.<wbr>TraceReconstruction.<wbr>Trace</code></td><td><a href="#def-OAI-TraceReconstruction-Trace">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L12">ComparatorChallenges/TraceReconstruction.lean, line 12</a></td></tr><tr id="label-OAI-TraceReconstruction-traceMass"><td><em>trace probability</em></td><td>the probability that the deletion trace of x is w</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>traceMass</code></td><td><a href="#def-OAI-TraceReconstruction-traceMass">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L23">ComparatorChallenges/TraceReconstruction.lean, line 23</a></td></tr><tr id="label-OAI-TraceReconstruction-traceTV"><td><em>trace-law distance</em></td><td>the total-variation distance between the trace laws of x and y</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>traceTV</code></td><td><a href="#def-OAI-TraceReconstruction-traceTV">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L32">ComparatorChallenges/TraceReconstruction.lean, line 32</a></td></tr><tr id="label-OAI-TraceReconstruction-traceSpace"><td><em>traces up to length</em></td><td>the finite set of the bit lists of length at most n</td><td><code>OAI.<wbr>TraceReconstruction.<wbr>traceSpace</code></td><td><a href="#def-OAI-TraceReconstruction-traceSpace">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TraceReconstruction.lean#L27">ComparatorChallenges/TraceReconstruction.lean, line 27</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-Finset-biUnion"><td><em>union over</em></td><td>the union of the finite sets t(a) over the elements a of s</td><td><code>Finset.<wbr>biUnion</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Union.lean#L194">Mathlib/Data/Finset/Union.lean, line 194</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/TraceReconstruction.md">the checked readings</a> (SHA-256 <code>a86a3b04ae88…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 300 of 300 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/122.md">lean/docs/122.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

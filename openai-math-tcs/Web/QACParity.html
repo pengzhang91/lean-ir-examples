@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QACParity · Parity is not in QAC⁰ (result 274) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page QACParity &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Parity is not in QAC⁰ (result 274)</h1>
+      <p class="authors">ComparatorChallenges/QACParity.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#parity-lower-bound"><span>·</span>Constant-depth quantum parity lower bound; General positive-advantage parity lower bound</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="TypeSystemNormalization.html">← TypeSystemNormalization</a><a href="index.html">All pages</a><a href="RegularParity.html">RegularParity →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (14)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-QAC-Bit">
+            <h3><em>bit</em> <code>OAI.QAC.Bit</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.QAC.Bit">bits</em> are elements of {0, …, 1}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Bit</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Bit</code><pre><code>abbrev Bit := Fin 2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L10">ComparatorChallenges/QACParity.lean, line 10</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.QAC.Bit = ( Fin ( 1 + 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-Word">
+            <h3><em>word</em> <code>OAI.QAC.Word</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.QAC.Word">word</em>(N) are functions from {0, …, N − 1} to <a class="label" href="#def-OAI-QAC-Bit" title="OAI.QAC.Bit"><em>bit</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Word</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Word</code><pre><code>abbrev Word (N : ℕ) := Fin N → Bit</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L11">ComparatorChallenges/QACParity.lean, line 11</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ( ( OAI.QAC.Word N ) = ( ( Fin N ) → OAI.QAC.Bit ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-Operator">
+            <h3><em>operator</em> <code>OAI.QAC.Operator</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.QAC.Operator">operator</em>(N) are elements of <a class="label" href="#label-Matrix" title="Matrix"><em>matrix</em></a>(<a class="label" href="#def-OAI-QAC-Word" title="OAI.QAC.Word"><em>word</em></a>(N), <a class="label" href="#def-OAI-QAC-Word" title="OAI.QAC.Word"><em>word</em></a>(N), ℂ).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Operator</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Operator</code><pre><code>abbrev Operator (N : ℕ) := Matrix (Word N) (Word N) ℂ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L12">ComparatorChallenges/QACParity.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ( ( OAI.QAC.Operator N ) = ( Matrix ( OAI.QAC.Word N ) ( OAI.QAC.Word N ) ℂ ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-QubitOperator">
+            <h3><em>single-qubit operator</em> <code>OAI.QAC.QubitOperator</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.QAC.QubitOperator">single-qubit operators</em> are elements of <a class="label" href="#label-Matrix" title="Matrix"><em>matrix</em></a>(<a class="label" href="#def-OAI-QAC-Bit" title="OAI.QAC.Bit"><em>bit</em></a>, <a class="label" href="#def-OAI-QAC-Bit" title="OAI.QAC.Bit"><em>bit</em></a>, ℂ).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">QubitOperator</code></summary>
+              <div class="source"><code class="name">OAI.QAC.QubitOperator</code><pre><code>abbrev QubitOperator := Matrix Bit Bit ℂ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L13">ComparatorChallenges/QACParity.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.QAC.QubitOperator = ( Matrix OAI.QAC.Bit OAI.QAC.Bit ℂ ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-tensorMatrix">
+            <h3><em>tensor product matrix</em> <code>OAI.QAC.tensorMatrix</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ. Let a be a function from {0, …, N − 1} to <a class="label" href="#def-OAI-QAC-QubitOperator" title="OAI.QAC.QubitOperator"><em>single-qubit operator</em></a>. Let x and y be elements of <a class="label" href="#def-OAI-QAC-Word" title="OAI.QAC.Word"><em>word</em></a>(N).</p>
+<p>By definition,</p><div class="display"><em title="OAI.QAC.tensorMatrix">tensor product matrix</em>(a, x, y) = <span class="bigop big" title="over all i ∈ {0, …, N − 1}"><span class="above">N − 1</span><span class="sign">∏</span><span class="below">i = 0</span></span> a(i, x(i), y(i)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tensorMatrix</code></summary>
+              <div class="source"><code class="name">OAI.QAC.tensorMatrix</code><p class="doc"><span>Docstring.</span> Tensor product in the computational basis.</p><pre><code>def tensorMatrix {N : ℕ} (a : Fin N → QubitOperator) : Operator N :=
+  fun x y =&gt; ∏ i, a i (x i) (y i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L15">ComparatorChallenges/QACParity.lean, line 15</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ∀ ( a : ( ( Fin N ) → OAI.QAC.QubitOperator ) ) , ∀ ( x y : ( OAI.QAC.Word N ) ) , ( ( OAI.QAC.tensorMatrix a x y ) = ( ∏ ( i : ( Fin N ) ) , ( a i ( x i ) ( y i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-Gate">
+            <h3><em>gate</em> <code>OAI.QAC.Gate</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li>Let q ∈ {0, …, N − 1}. Let u be a member of <a class="label" href="#label-Matrix-unitaryGroup" title="Matrix.unitaryGroup"><em>unitary group</em></a>(<a class="label" href="#def-OAI-QAC-Bit" title="OAI.QAC.Bit"><em>bit</em></a>, ℂ). Then <a class="label" href="#def-OAI-QAC-Gate-local" title="OAI.QAC.Gate.local"><em>single-qubit gate</em></a>(q, u) is an element of <em title="OAI.QAC.Gate">gate</em>(N).</li><li>Let controls be a finite set of elements of {0, …, N − 1}. Let target ∈ {0, …, N − 1}. Suppose that target ∉ controls. Then <a class="label" href="#def-OAI-QAC-Gate-toffoli" title="OAI.QAC.Gate.toffoli"><em>Toffoli gate</em></a>(controls, target) is an element of <em title="OAI.QAC.Gate">gate</em>(N).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Gate</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Gate</code><p class="doc"><span>Docstring.</span> A one-qubit unitary or an unbounded-arity Toffoli gate.</p><pre><code>inductive Gate (N : ℕ) where
+  | local (q : Fin N) (u : Matrix.unitaryGroup Bit ℂ)
+  | toffoli (controls : Finset (Fin N)) (target : Fin N) (hne : target ∉ controls)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L19">ComparatorChallenges/QACParity.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ( ∀ ( q : ( Fin N ) ) , ∀ ( u : ( ↥ ( Matrix.unitaryGroup OAI.QAC.Bit ℂ ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.QAC.Gate N ) ( OAI.QAC.Gate.local q u ) ) ) ∧ ( ∀ ( controls : ( Finset ( Fin N ) ) ) , ∀ ( target : ( Fin N ) ) , ∀ ( _ : ( target ∉ controls ) ) , ( IRStatement.Glossary.IsElement ( OAI.QAC.Gate N ) ( OAI.QAC.Gate.toffoli (hne := by assumption) controls target ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>single-qubit gate</em> and <em>Toffoli gate</em></summary>
+            <div class="definition" id="def-OAI-QAC-Gate-local">
+            <h3><em>single-qubit gate</em> <code>OAI.QAC.Gate.local</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ. Let q ∈ {0, …, N − 1}. Let u be a member of <a class="label" href="#label-Matrix-unitaryGroup" title="Matrix.unitaryGroup"><em>unitary group</em></a>(<a class="label" href="#def-OAI-QAC-Bit" title="OAI.QAC.Bit"><em>bit</em></a>, ℂ).</p>
+<p>Then <em title="OAI.QAC.Gate.local">single-qubit gate</em>(q, u) is an element of <a class="label" href="#def-OAI-QAC-Gate" title="OAI.QAC.Gate"><em>gate</em></a>(N).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">local</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Gate.local</code><pre><code>  | local (q : Fin N) (u : Matrix.unitaryGroup Bit ℂ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L21">ComparatorChallenges/QACParity.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ∀ ( q : ( Fin N ) ) , ∀ ( u : ( ↥ ( Matrix.unitaryGroup OAI.QAC.Bit ℂ ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.QAC.Gate N ) ( OAI.QAC.Gate.local q u ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-Gate-toffoli">
+            <h3><em>Toffoli gate</em> <code>OAI.QAC.Gate.toffoli</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ. Let controls be a finite set of elements of {0, …, N − 1}. Let target ∈ {0, …, N − 1}.</p>
+<p>Suppose that target ∉ controls.</p>
+<p>Then <em title="OAI.QAC.Gate.toffoli">Toffoli gate</em>(controls, target) is an element of <a class="label" href="#def-OAI-QAC-Gate" title="OAI.QAC.Gate"><em>gate</em></a>(N).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">toffoli</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Gate.toffoli</code><pre><code>  | toffoli (controls : Finset (Fin N)) (target : Fin N) (hne : target ∉ controls)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L22">ComparatorChallenges/QACParity.lean, line 22</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ∀ ( controls : ( Finset ( Fin N ) ) ) , ∀ ( target : ( Fin N ) ) , ∀ ( _ : ( target ∉ controls ) ) , ( IRStatement.Glossary.IsElement ( OAI.QAC.Gate N ) ( OAI.QAC.Gate.toffoli (hne := by assumption) controls target ) )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-Gate-support">
+            <h3><em>support</em> <code>OAI.QAC.Gate.support</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li>Let q ∈ {0, …, N − 1}. Let u be a member of <a class="label" href="#label-Matrix-unitaryGroup" title="Matrix.unitaryGroup"><em>unitary group</em></a>(<a class="label" href="#def-OAI-QAC-Bit" title="OAI.QAC.Bit"><em>bit</em></a>, ℂ). Then <em title="OAI.QAC.Gate.support">support</em>(<a class="label" href="#def-OAI-QAC-Gate-local" title="OAI.QAC.Gate.local"><em>single-qubit gate</em></a>(q, u)) = {q}.</li><li>Let c be a finite set of elements of {0, …, N − 1}. Let t ∈ {0, …, N − 1}. Suppose that t ∉ c. Then <em title="OAI.QAC.Gate.support">support</em>(<a class="label" href="#def-OAI-QAC-Gate-toffoli" title="OAI.QAC.Gate.toffoli"><em>Toffoli gate</em></a>(c, t)) = <a class="label" href="#label-Insert-insert" title="Insert.insert"><em>insert</em></a>(t, c).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">support</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Gate.support</code><pre><code>def support {N : ℕ} : Gate N → Finset (Fin N)
+  | .local q _ =&gt; {q}
+  | .toffoli c t _ =&gt; insert t c</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L26">ComparatorChallenges/QACParity.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ( ∀ ( q : ( Fin N ) ) , ∀ ( u : ( ↥ ( Matrix.unitaryGroup OAI.QAC.Bit ℂ ) ) ) , ( ( OAI.QAC.Gate.support ( OAI.QAC.Gate.local q u ) ) = ( { q } ) ) ) ∧ ( ∀ ( c : ( Finset ( Fin N ) ) ) , ∀ ( t : ( Fin N ) ) , ∀ ( _ : ( t ∉ c ) ) , ( ( OAI.QAC.Gate.support ( OAI.QAC.Gate.toffoli (hne := by assumption) c t ) ) = ( Insert.insert t c ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-Gate-matrix">
+            <h3><em>gate matrix</em> <code>OAI.QAC.Gate.matrix</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li>Let q ∈ {0, …, N − 1}. Let u be a member of <a class="label" href="#label-Matrix-unitaryGroup" title="Matrix.unitaryGroup"><em>unitary group</em></a>(<a class="label" href="#def-OAI-QAC-Bit" title="OAI.QAC.Bit"><em>bit</em></a>, ℂ). Then<div class="display"><em title="OAI.QAC.Gate.matrix">gate matrix</em>(<a class="label" href="#def-OAI-QAC-Gate-local" title="OAI.QAC.Gate.local"><em>single-qubit gate</em></a>(q, u)) = <a class="label" href="#def-OAI-QAC-tensorMatrix" title="OAI.QAC.tensorMatrix"><em>tensor product matrix</em></a>(i ↦ (u if i = q, and 1 otherwise)).</div></li><li>Let c be a finite set of elements of {0, …, N − 1}. Let t ∈ {0, …, N − 1}. Suppose that t ∉ c. Then<div class="display"><em title="OAI.QAC.Gate.matrix">gate matrix</em>(<a class="label" href="#def-OAI-QAC-Gate-toffoli" title="OAI.QAC.Gate.toffoli"><em>Toffoli gate</em></a>(c, t)) = x ↦ (y ↦ (1 if x = <a class="label" href="#label-OAI-QAC-Gate-toffoliWord" title="OAI.QAC.Gate.toffoliWord"><em>Toffoli image</em></a>(c, t, y), and 0 otherwise)).</div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">matrix</code></summary>
+              <div class="source"><code class="name">OAI.QAC.Gate.matrix</code><pre><code>def matrix {N : ℕ} : Gate N → Operator N
+  | .local q u =&gt; tensorMatrix fun i =&gt; if i = q then (u : QubitOperator) else 1
+  | .toffoli c t _ =&gt; fun x y =&gt; if x = toffoliWord c t y then 1 else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L34">ComparatorChallenges/QACParity.lean, line 34</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ( ∀ ( q : ( Fin N ) ) , ∀ ( u : ( ↥ ( Matrix.unitaryGroup OAI.QAC.Bit ℂ ) ) ) , ( ( OAI.QAC.Gate.matrix ( OAI.QAC.Gate.local q u ) ) = ( OAI.QAC.tensorMatrix ( fun i =&gt; ( if ir_h : ( i = q ) then u else 1 ) ) ) ) ) ∧ ( ∀ ( c : ( Finset ( Fin N ) ) ) , ∀ ( t : ( Fin N ) ) , ∀ ( _ : ( t ∉ c ) ) , ( ( OAI.QAC.Gate.matrix ( OAI.QAC.Gate.toffoli (hne := by assumption) c t ) ) = ( fun x =&gt; ( fun y =&gt; ( if ir_h : ( x = ( OAI.QAC.Gate.toffoliWord c t y ) ) then 1 else 0 ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-PhysicalLayer">
+            <h3><em>circuit layer</em> <code>OAI.QAC.PhysicalLayer</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ. Let gates be a list of elements of <a class="label" href="#def-OAI-QAC-Gate" title="OAI.QAC.Gate"><em>gate</em></a>(N).</p>
+<p>Suppose that the entries of gates are <a class="label" href="#label-List-Pairwise" title="List.Pairwise"><em>pairwise related in order</em></a> by (A ↦ the property B ↦ <a class="label" href="#def-OAI-QAC-Gate-support" title="OAI.QAC.Gate.support"><em>support</em></a>(A) and <a class="label" href="#def-OAI-QAC-Gate-support" title="OAI.QAC.Gate.support"><em>support</em></a>(B) are <a class="label" href="#label-Disjoint" title="Disjoint"><em>disjoint</em></a>).</p>
+<p>Together, these make the element of <em title="OAI.QAC.PhysicalLayer">circuit layer</em>(N) whose <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer.gates"><em>gates</em></a> are gates.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">PhysicalLayer</code></summary>
+              <div class="source"><code class="name">OAI.QAC.PhysicalLayer</code><pre><code>structure PhysicalLayer (N : ℕ) where
+  gates : List (Gate N)
+  disjoint : gates.Pairwise (fun A B =&gt; Disjoint A.support B.support)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L40">ComparatorChallenges/QACParity.lean, line 40</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ∀ ( gates : ( List ( OAI.QAC.Gate N ) ) ) , ∀ ( _ : ( List.Pairwise ( fun A =&gt; ( fun B =&gt; ( Disjoint ( OAI.QAC.Gate.support A ) ( OAI.QAC.Gate.support B ) ) ) ) gates ) ) , ( IRStatement.Glossary.IsElement ( OAI.QAC.PhysicalLayer N ) ( OAI.QAC.PhysicalLayer.mk (disjoint := by assumption) ( gates := gates ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>circuit layer with</em> and its field <em>gates</em></summary>
+            <div class="definition" id="def-OAI-QAC-PhysicalLayer-mk">
+            <h3><em>circuit layer with</em> <code>OAI.QAC.PhysicalLayer.mk</code></h3>
+            <div class="reading"><p><em title="OAI.QAC.PhysicalLayer.mk">circuit layer with</em> is the constructor of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer"><em>circuit layer</em></a>: the entry of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer"><em>circuit layer</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.QAC.PhysicalLayer.mk</code><pre><code>structure PhysicalLayer (N : ℕ) where
+  gates : List (Gate N)
+  disjoint : gates.Pairwise (fun A B =&gt; Disjoint A.support B.support)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L40">ComparatorChallenges/QACParity.lean, line 40</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-PhysicalLayer-gates">
+            <h3><em>gates</em> <code>OAI.QAC.PhysicalLayer.gates</code></h3>
+            <div class="reading"><p><em title="OAI.QAC.PhysicalLayer.gates">gates</em> is a field of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer"><em>circuit layer</em></a>: the entry of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer"><em>circuit layer</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">gates</code></summary>
+              <div class="source"><code class="name">OAI.QAC.PhysicalLayer.gates</code><pre><code>  gates : List (Gate N)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L41">ComparatorChallenges/QACParity.lean, line 41</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-physicalLayerMatrix">
+            <h3><em>layer matrix</em> <code>OAI.QAC.physicalLayerMatrix</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ. Let L be an element of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer"><em>circuit layer</em></a>(N).</p>
+<p>By definition,</p><div class="display"><em title="OAI.QAC.physicalLayerMatrix">layer matrix</em>(L) = <a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>((the list of <a class="label" href="#def-OAI-QAC-Gate-matrix" title="OAI.QAC.Gate.matrix"><em>gate matrix</em></a>(x) for the entries x of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer.gates"><em>gates</em></a>(L))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">physicalLayerMatrix</code></summary>
+              <div class="source"><code class="name">OAI.QAC.physicalLayerMatrix</code><pre><code>def physicalLayerMatrix {N : ℕ} (L : PhysicalLayer N) : Operator N :=
+  (L.gates.map Gate.matrix).prod</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L44">ComparatorChallenges/QACParity.lean, line 44</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ∀ ( L : ( OAI.QAC.PhysicalLayer N ) ) , ( ( OAI.QAC.physicalLayerMatrix L ) = ( List.prod ( List.map ( fun x =&gt; ( OAI.QAC.Gate.matrix x ) ) ( OAI.QAC.PhysicalLayer.gates L ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-physicalCircuitMatrix">
+            <h3><em>circuit matrix</em> <code>OAI.QAC.physicalCircuitMatrix</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ. Let layers be a list of elements of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer"><em>circuit layer</em></a>(N).</p>
+<p>By definition,</p><div class="display"><em title="OAI.QAC.physicalCircuitMatrix">circuit matrix</em>(layers) = <a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>(<a class="label" href="#label-List-reverse" title="List.reverse"><em>reverse</em></a>((the list of <a class="label" href="#def-OAI-QAC-physicalLayerMatrix" title="OAI.QAC.physicalLayerMatrix"><em>layer matrix</em></a>(x) for the entries x of layers))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">physicalCircuitMatrix</code></summary>
+              <div class="source"><code class="name">OAI.QAC.physicalCircuitMatrix</code><p class="doc"><span>Docstring.</span> Chronological order: the rightmost matrix acts first.</p><pre><code>def physicalCircuitMatrix {N : ℕ} (layers : List (PhysicalLayer N)) : Operator N :=
+  ((layers.map physicalLayerMatrix).reverse).prod</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L47">ComparatorChallenges/QACParity.lean, line 47</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ∀ ( layers : ( List ( OAI.QAC.PhysicalLayer N ) ) ) , ( ( OAI.QAC.physicalCircuitMatrix layers ) = ( List.prod ( List.reverse ( List.map ( fun x =&gt; ( OAI.QAC.physicalLayerMatrix x ) ) layers ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-inputWord">
+            <h3><em>padded input</em> <code>OAI.QAC.inputWord</code></h3>
+            <div class="reading"><p>Let n and N be natural numbers. Let x be an element of <a class="label" href="#def-OAI-QAC-Word" title="OAI.QAC.Word"><em>word</em></a>(n). Let i ∈ {0, …, N − 1}.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.QAC.inputWord">padded input</em>(N, x, i) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>x(⟨i⟩)</td><td>if i &lt; n,</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inputWord</code></summary>
+              <div class="source"><code class="name">OAI.QAC.inputWord</code><p class="doc"><span>Docstring.</span> The computational-basis input with the remaining qubits initialized to zero.</p><pre><code>def inputWord {n N : ℕ} (x : Word n) : Word N :=
+  fun i =&gt; if h : i.val &lt; n then x ⟨i.val, h⟩ else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L51">ComparatorChallenges/QACParity.lean, line 51</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n N : ℕ ) , ∀ ( x : ( OAI.QAC.Word n ) ) , ∀ ( i : ( Fin N ) ) , ( ( ir_named% OAI.QAC.inputWord [N] N x i ) = ( if ir_h : ( i &lt; n ) then ( x ( ⟨ i , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) else 0 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-successProbability">
+            <h3><em>success probability</em> <code>OAI.QAC.successProbability</code></h3>
+            <div class="reading"><p>Let n and N be natural numbers. Let W be an element of <a class="label" href="#def-OAI-QAC-Operator" title="OAI.QAC.Operator"><em>operator</em></a>(N). Let out ∈ {0, …, N − 1}. Let x be an element of <a class="label" href="#def-OAI-QAC-Word" title="OAI.QAC.Word"><em>word</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.QAC.successProbability">success probability</em>(W, out, x) = <span class="bigop big" title="over all elements y of word(N)"><span class="sign">∑</span><span class="below">y ∈ <a class="label" href="#def-OAI-QAC-Word" title="OAI.QAC.Word"><em>word</em></a>(N)</span></span></div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>(<a class="label" href="#label-Complex-normSq" title="Complex.normSq"><em>squared modulus</em></a>)(W(y, <a class="label" href="#def-OAI-QAC-inputWord" title="OAI.QAC.inputWord"><em>padded input</em></a>(N, x)))</td><td>if y(out) = <a class="label" href="#label-OAI-QAC-parity" title="OAI.QAC.parity"><em>parity</em></a>(x),</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">successProbability</code></summary>
+              <div class="source"><code class="name">OAI.QAC.successProbability</code><p class="doc"><span>Docstring.</span> Born probability, summing all final garbage with no cleanliness assumption.</p><pre><code>def successProbability {n N : ℕ} (W : Operator N) (out : Fin N) (x : Word n) : ℝ :=
+  ∑ y : Word N, if y out = parity x then Complex.normSq (W y (inputWord x)) else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L57">ComparatorChallenges/QACParity.lean, line 57</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n N : ℕ ) , ∀ ( W : ( OAI.QAC.Operator N ) ) , ∀ ( out : ( Fin N ) ) , ∀ ( x : ( OAI.QAC.Word n ) ) , ( ( OAI.QAC.successProbability W out x ) = ( ∑ ( y : ( OAI.QAC.Word N ) ) , ( if ir_h : ( ( y out ) = ( OAI.QAC.parity x ) ) then ( Complex.normSq ( W y ( ir_named% OAI.QAC.inputWord [N] N x ) ) ) else 0 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-QAC-ParityStatement">
+            <h3><em>parity lower bound for QAC0</em> <code>OAI.QAC.ParityStatement</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.QAC.ParityStatement">parity lower bound for QAC0</em> holds if and only if the following holds.</p>
+<p>Let d ∈ ℕ. Let c and ε be real numbers.</p>
+<p>Suppose that 1 ≤ c. Suppose that 0 &lt; ε. Suppose that ε ≤ 1 / 2.</p>
+<p>Then there is n₀ ∈ ℕ, depending only on d, c and ε, with the following property.</p>
+<p>Let n ∈ ℕ.</p>
+<p>Suppose that n ≥ n₀.</p>
+<p>Let N ≥ n with (in ℝ, N ≤ n<sup>c</sup>). Let layers be a list of elements of <a class="label" href="#def-OAI-QAC-PhysicalLayer" title="OAI.QAC.PhysicalLayer"><em>circuit layer</em></a>(N) with <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(layers) ≤ d. Let out ∈ {0, …, N − 1}.</p>
+<p>Then it is not the case that 1 / 2 + ε ≤ <a class="label" href="#def-OAI-QAC-successProbability" title="OAI.QAC.successProbability"><em>success probability</em></a>(<a class="label" href="#def-OAI-QAC-physicalCircuitMatrix" title="OAI.QAC.physicalCircuitMatrix"><em>circuit matrix</em></a>(layers), out, x) for every element x of <a class="label" href="#def-OAI-QAC-Word" title="OAI.QAC.Word"><em>word</em></a>(n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ParityStatement</code></summary>
+              <div class="source"><code class="name">OAI.QAC.ParityStatement</code><p class="doc"><span>Docstring.</span> The literal measured-output, polynomial-total-qubit parity lower bound.</p><pre><code>def ParityStatement : Prop :=
+  ∀ (d : ℕ) (c ε : ℝ), 1 ≤ c → 0 &lt; ε → ε ≤ 1 / 2 →
+    ∃ n₀ : ℕ, ∀ n ≥ n₀, ∀ N : ℕ, n ≤ N → (N : ℝ) ≤ (n : ℝ) ^ c →
+      ∀ layers : List (PhysicalLayer N), layers.length ≤ d →
+        ∀ out : Fin N, ¬ (∀ x : Word n,
+          1 / 2 + ε ≤ successProbability (physicalCircuitMatrix layers) out x)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L61">ComparatorChallenges/QACParity.lean, line 61</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.QAC.ParityStatement ) ↔ ( ∀ ( d : ℕ ) , ∀ ( c ε : ℝ ) , ∀ ( _ : ( 1 ≤ c ) ) , ∀ ( _ : ( 0 &lt; ε ) ) , ∀ ( _ : ( ε ≤ ( 1 / 2 ) ) ) , depends_only% [ d , c , ε ] ( ∃ n₀ : ℕ , ∀ ( n : ℕ ) , ∀ ( _ : ( n ≥ n₀ ) ) , ∀ ( N : ℕ ) , ∀ ( _ : n ≤ N ) , ∀ ( _ : ( ( N : ℝ ) ≤ ( ( n ^ c ) : ℝ ) ) ) , ∀ ( layers : ( List ( OAI.QAC.PhysicalLayer N ) ) ) , ∀ ( _ : ( ( List.length layers ) ≤ d ) ) , ∀ ( out : ( Fin N ) ) , ( ¬ ( ( ∀ x : ( OAI.QAC.Word n ) , ( ( ( 1 / 2 ) + ε ) ≤ ( OAI.QAC.successProbability ( OAI.QAC.physicalCircuitMatrix layers ) out x ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="parity-lower-bound" aria-labelledby="parity-lower-bound-title">
+  <h2 id="parity-lower-bound-title"><span class="locator"><code>parity_lower_bound</code></span> <span class="title">Constant-depth quantum parity lower bound; General positive-advantage parity lower bound</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/274.md">lean/docs/274.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization rules out bounded-error parity computation by constant-depth quantum circuits with polynomially many zero-initialized ancillary qubits. For every fixed depth, polynomial bound on the total number of qubits, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon\le1/2</annotation></semantics></math>, every sufficiently large input length has an input on which the measured-output parity success probability is less than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">1/2+\varepsilon</annotation></semantics></math>. A companion specialization gives success strictly below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>. The formalization also includes the product-projection localization estimate supporting this bound.</p>
+<p>The formalized result supplies the polynomial-size parity consequence of the paper. For every fixed circuit depth and polynomial bound on the number of qubits, all sufficiently large input lengths have an input on which any such circuit computes measured-output parity with probability strictly below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math>. Ancillary qubits start at zero. The formalization also contains the general positive-advantage parity bound and its product-projection localization estimate; regular-trajectory propagation and pruning are not separate formalized statements here.</p></blockquote><details class="terms"><summary>The papers of result 274 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Product-projection-localization-and-the-QAC0-parity-lower-bound-September-24-2026/paper.pdf">Product-projection localization and the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mrow><mi mathvariant="normal">Q</mi><mi mathvariant="normal">A</mi><mi mathvariant="normal">C</mi></mrow><mn>0</mn></msup><annotation encoding="application/x-tex">\mathrm{QAC}^0</annotation></semantics></math> parity lower bound</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Regular-trajectories-pruning-and-quantum-parity-September-24-2026/paper.pdf">Regular trajectories, pruning and quantum parity</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.QAC.parity_lower_bound"><p><a class="label" href="#def-OAI-QAC-ParityStatement" title="OAI.QAC.ParityStatement"><em>parity lower bound for QAC0</em></a> holds.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">parity_lower_bound</code></summary>
+    <div class="source"><code class="name">OAI.QAC.parity_lower_bound</code><pre><code>theorem QAC.parity_lower_bound : QAC.ParityStatement</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L71">ComparatorChallenges/QACParity.lean, line 71</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>OAI.QAC.ParityStatement</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (29)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-QAC-Bit"><td><em>bit</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>Bit</code></td><td><a href="#def-OAI-QAC-Bit">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L10">ComparatorChallenges/QACParity.lean, line 10</a></td></tr><tr id="label-OAI-QAC-PhysicalLayer"><td><em>circuit layer</em></td><td>a layer of a circuit: a list of gates with pairwise disjoint supports</td><td><code>OAI.<wbr>QAC.<wbr>PhysicalLayer</code></td><td><a href="#def-OAI-QAC-PhysicalLayer">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L40">ComparatorChallenges/QACParity.lean, line 40</a></td></tr><tr id="label-OAI-QAC-PhysicalLayer-mk"><td><em>circuit layer with</em></td><td>the layer with the given gates</td><td><code>OAI.<wbr>QAC.<wbr>PhysicalLayer.<wbr>mk</code></td><td><a href="#def-OAI-QAC-PhysicalLayer-mk">IR definition</a></td></tr><tr id="label-OAI-QAC-physicalCircuitMatrix"><td><em>circuit matrix</em></td><td>the product of the matrices of the layers, the last layer leftmost</td><td><code>OAI.<wbr>QAC.<wbr>physicalCircuitMatrix</code></td><td><a href="#def-OAI-QAC-physicalCircuitMatrix">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L48">ComparatorChallenges/QACParity.lean, line 48</a></td></tr><tr id="label-Disjoint"><td><em>disjoint</em></td><td>having no common element (in a lattice: meet equal to the bottom element)</td><td><code>Disjoint</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Disjoint.lean#L48">Mathlib/Order/Disjoint.lean, line 48</a></td></tr><tr id="label-OAI-QAC-Gate"><td><em>gate</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>Gate</code></td><td><a href="#def-OAI-QAC-Gate">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L20">ComparatorChallenges/QACParity.lean, line 20</a></td></tr><tr id="label-OAI-QAC-Gate-matrix"><td><em>gate matrix</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>Gate.<wbr>matrix</code></td><td><a href="#def-OAI-QAC-Gate-matrix">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L34">ComparatorChallenges/QACParity.lean, line 34</a></td></tr><tr id="label-OAI-QAC-PhysicalLayer-gates"><td><em>gates</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>PhysicalLayer.<wbr>gates</code></td><td><a href="#def-OAI-QAC-PhysicalLayer-gates">IR definition</a></td></tr><tr id="label-Insert-insert"><td><em>insert</em></td><td></td><td><code>Insert.<wbr>insert</code></td><td></td></tr><tr id="label-OAI-QAC-physicalLayerMatrix"><td><em>layer matrix</em></td><td>the product of the matrices of the gates of a layer</td><td><code>OAI.<wbr>QAC.<wbr>physicalLayerMatrix</code></td><td><a href="#def-OAI-QAC-physicalLayerMatrix">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L44">ComparatorChallenges/QACParity.lean, line 44</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-Matrix"><td><em>matrix</em></td><td></td><td><code>Matrix</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Matrix/Defs.lean#L57">Mathlib/LinearAlgebra/Matrix/Defs.lean, line 57</a></td></tr><tr id="label-OAI-QAC-Operator"><td><em>operator</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>Operator</code></td><td><a href="#def-OAI-QAC-Operator">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L12">ComparatorChallenges/QACParity.lean, line 12</a></td></tr><tr id="label-OAI-QAC-inputWord"><td><em>padded input</em></td><td>the input x on the first n qubits and 0 on the others</td><td><code>OAI.<wbr>QAC.<wbr>inputWord</code></td><td><a href="#def-OAI-QAC-inputWord">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L52">ComparatorChallenges/QACParity.lean, line 52</a></td></tr><tr id="label-List-Pairwise"><td><em>pairwise related in order</em></td><td>R(a, b) holds for every entry a of the list and every entry b that comes after it</td><td><code>List.<wbr>Pairwise</code></td><td></td></tr><tr id="label-OAI-QAC-parity"><td><em>parity</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>parity</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L55">ComparatorChallenges/QACParity.lean, line 55</a></td></tr><tr id="label-OAI-QAC-ParityStatement"><td><em>parity lower bound for QAC0</em></td><td>the claim that for every fixed depth d, polynomial bound n^c with c ≥ 1 on the total number of qubits and 0 &lt; ε ≤ 1/2, for every sufficiently large input length n, every circuit of at most d layers on N qubits with n ≤ N ≤ n^c and every output qubit, some input has measured-output parity success probability less than 1/2 + ε</td><td><code>OAI.<wbr>QAC.<wbr>ParityStatement</code></td><td><a href="#def-OAI-QAC-ParityStatement">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L62">ComparatorChallenges/QACParity.lean, line 62</a></td></tr><tr id="label-List-prod"><td><em>product</em></td><td>the product of the entries of a list, in order</td><td><code>List.<wbr>prod</code></td><td></td></tr><tr id="label-List-reverse"><td><em>reverse</em></td><td></td><td><code>List.<wbr>reverse</code></td><td></td></tr><tr id="label-OAI-QAC-Gate-local"><td><em>single-qubit gate</em></td><td>the gate that applies the 2 × 2 unitary u to qubit q</td><td><code>OAI.<wbr>QAC.<wbr>Gate.<wbr>local</code></td><td><a href="#def-OAI-QAC-Gate-local">IR definition</a></td></tr><tr id="label-OAI-QAC-QubitOperator"><td><em>single-qubit operator</em></td><td>a 2 × 2 complex matrix</td><td><code>OAI.<wbr>QAC.<wbr>QubitOperator</code></td><td><a href="#def-OAI-QAC-QubitOperator">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L13">ComparatorChallenges/QACParity.lean, line 13</a></td></tr><tr id="label-Complex-normSq"><td><em>squared modulus</em></td><td>|z|²</td><td><code>Complex.<wbr>normSq</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/Complex/Basic.lean#L508">Mathlib/Basic/Complex/Basic.lean, line 508</a></td></tr><tr id="label-OAI-QAC-successProbability"><td><em>success probability</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>successProbability</code></td><td><a href="#def-OAI-QAC-successProbability">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L58">ComparatorChallenges/QACParity.lean, line 58</a></td></tr><tr id="label-OAI-QAC-Gate-support"><td><em>support</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>Gate.<wbr>support</code></td><td><a href="#def-OAI-QAC-Gate-support">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L26">ComparatorChallenges/QACParity.lean, line 26</a></td></tr><tr id="label-OAI-QAC-tensorMatrix"><td><em>tensor product matrix</em></td><td>the tensor product of one 2 × 2 matrix for each qubit</td><td><code>OAI.<wbr>QAC.<wbr>tensorMatrix</code></td><td><a href="#def-OAI-QAC-tensorMatrix">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L16">ComparatorChallenges/QACParity.lean, line 16</a></td></tr><tr id="label-OAI-QAC-Gate-toffoli"><td><em>Toffoli gate</em></td><td>the generalized Toffoli gate: flips the target when every control is 1</td><td><code>OAI.<wbr>QAC.<wbr>Gate.<wbr>toffoli</code></td><td><a href="#def-OAI-QAC-Gate-toffoli">IR definition</a></td></tr><tr id="label-OAI-QAC-Gate-toffoliWord"><td><em>Toffoli image</em></td><td>the basis word that the Toffoli gate maps the given word to</td><td><code>OAI.<wbr>QAC.<wbr>Gate.<wbr>toffoliWord</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L31">ComparatorChallenges/QACParity.lean, line 31</a></td></tr><tr id="label-Matrix-unitaryGroup"><td><em>unitary group</em></td><td></td><td><code>Matrix.<wbr>unitaryGroup</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/UnitaryGroup.lean#L60">Mathlib/LinearAlgebra/UnitaryGroup.lean, line 60</a></td></tr><tr id="label-OAI-QAC-Word"><td><em>word</em></td><td></td><td><code>OAI.<wbr>QAC.<wbr>Word</code></td><td><a href="#def-OAI-QAC-Word">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/QACParity.lean#L11">ComparatorChallenges/QACParity.lean, line 11</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/QACParity.md">the checked readings</a> (SHA-256 <code>ba087a30a0a3…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/274.md">lean/docs/274.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About IR · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Project"><a href="index.html">All pages</a><a href="conventions.html">How to read</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">openai/math at 3344da5</p>
+      <h1>IR statements of TCS Comparator challenges</h1>
+    </header>
+    <main class="about">
+
+<p>This project reads the theorem statements of Comparator challenges in
+theoretical computer science, as <a
+href="https://github.com/openai/math">openai/math</a> gives them in Lean
+4 (<code>lean/ComparatorChallenges</code>, commit <code>3344da5</code>),
+as short controlled English: the IR (Intermediate Representation)
+statement. The Lean kernel checks every IR statement against the
+statement's whole type. Next to each one, the pages quote what
+openai/math says about the result.</p>
+<p>The pages hold 95 challenges, one page each, with 132 theorem
+statements. 130 have a checked IR statement; for the other two, on the
+pages TruffetCounterexample and ChoicelessPolynomialTime, the page gives
+the reason.</p>
+<p><strong>Tool version.</strong> The readings were made with <a
+href="https://github.com/pengzhang91/lean-ir-tool/releases/tag/v0.2">ir-tool
+v0.2</a>. The project's words and its grammar extension (four rules for
+integrals and product measures) were proposed and audited in rounds by
+Claude (the tool's <code>Rounds/README.md</code>); the grammar still
+writes every reading, and Lean checks it.</p>
+<p><strong>Signatures.</strong> The core rules of ir-tool v0.2 are all
+reviewed by the author; the rule cards count only a project's own
+signatures, so they show 0. Not signed yet: the grammar extension (4
+rules) and the project's words (2,812 labels, 276 frames and 1
+phrase).</p>
+<p><a
+href="https://pengzhang91.github.io/lean-ir-examples/openai-math-tcs/Web/index.html">Web
+pages</a> · <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/README.md">Reading index</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/Glossary/RUN-LOG.md">Glossary log</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a></p>
+<h2 id="what-lean-checks">What Lean checks</h2>
+<p>The tool's README says <a
+href="https://github.com/pengzhang91/lean-ir-tool/tree/v0.2#how-it-works">how
+a reading is made and checked</a> and <a
+href="https://github.com/pengzhang91/lean-ir-tool/tree/v0.2#what-is-checked-and-what-is-trusted">what
+is checked, and what is trusted</a>. What is particular to this
+example:</p>
+<ul>
+<li><strong>Definitions.</strong> The statements rest on openai/math's
+own definitions, so each page also reads those its statements reach, and
+Lean checks these readings too. Counted page by page, 3,063 of 3,120
+labels of openai/math constants have a checked definition (a structure's
+fields and constructors count with the structure).</li>
+<li><strong>What a person still checks:</strong> the rule cards (<a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">RULE-CARDS.md</a>), the <a
+href="https://pengzhang91.github.io/lean-ir-examples/openai-math-tcs/Web/conventions.html">conventions</a>,
+the grammar extension and the project's words (the signatures above). An
+italic label stands for one Lean constant; the page's label table says
+which one.</li>
+<li><strong>The descriptions</strong> are quoted from openai/math's
+<code>lean/docs</code>. Lean does not check them.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>The statements and definitions are those of the files in
+<code>lean/ComparatorChallenges</code> of openai/math at commit
+<code>3344da5</code>. These files leave the proofs open, and the pages
+do not read proofs.</li>
+<li><code>EditApproximation</code> is on no page: its Lean file has
+19,169 lines, more than the other 95 together.</li>
+<li>The Lean project is Lean v4.34.1 with Mathlib
+<code>d13f23b</code>.</li>
+<li>The links in <code>Readings/</code> go to openai/math on GitHub. The
+tool wrote them to local copies of the same files, and the SHA-256
+values in the check logs and on the pages are of the files with those
+links: <code>python3 github-links.py --undo .</code> restores them byte
+for byte.</li>
+<li>This folder holds the results only. The Lean project and the
+project's <code>Tables/</code> and <code>Grammar/</code>, which the
+readings and the rule cards name, are not included.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>The Lean statements and definitions, and the descriptions quoted from
+<code>lean/docs</code>, are from <a
+href="https://github.com/openai/math">openai/math</a>, under the <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/LICENSE">Apache License 2.0</a>.</p>
+
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FiniteCircle · The sharp exponential scale of edit-distance distortion (result 099) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page FiniteCircle &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The sharp exponential scale of edit-distance distortion (result 099)</h1>
+      <p class="authors">ComparatorChallenges/FiniteCircle.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#finiteCircle-fullMain"><span>·</span>Finite-circle obstructions and histogram embeddings for edit distance</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="EditDistance.html">← EditDistance</a><a href="index.html">All pages</a><a href="TreeEdit.html">TreeEdit →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers.</p></div>
+          </div><div class="ir-setting" id="throughout-b">
+            <h3>Setting B</h3>
+            <div class="reading"><p>Let α and X be types in universes u and v, respectively. Let word be a function from X to words over α.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (34)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. An item of the entry of an inductive property may begin with its constructor's name in Lean, in code, and the project's description of it where the project gives one; neither is part of the reading, and the checker takes them out before it reads the entry. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-FiniteCircle-EditStep">
+            <h3><em>single edit</em> <code>OAI.FiniteCircle.EditStep</code></h3>
+            <div class="reading"><p>Let α be a type. Let u and v be words over α. Let a be an element of α.</p>
+<p>All of the following hold:</p><ul><li><span class="rule"><code>insert</code></span> u ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(a, v) is obtained from u ++ v by a <em title="OAI.FiniteCircle.EditStep">single edit</em>.</li><li><span class="rule"><code>delete</code></span> u ++ v is obtained from u ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(a, v) by a <em title="OAI.FiniteCircle.EditStep">single edit</em>.</li><li><span class="rule"><code>substitute</code></span> u ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(b, v) is obtained from u ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(a, v) by a <em title="OAI.FiniteCircle.EditStep">single edit</em> for every element b of α.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">EditStep</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.EditStep</code><pre><code>inductive EditStep {α : Type u} : List α → List α → Prop
+  | insert (u v : List α) (a : α) : EditStep (u ++ v) (u ++ a :: v)
+  | delete (u v : List α) (a : α) : EditStep (u ++ a :: v) (u ++ v)
+  | substitute (u v : List α) (a b : α) : EditStep (u ++ a :: v) (u ++ b :: v)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L11">ComparatorChallenges/FiniteCircle.lean, line 11</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( u v : ( List α ) ) , ∀ ( a : α ) , ( ( OAI.FiniteCircle.EditStep ( u ++ v ) ( u ++ ( List.cons a v ) ) ) ) ∧ ( ( ( OAI.FiniteCircle.EditStep ( u ++ ( List.cons a v ) ) ( u ++ v ) ) ) ∧ ( ( ∀ b : α , ( OAI.FiniteCircle.EditStep ( u ++ ( List.cons a v ) ) ( u ++ ( List.cons b v ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-EditScript">
+            <h3><em>edit script</em> <code>OAI.FiniteCircle.EditScript</code></h3>
+            <div class="reading"><p>Let α be a type.</p>
+<p>All of the following hold:</p><ul><li>x is obtained from x by an <em title="OAI.FiniteCircle.EditScript">edit script</em> of length 0 for every word x over α.</li><li>Let n ∈ ℕ. Let x, y and z be words over α. Suppose that y is obtained from x by a <a class="label" href="#def-OAI-FiniteCircle-EditStep" title="OAI.FiniteCircle.EditStep"><em>single edit</em></a>. Suppose that z is obtained from y by an <em title="OAI.FiniteCircle.EditScript">edit script</em> of length n. Then z is obtained from x by an <em title="OAI.FiniteCircle.EditScript">edit script</em> of length n + 1.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">EditScript</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.EditScript</code><pre><code>inductive EditScript {α : Type u} : ℕ → List α → List α → Prop
+  | nil (x : List α) : EditScript 0 x x
+  | cons {n : ℕ} {x y z : List α} :
+      EditStep x y → EditScript n y z → EditScript (n + 1) x z</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L16">ComparatorChallenges/FiniteCircle.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ( ( ∀ x : ( List α ) , ( OAI.FiniteCircle.EditScript 0 x x ) ) ) ∧ ( ∀ ( n : ℕ ) , ∀ ( x y z : ( List α ) ) , ∀ ( _ : ( OAI.FiniteCircle.EditStep x y ) ) , ∀ ( _ : ( OAI.FiniteCircle.EditScript n y z ) ) , ( OAI.FiniteCircle.EditScript ( n + 1 ) x z ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-editDistance">
+            <h3><em>edit distance</em> <code>OAI.FiniteCircle.editDistance</code></h3>
+            <div class="reading"><p>Let α be a type. Let x and y be words over α.</p>
+<p>By definition, <em title="OAI.FiniteCircle.editDistance">edit distance</em>(x, y) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {n ∈ ℕ : y is obtained from x by an <a class="label" href="#def-OAI-FiniteCircle-EditScript" title="OAI.FiniteCircle.EditScript"><em>edit script</em></a> of length n}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">editDistance</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.editDistance</code><pre><code>noncomputable def editDistance {α : Type u} (x y : List α) : ℕ :=
+  sInf {n : ℕ | EditScript n x y}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L21">ComparatorChallenges/FiniteCircle.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( x y : ( List α ) ) , ( ( OAI.FiniteCircle.editDistance x y ) = ( InfSet.sInf { n : ℕ | ( OAI.FiniteCircle.EditScript n x y ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-lcs">
+            <h3><em>longest common subsequence length</em> <code>OAI.FiniteCircle.lcs</code></h3>
+            <div class="reading"><p>Let α be a type. Let x and y be words over α.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.lcs">longest common subsequence length</em>(x, y)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({n ∈ ℕ : there is a word z over α such that z is a <a class="label" href="#label-List-Sublist" title="List.Sublist"><em>subsequence</em></a> of x and z is a <a class="label" href="#label-List-Sublist" title="List.Sublist"><em>subsequence</em></a> of y and z has length n}).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">lcs</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.lcs</code><pre><code>noncomputable def lcs {α : Type u} (x y : List α) : ℕ :=
+  sSup {n : ℕ | ∃ z : List α, z &lt;+ x ∧ z &lt;+ y ∧ z.length = n}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L24">ComparatorChallenges/FiniteCircle.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( x y : ( List α ) ) , ( ( OAI.FiniteCircle.lcs x y ) = ( SupSet.sSup { n : ℕ | ( ∃ z : ( List α ) , ( ( List.Sublist z x ) ∧ ( ( List.Sublist z y ) ∧ ( List.length z = n ) ) ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-deficit">
+            <h3><em>deficit</em> <code>OAI.FiniteCircle.deficit</code></h3>
+            <div class="reading"><p>Let α be a type. Let x and y be words over α.</p>
+<p>By definition,</p><div class="display"><em title="OAI.FiniteCircle.deficit">deficit</em>(x, y) = (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x) − <a class="label" href="#def-OAI-FiniteCircle-lcs" title="OAI.FiniteCircle.lcs"><em>longest common subsequence length</em></a>(x, y))₊.</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">deficit</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.deficit</code><pre><code>noncomputable def deficit {α : Type u} (x y : List α) : ℕ := x.length - lcs x y</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L27">ComparatorChallenges/FiniteCircle.lean, line 27</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( x y : ( List α ) ) , ( ( OAI.FiniteCircle.deficit x y ) = ( IRStatement.natSub ( List.length x ) ( OAI.FiniteCircle.lcs x y ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-Words">
+            <h3><em>bounded-length word</em> <code>OAI.FiniteCircle.Words</code></h3>
+            <div class="reading"><p>Let α be a type. Let d ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.FiniteCircle.Words">bounded-length word</em>(α, d) are members of (the set of words x over α such that <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x) ≤ d).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Words</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.Words</code><pre><code>abbrev Words (α : Type u) (d : ℕ) := {x : List α // x.length ≤ d}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L29">ComparatorChallenges/FiniteCircle.lean, line 29</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( d : ℕ ) , ( ( OAI.FiniteCircle.Words α d ) = ( ↥ { x : ( List α ) | ( ( List.length x ) ≤ d ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-RealL1">
+            <h3><em>ℓ₁</em> <code>OAI.FiniteCircle.RealL1</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.FiniteCircle.RealL1">ℓ₁</em> = <a class="label" href="#label-lp" title="lp"><em>ℓp space</em></a>((the constant function (the type ℝ)), 1).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">RealL1</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.RealL1</code><pre><code>abbrev RealL1 := lp (fun _ : ℕ =&gt; ℝ) 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L30">ComparatorChallenges/FiniteCircle.lean, line 30</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.FiniteCircle.RealL1 = ( lp ( fun _ =&gt; ℝ ) 1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-distortion">
+            <h3><em>distortion</em> <code>OAI.FiniteCircle.distortion</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let f be a function from X to <a class="label" href="#def-OAI-FiniteCircle-RealL1" title="OAI.FiniteCircle.RealL1"><em>ℓ₁</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.distortion">distortion</em>(word, f)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there are elements x and y of X such that x ≠ y and r = ‖f(x) − f(y)‖ / <a class="label" href="#def-OAI-FiniteCircle-editDistance" title="OAI.FiniteCircle.editDistance"><em>edit distance</em></a>(word(x), word(y))}) · <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there are elements x and y of X such that x ≠ y and r = <a class="label" href="#def-OAI-FiniteCircle-editDistance" title="OAI.FiniteCircle.editDistance"><em>edit distance</em></a>(word(x), word(y)) / ‖f(x) − f(y)‖}).</div></div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let α and X be types in universes u and v, respectively. Let word be a function from X to words over α. Let f be a function from X to <a class="label" href="#def-OAI-FiniteCircle-RealL1" title="OAI.FiniteCircle.RealL1"><em>ℓ₁</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.distortion">distortion</em>(word, f)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there are elements x and y of X such that x ≠ y and r = ‖f(x) − f(y)‖ / <a class="label" href="#def-OAI-FiniteCircle-editDistance" title="OAI.FiniteCircle.editDistance"><em>edit distance</em></a>(word(x), word(y))}) · <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there are elements x and y of X such that x ≠ y and r = <a class="label" href="#def-OAI-FiniteCircle-editDistance" title="OAI.FiniteCircle.editDistance"><em>edit distance</em></a>(word(x), word(y)) / ‖f(x) − f(y)‖}).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">distortion</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.distortion</code><pre><code>noncomputable def distortion {α : Type u} {X : Type v} (word : X → List α)
+    (f : X → RealL1) : ℝ :=
+  (sSup {r : ℝ | ∃ x y : X, x ≠ y ∧
+    r = ‖f x - f y‖ / (editDistance (word x) (word y) : ℝ)}) *
+  (sSup {r : ℝ | ∃ x y : X, x ≠ y ∧
+    r = (editDistance (word x) (word y) : ℝ) / ‖f x - f y‖})</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L32">ComparatorChallenges/FiniteCircle.lean, line 32</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type u ) ( X : Type v ) , ∀ ( word : ( X → ( List α ) ) ) , ∀ ( f : ( X → OAI.FiniteCircle.RealL1 ) ) , ( ( OAI.FiniteCircle.distortion word f ) = ( ( SupSet.sSup { r : ℝ | ( ∃ x y : X , ( ( x ≠ y ) ∧ ( r = ( ( Norm.norm ( ( f x ) - ( f y ) ) ) / ( OAI.FiniteCircle.editDistance ( word x ) ( word y ) ) ) ) ) ) } ) * ( SupSet.sSup { r : ℝ | ( ∃ x y : X , ( ( x ≠ y ) ∧ ( r = ( ( OAI.FiniteCircle.editDistance ( word x ) ( word y ) ) / ( Norm.norm ( ( f x ) - ( f y ) ) ) ) ) ) ) } ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-optimalDistortion">
+            <h3><em>least ℓ₁ distortion</em> <code>OAI.FiniteCircle.optimalDistortion</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a></p>
+<p>By definition, the <em title="OAI.FiniteCircle.optimalDistortion">least ℓ₁ distortion</em> of word = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {D ∈ ℝ : there is a function f from X to <a class="label" href="#def-OAI-FiniteCircle-RealL1" title="OAI.FiniteCircle.RealL1"><em>ℓ₁</em></a> such that f is injective and D = <a class="label" href="#def-OAI-FiniteCircle-distortion" title="OAI.FiniteCircle.distortion"><em>distortion</em></a>(word, f)}.</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let α and X be types in universes u and v, respectively. Let word be a function from X to words over α.</p>
+<p>By definition, the <em title="OAI.FiniteCircle.optimalDistortion">least ℓ₁ distortion</em> of word = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {D ∈ ℝ : there is a function f from X to <a class="label" href="#def-OAI-FiniteCircle-RealL1" title="OAI.FiniteCircle.RealL1"><em>ℓ₁</em></a> such that f is injective and D = <a class="label" href="#def-OAI-FiniteCircle-distortion" title="OAI.FiniteCircle.distortion"><em>distortion</em></a>(word, f)}.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">optimalDistortion</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.optimalDistortion</code><pre><code>noncomputable def optimalDistortion {α : Type u} {X : Type v}
+    (word : X → List α) : ℝ :=
+  sInf {D | ∃ f : X → RealL1, Function.Injective f ∧ D = distortion word f}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L39">ComparatorChallenges/FiniteCircle.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type u ) ( X : Type v ) , ∀ ( word : ( X → ( List α ) ) ) , ( ( OAI.FiniteCircle.optimalDistortion word ) = ( InfSet.sInf { D : ℝ | ( ∃ f : ( X → OAI.FiniteCircle.RealL1 ) , ( ( Function.Injective f ) ∧ ( D = ( OAI.FiniteCircle.distortion word f ) ) ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-E">
+            <h3><em>edit distortion</em> <code>OAI.FiniteCircle.E</code></h3>
+            <div class="reading"><p>Let α be a type. Let d ∈ ℕ.</p>
+<p>By definition, <em title="OAI.FiniteCircle.E">edit distortion</em>(α, d) = the <a class="label" href="#def-OAI-FiniteCircle-optimalDistortion" title="OAI.FiniteCircle.optimalDistortion"><em>least ℓ₁ distortion</em></a> of (x ∈ <a class="label" href="#def-OAI-FiniteCircle-Words" title="OAI.FiniteCircle.Words"><em>bounded-length word</em></a>(α, d) ↦ (x : (List α))).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">E</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.E</code><pre><code>noncomputable def E (α : Type u) (d : ℕ) : ℝ :=
+  optimalDistortion (fun x : Words α d =&gt; x.val)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L43">ComparatorChallenges/FiniteCircle.lean, line 43</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( d : ℕ ) , ( ( OAI.FiniteCircle.E α d ) = ( OAI.FiniteCircle.optimalDistortion ( fun ( x : ( OAI.FiniteCircle.Words α d ) ) =&gt; ( x : ( List α ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-setDistortion">
+            <h3><em>set distortion</em> <code>OAI.FiniteCircle.setDistortion</code></h3>
+            <div class="reading"><p>Let S be a set of lists of Booleans.</p>
+<p>By definition, <em title="OAI.FiniteCircle.setDistortion">set distortion</em>(S) = the <a class="label" href="#def-OAI-FiniteCircle-optimalDistortion" title="OAI.FiniteCircle.optimalDistortion"><em>least ℓ₁ distortion</em></a> of (x ∈ S ↦ (x : (List Bool))).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">setDistortion</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.setDistortion</code><pre><code>noncomputable def setDistortion (S : Set (List Bool)) : ℝ :=
+  optimalDistortion (fun x : S =&gt; x.val)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L46">ComparatorChallenges/FiniteCircle.lean, line 46</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( S : ( Set ( List Bool ) ) ) , ( ( OAI.FiniteCircle.setDistortion S ) = ( OAI.FiniteCircle.optimalDistortion ( fun ( x : S ) =&gt; ( x : ( List Bool ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-alphabetSupremum">
+            <h3><em>supremum over alphabets</em> <code>OAI.FiniteCircle.alphabetSupremum</code></h3>
+            <div class="reading"><p>Let d ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.alphabetSupremum">supremum over alphabets</em>(d)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there is A ∈ ℕ such that 2 ≤ A and r = <a class="label" href="#def-OAI-FiniteCircle-E" title="OAI.FiniteCircle.E"><em>edit distortion</em></a>({0, …, A − 1}, d)}).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">alphabetSupremum</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.alphabetSupremum</code><pre><code>noncomputable def alphabetSupremum (d : ℕ) : ℝ :=
+  sSup {r | ∃ A : ℕ, 2 ≤ A ∧ r = E (Fin A) d}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L49">ComparatorChallenges/FiniteCircle.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( d : ℕ ) , ( ( OAI.FiniteCircle.alphabetSupremum d ) = ( SupSet.sSup { r : ℝ | ( ∃ A : ℕ , ( ( 2 ≤ A ) ∧ ( r = ( OAI.FiniteCircle.E ( Fin A ) d ) ) ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-exponentScale">
+            <h3><em>scale exponent</em> <code>OAI.FiniteCircle.exponentScale</code></h3>
+            <div class="reading"><p>Let d ∈ ℕ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.FiniteCircle.exponentScale">scale exponent</em>(d) = √(<a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(d) · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(<a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(d))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">exponentScale</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.exponentScale</code><pre><code>noncomputable def exponentScale (d : ℕ) : ℝ :=
+  Real.sqrt (Real.log d * Real.log (Real.log d))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L52">ComparatorChallenges/FiniteCircle.lean, line 52</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( d : ℕ ) , ( ( OAI.FiniteCircle.exponentScale d ) = ( Real.sqrt ( ( Real.log d ) * ( Real.log ( Real.log d ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-encode">
+            <h3><em>block encoding</em> <code>OAI.FiniteCircle.encode</code></h3>
+            <div class="reading"><p>Let α be a type. Let w ∈ ℕ. Let c be a function from α and {0, …, w − 1} to Bool. Let x be a word over α.</p>
+<p>By definition,</p><div class="display"><em title="OAI.FiniteCircle.encode">block encoding</em>(c, x) = <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((a ↦ <a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(c(a))), x).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encode</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.encode</code><pre><code>def encode {α : Type u} {w : ℕ} (c : α → Fin w → Bool) (x : List α) : List Bool :=
+  x.flatMap (fun a =&gt; List.ofFn (c a))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L55">ComparatorChallenges/FiniteCircle.lean, line 55</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( w : ℕ ) , ∀ ( c : ( α → ( Fin w ) → Bool ) ) , ∀ ( x : ( List α ) ) , ( ( OAI.FiniteCircle.encode c x ) = ( List.flatMap ( fun a =&gt; ( List.ofFn ( c a ) ) ) x ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-interval">
+            <h3><em>codeword window</em> <code>OAI.FiniteCircle.interval</code></h3>
+            <div class="reading"><p>Let α be a type. Let w ∈ ℕ. Let c be a function from α and {0, …, w − 1} to Bool. Let a be an element of α. Let s and len be natural numbers.</p>
+<p>By definition,</p><div class="display"><em title="OAI.FiniteCircle.interval">codeword window</em>(c, a, s, len) = <a class="label" href="#label-List-take" title="List.take"><em>initial segment</em></a>(len, <a class="label" href="#label-List-drop" title="List.drop"><em>without the first entries</em></a>(s, <a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(c(a)))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">interval</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.interval</code><pre><code>def interval {α : Type u} {w : ℕ} (c : α → Fin w → Bool)
+    (a : α) (s len : ℕ) : List Bool :=
+  ((List.ofFn (c a)).drop s).take len</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L58">ComparatorChallenges/FiniteCircle.lean, line 58</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( w : ℕ ) , ∀ ( c : ( α → ( Fin w ) → Bool ) ) , ∀ ( a : α ) , ∀ ( s len : ℕ ) , ( ( OAI.FiniteCircle.interval c a s len ) = ( List.take len ( List.drop s ( List.ofFn ( c a ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-OffsetLocal">
+            <h3><em>offset-local</em> <code>OAI.FiniteCircle.OffsetLocal</code></h3>
+            <div class="reading"><p>Let α be a type. Let w ∈ ℕ. Let δ ∈ ℝ. Let c be a function from α and {0, …, w − 1} to Bool.</p>
+<p>By definition, c is <em title="OAI.FiniteCircle.OffsetLocal">offset-local</em> with margin δ if and only if the following holds.</p>
+<p>Let a and b be elements of α.</p>
+<p>Suppose that a ≠ b.</p>
+<p>Let s and t be natural numbers.</p>
+<p>Suppose that s + ⌊w / 8⌋ ≤ w. Suppose that t + ⌊w / 8⌋ ≤ w.</p>
+<p>Then</p><div class="display broken"><div><a class="label" href="#def-OAI-FiniteCircle-lcs" title="OAI.FiniteCircle.lcs"><em>longest common subsequence length</em></a>(<a class="label" href="#def-OAI-FiniteCircle-interval" title="OAI.FiniteCircle.interval"><em>codeword window</em></a>(c, a, s, ⌊w / 8⌋), <a class="label" href="#def-OAI-FiniteCircle-interval" title="OAI.FiniteCircle.interval"><em>codeword window</em></a>(c, b, t, ⌊w / 8⌋))</div><div>≤ (1 − δ) · ⌊w / 8⌋.</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">OffsetLocal</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.OffsetLocal</code><pre><code>def OffsetLocal {α : Type u} {w : ℕ} (δ : ℝ) (c : α → Fin w → Bool) : Prop :=
+  ∀ a b : α, a ≠ b → ∀ s t : ℕ,
+    s + w / 8 ≤ w → t + w / 8 ≤ w →
+    (lcs (interval c a s (w / 8)) (interval c b t (w / 8)) : ℝ) ≤
+      (1 - δ) * (w / 8 : ℕ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L62">ComparatorChallenges/FiniteCircle.lean, line 62</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( w : ℕ ) , ∀ ( δ : ℝ ) , ∀ ( c : ( α → ( Fin w ) → Bool ) ) , ( ( OAI.FiniteCircle.OffsetLocal δ c ) ) ↔ ( ∀ ( a b : α ) , ∀ ( _ : ( a ≠ b ) ) , ∀ ( s t : ℕ ) , ∀ ( _ : ( ( s + ( IRStatement.natDiv w 8 ) ) ≤ w ) ) , ∀ ( _ : ( ( t + ( IRStatement.natDiv w 8 ) ) ≤ w ) ) , ( ( OAI.FiniteCircle.lcs ( OAI.FiniteCircle.interval c a s ( IRStatement.natDiv w 8 ) ) ( OAI.FiniteCircle.interval c b t ( IRStatement.natDiv w 8 ) ) ) ≤ ( ( 1 - δ ) * ( IRStatement.natDiv w 8 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-AnchorLocal">
+            <h3><em>anchor-local</em> <code>OAI.FiniteCircle.AnchorLocal</code></h3>
+            <div class="reading"><p>Let α be a type. Let w ∈ ℕ. Let ε ∈ ℝ. Let c be a function from α and {0, …, w − 1} to Bool.</p>
+<p>By definition, c is <em title="OAI.FiniteCircle.AnchorLocal">anchor-local</em> with tolerance ε if and only if the following holds.</p>
+<p>Let a and b be elements of α. Let I and J be lists of elements of {0, …, w − 1}.</p>
+<p>Suppose that the entries of I are <a class="label" href="#label-List-Pairwise" title="List.Pairwise"><em>pairwise related in order</em></a> by (i ∈ {0, …, w − 1} ↦ the property j ∈ {0, …, w − 1} ↦ (i : ℕ) &lt; (j : ℕ)). Suppose that the entries of J are <a class="label" href="#label-List-Pairwise" title="List.Pairwise"><em>pairwise related in order</em></a> by (i ∈ {0, …, w − 1} ↦ the property j ∈ {0, …, w − 1} ↦ (i : ℕ) &lt; (j : ℕ)). Suppose that I has length <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(J). Suppose that in ℝ, w / 4 ≤ <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(I). Suppose that in ℝ, (<a class="label" href="#label-OAI-FiniteCircle-indexSpan" title="OAI.FiniteCircle.indexSpan"><em>index span</em></a>(I) − <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(I))₊ ≤ ε · w. Suppose that in ℝ, (<a class="label" href="#label-OAI-FiniteCircle-indexSpan" title="OAI.FiniteCircle.indexSpan"><em>index span</em></a>(J) − <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(J))₊ ≤ ε · w. Suppose that c(a, (the first component of ij)) = c(b, (the second component of ij)) for every ij ∈ <a class="label" href="#label-List-zip" title="List.zip"><em>entrywise pairing</em></a>(I, J).</p>
+<p>All of the following hold:</p><ul><li>a = b.</li><li>There is i ∈ {0, …, w − 1} such that ((i, i) : ({0, …, w − 1} × {0, …, w − 1})) ∈ <a class="label" href="#label-List-zip" title="List.zip"><em>entrywise pairing</em></a>(I, J).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">AnchorLocal</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.AnchorLocal</code><pre><code>def AnchorLocal {α : Type u} {w : ℕ} (ε : ℝ) (c : α → Fin w → Bool) : Prop :=
+  ∀ a b : α, ∀ is js : List (Fin w),
+    is.Pairwise (fun i j =&gt; i.val &lt; j.val) →
+    js.Pairwise (fun i j =&gt; i.val &lt; j.val) →
+    is.length = js.length → (w : ℝ) / 4 ≤ is.length →
+    (indexSpan is - is.length : ℕ) ≤ ε * w →
+    (indexSpan js - js.length : ℕ) ≤ ε * w →
+    (∀ ij ∈ is.zip js, c a ij.1 = c b ij.2) →
+    a = b ∧ ∃ i : Fin w, (i, i) ∈ is.zip js</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L73">ComparatorChallenges/FiniteCircle.lean, line 73</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( w : ℕ ) , ∀ ( ε : ℝ ) , ∀ ( c : ( α → ( Fin w ) → Bool ) ) , ( ( OAI.FiniteCircle.AnchorLocal ε c ) ) ↔ ( ∀ ( a b : α ) , ∀ ( I J : ( List ( Fin w ) ) ) , ∀ ( _ : ( List.Pairwise ( fun ( i : ( Fin w ) ) =&gt; ( fun ( j : ( Fin w ) ) =&gt; ( ( i : ℕ ) &lt; ( j : ℕ ) ) ) ) I ) ) , ∀ ( _ : ( List.Pairwise ( fun ( i : ( Fin w ) ) =&gt; ( fun ( j : ( Fin w ) ) =&gt; ( ( i : ℕ ) &lt; ( j : ℕ ) ) ) ) J ) ) , ∀ ( _ : ( List.length I = ( List.length J ) ) ) , ∀ ( _ : ( ( ( w / 4 ) : ℝ ) ≤ ( ( List.length I ) : ℝ ) ) ) , ∀ ( _ : ( ( ( IRStatement.natSub ( OAI.FiniteCircle.indexSpan I ) ( List.length I ) ) : ℝ ) ≤ ( ( ε * w ) : ℝ ) ) ) , ∀ ( _ : ( ( ( IRStatement.natSub ( OAI.FiniteCircle.indexSpan J ) ( List.length J ) ) : ℝ ) ≤ ( ( ε * w ) : ℝ ) ) ) , ∀ ( _ : ( ∀ ij ∈ ( List.zip I J ) , ( ( c a ( Prod.fst ij ) ) = ( c b ( Prod.snd ij ) ) ) ) ) , ( ( a = b ) ) ∧ ( ( ∃ i : ( Fin w ) , ( ( ( i , i ) : ( ( Fin w ) × ( Fin w ) ) ) ∈ ( List.zip I J ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-SubstitutionBounds">
+            <h3><em>coding bounds</em> <code>OAI.FiniteCircle.SubstitutionBounds</code></h3>
+            <div class="reading"><p>Let α be a finite type. Let w ∈ ℕ. Let a and C be real numbers. Let c be a function from α and {0, …, w − 1} to Bool.</p>
+<p>By definition, c satisfies the <em title="OAI.FiniteCircle.SubstitutionBounds">coding bounds</em> with constants a and C if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>0 &lt; w.</li><li>w ≤ C · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(2 · (the number of elements of α)).</li><li>Let L ∈ ℕ. Let x and y be words over α. Suppose that x has length L. Suppose that y has length L. Then a · w · <a class="label" href="#def-OAI-FiniteCircle-deficit" title="OAI.FiniteCircle.deficit"><em>deficit</em></a>(x, y) ≤ <a class="label" href="#def-OAI-FiniteCircle-deficit" title="OAI.FiniteCircle.deficit"><em>deficit</em></a>(<a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, x), <a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, y)) and <a class="label" href="#def-OAI-FiniteCircle-deficit" title="OAI.FiniteCircle.deficit"><em>deficit</em></a>(<a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, x), <a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, y)) ≤ w · <a class="label" href="#def-OAI-FiniteCircle-deficit" title="OAI.FiniteCircle.deficit"><em>deficit</em></a>(x, y).</li><li>For all words x and y over α, <a class="label" href="#def-OAI-FiniteCircle-editDistance" title="OAI.FiniteCircle.editDistance"><em>edit distance</em></a>(<a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, x), <a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, y)) ≤ w · <a class="label" href="#def-OAI-FiniteCircle-editDistance" title="OAI.FiniteCircle.editDistance"><em>edit distance</em></a>(x, y).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">SubstitutionBounds</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.SubstitutionBounds</code><pre><code>def SubstitutionBounds {α : Type u} [Fintype α] {w : ℕ}
+    (a C : ℝ) (c : α → Fin w → Bool) : Prop :=
+  0 &lt; w ∧ (w : ℝ) ≤ C * Real.log (2 * Fintype.card α) ∧
+  (∀ L : ℕ, ∀ x y : List α, x.length = L → y.length = L →
+    a * w * deficit x y ≤ (deficit (encode c x) (encode c y) : ℝ) ∧
+    deficit (encode c x) (encode c y) ≤ w * deficit x y) ∧
+  (∀ x y : List α, editDistance (encode c x) (encode c y) ≤ w * editDistance x y)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L83">ComparatorChallenges/FiniteCircle.lean, line 83</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) [ Fintype α ] , ∀ ( w : ℕ ) , ∀ ( a C : ℝ ) , ∀ ( c : ( α → ( Fin w ) → Bool ) ) , ( ( OAI.FiniteCircle.SubstitutionBounds a C c ) ) ↔ ( ( ( 0 &lt; w ) ) ∧ ( ( ( w ≤ ( C * ( Real.log ( 2 * ( Fintype.card α ) ) ) ) ) ) ∧ ( ( ∀ ( L : ℕ ) , ∀ ( x y : ( List α ) ) , ∀ ( _ : ( List.length x = L ) ) , ∀ ( _ : ( List.length y = L ) ) , ( ( ( ( a * w ) * ( OAI.FiniteCircle.deficit x y ) ) ≤ ( OAI.FiniteCircle.deficit ( OAI.FiniteCircle.encode c x ) ( OAI.FiniteCircle.encode c y ) ) ) ∧ ( ( OAI.FiniteCircle.deficit ( OAI.FiniteCircle.encode c x ) ( OAI.FiniteCircle.encode c y ) ) ≤ ( w * ( OAI.FiniteCircle.deficit x y ) ) ) ) ) ∧ ( ( ∀ ( x y : ( List α ) ) , ( ( OAI.FiniteCircle.editDistance ( OAI.FiniteCircle.encode c x ) ( OAI.FiniteCircle.encode c y ) ) ≤ ( w * ( OAI.FiniteCircle.editDistance x y ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-TwoCodes">
+            <h3><em>binary coding transfers</em> <code>OAI.FiniteCircle.TwoCodes</code></h3>
+            <div class="reading"><p>Let a, C, δ and ε be real numbers.</p>
+<p>By definition, constants a, C, δ and ε admit <em title="OAI.FiniteCircle.TwoCodes">binary coding transfers</em> if and only if the following holds.</p>
+<p>Let α be a finite type.</p>
+<p>Suppose that 2 ≤ the number of elements of α.</p>
+<p>All of the following hold:</p><ul><li>There are w ∈ ℕ and a function c from α and {0, …, w − 1} to Bool with the following property. c satisfies the <a class="label" href="#def-OAI-FiniteCircle-SubstitutionBounds" title="OAI.FiniteCircle.SubstitutionBounds"><em>coding bounds</em></a> with constants a and C and c is <a class="label" href="#def-OAI-FiniteCircle-OffsetLocal" title="OAI.FiniteCircle.OffsetLocal"><em>offset-local</em></a> with margin δ.</li><li>There are w ∈ ℕ and a function c from α and {0, …, w − 1} to Bool with the following property. c satisfies the <a class="label" href="#def-OAI-FiniteCircle-SubstitutionBounds" title="OAI.FiniteCircle.SubstitutionBounds"><em>coding bounds</em></a> with constants a and C and c is <a class="label" href="#def-OAI-FiniteCircle-AnchorLocal" title="OAI.FiniteCircle.AnchorLocal"><em>anchor-local</em></a> with tolerance ε.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">TwoCodes</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.TwoCodes</code><pre><code>def TwoCodes (a C δ ε : ℝ) : Prop :=
+  ∀ (α : Type) [Fintype α], 2 ≤ Fintype.card α →
+    (∃ (w : ℕ) (c : α → Fin w → Bool),
+      SubstitutionBounds a C c ∧ OffsetLocal δ c) ∧
+    (∃ (w : ℕ) (c : α → Fin w → Bool),
+      SubstitutionBounds a C c ∧ AnchorLocal ε c)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L91">ComparatorChallenges/FiniteCircle.lean, line 91</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( a C δ ε : ℝ ) , ( ( OAI.FiniteCircle.TwoCodes a C δ ε ) ) ↔ ( ∀ ( α : Type _ ) [ Fintype α ] , ∀ ( _ : ( 2 ≤ ( Fintype.card α ) ) ) , ( ( ∃ w : ℕ , ∃ c : ( α → ( Fin w ) → Bool ) , ( ( OAI.FiniteCircle.SubstitutionBounds a C c ) ∧ ( OAI.FiniteCircle.OffsetLocal δ c ) ) ) ) ∧ ( ( ∃ w : ℕ , ∃ c : ( α → ( Fin w ) → Bool ) , ( ( OAI.FiniteCircle.SubstitutionBounds a C c ) ∧ ( OAI.FiniteCircle.AnchorLocal ε c ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-period">
+            <h3><em>period</em> <code>OAI.FiniteCircle.period</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let l ∈ ℕ.</p>
+<p>By definition, <em title="OAI.FiniteCircle.period">period</em>(h, p, l) = <span class="bigop" title="over all k ∈ {0, …, h − 1}"><span class="sign">∏</span><span class="limits"><span class="above">h − 1</span><span class="below">k = 0</span></span></span> p(l, k).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers. Let l ∈ ℕ.</p>
+<p>By definition, <em title="OAI.FiniteCircle.period">period</em>(h, p, l) = <span class="bigop" title="over all k ∈ {0, …, h − 1}"><span class="sign">∏</span><span class="limits"><span class="above">h − 1</span><span class="below">k = 0</span></span></span> p(l, k).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">period</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.period</code><pre><code>def period (h : ℕ) (p : ℕ → ℕ → ℕ) (l : ℕ) : ℕ := ∏ k : Fin h, p l k</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L98">ComparatorChallenges/FiniteCircle.lean, line 98</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ∀ ( l : ℕ ) , ( ( OAI.FiniteCircle.period h p l ) = ( ∏ ( k : ( Fin h ) ) , ( p l k ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-circleSize">
+            <h3><em>circle size</em> <code>OAI.FiniteCircle.circleSize</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display"><em title="OAI.FiniteCircle.circleSize">circle size</em>(h, p) = 2 · <span class="bigop big" title="over all l ∈ {0, …, h − 1}"><span class="above">h − 1</span><span class="sign">∏</span><span class="below">l = 0</span></span> <a class="label" href="#def-OAI-FiniteCircle-period" title="OAI.FiniteCircle.period"><em>period</em></a>(h, p, l + 1).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers.</p>
+<p>By definition,</p><div class="display"><em title="OAI.FiniteCircle.circleSize">circle size</em>(h, p) = 2 · <span class="bigop big" title="over all l ∈ {0, …, h − 1}"><span class="above">h − 1</span><span class="sign">∏</span><span class="below">l = 0</span></span> <a class="label" href="#def-OAI-FiniteCircle-period" title="OAI.FiniteCircle.period"><em>period</em></a>(h, p, l + 1).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">circleSize</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.circleSize</code><pre><code>def circleSize (h : ℕ) (p : ℕ → ℕ → ℕ) : ℕ :=
+  2 * ∏ l : Fin h, period h p (l.val + 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L100">ComparatorChallenges/FiniteCircle.lean, line 100</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ( ( OAI.FiniteCircle.circleSize h p ) = ( 2 * ( ∏ ( l : ( Fin h ) ) , ( OAI.FiniteCircle.period h p ( l + 1 ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-MaskPrimes">
+            <h3><em>masked prime table</em> <code>OAI.FiniteCircle.MaskPrimes</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, p is a <em title="OAI.FiniteCircle.MaskPrimes">masked prime table</em> for h if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>For all elements of {0, …, h − 1} l and k, p(↑l + 1, ↑k) is <a class="label" href="#label-Nat-Prime" title="Nat.Prime"><em>prime</em></a>.</li><li>(lk ∈ ({0, …, h − 1} × {0, …, h − 1}) ↦ p(↑(the first component of lk) + 1, ↑(the second component of lk))) is <a class="label" href="#label-Function-Injective" title="Function.Injective"><em>injective</em></a>.</li><li>Let l and k be elements of {0, …, h − 1}. Then h<sup>3</sup> ≤ p(↑l + 1, ↑k) and p(↑l + 1, ↑k) ≤ 2 · h<sup>3</sup>.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers.</p>
+<p>By definition, p is a <em title="OAI.FiniteCircle.MaskPrimes">masked prime table</em> for h if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>For all elements of {0, …, h − 1} l and k, p(↑l + 1, ↑k) is <a class="label" href="#label-Nat-Prime" title="Nat.Prime"><em>prime</em></a>.</li><li>(lk ∈ ({0, …, h − 1} × {0, …, h − 1}) ↦ p(↑(the first component of lk) + 1, ↑(the second component of lk))) is <a class="label" href="#label-Function-Injective" title="Function.Injective"><em>injective</em></a>.</li><li>Let l and k be elements of {0, …, h − 1}. Then h<sup>3</sup> ≤ p(↑l + 1, ↑k) and p(↑l + 1, ↑k) ≤ 2 · h<sup>3</sup>.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MaskPrimes</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.MaskPrimes</code><pre><code>def MaskPrimes (h : ℕ) (p : ℕ → ℕ → ℕ) : Prop :=
+  (∀ l k : Fin h, Nat.Prime (p (l.val + 1) k)) ∧
+  Function.Injective (fun lk : Fin h × Fin h =&gt; p (lk.1.val + 1) lk.2) ∧
+  ∀ l k : Fin h, h ^ 3 ≤ p (l.val + 1) k ∧ p (l.val + 1) k ≤ 2 * h ^ 3</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L103">ComparatorChallenges/FiniteCircle.lean, line 103</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ( ( OAI.FiniteCircle.MaskPrimes h p ) ) ↔ ( ( ( ∀ ( l k : ( Fin h ) ) , ( Nat.Prime ( p ( ( ↑ l ) + 1 ) ( ↑ k ) ) ) ) ) ∧ ( ( ( Function.Injective ( fun ( lk : ( ( Fin h ) × ( Fin h ) ) ) =&gt; ( p ( ( ↑ ( Prod.fst lk ) ) + 1 ) ( ↑ ( Prod.snd lk ) ) ) ) ) ) ∧ ( ∀ ( l k : ( Fin h ) ) , ( ( ( h ^ 3 ) ≤ ( p ( ( ↑ l ) + 1 ) ( ↑ k ) ) ) ∧ ( ( p ( ( ↑ l ) + 1 ) ( ↑ k ) ) ≤ ( 2 * ( h ^ 3 ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-ExcludedPrimes">
+            <h3><em>excluded-coordinate prime table</em> <code>OAI.FiniteCircle.ExcludedPrimes</code></h3>
+            <div class="reading"><p>Let m ∈ ℕ. Let p be a sequence of sequences of natural numbers.</p>
+<p>By definition, p is an <em title="OAI.FiniteCircle.ExcludedPrimes">excluded-coordinate prime table</em> for m if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>For all elements of {0, …, m − 1} l and k, p(↑l + 1, ↑k) is <a class="label" href="#label-Nat-Prime" title="Nat.Prime"><em>prime</em></a>.</li><li>(lk ∈ ({0, …, m − 1} × {0, …, m − 1}) ↦ p(↑(the first component of lk) + 1, ↑(the second component of lk))) is <a class="label" href="#label-Function-Injective" title="Function.Injective"><em>injective</em></a>.</li><li>Let l and k be elements of {0, …, m − 1}. Then m<sup>3</sup> &lt; p(↑l + 1, ↑k) and p(↑l + 1, ↑k) ≤ m<sup>5</sup>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ExcludedPrimes</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.ExcludedPrimes</code><pre><code>def ExcludedPrimes (m : ℕ) (p : ℕ → ℕ → ℕ) : Prop :=
+  (∀ l k : Fin m, Nat.Prime (p (l.val + 1) k)) ∧
+  Function.Injective (fun lk : Fin m × Fin m =&gt; p (lk.1.val + 1) lk.2) ∧
+  ∀ l k : Fin m, m ^ 3 &lt; p (l.val + 1) k ∧ p (l.val + 1) k ≤ m ^ 5</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L108">ComparatorChallenges/FiniteCircle.lean, line 108</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ( ( OAI.FiniteCircle.ExcludedPrimes m p ) ) ↔ ( ( ( ∀ ( l k : ( Fin m ) ) , ( Nat.Prime ( p ( ( ↑ l ) + 1 ) ( ↑ k ) ) ) ) ) ∧ ( ( ( Function.Injective ( fun ( lk : ( ( Fin m ) × ( Fin m ) ) ) =&gt; ( p ( ( ↑ ( Prod.fst lk ) ) + 1 ) ( ↑ ( Prod.snd lk ) ) ) ) ) ) ∧ ( ∀ ( l k : ( Fin m ) ) , ( ( ( m ^ 3 ) &lt; ( p ( ( ↑ l ) + 1 ) ( ↑ k ) ) ) ∧ ( ( p ( ( ↑ l ) + 1 ) ( ↑ k ) ) ≤ ( m ^ 5 ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-MaskTag">
+            <h3><em>mask tag</em> <code>OAI.FiniteCircle.MaskTag</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let l ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.FiniteCircle.MaskTag">mask tag</em>(h, p, l) are elements of <a class="label" href="#label-Sigma" title="Sigma"><em>dependent pair</em></a>(k ∈ {0, …, h − 1} ↦ the type {0, …, p(l, k) − 1}).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers. Let l ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.FiniteCircle.MaskTag">mask tag</em>(h, p, l) are elements of <a class="label" href="#label-Sigma" title="Sigma"><em>dependent pair</em></a>(k ∈ {0, …, h − 1} ↦ the type {0, …, p(l, k) − 1}).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MaskTag</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.MaskTag</code><pre><code>abbrev MaskTag (h : ℕ) (p : ℕ → ℕ → ℕ) (l : ℕ) := Σ k : Fin h, Fin (p l k)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L113">ComparatorChallenges/FiniteCircle.lean, line 113</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ∀ ( l : ℕ ) , ( ( OAI.FiniteCircle.MaskTag h p l ) = ( Sigma ( fun ( k : ( Fin h ) ) =&gt; ( Fin ( p l k ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-maskTags">
+            <h3><em>mask tag list</em> <code>OAI.FiniteCircle.maskTags</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let l ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.maskTags">mask tag list</em>(h, p, l)</div><div>= <a class="label" href="#label-List-flatten" title="List.flatten"><em>concatenation</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(k ↦ <a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(b ↦ the <a class="label" href="#label-Sigma" title="Sigma"><em>dependent pair</em></a> whose <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> is k and whose <a class="label" href="#label-Sigma-snd" title="Sigma.snd"><em>second component</em></a> is b))).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers. Let l ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.maskTags">mask tag list</em>(h, p, l)</div><div>= <a class="label" href="#label-List-flatten" title="List.flatten"><em>concatenation</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(k ↦ <a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(b ↦ the <a class="label" href="#label-Sigma" title="Sigma"><em>dependent pair</em></a> whose <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> is k and whose <a class="label" href="#label-Sigma-snd" title="Sigma.snd"><em>second component</em></a> is b))).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">maskTags</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.maskTags</code><pre><code>def maskTags (h : ℕ) (p : ℕ → ℕ → ℕ) (l : ℕ) : List (MaskTag h p l) :=
+  (List.ofFn fun k : Fin h =&gt; List.ofFn fun b : Fin (p l k) =&gt; Sigma.mk k b).flatten</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L115">ComparatorChallenges/FiniteCircle.lean, line 115</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ∀ ( l : ℕ ) , ( ( OAI.FiniteCircle.maskTags h p l ) = ( List.flatten ( List.ofFn ( fun k =&gt; ( List.ofFn ( fun b =&gt; ( Sigma.mk ( fst := k ) ( snd := b ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-MaskAlphabet">
+            <h3><em>masked alphabet</em> <code>OAI.FiniteCircle.MaskAlphabet</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>All of the following hold:</p><ul><li><em title="OAI.FiniteCircle.MaskAlphabet">masked alphabet</em>(h, p, 0) = the type Bool.</li><li><em title="OAI.FiniteCircle.MaskAlphabet">masked alphabet</em>(h, p, l + 1) = (the type (<a class="label" href="#def-OAI-FiniteCircle-MaskTag" title="OAI.FiniteCircle.MaskTag"><em>mask tag</em></a>(h, p, l + 1) × <em title="OAI.FiniteCircle.MaskAlphabet">masked alphabet</em>(h, p, l))) for every l ∈ ℕ.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.FiniteCircle.MaskAlphabet">masked alphabet</em>(h, p, 0) = the type Bool.</li><li><em title="OAI.FiniteCircle.MaskAlphabet">masked alphabet</em>(h, p, l + 1) = (the type (<a class="label" href="#def-OAI-FiniteCircle-MaskTag" title="OAI.FiniteCircle.MaskTag"><em>mask tag</em></a>(h, p, l + 1) × <em title="OAI.FiniteCircle.MaskAlphabet">masked alphabet</em>(h, p, l))) for every l ∈ ℕ.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MaskAlphabet</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.MaskAlphabet</code><pre><code>def MaskAlphabet (h : ℕ) (p : ℕ → ℕ → ℕ) : ℕ → Type
+  | 0 =&gt; Bool
+  | l + 1 =&gt; MaskTag h p (l + 1) × MaskAlphabet h p l</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L118">ComparatorChallenges/FiniteCircle.lean, line 118</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ( ( ( OAI.FiniteCircle.MaskAlphabet h p 0 ) = Bool ) ) ∧ ( ( ∀ l : ℕ , ( ( OAI.FiniteCircle.MaskAlphabet h p ( l + 1 ) ) = ( ( OAI.FiniteCircle.MaskTag h p ( l + 1 ) ) × ( OAI.FiniteCircle.MaskAlphabet h p l ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-MaskState">
+            <h3><em>masked state</em> <code>OAI.FiniteCircle.MaskState</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let M ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.FiniteCircle.MaskState">masked state</em>(h, p, M, 0) = <a class="label" href="#label-ZMod" title="ZMod"><em>integers modulo</em></a>(M).</li><li><em title="OAI.FiniteCircle.MaskState">masked state</em>(h, p, M, l + 1) = (the type (<a class="label" href="#def-OAI-FiniteCircle-MaskTag" title="OAI.FiniteCircle.MaskTag"><em>mask tag</em></a>(h, p, l + 1) → <em title="OAI.FiniteCircle.MaskState">masked state</em>(h, p, M, l))) for every l ∈ ℕ.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers. Let M ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.FiniteCircle.MaskState">masked state</em>(h, p, M, 0) = <a class="label" href="#label-ZMod" title="ZMod"><em>integers modulo</em></a>(M).</li><li><em title="OAI.FiniteCircle.MaskState">masked state</em>(h, p, M, l + 1) = (the type (<a class="label" href="#def-OAI-FiniteCircle-MaskTag" title="OAI.FiniteCircle.MaskTag"><em>mask tag</em></a>(h, p, l + 1) → <em title="OAI.FiniteCircle.MaskState">masked state</em>(h, p, M, l))) for every l ∈ ℕ.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MaskState</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.MaskState</code><pre><code>def MaskState (h : ℕ) (p : ℕ → ℕ → ℕ) (M : ℕ) : ℕ → Type
+  | 0 =&gt; ZMod M
+  | l + 1 =&gt; MaskTag h p (l + 1) → MaskState h p M l</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L128">ComparatorChallenges/FiniteCircle.lean, line 128</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ∀ ( M : ℕ ) , ( ( ( OAI.FiniteCircle.MaskState h p M 0 ) = ( ZMod M ) ) ) ∧ ( ( ∀ l : ℕ , ( ( OAI.FiniteCircle.MaskState h p M ( l + 1 ) ) = ( ( OAI.FiniteCircle.MaskTag h p ( l + 1 ) ) → ( OAI.FiniteCircle.MaskState h p M l ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-maskGamma">
+            <h3><em>masked translation</em> <code>OAI.FiniteCircle.maskGamma</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let M, l and a be natural numbers. Let j be an element of <a class="label" href="#def-OAI-FiniteCircle-MaskTag" title="OAI.FiniteCircle.MaskTag"><em>mask tag</em></a>(h, p, l).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.maskGamma">masked translation</em>(h, p, M, l, a, j)</div><div>= (<span class="bigop big" title="over all k ∈ {0, …, h − 1}"><span class="above">h − 1</span><span class="sign">∑</span><span class="below">k = 0</span></span> ↑(⌊M / p(l, ↑k)⌋ · (a mod p(l, ↑k)))) + ↑(↑(the <a class="label" href="#label-Sigma-snd" title="Sigma.snd"><em>second component</em></a> of j) · ⌊M / p(l, ↑(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of j))⌋ · (a mod p(l, ↑(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of j)))).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let h ∈ ℕ. Let p be a sequence of sequences of natural numbers. Let M, l and a be natural numbers. Let j be an element of <a class="label" href="#def-OAI-FiniteCircle-MaskTag" title="OAI.FiniteCircle.MaskTag"><em>mask tag</em></a>(h, p, l).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.maskGamma">masked translation</em>(h, p, M, l, a, j)</div><div>= (<span class="bigop big" title="over all k ∈ {0, …, h − 1}"><span class="above">h − 1</span><span class="sign">∑</span><span class="below">k = 0</span></span> ↑(⌊M / p(l, ↑k)⌋ · (a mod p(l, ↑k)))) + ↑(↑(the <a class="label" href="#label-Sigma-snd" title="Sigma.snd"><em>second component</em></a> of j) · ⌊M / p(l, ↑(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of j))⌋ · (a mod p(l, ↑(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of j)))).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">maskGamma</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.maskGamma</code><pre><code>def maskGamma (h : ℕ) (p : ℕ → ℕ → ℕ) (M l a : ℕ)
+    (j : MaskTag h p l) : ZMod M :=
+  (∑ k : Fin h, ((M / p l k * (a % p l k) : ℕ) : ZMod M)) +
+    ((j.2.val * (M / p l j.1) * (a % p l j.1) : ℕ) : ZMod M)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L137">ComparatorChallenges/FiniteCircle.lean, line 137</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( h : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ∀ ( M l a : ℕ ) , ∀ ( j : ( OAI.FiniteCircle.MaskTag h p l ) ) , ( ( OAI.FiniteCircle.maskGamma h p M l a j ) = ( ( ∑ ( k : ( Fin h ) ) , ( ↑ ( ( IRStatement.natDiv M ( p l ( ↑ k ) ) ) * ( a % ( p l ( ↑ k ) ) ) ) ) ) + ( ↑ ( ( ( ↑ ( Sigma.snd j ) ) * ( IRStatement.natDiv M ( p l ( ↑ ( Sigma.fst j ) ) ) ) ) * ( a % ( p l ( ↑ ( Sigma.fst j ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-ExcludedAlphabet">
+            <h3><em>excluded-coordinate alphabet</em> <code>OAI.FiniteCircle.ExcludedAlphabet</code></h3>
+            <div class="reading"><p>Let m and L be natural numbers.</p>
+<p>All of the following hold:</p><ul><li><div class="display"><em title="OAI.FiniteCircle.ExcludedAlphabet">excluded-coordinate alphabet</em>(m, L, 0) = the type ({0, …, L − 1} × Bool).</div></li><li><em title="OAI.FiniteCircle.ExcludedAlphabet">excluded-coordinate alphabet</em>(m, L, l + 1) = (the type ({0, …, m − 1} × <em title="OAI.FiniteCircle.ExcludedAlphabet">excluded-coordinate alphabet</em>(m, L, l))) for every l ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ExcludedAlphabet</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.ExcludedAlphabet</code><pre><code>def ExcludedAlphabet (m L : ℕ) : ℕ → Type
+  | 0 =&gt; Fin L × Bool
+  | l + 1 =&gt; Fin m × ExcludedAlphabet m L l</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L151">ComparatorChallenges/FiniteCircle.lean, line 151</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m L : ℕ ) , ( ( ( OAI.FiniteCircle.ExcludedAlphabet m L 0 ) = ( ( Fin L ) × Bool ) ) ) ∧ ( ( ∀ l : ℕ , ( ( OAI.FiniteCircle.ExcludedAlphabet m L ( l + 1 ) ) = ( ( Fin m ) × ( OAI.FiniteCircle.ExcludedAlphabet m L l ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-ExcludedState">
+            <h3><em>excluded-coordinate state</em> <code>OAI.FiniteCircle.ExcludedState</code></h3>
+            <div class="reading"><p>Let m and L be natural numbers.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.FiniteCircle.ExcludedState">excluded-coordinate state</em>(m, L, 0) = <a class="label" href="#label-ZMod" title="ZMod"><em>integers modulo</em></a>(L).</li><li><em title="OAI.FiniteCircle.ExcludedState">excluded-coordinate state</em>(m, L, l + 1) = (the type ({0, …, m − 1} → <em title="OAI.FiniteCircle.ExcludedState">excluded-coordinate state</em>(m, L, l))) for every l ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ExcludedState</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.ExcludedState</code><pre><code>def ExcludedState (m L : ℕ) : ℕ → Type
+  | 0 =&gt; ZMod L
+  | l + 1 =&gt; Fin m → ExcludedState m L l</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L160">ComparatorChallenges/FiniteCircle.lean, line 160</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m L : ℕ ) , ( ( ( OAI.FiniteCircle.ExcludedState m L 0 ) = ( ZMod L ) ) ) ∧ ( ( ∀ l : ℕ , ( ( OAI.FiniteCircle.ExcludedState m L ( l + 1 ) ) = ( ( Fin m ) → ( OAI.FiniteCircle.ExcludedState m L l ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-excludedTranslation">
+            <h3><em>excluded-coordinate translation</em> <code>OAI.FiniteCircle.excludedTranslation</code></h3>
+            <div class="reading"><p>Let m ∈ ℕ. Let p be a sequence of sequences of natural numbers. Let L, l and s be natural numbers. Let i ∈ {0, …, m − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FiniteCircle.excludedTranslation">excluded-coordinate translation</em>(m, p, L, l, s, i)</div><div>= <span class="bigop big" title="over all j ∈ without element(full set, i)"><span class="sign">∑</span><span class="below">j ∈ <a class="label" href="#label-Finset-erase" title="Finset.erase"><em>without element</em></a>(<a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>, i)</span></span> (⌊L / p(l, j)⌋ · (s mod p(l, j))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">excludedTranslation</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.excludedTranslation</code><pre><code>def excludedTranslation (m : ℕ) (p : ℕ → ℕ → ℕ) (L l s : ℕ) (i : Fin m) :
+    ZMod L := ∑ j ∈ Finset.univ.erase i, ((L / p l j * (s % p l j) : ℕ) : ZMod L)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L169">ComparatorChallenges/FiniteCircle.lean, line 169</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m : ℕ ) , ∀ ( p : ( ℕ → ( ℕ → ℕ ) ) ) , ∀ ( L l s : ℕ ) , ∀ ( i : ( Fin m ) ) , ( ( OAI.FiniteCircle.excludedTranslation m p L l s i ) = ( ∑ j ∈ ( Finset.erase Finset.univ i ) , ( ( IRStatement.natDiv L ( p l j ) ) * ( s % ( p l j ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-MaskWitness">
+            <h3><em>masked witness</em> <code>OAI.FiniteCircle.MaskWitness</code></h3>
+            <div class="reading"><p>Let a, C, δ and λ be real numbers. Let d ∈ ℕ.</p>
+<p>By definition, length cap d has a <em title="OAI.FiniteCircle.MaskWitness">masked witness</em> with code constants a and C, locality δ and lower-bound constant λ if and only if the following holds.</p>
+<p>There is h ∈ ℕ with the following properties:</p><ul><li>2 ≤ h.</li><li>There is a sequence p of sequences of natural numbers with the following properties:<ul><li>p is a <a class="label" href="#def-OAI-FiniteCircle-MaskPrimes" title="OAI.FiniteCircle.MaskPrimes"><em>masked prime table</em></a> for h.</li><li>There are w ∈ ℕ and a function c from <a class="label" href="#def-OAI-FiniteCircle-MaskAlphabet" title="OAI.FiniteCircle.MaskAlphabet"><em>masked alphabet</em></a>(h, p, h) and {0, …, w − 1} to Bool with the following properties:<ul><li>c satisfies the <a class="label" href="#def-OAI-FiniteCircle-SubstitutionBounds" title="OAI.FiniteCircle.SubstitutionBounds"><em>coding bounds</em></a> with constants a and C.</li><li>c is <a class="label" href="#def-OAI-FiniteCircle-OffsetLocal" title="OAI.FiniteCircle.OffsetLocal"><em>offset-local</em></a> with margin δ.</li><li>There is n ∈ ℕ with the following properties:<ul><li>0 &lt; n.</li><li>n ≤ d.</li><li><a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, <a class="label" href="#label-OAI-FiniteCircle-maskWord" title="OAI.FiniteCircle.maskWord"><em>masked word</em></a>(h, p, h<sup>2 · h</sup>, <a class="label" href="#def-OAI-FiniteCircle-circleSize" title="OAI.FiniteCircle.circleSize"><em>circle size</em></a>(h, p), h, v)) has length n for every element v of <a class="label" href="#def-OAI-FiniteCircle-MaskState" title="OAI.FiniteCircle.MaskState"><em>masked state</em></a>(h, p, <a class="label" href="#def-OAI-FiniteCircle-circleSize" title="OAI.FiniteCircle.circleSize"><em>circle size</em></a>(h, p), h).</li><li><div class="display broken"><div><a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(λ · <a class="label" href="#def-OAI-FiniteCircle-exponentScale" title="OAI.FiniteCircle.exponentScale"><em>scale exponent</em></a>(d))</div><div>≤ <a class="label" href="#def-OAI-FiniteCircle-setDistortion" title="OAI.FiniteCircle.setDistortion"><em>set distortion</em></a>(<a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(v ↦ <a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, <a class="label" href="#label-OAI-FiniteCircle-maskWord" title="OAI.FiniteCircle.maskWord"><em>masked word</em></a>(h, p, h<sup>2 · h</sup>, <a class="label" href="#def-OAI-FiniteCircle-circleSize" title="OAI.FiniteCircle.circleSize"><em>circle size</em></a>(h, p), h, v)))).</div></div></li></ul></li></ul></li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MaskWitness</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.MaskWitness</code><pre><code>def MaskWitness (a C δ lower : ℝ) (d : ℕ) : Prop :=
+  ∃ h : ℕ, 2 ≤ h ∧ ∃ p : ℕ → ℕ → ℕ, MaskPrimes h p ∧
+    ∃ (w : ℕ) (c : MaskAlphabet h p h → Fin w → Bool),
+      SubstitutionBounds a C c ∧ OffsetLocal δ c ∧
+      ∃ n : ℕ, 0 &lt; n ∧ n ≤ d ∧
+        (∀ v : MaskState h p (circleSize h p) h,
+          (encode c (maskWord h p (h ^ (2 * h)) (circleSize h p) h v)).length = n) ∧
+        Real.exp (lower * exponentScale d) ≤ setDistortion
+          (Set.range fun v : MaskState h p (circleSize h p) h =&gt;
+            encode c (maskWord h p (h ^ (2 * h)) (circleSize h p) h v))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L182">ComparatorChallenges/FiniteCircle.lean, line 182</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( a C δ «λ» : ℝ ) , ∀ ( d : ℕ ) , ( ( OAI.FiniteCircle.MaskWitness a C δ «λ» d ) ) ↔ ( ( ∃ h : ℕ , ( ( 2 ≤ h ) ) ∧ ( ( ∃ p : ( ℕ → ( ℕ → ℕ ) ) , ( ( OAI.FiniteCircle.MaskPrimes h p ) ) ∧ ( ( ∃ w : ℕ , ∃ c : ( ( OAI.FiniteCircle.MaskAlphabet h p h ) → ( Fin w ) → Bool ) , ( ( OAI.FiniteCircle.SubstitutionBounds a C c ) ) ∧ ( ( ( OAI.FiniteCircle.OffsetLocal δ c ) ) ∧ ( ( ∃ n : ℕ , ( ( 0 &lt; n ) ) ∧ ( ( ( n ≤ d ) ) ∧ ( ( ( ∀ v : ( OAI.FiniteCircle.MaskState h p ( OAI.FiniteCircle.circleSize h p ) h ) , ( List.length ( OAI.FiniteCircle.encode c ( OAI.FiniteCircle.maskWord h p ( h ^ ( 2 * h ) ) ( OAI.FiniteCircle.circleSize h p ) h v ) ) = n ) ) ) ∧ ( ( ( Real.exp ( «λ» * ( OAI.FiniteCircle.exponentScale d ) ) ) ≤ ( OAI.FiniteCircle.setDistortion ( Set.range ( fun v =&gt; ( OAI.FiniteCircle.encode c ( OAI.FiniteCircle.maskWord h p ( h ^ ( 2 * h ) ) ( OAI.FiniteCircle.circleSize h p ) h v ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-ExcludedWitness">
+            <h3><em>excluded-coordinate witness</em> <code>OAI.FiniteCircle.ExcludedWitness</code></h3>
+            <div class="reading"><p>Let a, C, ε and λ be real numbers. Let d ∈ ℕ.</p>
+<p>By definition, length cap d has an <em title="OAI.FiniteCircle.ExcludedWitness">excluded-coordinate witness</em> with code constants a and C, locality ε and lower-bound constant λ if and only if the following holds.</p>
+<p>There is m ∈ ℕ with the following properties:</p><ul><li>2 ≤ m.</li><li>There is a sequence p of sequences of natural numbers with the following properties:<ul><li>p is an <a class="label" href="#def-OAI-FiniteCircle-ExcludedPrimes" title="OAI.FiniteCircle.ExcludedPrimes"><em>excluded-coordinate prime table</em></a> for m.</li><li>There are w ∈ ℕ and a function c from <a class="label" href="#def-OAI-FiniteCircle-ExcludedAlphabet" title="OAI.FiniteCircle.ExcludedAlphabet"><em>excluded-coordinate alphabet</em></a>(m, <a class="label" href="#def-OAI-FiniteCircle-circleSize" title="OAI.FiniteCircle.circleSize"><em>circle size</em></a>(m, p), m) and {0, …, w − 1} to Bool with the following properties:<ul><li>c satisfies the <a class="label" href="#def-OAI-FiniteCircle-SubstitutionBounds" title="OAI.FiniteCircle.SubstitutionBounds"><em>coding bounds</em></a> with constants a and C.</li><li>c is <a class="label" href="#def-OAI-FiniteCircle-AnchorLocal" title="OAI.FiniteCircle.AnchorLocal"><em>anchor-local</em></a> with tolerance ε.</li><li>There is n ∈ ℕ with the following properties:<ul><li>0 &lt; n.</li><li>n ≤ d.</li><li><a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, <a class="label" href="#label-OAI-FiniteCircle-excludedWord" title="OAI.FiniteCircle.excludedWord"><em>excluded-coordinate word</em></a>(m, p, m<sup>2 · m</sup>, <a class="label" href="#def-OAI-FiniteCircle-circleSize" title="OAI.FiniteCircle.circleSize"><em>circle size</em></a>(m, p), m, v)) has length n for every element v of <a class="label" href="#def-OAI-FiniteCircle-ExcludedState" title="OAI.FiniteCircle.ExcludedState"><em>excluded-coordinate state</em></a>(m, <a class="label" href="#def-OAI-FiniteCircle-circleSize" title="OAI.FiniteCircle.circleSize"><em>circle size</em></a>(m, p), m).</li><li><div class="display broken"><div><a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(λ · <a class="label" href="#def-OAI-FiniteCircle-exponentScale" title="OAI.FiniteCircle.exponentScale"><em>scale exponent</em></a>(d))</div><div>≤ <a class="label" href="#def-OAI-FiniteCircle-setDistortion" title="OAI.FiniteCircle.setDistortion"><em>set distortion</em></a>(<a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(v ↦ <a class="label" href="#def-OAI-FiniteCircle-encode" title="OAI.FiniteCircle.encode"><em>block encoding</em></a>(c, <a class="label" href="#label-OAI-FiniteCircle-excludedWord" title="OAI.FiniteCircle.excludedWord"><em>excluded-coordinate word</em></a>(m, p, m<sup>2 · m</sup>, <a class="label" href="#def-OAI-FiniteCircle-circleSize" title="OAI.FiniteCircle.circleSize"><em>circle size</em></a>(m, p), m, v)))).</div></div></li></ul></li></ul></li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ExcludedWitness</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.ExcludedWitness</code><pre><code>def ExcludedWitness (a C ε lower : ℝ) (d : ℕ) : Prop :=
+  ∃ m : ℕ, 2 ≤ m ∧ ∃ p : ℕ → ℕ → ℕ, ExcludedPrimes m p ∧
+    ∃ (w : ℕ) (c : ExcludedAlphabet m (circleSize m p) m → Fin w → Bool),
+      SubstitutionBounds a C c ∧ AnchorLocal ε c ∧
+      ∃ n : ℕ, 0 &lt; n ∧ n ≤ d ∧
+        (∀ v : ExcludedState m (circleSize m p) m,
+          (encode c (excludedWord m p (m ^ (2 * m)) (circleSize m p) m v)).length = n) ∧
+        Real.exp (lower * exponentScale d) ≤ setDistortion
+          (Set.range fun v : ExcludedState m (circleSize m p) m =&gt;
+            encode c (excludedWord m p (m ^ (2 * m)) (circleSize m p) m v))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L193">ComparatorChallenges/FiniteCircle.lean, line 193</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( a C ε «λ» : ℝ ) , ∀ ( d : ℕ ) , ( ( OAI.FiniteCircle.ExcludedWitness a C ε «λ» d ) ) ↔ ( ( ∃ m : ℕ , ( ( 2 ≤ m ) ) ∧ ( ( ∃ p : ( ℕ → ( ℕ → ℕ ) ) , ( ( OAI.FiniteCircle.ExcludedPrimes m p ) ) ∧ ( ( ∃ w : ℕ , ∃ c : ( ( OAI.FiniteCircle.ExcludedAlphabet m ( OAI.FiniteCircle.circleSize m p ) m ) → ( Fin w ) → Bool ) , ( ( OAI.FiniteCircle.SubstitutionBounds a C c ) ) ∧ ( ( ( OAI.FiniteCircle.AnchorLocal ε c ) ) ∧ ( ( ∃ n : ℕ , ( ( 0 &lt; n ) ) ∧ ( ( ( n ≤ d ) ) ∧ ( ( ( ∀ v : ( OAI.FiniteCircle.ExcludedState m ( OAI.FiniteCircle.circleSize m p ) m ) , ( List.length ( OAI.FiniteCircle.encode c ( OAI.FiniteCircle.excludedWord m p ( m ^ ( 2 * m ) ) ( OAI.FiniteCircle.circleSize m p ) m v ) ) = n ) ) ) ∧ ( ( ( Real.exp ( «λ» * ( OAI.FiniteCircle.exponentScale d ) ) ) ≤ ( OAI.FiniteCircle.setDistortion ( Set.range ( fun v =&gt; ( OAI.FiniteCircle.encode c ( OAI.FiniteCircle.excludedWord m p ( m ^ ( 2 * m ) ) ( OAI.FiniteCircle.circleSize m p ) m v ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FiniteCircle-UniformUpper">
+            <h3><em>uniform upper constant</em> <code>OAI.FiniteCircle.UniformUpper</code></h3>
+            <div class="reading"><p>Let C ∈ ℝ. Let d₀ ∈ ℕ.</p>
+<p>By definition, C is a <em title="OAI.FiniteCircle.UniformUpper">uniform upper constant</em> for length caps from d₀ if and only if the following holds.</p>
+<p>Let α be a finite type.</p>
+<p>Suppose that 2 ≤ the number of elements of α.</p>
+<p>Let d ≥ d₀.</p>
+<p>There are M ∈ ℕ and a function F from <a class="label" href="#def-OAI-FiniteCircle-Words" title="OAI.FiniteCircle.Words"><em>bounded-length word</em></a>(α, d) and {0, …, M − 1} to ℝ, depending only on C, d₀, α and d, with the following property.</p>
+<p>Let x and y be elements of <a class="label" href="#def-OAI-FiniteCircle-Words" title="OAI.FiniteCircle.Words"><em>bounded-length word</em></a>(α, d). Let E = <a class="label" href="#def-OAI-FiniteCircle-editDistance" title="OAI.FiniteCircle.editDistance"><em>edit distance</em></a>((x : (List α)), (y : (List α))).</p>
+<p>Then (in ℝ, E ≤ <span class="bigop" title="over all i ∈ {0, …, M − 1}"><span class="sign">∑</span><span class="limits"><span class="above">M − 1</span><span class="below">i = 0</span></span></span> |F(x, i) − F(y, i)|) and in ℝ, <span class="bigop" title="over all i ∈ {0, …, M − 1}"><span class="sign">∑</span><span class="limits"><span class="above">M − 1</span><span class="below">i = 0</span></span></span> |F(x, i) − F(y, i)| ≤ <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(C · <a class="label" href="#def-OAI-FiniteCircle-exponentScale" title="OAI.FiniteCircle.exponentScale"><em>scale exponent</em></a>(d)) · E.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">UniformUpper</code></summary>
+              <div class="source"><code class="name">OAI.FiniteCircle.UniformUpper</code><pre><code>def UniformUpper (C : ℝ) (d₀ : ℕ) : Prop :=
+  ∀ (α : Type) [Fintype α], 2 ≤ Fintype.card α → ∀ d : ℕ, d₀ ≤ d →
+    ∃ (M : ℕ) (F : Words α d → Fin M → ℝ), ∀ x y : Words α d,
+      (editDistance x.val y.val : ℝ) ≤ ∑ i, |F x i - F y i| ∧
+      (∑ i, |F x i - F y i|) ≤
+        Real.exp (C * exponentScale d) * editDistance x.val y.val</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L204">ComparatorChallenges/FiniteCircle.lean, line 204</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( C : ℝ ) , ∀ ( d₀ : ℕ ) , ( ( OAI.FiniteCircle.UniformUpper C d₀ ) ) ↔ ( ∀ ( α : Type _ ) [ Fintype α ] , ∀ ( _ : ( 2 ≤ ( Fintype.card α ) ) ) , ∀ ( d : ℕ ) , ∀ ( _ : d₀ ≤ d ) , depends_only% [ C , d₀ , α , d ] ( ∃ M : ℕ , ∃ F : ( ( OAI.FiniteCircle.Words α d ) → ( Fin M ) → ℝ ) , ∀ ( x y : ( OAI.FiniteCircle.Words α d ) ) , let E := ( OAI.FiniteCircle.editDistance ( x : ( List α ) ) ( y : ( List α ) ) ) ; ( ( ( E : ℝ ) ≤ ( ( ∑ ( i : ( Fin M ) ) , ( abs ( ( F x i ) - ( F y i ) ) ) ) : ℝ ) ) ∧ ( ( ( ∑ ( i : ( Fin M ) ) , ( abs ( ( F x i ) - ( F y i ) ) ) ) : ℝ ) ≤ ( ( ( Real.exp ( C * ( OAI.FiniteCircle.exponentScale d ) ) ) * E ) : ℝ ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="finiteCircle-fullMain" aria-labelledby="finiteCircle-fullMain-title">
+  <h2 id="finiteCircle-fullMain-title"><span class="locator"><code>finiteCircle_fullMain</code></span> <span class="title">Finite-circle obstructions and histogram embeddings for edit distance</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/099.md">lean/docs/099.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization determines the exponential scale of the least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion of unit-cost edit distance on strings of length at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. For every sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, uniformly over finite alphabets with at least two symbols, the distortion lies between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(c\sqrt{\log d\,\log\log d})</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(C\sqrt{\log d\,\log\log d})</annotation></semantics></math> for absolute constants <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c,C&gt;0</annotation></semantics></math>. The lower bound has a witness consisting of binary strings of one common length, and the same scale controls the supremum over finite alphabets.</p>
+<p>The formalization gives two finite-circle constructions of binary strings whose least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(c\sqrt{\log d\,\log\log d})</annotation></semantics></math> for all sufficiently large length caps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. The witnesses use strings of one common length and include the binary coding transfers with their stated uniform bounds.</p>
+<p>It also gives a finite histogram embedding with distortion at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(C\sqrt{\log d\,\log\log d})</annotation></semantics></math> for all strings of length at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, uniformly over finite alphabets, including the empty string. Thus the lower and upper exponential scales agree up to absolute constants.</p>
+<p>The formalization gives two lower-bound constructions for the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion of ordinary edit distance on binary words. For every sufficiently large length cap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, each construction supplies a finite set of at least two binary words of one common length at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> whose least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(c\sqrt{\log d\,\log\log d})</annotation></semantics></math> for an absolute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>.</p>
+<p>The selected statements are the binary lower bounds. The paper's constant-distortion binary conversion and the companion upper embedding theorem are outside them.</p></blockquote><details class="terms"><summary>The papers of result 099 (3)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Edit-Distance-in-l1-Matching-Bounds-up-to-Constants-in-the-Exponent-September-27-2026/paper.pdf">Edit Distance in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>: Matching Bounds up to Constants in the Exponent</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Finite-Circle-Obstructions-Binary-Codes-and-Histogram-Embeddings-for-Edit-Distance-September-27-2026/paper.pdf">Finite-Circle Obstructions, Binary Codes, and Histogram Embeddings for Edit Distance</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Tree-Constructions-for-the-l1-Distortion-of-Binary-Edit-Distance-September-27-2026/paper.pdf">Tree Constructions for the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> Distortion of Binary Edit Distance</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.finiteCircle_fullMain"><p>There are c, C, a, C', δ, ε ∈ ℝ and d₀ ∈ ℕ with the following properties:</p><ul><li>0 &lt; c.</li><li>0 &lt; C.</li><li>0 &lt; a.</li><li>0 &lt; C'.</li><li>0 &lt; δ.</li><li>0 &lt; ε.</li><li>constants a, C', δ and ε admit <a class="label" href="#def-OAI-FiniteCircle-TwoCodes" title="OAI.FiniteCircle.TwoCodes"><em>binary coding transfers</em></a>.</li><li>C is a <a class="label" href="#def-OAI-FiniteCircle-UniformUpper" title="OAI.FiniteCircle.UniformUpper"><em>uniform upper constant</em></a> for length caps from d₀.</li><li>Let α be a finite type. Suppose that 2 ≤ the number of elements of α. For every d ≥ d₀, <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(c · <a class="label" href="#def-OAI-FiniteCircle-exponentScale" title="OAI.FiniteCircle.exponentScale"><em>scale exponent</em></a>(d)) ≤ <a class="label" href="#def-OAI-FiniteCircle-E" title="OAI.FiniteCircle.E"><em>edit distortion</em></a>(α, d) ≤ <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(C · <a class="label" href="#def-OAI-FiniteCircle-exponentScale" title="OAI.FiniteCircle.exponentScale"><em>scale exponent</em></a>(d)).</li><li>For every d ≥ d₀, length cap d has a <a class="label" href="#def-OAI-FiniteCircle-MaskWitness" title="OAI.FiniteCircle.MaskWitness"><em>masked witness</em></a> with code constants a and C', locality δ and lower-bound constant c and length cap d has an <a class="label" href="#def-OAI-FiniteCircle-ExcludedWitness" title="OAI.FiniteCircle.ExcludedWitness"><em>excluded-coordinate witness</em></a> with code constants a and C', locality ε and lower-bound constant c and <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(c · <a class="label" href="#def-OAI-FiniteCircle-exponentScale" title="OAI.FiniteCircle.exponentScale"><em>scale exponent</em></a>(d)) ≤ <a class="label" href="#def-OAI-FiniteCircle-alphabetSupremum" title="OAI.FiniteCircle.alphabetSupremum"><em>supremum over alphabets</em></a>(d) ≤ <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(C · <a class="label" href="#def-OAI-FiniteCircle-exponentScale" title="OAI.FiniteCircle.exponentScale"><em>scale exponent</em></a>(d)).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">finiteCircle_fullMain</code></summary>
+    <div class="source"><code class="name">OAI.finiteCircle_fullMain</code><pre><code>theorem finiteCircle_fullMain : FiniteCircle.FullMain</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L225">ComparatorChallenges/FiniteCircle.lean, line 225</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ∃ c C a C&#x27; δ ε : ℝ , ∃ d₀ : ℕ , ( ( 0 &lt; c ) ) ∧ ( ( ( 0 &lt; C ) ) ∧ ( ( ( 0 &lt; a ) ) ∧ ( ( ( 0 &lt; C&#x27; ) ) ∧ ( ( ( 0 &lt; δ ) ) ∧ ( ( ( 0 &lt; ε ) ) ∧ ( ( ( OAI.FiniteCircle.TwoCodes a C&#x27; δ ε ) ) ∧ ( ( ( OAI.FiniteCircle.UniformUpper C d₀ ) ) ∧ ( ( ∀ ( α : Type _ ) [ Fintype α ] , ∀ ( _ : ( 2 ≤ ( Fintype.card α ) ) ) , ( ∀ ( d : ℕ ) , d₀ ≤ d → ( ( ( Real.exp ( c * ( OAI.FiniteCircle.exponentScale d ) ) ) ≤ ( OAI.FiniteCircle.E α d ) ) ∧ ( ( OAI.FiniteCircle.E α d ) ≤ ( Real.exp ( C * ( OAI.FiniteCircle.exponentScale d ) ) ) ) ) ) ) ∧ ( ( ∀ ( d : ℕ ) , d₀ ≤ d → ( ( OAI.FiniteCircle.MaskWitness a C&#x27; δ c d ) ∧ ( ( OAI.FiniteCircle.ExcludedWitness a C&#x27; ε c d ) ∧ ( ( ( Real.exp ( c * ( OAI.FiniteCircle.exponentScale d ) ) ) ≤ ( OAI.FiniteCircle.alphabetSupremum d ) ) ∧ ( ( OAI.FiniteCircle.alphabetSupremum d ) ≤ ( Real.exp ( C * ( OAI.FiniteCircle.exponentScale d ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (61)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-FiniteCircle-AnchorLocal"><td><em>anchor-local</em></td><td>the code c is anchor-local with tolerance ε: two increasing index lists of equal length at least w/4, each spanning at most ε · w more than its length (a truncated difference, at least 0), on which the codewords of a and b agree entry by entry, force a = b and a position at which the two lists hold the same index</td><td><code>OAI.<wbr>FiniteCircle.<wbr>AnchorLocal</code></td><td><a href="#def-OAI-FiniteCircle-AnchorLocal">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L73">ComparatorChallenges/FiniteCircle.lean, line 73</a></td></tr><tr id="label-OAI-FiniteCircle-TwoCodes"><td><em>binary coding transfers</em></td><td>for every finite alphabet with at least two symbols, two binary block codes with the substitution bounds for a and C: one offset-local with δ, one anchor-local with ε</td><td><code>OAI.<wbr>FiniteCircle.<wbr>TwoCodes</code></td><td><a href="#def-OAI-FiniteCircle-TwoCodes">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L91">ComparatorChallenges/FiniteCircle.lean, line 91</a></td></tr><tr id="label-OAI-FiniteCircle-encode"><td><em>block encoding</em></td><td>the binary word obtained by replacing each symbol a of x by its codeword c(a) of length w</td><td><code>OAI.<wbr>FiniteCircle.<wbr>encode</code></td><td><a href="#def-OAI-FiniteCircle-encode">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L55">ComparatorChallenges/FiniteCircle.lean, line 55</a></td></tr><tr id="label-OAI-FiniteCircle-Words"><td><em>bounded-length word</em></td><td>a word over α of length at most d, the empty word included</td><td><code>OAI.<wbr>FiniteCircle.<wbr>Words</code></td><td><a href="#def-OAI-FiniteCircle-Words">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L29">ComparatorChallenges/FiniteCircle.lean, line 29</a></td></tr><tr id="label-OAI-FiniteCircle-circleSize"><td><em>circle size</em></td><td></td><td><code>OAI.<wbr>FiniteCircle.<wbr>circleSize</code></td><td><a href="#def-OAI-FiniteCircle-circleSize">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L100">ComparatorChallenges/FiniteCircle.lean, line 100</a></td></tr><tr id="label-OAI-FiniteCircle-interval"><td><em>codeword window</em></td><td>the window of length len of the codeword c(a), starting at position s (shorter if the codeword ends first)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>interval</code></td><td><a href="#def-OAI-FiniteCircle-interval">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L58">ComparatorChallenges/FiniteCircle.lean, line 58</a></td></tr><tr id="label-OAI-FiniteCircle-SubstitutionBounds"><td><em>coding bounds</em></td><td>the code c has length 0 &lt; w ≤ C · log(2|α|), scales the deficit of words of equal length by a factor between a · w and w, and expands edit distance at most w times</td><td><code>OAI.<wbr>FiniteCircle.<wbr>SubstitutionBounds</code></td><td><a href="#def-OAI-FiniteCircle-SubstitutionBounds">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L83">ComparatorChallenges/FiniteCircle.lean, line 83</a></td></tr><tr id="label-List-flatMap"><td><em>concatenated images</em></td><td>the concatenation of the lists f(a) over the entries a of the list, in order</td><td><code>List.<wbr>flatMap</code></td><td></td></tr><tr id="label-List-flatten"><td><em>concatenation</em></td><td>the concatenation of a list of lists</td><td><code>List.<wbr>flatten</code></td><td></td></tr><tr id="label-OAI-FiniteCircle-deficit"><td><em>deficit</em></td><td></td><td><code>OAI.<wbr>FiniteCircle.<wbr>deficit</code></td><td><a href="#def-OAI-FiniteCircle-deficit">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L27">ComparatorChallenges/FiniteCircle.lean, line 27</a></td></tr><tr id="label-Sigma"><td><em>dependent pair</em></td><td>the pairs (k, b) with b an element of the type β(k)</td><td><code>Sigma</code></td><td></td></tr><tr id="label-OAI-FiniteCircle-distortion"><td><em>distortion</em></td><td>the distortion of a map f into ℓ₁ for the edit distance of the words word(x): the supremum of ‖f(x) − f(y)‖ / ed(x, y) times the supremum of ed(x, y) / ‖f(x) − f(y)‖, over x ≠ y (Lean's supremum: 0 when a ratio is unbounded or X has fewer than two points)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>distortion</code></td><td><a href="#def-OAI-FiniteCircle-distortion">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L32">ComparatorChallenges/FiniteCircle.lean, line 32</a></td></tr><tr id="label-OAI-FiniteCircle-editDistance"><td><em>edit distance</em></td><td>the unit-cost edit (Levenshtein) distance: the least number of insertions, deletions and substitutions of one symbol that turn x into y</td><td><code>OAI.<wbr>FiniteCircle.<wbr>editDistance</code></td><td><a href="#def-OAI-FiniteCircle-editDistance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L21">ComparatorChallenges/FiniteCircle.lean, line 21</a></td></tr><tr id="label-OAI-FiniteCircle-E"><td><em>edit distortion</em></td><td>the least ℓ₁ distortion of unit-cost edit distance on the words over α of length at most d</td><td><code>OAI.<wbr>FiniteCircle.<wbr>E</code></td><td><a href="#def-OAI-FiniteCircle-E">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L43">ComparatorChallenges/FiniteCircle.lean, line 43</a></td></tr><tr id="label-OAI-FiniteCircle-EditScript"><td><em>edit script</em></td><td>y is obtained from x by n edit steps (insertions, deletions, substitutions of one symbol)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>EditScript</code></td><td><a href="#def-OAI-FiniteCircle-EditScript">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L16">ComparatorChallenges/FiniteCircle.lean, line 16</a></td></tr><tr id="label-List-zip"><td><em>entrywise pairing</em></td><td>the list of the pairs (x_i, y_i) of the entries at equal positions, as long as the shorter list</td><td><code>List.<wbr>zip</code></td><td></td></tr><tr id="label-OAI-FiniteCircle-ExcludedAlphabet"><td><em>excluded-coordinate alphabet</em></td><td>the alphabet of the excluded-coordinate construction: ({0, …, L − 1} × Bool) at level 0, and {0, …, m − 1} × (the alphabet of level l) at level l + 1</td><td><code>OAI.<wbr>FiniteCircle.<wbr>ExcludedAlphabet</code></td><td><a href="#def-OAI-FiniteCircle-ExcludedAlphabet">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L151">ComparatorChallenges/FiniteCircle.lean, line 151</a></td></tr><tr id="label-OAI-FiniteCircle-ExcludedPrimes"><td><em>excluded-coordinate prime table</em></td><td>the numbers p(l + 1, k), l, k &lt; m, are distinct primes between m³ (exclusive) and m⁵</td><td><code>OAI.<wbr>FiniteCircle.<wbr>ExcludedPrimes</code></td><td><a href="#def-OAI-FiniteCircle-ExcludedPrimes">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L108">ComparatorChallenges/FiniteCircle.lean, line 108</a></td></tr><tr id="label-OAI-FiniteCircle-ExcludedState"><td><em>excluded-coordinate state</em></td><td>the states of the excluded-coordinate construction: ℤ/Lℤ at level 0, and functions from {0, …, m − 1} to the states of level l at level l + 1</td><td><code>OAI.<wbr>FiniteCircle.<wbr>ExcludedState</code></td><td><a href="#def-OAI-FiniteCircle-ExcludedState">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L160">ComparatorChallenges/FiniteCircle.lean, line 160</a></td></tr><tr id="label-OAI-FiniteCircle-excludedTranslation"><td><em>excluded-coordinate translation</em></td><td>the sum of ⌊L / p(l, j)⌋ · (s mod p(l, j)) over the indices j ≠ i, in ℤ/Lℤ</td><td><code>OAI.<wbr>FiniteCircle.<wbr>excludedTranslation</code></td><td><a href="#def-OAI-FiniteCircle-excludedTranslation">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L169">ComparatorChallenges/FiniteCircle.lean, line 169</a></td></tr><tr id="label-OAI-FiniteCircle-ExcludedWitness"><td><em>excluded-coordinate witness</em></td><td>a finite-circle construction of binary words of one common length n ≤ d, made with an excluded-coordinate prime table and an anchor-local code, whose least ℓ₁ distortion is at least exp(lower · √(log d · log log d))</td><td><code>OAI.<wbr>FiniteCircle.<wbr>ExcludedWitness</code></td><td><a href="#def-OAI-FiniteCircle-ExcludedWitness">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L193">ComparatorChallenges/FiniteCircle.lean, line 193</a></td></tr><tr id="label-OAI-FiniteCircle-excludedWord"><td><em>excluded-coordinate word</em></td><td>the word of the excluded-coordinate construction at the state v</td><td><code>OAI.<wbr>FiniteCircle.<wbr>excludedWord</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L172">ComparatorChallenges/FiniteCircle.lean, line 172</a></td></tr><tr id="label-Real-exp"><td><em>exp</em></td><td></td><td><code>Real.<wbr>exp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Exponential.lean#L80">Mathlib/Analysis/Complex/Exponential.lean, line 80</a></td></tr><tr id="label-Sigma-fst"><td><em>first component</em></td><td>the first component k of a dependent pair (k, b)</td><td><code>Sigma.<wbr>fst</code></td><td></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-FiniteCircle-indexSpan"><td><em>index span</em></td><td></td><td><code>OAI.<wbr>FiniteCircle.<wbr>indexSpan</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L68">ComparatorChallenges/FiniteCircle.lean, line 68</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-List-take"><td><em>initial segment</em></td><td>the list of the first n entries of l (all of l if it is shorter)</td><td><code>List.<wbr>take</code></td><td></td></tr><tr id="label-Function-Injective"><td><em>injective</em></td><td></td><td><code>Function.<wbr>Injective</code></td><td></td></tr><tr id="label-ZMod"><td><em>integers modulo</em></td><td>the integers modulo n, ℤ/nℤ (ℤ itself for n = 0)</td><td><code>ZMod</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/ZMod/Defs.lean#L142">Mathlib/Data/ZMod/Defs.lean, line 142</a></td></tr><tr id="label-OAI-FiniteCircle-optimalDistortion"><td><em>least ℓ₁ distortion</em></td><td>the infimum of the distortions of the injective maps of X into ℓ₁, for the edit distance of the words word(x) (Lean's infimum: 0 if there is no injective map)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>optimalDistortion</code></td><td><a href="#def-OAI-FiniteCircle-optimalDistortion">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L39">ComparatorChallenges/FiniteCircle.lean, line 39</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-List-ofFn"><td><em>list of values</em></td><td>the list f(0), f(1), …, f(n − 1)</td><td><code>List.<wbr>ofFn</code></td><td></td></tr><tr id="label-List-cons"><td><em>list with head</em></td><td>the list whose first entry is a, followed by the entries of l</td><td><code>List.<wbr>cons</code></td><td></td></tr><tr id="label-OAI-FiniteCircle-lcs"><td><em>longest common subsequence length</em></td><td>the length of a longest common subsequence of x and y</td><td><code>OAI.<wbr>FiniteCircle.<wbr>lcs</code></td><td><a href="#def-OAI-FiniteCircle-lcs">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L24">ComparatorChallenges/FiniteCircle.lean, line 24</a></td></tr><tr id="label-OAI-FiniteCircle-MaskTag"><td><em>mask tag</em></td><td>the pairs (k, b) with k &lt; h and b &lt; p(l, k)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>MaskTag</code></td><td><a href="#def-OAI-FiniteCircle-MaskTag">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L113">ComparatorChallenges/FiniteCircle.lean, line 113</a></td></tr><tr id="label-OAI-FiniteCircle-maskTags"><td><em>mask tag list</em></td><td>the list of all mask tags (k, b) of level l, k &lt; h, b &lt; p(l, k), in lexicographic order</td><td><code>OAI.<wbr>FiniteCircle.<wbr>maskTags</code></td><td><a href="#def-OAI-FiniteCircle-maskTags">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L115">ComparatorChallenges/FiniteCircle.lean, line 115</a></td></tr><tr id="label-OAI-FiniteCircle-MaskAlphabet"><td><em>masked alphabet</em></td><td>the alphabet of the masked construction: Bool at level 0, and (mask tags of level l + 1) × (the alphabet of level l) at level l + 1</td><td><code>OAI.<wbr>FiniteCircle.<wbr>MaskAlphabet</code></td><td><a href="#def-OAI-FiniteCircle-MaskAlphabet">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L118">ComparatorChallenges/FiniteCircle.lean, line 118</a></td></tr><tr id="label-OAI-FiniteCircle-MaskPrimes"><td><em>masked prime table</em></td><td>the numbers p(l + 1, k), l, k &lt; h, are distinct primes between h³ and 2h³</td><td><code>OAI.<wbr>FiniteCircle.<wbr>MaskPrimes</code></td><td><a href="#def-OAI-FiniteCircle-MaskPrimes">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L103">ComparatorChallenges/FiniteCircle.lean, line 103</a></td></tr><tr id="label-OAI-FiniteCircle-MaskState"><td><em>masked state</em></td><td>the states of the masked construction: ℤ/Mℤ at level 0, and functions from the mask tags of level l + 1 to the states of level l at level l + 1</td><td><code>OAI.<wbr>FiniteCircle.<wbr>MaskState</code></td><td><a href="#def-OAI-FiniteCircle-MaskState">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L128">ComparatorChallenges/FiniteCircle.lean, line 128</a></td></tr><tr id="label-OAI-FiniteCircle-maskGamma"><td><em>masked translation</em></td><td>the sum of ⌊M / p(l, k)⌋ · (a mod p(l, k)) over k &lt; h, plus the tag's second component times ⌊M / p(l, k)⌋ · (a mod p(l, k)) for the tag's first component k, in ℤ/Mℤ</td><td><code>OAI.<wbr>FiniteCircle.<wbr>maskGamma</code></td><td><a href="#def-OAI-FiniteCircle-maskGamma">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L137">ComparatorChallenges/FiniteCircle.lean, line 137</a></td></tr><tr id="label-OAI-FiniteCircle-MaskWitness"><td><em>masked witness</em></td><td>a finite-circle construction of binary words of one common length n ≤ d, made with a masked prime table and an offset-local code, whose least ℓ₁ distortion is at least exp(lower · √(log d · log log d))</td><td><code>OAI.<wbr>FiniteCircle.<wbr>MaskWitness</code></td><td><a href="#def-OAI-FiniteCircle-MaskWitness">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L182">ComparatorChallenges/FiniteCircle.lean, line 182</a></td></tr><tr id="label-OAI-FiniteCircle-maskWord"><td><em>masked word</em></td><td>the word of the masked construction at the state v</td><td><code>OAI.<wbr>FiniteCircle.<wbr>maskWord</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L142">ComparatorChallenges/FiniteCircle.lean, line 142</a></td></tr><tr id="label-Real-log"><td><em>natural logarithm</em></td><td>the natural logarithm (Lean's log, with log 0 = 0 and log |x| for negative x)</td><td><code>Real.<wbr>log</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean#L44">Mathlib/Analysis/SpecialFunctions/Log/Basic.lean, line 44</a></td></tr><tr id="label-OAI-FiniteCircle-OffsetLocal"><td><em>offset-local</em></td><td>the code c is offset-local with margin δ: for distinct symbols a ≠ b, any two windows of length ⌊w/8⌋ of their codewords have a longest common subsequence of length at most (1 − δ) · ⌊w/8⌋</td><td><code>OAI.<wbr>FiniteCircle.<wbr>OffsetLocal</code></td><td><a href="#def-OAI-FiniteCircle-OffsetLocal">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L62">ComparatorChallenges/FiniteCircle.lean, line 62</a></td></tr><tr id="label-List-Pairwise"><td><em>pairwise related in order</em></td><td>R(a, b) holds for every entry a of the list and every entry b that comes after it</td><td><code>List.<wbr>Pairwise</code></td><td></td></tr><tr id="label-OAI-FiniteCircle-period"><td><em>period</em></td><td></td><td><code>OAI.<wbr>FiniteCircle.<wbr>period</code></td><td><a href="#def-OAI-FiniteCircle-period">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L98">ComparatorChallenges/FiniteCircle.lean, line 98</a></td></tr><tr id="label-Nat-Prime"><td><em>prime</em></td><td></td><td><code>Nat.<wbr>Prime</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Prime/Defs.lean#L42">Mathlib/Data/Nat/Prime/Defs.lean, line 42</a></td></tr><tr id="label-Set-range"><td><em>range</em></td><td></td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr><tr id="label-OAI-FiniteCircle-exponentScale"><td><em>scale exponent</em></td><td>the exponent √(log d · log log d) of the exponential scale (without exp and without the constant)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>exponentScale</code></td><td><a href="#def-OAI-FiniteCircle-exponentScale">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L52">ComparatorChallenges/FiniteCircle.lean, line 52</a></td></tr><tr id="label-Sigma-snd"><td><em>second component</em></td><td>the second component b of a dependent pair (k, b)</td><td><code>Sigma.<wbr>snd</code></td><td></td></tr><tr id="label-OAI-FiniteCircle-setDistortion"><td><em>set distortion</em></td><td></td><td><code>OAI.<wbr>FiniteCircle.<wbr>setDistortion</code></td><td><a href="#def-OAI-FiniteCircle-setDistortion">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L46">ComparatorChallenges/FiniteCircle.lean, line 46</a></td></tr><tr id="label-OAI-FiniteCircle-EditStep"><td><em>single edit</em></td><td>y is obtained from x by inserting, deleting or substituting one symbol (a substitution may keep the symbol)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>EditStep</code></td><td><a href="#def-OAI-FiniteCircle-EditStep">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L11">ComparatorChallenges/FiniteCircle.lean, line 11</a></td></tr><tr id="label-List-Sublist"><td><em>subsequence</em></td><td>z is a subsequence of x: its entries occur in x in the same order, not necessarily next to each other</td><td><code>List.<wbr>Sublist</code></td><td></td></tr><tr id="label-SupSet-sSup"><td><em>supremum</em></td><td>the supremum of a set; Lean's convention: for a set of reals that is empty or not bounded above it is 0</td><td><code>SupSet.<wbr>sSup</code></td><td></td></tr><tr id="label-OAI-FiniteCircle-alphabetSupremum"><td><em>supremum over alphabets</em></td><td>the supremum of the edit distortion over the alphabets {0, …, A − 1}, A ≥ 2 (Lean's supremum: 0 when the values are unbounded)</td><td><code>OAI.<wbr>FiniteCircle.<wbr>alphabetSupremum</code></td><td><a href="#def-OAI-FiniteCircle-alphabetSupremum">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L49">ComparatorChallenges/FiniteCircle.lean, line 49</a></td></tr><tr id="label-OAI-FiniteCircle-UniformUpper"><td><em>uniform upper constant</em></td><td>for every finite alphabet with at least two symbols and every d ≥ d₀, a map of the words of length at most d into ℝ^M with the ℓ₁ norm that does not contract edit distance and expands it at most exp(C · √(log d · log log d)) times</td><td><code>OAI.<wbr>FiniteCircle.<wbr>UniformUpper</code></td><td><a href="#def-OAI-FiniteCircle-UniformUpper">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L204">ComparatorChallenges/FiniteCircle.lean, line 204</a></td></tr><tr id="label-Finset-erase"><td><em>without element</em></td><td>the finite set s with the element a removed</td><td><code>Finset.<wbr>erase</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Erase.lean#L49">Mathlib/Data/Finset/Erase.lean, line 49</a></td></tr><tr id="label-List-drop"><td><em>without the first entries</em></td><td>the list l without its first s entries</td><td><code>List.<wbr>drop</code></td><td></td></tr><tr id="label-lp"><td><em>ℓp space</em></td><td>the space ℓp of sequences x with Σ‖x_i‖^p finite (bounded sequences for p = ∞), with the ℓp norm</td><td><code>lp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Normed/Lp/lpSpace.lean#L371">Mathlib/Analysis/Normed/Lp/lpSpace.lean, line 371</a></td></tr><tr id="label-OAI-FiniteCircle-RealL1"><td><em>ℓ₁</em></td><td>the space ℓ₁ of absolutely summable real sequences</td><td><code>OAI.<wbr>FiniteCircle.<wbr>RealL1</code></td><td><a href="#def-OAI-FiniteCircle-RealL1">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FiniteCircle.lean#L30">ComparatorChallenges/FiniteCircle.lean, line 30</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/FiniteCircle.md">the checked readings</a> (SHA-256 <code>4a88b8587d21…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/099.md">lean/docs/099.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LogspaceEquality · Exact derandomization of logarithmic space: L = RL = BPL (result 103) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page LogspaceEquality &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Exact derandomization of logarithmic space: L = RL = BPL (result 103)</h1>
+      <p class="authors">ComparatorChallenges/LogspaceEquality.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#exact-logarithmic-space-derandomization"><span>·</span>Exact equality of deterministic and randomized logarithmic space</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="VertexCover.html">← VertexCover</a><a href="index.html">All pages</a><a href="RandomizedMeanPayoff.html">RandomizedMeanPayoff →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (25)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-ExactDerandomization-Word">
+            <h3><em>word</em> <code>OAI.ExactDerandomization.Word</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.ExactDerandomization.Word">words</em> are lists of Booleans.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Word</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Word</code><pre><code>abbrev Word := List Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L9">ComparatorChallenges/LogspaceEquality.lean, line 9</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.ExactDerandomization.Word = ( List Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Language">
+            <h3><em>language</em> <code>OAI.ExactDerandomization.Language</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.ExactDerandomization.Language">languages</em> are sets of <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>words</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Language</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Language</code><pre><code>abbrev Language := Set Word</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L10">ComparatorChallenges/LogspaceEquality.lean, line 10</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.ExactDerandomization.Language = ( Set OAI.ExactDerandomization.Word ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-CoinTape">
+            <h3><em>coin tape</em> <code>OAI.ExactDerandomization.CoinTape</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.ExactDerandomization.CoinTape">coin tapes</em> are sequences of Booleans.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">CoinTape</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.CoinTape</code><pre><code>abbrev CoinTape := ℕ → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L11">ComparatorChallenges/LogspaceEquality.lean, line 11</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.ExactDerandomization.CoinTape = ( ℕ → Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Direction">
+            <h3><em>direction</em> <code>OAI.ExactDerandomization.Direction</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li>x ∈ [<a class="label" href="#def-OAI-ExactDerandomization-Direction-left" title="OAI.ExactDerandomization.Direction.left"><em>left</em></a>, <a class="label" href="#def-OAI-ExactDerandomization-Direction-stay" title="OAI.ExactDerandomization.Direction.stay"><em>stay</em></a>, <a class="label" href="#def-OAI-ExactDerandomization-Direction-right" title="OAI.ExactDerandomization.Direction.right"><em>right</em></a>] for every <em title="OAI.ExactDerandomization.Direction">direction</em> x.</li><li><a class="label" href="#def-OAI-ExactDerandomization-Direction-left" title="OAI.ExactDerandomization.Direction.left"><em>left</em></a> ≠ <a class="label" href="#def-OAI-ExactDerandomization-Direction-stay" title="OAI.ExactDerandomization.Direction.stay"><em>stay</em></a>.</li><li><a class="label" href="#def-OAI-ExactDerandomization-Direction-left" title="OAI.ExactDerandomization.Direction.left"><em>left</em></a> ≠ <a class="label" href="#def-OAI-ExactDerandomization-Direction-right" title="OAI.ExactDerandomization.Direction.right"><em>right</em></a>.</li><li><a class="label" href="#def-OAI-ExactDerandomization-Direction-stay" title="OAI.ExactDerandomization.Direction.stay"><em>stay</em></a> ≠ <a class="label" href="#def-OAI-ExactDerandomization-Direction-right" title="OAI.ExactDerandomization.Direction.right"><em>right</em></a>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Direction</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Direction</code><pre><code>inductive Direction where
+  | left | stay | right
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L13">ComparatorChallenges/LogspaceEquality.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ∀ x : OAI.ExactDerandomization.Direction , ( x ∈ [ OAI.ExactDerandomization.Direction.left , OAI.ExactDerandomization.Direction.stay , OAI.ExactDerandomization.Direction.right ] ) ) ) ∧ ( ( ( OAI.ExactDerandomization.Direction.left ≠ OAI.ExactDerandomization.Direction.stay ) ) ∧ ( ( ( OAI.ExactDerandomization.Direction.left ≠ OAI.ExactDerandomization.Direction.right ) ) ∧ ( ( OAI.ExactDerandomization.Direction.stay ≠ OAI.ExactDerandomization.Direction.right ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>left</em>, <em>stay</em> and <em>right</em></summary>
+            <div class="definition" id="def-OAI-ExactDerandomization-Direction-left">
+            <h3><em>left</em> <code>OAI.ExactDerandomization.Direction.left</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Direction.left">left</em> is a <a class="label" href="#def-OAI-ExactDerandomization-Direction" title="OAI.ExactDerandomization.Direction"><em>direction</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">left</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Direction.left</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L14">ComparatorChallenges/LogspaceEquality.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.ExactDerandomization.Direction OAI.ExactDerandomization.Direction.left )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Direction-stay">
+            <h3><em>stay</em> <code>OAI.ExactDerandomization.Direction.stay</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Direction.stay">stay</em> is a <a class="label" href="#def-OAI-ExactDerandomization-Direction" title="OAI.ExactDerandomization.Direction"><em>direction</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">stay</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Direction.stay</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L14">ComparatorChallenges/LogspaceEquality.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.ExactDerandomization.Direction OAI.ExactDerandomization.Direction.stay )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Direction-right">
+            <h3><em>right</em> <code>OAI.ExactDerandomization.Direction.right</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Direction.right">right</em> is a <a class="label" href="#def-OAI-ExactDerandomization-Direction" title="OAI.ExactDerandomization.Direction"><em>direction</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">right</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Direction.right</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L14">ComparatorChallenges/LogspaceEquality.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.ExactDerandomization.Direction OAI.ExactDerandomization.Direction.right )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-InputSymbol">
+            <h3><em>input symbol</em> <code>OAI.ExactDerandomization.InputSymbol</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-ExactDerandomization-InputSymbol-leftMarker" title="OAI.ExactDerandomization.InputSymbol.leftMarker"><em>left marker</em></a> is an <em title="OAI.ExactDerandomization.InputSymbol">input symbol</em>.</li><li><a class="label" href="#def-OAI-ExactDerandomization-InputSymbol-bit" title="OAI.ExactDerandomization.InputSymbol.bit"><em>bit</em></a>(b) is an <em title="OAI.ExactDerandomization.InputSymbol">input symbol</em> for every Boolean b.</li><li><a class="label" href="#def-OAI-ExactDerandomization-InputSymbol-rightMarker" title="OAI.ExactDerandomization.InputSymbol.rightMarker"><em>right marker</em></a> is an <em title="OAI.ExactDerandomization.InputSymbol">input symbol</em>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">InputSymbol</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.InputSymbol</code><pre><code>inductive InputSymbol where
+  | leftMarker | bit (b : Bool) | rightMarker
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L17">ComparatorChallenges/LogspaceEquality.lean, line 17</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( IRStatement.Glossary.IsElement OAI.ExactDerandomization.InputSymbol OAI.ExactDerandomization.InputSymbol.leftMarker ) ) ∧ ( ( ( ∀ b : Bool , ( IRStatement.Glossary.IsElement OAI.ExactDerandomization.InputSymbol ( OAI.ExactDerandomization.InputSymbol.bit b ) ) ) ) ∧ ( ( IRStatement.Glossary.IsElement OAI.ExactDerandomization.InputSymbol OAI.ExactDerandomization.InputSymbol.rightMarker ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>bit</em>, <em>left marker</em> and <em>right marker</em></summary>
+            <div class="definition" id="def-OAI-ExactDerandomization-InputSymbol-bit">
+            <h3><em>bit</em> <code>OAI.ExactDerandomization.InputSymbol.bit</code></h3>
+            <div class="reading"><p>Let b be a Boolean.</p>
+<p>Then <em title="OAI.ExactDerandomization.InputSymbol.bit">bit</em>(b) is an <a class="label" href="#def-OAI-ExactDerandomization-InputSymbol" title="OAI.ExactDerandomization.InputSymbol"><em>input symbol</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bit</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.InputSymbol.bit</code><pre><code>  | leftMarker | bit (b : Bool) | rightMarker</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L18">ComparatorChallenges/LogspaceEquality.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( b : Bool ) , ( IRStatement.Glossary.IsElement OAI.ExactDerandomization.InputSymbol ( OAI.ExactDerandomization.InputSymbol.bit b ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-InputSymbol-leftMarker">
+            <h3><em>left marker</em> <code>OAI.ExactDerandomization.InputSymbol.leftMarker</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.InputSymbol.leftMarker">left marker</em> is an <a class="label" href="#def-OAI-ExactDerandomization-InputSymbol" title="OAI.ExactDerandomization.InputSymbol"><em>input symbol</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">leftMarker</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.InputSymbol.leftMarker</code><pre><code>  | leftMarker | bit (b : Bool) | rightMarker</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L18">ComparatorChallenges/LogspaceEquality.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.ExactDerandomization.InputSymbol OAI.ExactDerandomization.InputSymbol.leftMarker )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-InputSymbol-rightMarker">
+            <h3><em>right marker</em> <code>OAI.ExactDerandomization.InputSymbol.rightMarker</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.InputSymbol.rightMarker">right marker</em> is an <a class="label" href="#def-OAI-ExactDerandomization-InputSymbol" title="OAI.ExactDerandomization.InputSymbol"><em>input symbol</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">rightMarker</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.InputSymbol.rightMarker</code><pre><code>  | leftMarker | bit (b : Bool) | rightMarker</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L18">ComparatorChallenges/LogspaceEquality.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.ExactDerandomization.InputSymbol OAI.ExactDerandomization.InputSymbol.rightMarker )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Direction-move">
+            <h3><em>moved position</em> <code>OAI.ExactDerandomization.Direction.move</code></h3>
+            <div class="reading"><p>Let z ∈ ℤ.</p>
+<p>Then <em title="OAI.ExactDerandomization.Direction.move">moved position</em>(<a class="label" href="#def-OAI-ExactDerandomization-Direction-left" title="OAI.ExactDerandomization.Direction.left"><em>left</em></a>, z) = z − 1, <em title="OAI.ExactDerandomization.Direction.move">moved position</em>(<a class="label" href="#def-OAI-ExactDerandomization-Direction-stay" title="OAI.ExactDerandomization.Direction.stay"><em>stay</em></a>, z) = z and <em title="OAI.ExactDerandomization.Direction.move">moved position</em>(<a class="label" href="#def-OAI-ExactDerandomization-Direction-right" title="OAI.ExactDerandomization.Direction.right"><em>right</em></a>, z) = z + 1.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">move</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Direction.move</code><pre><code>def Direction.move (d : Direction) (z : ℤ) : ℤ :=
+  match d with
+  | .left =&gt; z - 1
+  | .stay =&gt; z
+  | .right =&gt; z + 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L21">ComparatorChallenges/LogspaceEquality.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( z : ℤ ) , ( ( ( ( OAI.ExactDerandomization.Direction.move OAI.ExactDerandomization.Direction.left z ) = ( z - 1 ) ) ) ∧ ( ( ( OAI.ExactDerandomization.Direction.move OAI.ExactDerandomization.Direction.stay z ) = z ) ) ∧ ( ( ( OAI.ExactDerandomization.Direction.move OAI.ExactDerandomization.Direction.right z ) = ( z + 1 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Direction-moveInput">
+            <h3><em>moved input position</em> <code>OAI.ExactDerandomization.Direction.moveInput</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let i ∈ {0, …, (n + 1)}.</p>
+<p>Then <em title="OAI.ExactDerandomization.Direction.moveInput">moved input position</em>(<a class="label" href="#def-OAI-ExactDerandomization-Direction-left" title="OAI.ExactDerandomization.Direction.left"><em>left</em></a>, i) = ⟨(i − 1)₊⟩, <em title="OAI.ExactDerandomization.Direction.moveInput">moved input position</em>(<a class="label" href="#def-OAI-ExactDerandomization-Direction-stay" title="OAI.ExactDerandomization.Direction.stay"><em>stay</em></a>, i) = i and <em title="OAI.ExactDerandomization.Direction.moveInput">moved input position</em>(<a class="label" href="#def-OAI-ExactDerandomization-Direction-right" title="OAI.ExactDerandomization.Direction.right"><em>right</em></a>, i) = ⟨min(i + 1, n + 1)⟩.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">moveInput</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Direction.moveInput</code><pre><code>def Direction.moveInput (d : Direction) {n : ℕ} (i : Fin (n + 2)) : Fin (n + 2) :=
+  match d with
+  | .left =&gt; ⟨i.val - 1, lt_of_le_of_lt (Nat.sub_le _ _) i.isLt⟩
+  | .stay =&gt; i
+  | .right =&gt; ⟨min (i.val + 1) (n + 1), by omega⟩</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L27">ComparatorChallenges/LogspaceEquality.lean, line 27</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( i : ( Fin ( ( n + 1 ) + 1 ) ) ) , ( ( ( ( OAI.ExactDerandomization.Direction.moveInput OAI.ExactDerandomization.Direction.left i ) = ( ⟨ ( IRStatement.natSub i 1 ) , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) ) ∧ ( ( ( OAI.ExactDerandomization.Direction.moveInput OAI.ExactDerandomization.Direction.stay i ) = i ) ) ∧ ( ( ( OAI.ExactDerandomization.Direction.moveInput OAI.ExactDerandomization.Direction.right i ) = ( ⟨ ( Min.min ( i + 1 ) ( n + 1 ) ) , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-readInput">
+            <h3><em>input tape symbol</em> <code>OAI.ExactDerandomization.readInput</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let i ∈ {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x) + 1)}.</p>
+<p>Then</p><div class="display broken"><div><em title="OAI.ExactDerandomization.readInput">input tape symbol</em>(x, i)</div><div>= (<a class="label" href="#def-OAI-ExactDerandomization-InputSymbol-leftMarker" title="OAI.ExactDerandomization.InputSymbol.leftMarker"><em>left marker</em></a> if i = 0, and otherwise (<a class="label" href="#def-OAI-ExactDerandomization-InputSymbol-bit" title="OAI.ExactDerandomization.InputSymbol.bit"><em>bit</em></a>(b) if b is the entry of x at position (i − 1)₊, and <a class="label" href="#def-OAI-ExactDerandomization-InputSymbol-rightMarker" title="OAI.ExactDerandomization.InputSymbol.rightMarker"><em>right marker</em></a> if x has no entry at position (i − 1)₊)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">readInput</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.readInput</code><pre><code>def readInput (x : Word) (i : Fin (x.length + 2)) : InputSymbol :=
+  if i.val = 0 then .leftMarker else
+    match x[i.val - 1]? with
+    | some b =&gt; .bit b
+    | none =&gt; .rightMarker</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L33">ComparatorChallenges/LogspaceEquality.lean, line 33</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.ExactDerandomization.Word ) , ∀ ( i : ( Fin ( ( ( List.length x ) + 1 ) + 1 ) ) ) , ( ( OAI.ExactDerandomization.readInput x i ) = ( if ir_h : ( i = 0 ) then OAI.ExactDerandomization.InputSymbol.leftMarker else ( match GetElem?.getElem? x ( IRStatement.natSub i 1 ) with | some b =&gt; ( OAI.ExactDerandomization.InputSymbol.bit b ) | none =&gt; OAI.ExactDerandomization.InputSymbol.rightMarker ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Action">
+            <h3><em>action</em> <code>OAI.ExactDerandomization.Action</code></h3>
+            <div class="reading"><p>Let q, w and h be natural numbers. Let nextState ∈ {0, …, q}. Let write be a function from {0, …, w − 1} to Bool. Let workMove be a function from {0, …, w − 1} to <a class="label" href="#def-OAI-ExactDerandomization-Direction" title="OAI.ExactDerandomization.Direction"><em>direction</em></a>. Let inputMove be a function from {0, …, h − 1} to <a class="label" href="#def-OAI-ExactDerandomization-Direction" title="OAI.ExactDerandomization.Direction"><em>direction</em></a>.</p>
+<p>Together, these make the element of <em title="OAI.ExactDerandomization.Action">action</em>(q, w, h) whose <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.nextState"><em>next state</em></a> is nextState, whose <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.write"><em>written bits</em></a> are write, whose <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.workMove"><em>work move</em></a> is workMove and whose <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.inputMove"><em>input move</em></a> is inputMove.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Action</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Action</code><pre><code>structure Action (q w h : ℕ) where
+  nextState : Fin (q + 1)
+  write : Fin w → Bool
+  workMove : Fin w → Direction
+  inputMove : Fin h → Direction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L39">ComparatorChallenges/LogspaceEquality.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( nextState : ( Fin ( q + 1 ) ) ) , ∀ ( write : ( ( Fin w ) → Bool ) ) , ∀ ( workMove : ( ( Fin w ) → OAI.ExactDerandomization.Direction ) ) , ∀ ( inputMove : ( ( Fin h ) → OAI.ExactDerandomization.Direction ) ) , ( IRStatement.Glossary.IsElement ( OAI.ExactDerandomization.Action q w h ) ( OAI.ExactDerandomization.Action.mk ( nextState := nextState ) ( write := write ) ( workMove := workMove ) ( inputMove := inputMove ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>action mk</em> and its fields <em>next state</em>, <em>written bits</em>, <em>work move</em> and <em>input move</em></summary>
+            <div class="definition" id="def-OAI-ExactDerandomization-Action-mk">
+            <h3><em>action mk</em> <code>OAI.ExactDerandomization.Action.mk</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Action.mk">action mk</em> is the constructor of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Action.mk</code><pre><code>structure Action (q w h : ℕ) where
+  nextState : Fin (q + 1)
+  write : Fin w → Bool
+  workMove : Fin w → Direction
+  inputMove : Fin h → Direction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L39">ComparatorChallenges/LogspaceEquality.lean, line 39</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Action-nextState">
+            <h3><em>next state</em> <code>OAI.ExactDerandomization.Action.nextState</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Action.nextState">next state</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">nextState</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Action.nextState</code><pre><code>  nextState : Fin (q + 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L40">ComparatorChallenges/LogspaceEquality.lean, line 40</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Action-write">
+            <h3><em>written bits</em> <code>OAI.ExactDerandomization.Action.write</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Action.write">written bits</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">write</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Action.write</code><pre><code>  write : Fin w → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L41">ComparatorChallenges/LogspaceEquality.lean, line 41</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Action-workMove">
+            <h3><em>work move</em> <code>OAI.ExactDerandomization.Action.workMove</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Action.workMove">work move</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">workMove</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Action.workMove</code><pre><code>  workMove : Fin w → Direction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L42">ComparatorChallenges/LogspaceEquality.lean, line 42</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Action-inputMove">
+            <h3><em>input move</em> <code>OAI.ExactDerandomization.Action.inputMove</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Action.inputMove">input move</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inputMove</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Action.inputMove</code><pre><code>  inputMove : Fin h → Direction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L43">ComparatorChallenges/LogspaceEquality.lean, line 43</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine">
+            <h3><em>machine</em> <code>OAI.ExactDerandomization.Machine</code></h3>
+            <div class="reading"><p>Let q, w and h be natural numbers. Let initialState ∈ {0, …, q}. Let output be a function from {0, …, q} to optional elements of Bool. Let transition be a function from {0, …, q}, ({0, …, h − 1} → <a class="label" href="#def-OAI-ExactDerandomization-InputSymbol" title="OAI.ExactDerandomization.InputSymbol"><em>input symbol</em></a>), ({0, …, w − 1} → Bool) and Bool to <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action"><em>action</em></a>(q, w, h).</p>
+<p>Together, these make the element of <em title="OAI.ExactDerandomization.Machine">machine</em>(q, w, h) whose <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.initialState"><em>initial state</em></a> is initialState, whose <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a> is output and whose <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.transition"><em>transition</em></a> is transition.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Machine</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine</code><pre><code>structure Machine (q w h : ℕ) where
+  initialState : Fin (q + 1)
+  output : Fin (q + 1) → Option Bool
+  transition : Fin (q + 1) → (Fin h → InputSymbol) → (Fin w → Bool) → Bool →
+    Action q w h</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L45">ComparatorChallenges/LogspaceEquality.lean, line 45</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( initialState : ( Fin ( q + 1 ) ) ) , ∀ ( output : ( ( Fin ( q + 1 ) ) → ( Option Bool ) ) ) , ∀ ( transition : ( ( Fin ( q + 1 ) ) → ( ( Fin h ) → OAI.ExactDerandomization.InputSymbol ) → ( ( Fin w ) → Bool ) → Bool → ( OAI.ExactDerandomization.Action q w h ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.ExactDerandomization.Machine q w h ) ( OAI.ExactDerandomization.Machine.mk ( initialState := initialState ) ( output := output ) ( transition := transition ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>machine mk</em> and its fields <em>initial state</em>, <em>output</em> and <em>transition</em></summary>
+            <div class="definition" id="def-OAI-ExactDerandomization-Machine-mk">
+            <h3><em>machine mk</em> <code>OAI.ExactDerandomization.Machine.mk</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Machine.mk">machine mk</em> is the constructor of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.mk</code><pre><code>structure Machine (q w h : ℕ) where
+  initialState : Fin (q + 1)
+  output : Fin (q + 1) → Option Bool
+  transition : Fin (q + 1) → (Fin h → InputSymbol) → (Fin w → Bool) → Bool →
+    Action q w h</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L45">ComparatorChallenges/LogspaceEquality.lean, line 45</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-initialState">
+            <h3><em>initial state</em> <code>OAI.ExactDerandomization.Machine.initialState</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Machine.initialState">initial state</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">initialState</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.initialState</code><pre><code>  initialState : Fin (q + 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L46">ComparatorChallenges/LogspaceEquality.lean, line 46</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-output">
+            <h3><em>output</em> <code>OAI.ExactDerandomization.Machine.output</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Machine.output">output</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">output</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.output</code><pre><code>  output : Fin (q + 1) → Option Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L47">ComparatorChallenges/LogspaceEquality.lean, line 47</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-transition">
+            <h3><em>transition</em> <code>OAI.ExactDerandomization.Machine.transition</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Machine.transition">transition</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">transition</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.transition</code><pre><code>  transition : Fin (q + 1) → (Fin h → InputSymbol) → (Fin w → Bool) → Bool →
+    Action q w h</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L48">ComparatorChallenges/LogspaceEquality.lean, line 48</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Configuration">
+            <h3><em>configuration</em> <code>OAI.ExactDerandomization.Configuration</code></h3>
+            <div class="reading"><p>Let q, w, h and n be natural numbers. Let state ∈ {0, …, q}. Let inputPos be a function from {0, …, h − 1} to {0, …, (n + 1)}. Let workPos be a function from {0, …, w − 1} to ℤ. Let work be a function from {0, …, w − 1} and ℤ to Bool.</p>
+<p>Together, these make the element of <em title="OAI.ExactDerandomization.Configuration">configuration</em>(q, w, h, n) whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a> is state, whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a> are inputPos, whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a> are workPos and whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a> are work.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Configuration</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Configuration</code><pre><code>structure Configuration (q w h n : ℕ) where
+  state : Fin (q + 1)
+  inputPos : Fin h → Fin (n + 2)
+  workPos : Fin w → ℤ
+  work : Fin w → ℤ → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L51">ComparatorChallenges/LogspaceEquality.lean, line 51</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h n : ℕ ) , ∀ ( state : ( Fin ( q + 1 ) ) ) , ∀ ( inputPos : ( ( Fin h ) → ( Fin ( ( n + 1 ) + 1 ) ) ) ) , ∀ ( workPos : ( ( Fin w ) → ℤ ) ) , ∀ ( work : ( ( Fin w ) → ℤ → Bool ) ) , ( IRStatement.Glossary.IsElement ( OAI.ExactDerandomization.Configuration q w h n ) ( OAI.ExactDerandomization.Configuration.mk ( state := state ) ( inputPos := inputPos ) ( workPos := workPos ) ( work := work ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>configuration mk</em> and its fields <em>state</em>, <em>input head positions</em>, <em>work head positions</em> and <em>work tape contents</em></summary>
+            <div class="definition" id="def-OAI-ExactDerandomization-Configuration-mk">
+            <h3><em>configuration mk</em> <code>OAI.ExactDerandomization.Configuration.mk</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Configuration.mk">configuration mk</em> is the constructor of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Configuration.mk</code><pre><code>structure Configuration (q w h n : ℕ) where
+  state : Fin (q + 1)
+  inputPos : Fin h → Fin (n + 2)
+  workPos : Fin w → ℤ
+  work : Fin w → ℤ → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L51">ComparatorChallenges/LogspaceEquality.lean, line 51</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Configuration-state">
+            <h3><em>state</em> <code>OAI.ExactDerandomization.Configuration.state</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Configuration.state">state</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">state</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Configuration.state</code><pre><code>  state : Fin (q + 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L52">ComparatorChallenges/LogspaceEquality.lean, line 52</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Configuration-inputPos">
+            <h3><em>input head positions</em> <code>OAI.ExactDerandomization.Configuration.inputPos</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Configuration.inputPos">input head positions</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inputPos</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Configuration.inputPos</code><pre><code>  inputPos : Fin h → Fin (n + 2)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L53">ComparatorChallenges/LogspaceEquality.lean, line 53</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Configuration-workPos">
+            <h3><em>work head positions</em> <code>OAI.ExactDerandomization.Configuration.workPos</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Configuration.workPos">work head positions</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">workPos</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Configuration.workPos</code><pre><code>  workPos : Fin w → ℤ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L54">ComparatorChallenges/LogspaceEquality.lean, line 54</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Configuration-work">
+            <h3><em>work tape contents</em> <code>OAI.ExactDerandomization.Configuration.work</code></h3>
+            <div class="reading"><p><em title="OAI.ExactDerandomization.Configuration.work">work tape contents</em> is a field of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">work</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Configuration.work</code><pre><code>  work : Fin w → ℤ → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L55">ComparatorChallenges/LogspaceEquality.lean, line 55</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-initial">
+            <h3><em>initial configuration</em> <code>OAI.ExactDerandomization.Machine.initial</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let n ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.Machine.initial">initial configuration</em>(M, n)</div><div>= (the <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a> is <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.initialState"><em>initial state</em></a>(M), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a> are (the constant function ⟨0⟩), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a> are (the constant function 0) and whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a> are (the constant function (the constant function <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>))).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h). Let n ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.Machine.initial">initial configuration</em>(M, n)</div><div>= (the <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a> is <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.initialState"><em>initial state</em></a>(M), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a> are (the constant function ⟨0⟩), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a> are (the constant function 0) and whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a> are (the constant function (the constant function <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>))).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">initial</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.initial</code><pre><code>def initial (M : Machine q w h) (n : ℕ) : Configuration q w h n where
+  state := M.initialState
+  inputPos := fun _ =&gt; ⟨0, by omega⟩
+  workPos := fun _ =&gt; 0
+  work := fun _ _ =&gt; false</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L61">ComparatorChallenges/LogspaceEquality.lean, line 61</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ∀ ( n : ℕ ) , ( ( OAI.ExactDerandomization.Machine.initial M n ) = ( OAI.ExactDerandomization.Configuration.mk ( state := ( OAI.ExactDerandomization.Machine.initialState M ) ) ( inputPos := ( fun _ =&gt; ( ⟨ 0 , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) ) ( workPos := ( fun _ =&gt; 0 ) ) ( work := ( fun _ =&gt; ( fun _ =&gt; Bool.false ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-step">
+            <h3><em>next configuration</em> <code>OAI.ExactDerandomization.Machine.step</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let b be a Boolean. Let c be an element of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a>(q, w, h, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)). Let S = <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(c). Let a = <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.transition"><em>transition</em></a>(M, S, (j ↦ <a class="label" href="#def-OAI-ExactDerandomization-readInput" title="OAI.ExactDerandomization.readInput"><em>input tape symbol</em></a>(x, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a>(c, j))), (k ↦ <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a>(c, k, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(c, k))), b).</p>
+<p>Then</p><div class="display cases"><span><em title="OAI.ExactDerandomization.Machine.step">next configuration</em>(M, x, b, c) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>c</td><td>if <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, S) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(b_1),</td></tr><tr><td>(the <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a> is <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.nextState"><em>next state</em></a>(a), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a> are (j ↦ <a class="label" href="#def-OAI-ExactDerandomization-Direction-moveInput" title="OAI.ExactDerandomization.Direction.moveInput"><em>moved input position</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.inputMove"><em>input move</em></a>(a, j), <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a>(c, j))), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a> are (k ↦ <a class="label" href="#def-OAI-ExactDerandomization-Direction-move" title="OAI.ExactDerandomization.Direction.move"><em>moved position</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.workMove"><em>work move</em></a>(a, k), <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(c, k))) and whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a> are (k ↦ (<a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a>(c, k) with <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(c, k) sent to <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.write"><em>written bits</em></a>(a, k))))</td><td>if <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, S) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a>.</td></tr></table></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h). Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let b be a Boolean. Let c be an element of <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a>(q, w, h, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)). Let S = <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(c). Let a = <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.transition"><em>transition</em></a>(M, S, (j ↦ <a class="label" href="#def-OAI-ExactDerandomization-readInput" title="OAI.ExactDerandomization.readInput"><em>input tape symbol</em></a>(x, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a>(c, j))), (k ↦ <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a>(c, k, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(c, k))), b).</p>
+<p>Then</p><div class="display cases"><span><em title="OAI.ExactDerandomization.Machine.step">next configuration</em>(M, x, b, c) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>c</td><td>if <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, S) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(b_1),</td></tr><tr><td>(the <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a> is <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.nextState"><em>next state</em></a>(a), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a> are (j ↦ <a class="label" href="#def-OAI-ExactDerandomization-Direction-moveInput" title="OAI.ExactDerandomization.Direction.moveInput"><em>moved input position</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.inputMove"><em>input move</em></a>(a, j), <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.inputPos"><em>input head positions</em></a>(c, j))), whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a> are (k ↦ <a class="label" href="#def-OAI-ExactDerandomization-Direction-move" title="OAI.ExactDerandomization.Direction.move"><em>moved position</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.workMove"><em>work move</em></a>(a, k), <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(c, k))) and whose <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a> are (k ↦ (<a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.work"><em>work tape contents</em></a>(c, k) with <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(c, k) sent to <a class="label" href="#def-OAI-ExactDerandomization-Action" title="OAI.ExactDerandomization.Action.write"><em>written bits</em></a>(a, k))))</td><td>if <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, S) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a>.</td></tr></table></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">step</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.step</code><pre><code>def step (M : Machine q w h) (x : Word) (b : Bool)
+    (c : Configuration q w h x.length) : Configuration q w h x.length :=
+  match M.output c.state with
+  | some _ =&gt; c
+  | none =&gt;
+    let a := M.transition c.state (fun j =&gt; readInput x (c.inputPos j))
+      (fun k =&gt; c.work k (c.workPos k)) b
+    { state := a.nextState
+      inputPos := fun j =&gt; (a.inputMove j).moveInput (c.inputPos j)
+      workPos := fun k =&gt; (a.workMove k).move (c.workPos k)
+      work := fun k =&gt; Function.update (c.work k) (c.workPos k) (a.write k) }</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L67">ComparatorChallenges/LogspaceEquality.lean, line 67</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ∀ ( x : OAI.ExactDerandomization.Word ) , ∀ ( b : Bool ) , ∀ ( c : ( OAI.ExactDerandomization.Configuration q w h ( List.length x ) ) ) , let S := ( OAI.ExactDerandomization.Configuration.state c ) ; let a := ( OAI.ExactDerandomization.Machine.transition M S ( fun j =&gt; ( OAI.ExactDerandomization.readInput x ( OAI.ExactDerandomization.Configuration.inputPos c j ) ) ) ( fun k =&gt; ( OAI.ExactDerandomization.Configuration.work c k ( OAI.ExactDerandomization.Configuration.workPos c k ) ) ) b ) ; ( ( OAI.ExactDerandomization.Machine.step M x b c ) = ( match ( OAI.ExactDerandomization.Machine.output M S ) with | ( Option.some b_1 ) =&gt; c | Option.none =&gt; ( OAI.ExactDerandomization.Configuration.mk ( state := ( OAI.ExactDerandomization.Action.nextState a ) ) ( inputPos := ( fun j =&gt; ( OAI.ExactDerandomization.Direction.moveInput ( OAI.ExactDerandomization.Action.inputMove a j ) ( OAI.ExactDerandomization.Configuration.inputPos c j ) ) ) ) ( workPos := ( fun k =&gt; ( OAI.ExactDerandomization.Direction.move ( OAI.ExactDerandomization.Action.workMove a k ) ( OAI.ExactDerandomization.Configuration.workPos c k ) ) ) ) ( work := ( fun k =&gt; ( Function.update ( OAI.ExactDerandomization.Configuration.work c k ) ( OAI.ExactDerandomization.Configuration.workPos c k ) ( OAI.ExactDerandomization.Action.write a k ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-run">
+            <h3><em>configuration at step</em> <code>OAI.ExactDerandomization.Machine.run</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>.</p>
+<p>All of the following hold:</p><ul><li><div class="display"><em title="OAI.ExactDerandomization.Machine.run">configuration at step</em>(M, x, coins, 0) = <a class="label" href="#def-OAI-ExactDerandomization-Machine-initial" title="OAI.ExactDerandomization.Machine.initial"><em>initial configuration</em></a>(M, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)).</div></li><li><em title="OAI.ExactDerandomization.Machine.run">configuration at step</em>(M, x, coins, t + 1) = <a class="label" href="#def-OAI-ExactDerandomization-Machine-step" title="OAI.ExactDerandomization.Machine.step"><em>next configuration</em></a>(M, x, coins(t), <em title="OAI.ExactDerandomization.Machine.run">configuration at step</em>(M, x, coins, t)) for every t ∈ ℕ.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h). Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>.</p>
+<p>All of the following hold:</p><ul><li><div class="display"><em title="OAI.ExactDerandomization.Machine.run">configuration at step</em>(M, x, coins, 0) = <a class="label" href="#def-OAI-ExactDerandomization-Machine-initial" title="OAI.ExactDerandomization.Machine.initial"><em>initial configuration</em></a>(M, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)).</div></li><li><em title="OAI.ExactDerandomization.Machine.run">configuration at step</em>(M, x, coins, t + 1) = <a class="label" href="#def-OAI-ExactDerandomization-Machine-step" title="OAI.ExactDerandomization.Machine.step"><em>next configuration</em></a>(M, x, coins(t), <em title="OAI.ExactDerandomization.Machine.run">configuration at step</em>(M, x, coins, t)) for every t ∈ ℕ.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">run</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.run</code><pre><code>def run (M : Machine q w h) (x : Word) (coins : CoinTape) :
+    ℕ → Configuration q w h x.length
+  | 0 =&gt; M.initial x.length
+  | t + 1 =&gt; M.step x (coins t) (M.run x coins t)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L79">ComparatorChallenges/LogspaceEquality.lean, line 79</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ∀ ( x : OAI.ExactDerandomization.Word ) , ∀ ( coins : OAI.ExactDerandomization.CoinTape ) , ( ( ( OAI.ExactDerandomization.Machine.run M x coins 0 ) = ( OAI.ExactDerandomization.Machine.initial M ( List.length x ) ) ) ) ∧ ( ( ∀ t : ℕ , ( ( OAI.ExactDerandomization.Machine.run M x coins ( t + 1 ) ) = ( OAI.ExactDerandomization.Machine.step M x ( coins t ) ( OAI.ExactDerandomization.Machine.run M x coins t ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-spaceThrough">
+            <h3><em>work cells visited</em> <code>OAI.ExactDerandomization.Machine.spaceThrough</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>. Let t ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.Machine.spaceThrough">work cells visited</em>(M, x, coins, t)</div><div>= <span class="bigop big" title="over all k ∈ {0, …, w − 1}"><span class="above">w − 1</span><span class="sign">∑</span><span class="below">k = 0</span></span> #<a class="label" href="#label-Finset-image" title="Finset.image"><em>image</em></a>((s ↦ <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, coins, s), k)), {0, 1, …, t}).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h). Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>. Let t ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.Machine.spaceThrough">work cells visited</em>(M, x, coins, t)</div><div>= <span class="bigop big" title="over all k ∈ {0, …, w − 1}"><span class="above">w − 1</span><span class="sign">∑</span><span class="below">k = 0</span></span> #<a class="label" href="#label-Finset-image" title="Finset.image"><em>image</em></a>((s ↦ <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.workPos"><em>work head positions</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, coins, s), k)), {0, 1, …, t}).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">spaceThrough</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.spaceThrough</code><pre><code>def spaceThrough (M : Machine q w h) (x : Word) (coins : CoinTape) (t : ℕ) : ℕ :=
+  ∑ k : Fin w, ((Finset.range (t + 1)).image
+    (fun s =&gt; (M.run x coins s).workPos k)).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L84">ComparatorChallenges/LogspaceEquality.lean, line 84</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ∀ ( x : OAI.ExactDerandomization.Word ) , ∀ ( coins : OAI.ExactDerandomization.CoinTape ) , ∀ ( t : ℕ ) , ( ( OAI.ExactDerandomization.Machine.spaceThrough M x coins t ) = ( ∑ ( k : ( Fin w ) ) , ( Finset.card ( Finset.image ( fun s =&gt; ( OAI.ExactDerandomization.Configuration.workPos ( OAI.ExactDerandomization.Machine.run M x coins s ) k ) ) ( Finset.range ( t + 1 ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-LogSpace">
+            <h3><em>log-space</em> <code>OAI.ExactDerandomization.Machine.LogSpace</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, M is <em title="OAI.ExactDerandomization.Machine.LogSpace">log-space</em> if and only if the following holds.</p>
+<p>There is c ∈ ℕ with the following properties:</p><ul><li>0 &lt; c.</li><li>Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>. Let t ∈ ℕ. Then<div class="display"><a class="label" href="#def-OAI-ExactDerandomization-Machine-spaceThrough" title="OAI.ExactDerandomization.Machine.spaceThrough"><em>work cells visited</em></a>(M, x, coins, t) ≤ c · <a class="label" href="#label-Nat-clog" title="Nat.clog"><em>ceiling logarithm</em></a>(2, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x) + 2).</div></li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h).</p>
+<p>By definition, M is <em title="OAI.ExactDerandomization.Machine.LogSpace">log-space</em> if and only if the following holds.</p>
+<p>There is c ∈ ℕ with the following properties:</p><ul><li>0 &lt; c.</li><li>Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>. Let t ∈ ℕ. Then<div class="display"><a class="label" href="#def-OAI-ExactDerandomization-Machine-spaceThrough" title="OAI.ExactDerandomization.Machine.spaceThrough"><em>work cells visited</em></a>(M, x, coins, t) ≤ c · <a class="label" href="#label-Nat-clog" title="Nat.clog"><em>ceiling logarithm</em></a>(2, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x) + 2).</div></li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">LogSpace</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.LogSpace</code><pre><code>def LogSpace (M : Machine q w h) : Prop :=
+  ∃ c : ℕ, 0 &lt; c ∧ ∀ (x : Word) (coins : CoinTape) (t : ℕ),
+    M.spaceThrough x coins t ≤ c * Nat.clog 2 (x.length + 2)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L88">ComparatorChallenges/LogspaceEquality.lean, line 88</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ( ( OAI.ExactDerandomization.Machine.LogSpace M ) ) ↔ ( ( ∃ c : ℕ , ( ( 0 &lt; c ) ) ∧ ( ∀ ( x : OAI.ExactDerandomization.Word ) , ∀ ( coins : OAI.ExactDerandomization.CoinTape ) , ∀ ( t : ℕ ) , ( ( OAI.ExactDerandomization.Machine.spaceThrough M x coins t ) ≤ ( c * ( Nat.clog 2 ( ( List.length x ) + 2 ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-Deterministic">
+            <h3><em>deterministic</em> <code>OAI.ExactDerandomization.Machine.Deterministic</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, M is <em title="OAI.ExactDerandomization.Machine.Deterministic">deterministic</em> if and only if the following holds.</p>
+<p>Let s ∈ {0, …, q}. Let i be a function from {0, …, h − 1} to <a class="label" href="#def-OAI-ExactDerandomization-InputSymbol" title="OAI.ExactDerandomization.InputSymbol"><em>input symbol</em></a>. Let v be a function from {0, …, w − 1} to Bool.</p>
+<p>Then <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.transition"><em>transition</em></a>(M, s, i, v, <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>) = <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.transition"><em>transition</em></a>(M, s, i, v, <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h).</p>
+<p>By definition, M is <em title="OAI.ExactDerandomization.Machine.Deterministic">deterministic</em> if and only if the following holds.</p>
+<p>Let s ∈ {0, …, q}. Let i be a function from {0, …, h − 1} to <a class="label" href="#def-OAI-ExactDerandomization-InputSymbol" title="OAI.ExactDerandomization.InputSymbol"><em>input symbol</em></a>. Let v be a function from {0, …, w − 1} to Bool.</p>
+<p>Then <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.transition"><em>transition</em></a>(M, s, i, v, <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>) = <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.transition"><em>transition</em></a>(M, s, i, v, <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Deterministic</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.Deterministic</code><pre><code>def Deterministic (M : Machine q w h) : Prop :=
+  ∀ s i v, M.transition s i v false = M.transition s i v true</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L92">ComparatorChallenges/LogspaceEquality.lean, line 92</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ( ( OAI.ExactDerandomization.Machine.Deterministic M ) ) ↔ ( ∀ ( s : ( Fin ( q + 1 ) ) ) , ∀ ( i : ( ( Fin h ) → OAI.ExactDerandomization.InputSymbol ) ) , ∀ ( v : ( ( Fin w ) → Bool ) ) , ( ( OAI.ExactDerandomization.Machine.transition M s i v Bool.false ) = ( OAI.ExactDerandomization.Machine.transition M s i v Bool.true ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-HaltsBy">
+            <h3><em>halts</em> <code>OAI.ExactDerandomization.Machine.HaltsBy</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let t ∈ ℕ.</p>
+<p>By definition, M <em title="OAI.ExactDerandomization.Machine.HaltsBy">halts</em> on x within t steps if and only if the following holds.</p>
+<p>Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>.</p>
+<p>Then there is a Boolean b such that <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, coins, t))) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(b).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h). Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let t ∈ ℕ.</p>
+<p>By definition, M <em title="OAI.ExactDerandomization.Machine.HaltsBy">halts</em> on x within t steps if and only if the following holds.</p>
+<p>Let coins be a <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a>.</p>
+<p>Then there is a Boolean b such that <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, coins, t))) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(b).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">HaltsBy</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.HaltsBy</code><pre><code>def HaltsBy (M : Machine q w h) (x : Word) (t : ℕ) : Prop :=
+  ∀ coins : CoinTape, ∃ b : Bool, M.output (M.run x coins t).state = some b</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L95">ComparatorChallenges/LogspaceEquality.lean, line 95</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ∀ ( x : OAI.ExactDerandomization.Word ) , ∀ ( t : ℕ ) , ( ( OAI.ExactDerandomization.Machine.HaltsBy M x t ) ) ↔ ( ∀ ( coins : OAI.ExactDerandomization.CoinTape ) , ( ∃ b : Bool , ( ( OAI.ExactDerandomization.Machine.output M ( OAI.ExactDerandomization.Configuration.state ( OAI.ExactDerandomization.Machine.run M x coins t ) ) ) = ( Option.some b ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-Decides">
+            <h3><em>decides</em> <code>OAI.ExactDerandomization.Machine.Decides</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let A be a <a class="label" href="#def-OAI-ExactDerandomization-Language" title="OAI.ExactDerandomization.Language"><em>language</em></a>.</p>
+<p>By definition, M <em title="OAI.ExactDerandomization.Machine.Decides">decides</em> A if and only if the following holds.</p>
+<p>Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>.</p>
+<p>There are t ∈ ℕ and a Boolean b with the following properties:</p><ul><li>b = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if and only if x ∈ A.</li><li><a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, coins, t))) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(b) for every <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a> coins.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h). Let A be a <a class="label" href="#def-OAI-ExactDerandomization-Language" title="OAI.ExactDerandomization.Language"><em>language</em></a>.</p>
+<p>By definition, M <em title="OAI.ExactDerandomization.Machine.Decides">decides</em> A if and only if the following holds.</p>
+<p>Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>.</p>
+<p>There are t ∈ ℕ and a Boolean b with the following properties:</p><ul><li>b = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if and only if x ∈ A.</li><li><a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, coins, t))) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(b) for every <a class="label" href="#def-OAI-ExactDerandomization-CoinTape" title="OAI.ExactDerandomization.CoinTape"><em>coin tape</em></a> coins.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Decides</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.Decides</code><pre><code>def Decides (M : Machine q w h) (A : Language) : Prop :=
+  ∀ x : Word, ∃ (t : ℕ) (b : Bool),
+    (b = true ↔ x ∈ A) ∧ ∀ coins : CoinTape,
+      M.output (M.run x coins t).state = some b</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L98">ComparatorChallenges/LogspaceEquality.lean, line 98</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ∀ ( A : OAI.ExactDerandomization.Language ) , ( ( OAI.ExactDerandomization.Machine.Decides M A ) ) ↔ ( ∀ ( x : OAI.ExactDerandomization.Word ) , ( ∃ t : ℕ , ∃ b : Bool , ( ( ( b = Bool.true ) ↔ ( x ∈ A ) ) ) ∧ ( ( ∀ coins : OAI.ExactDerandomization.CoinTape , ( ( OAI.ExactDerandomization.Machine.output M ( OAI.ExactDerandomization.Configuration.state ( OAI.ExactDerandomization.Machine.run M x coins t ) ) ) = ( Option.some b ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-extendCoins">
+            <h3><em>zero-padded coin tape</em> <code>OAI.ExactDerandomization.Machine.extendCoins</code></h3>
+            <div class="reading"><p>Let t ∈ ℕ. Let bits be a function from {0, …, t − 1} to Bool. Let s ∈ ℕ.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.ExactDerandomization.Machine.extendCoins">zero-padded coin tape</em>(bits, s) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>bits(⟨s⟩)</td><td>if s &lt; t,</td></tr><tr><td><a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a></td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">extendCoins</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.extendCoins</code><pre><code>def extendCoins {t : ℕ} (bits : Fin t → Bool) : CoinTape :=
+  fun s =&gt; if hs : s &lt; t then bits ⟨s, hs⟩ else false</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L103">ComparatorChallenges/LogspaceEquality.lean, line 103</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( t : ℕ ) , ∀ ( bits : ( ( Fin t ) → Bool ) ) , ∀ ( s : ℕ ) , ( ( OAI.ExactDerandomization.Machine.extendCoins bits s ) = ( if ir_h : ( s &lt; t ) then ( bits ( ⟨ s , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) else Bool.false ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-Machine-acceptanceProbability">
+            <h3><em>acceptance probability</em> <code>OAI.ExactDerandomization.Machine.acceptanceProbability</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let t ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.Machine.acceptanceProbability">acceptance probability</em>(M, x, t)</div><div>= (the number of functions bits from {0, …, t − 1} to Bool such that <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, <a class="label" href="#def-OAI-ExactDerandomization-Machine-extendCoins" title="OAI.ExactDerandomization.Machine.extendCoins"><em>zero-padded coin tape</em></a>(bits), t))) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>)) / 2<sup>t</sup>.</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let q, w and h be natural numbers. Let M be an element of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h). Let x be a <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a>. Let t ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.Machine.acceptanceProbability">acceptance probability</em>(M, x, t)</div><div>= (the number of functions bits from {0, …, t − 1} to Bool such that <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine.output"><em>output</em></a>(M, <a class="label" href="#def-OAI-ExactDerandomization-Configuration" title="OAI.ExactDerandomization.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-ExactDerandomization-Machine-run" title="OAI.ExactDerandomization.Machine.run"><em>configuration at step</em></a>(M, x, <a class="label" href="#def-OAI-ExactDerandomization-Machine-extendCoins" title="OAI.ExactDerandomization.Machine.extendCoins"><em>zero-padded coin tape</em></a>(bits), t))) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>)) / 2<sup>t</sup>.</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">acceptanceProbability</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.Machine.acceptanceProbability</code><pre><code>def acceptanceProbability (M : Machine q w h) (x : Word) (t : ℕ) : ℚ :=
+  ((Finset.univ.filter (fun bits : Fin t → Bool =&gt;
+    M.output (M.run x (extendCoins bits) t).state = some true)).card : ℚ) /
+    (2 : ℚ) ^ t</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L106">ComparatorChallenges/LogspaceEquality.lean, line 106</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( q w h : ℕ ) , ∀ ( M : ( OAI.ExactDerandomization.Machine q w h ) ) , ∀ ( x : OAI.ExactDerandomization.Word ) , ∀ ( t : ℕ ) , ( ( OAI.ExactDerandomization.Machine.acceptanceProbability M x t ) = ( ( Finset.card ( Finset.filter ( fun ( bits : ( ( Fin t ) → Bool ) ) =&gt; ( ( OAI.ExactDerandomization.Machine.output M ( OAI.ExactDerandomization.Configuration.state ( OAI.ExactDerandomization.Machine.run M x ( OAI.ExactDerandomization.Machine.extendCoins bits ) t ) ) ) = ( Option.some Bool.true ) ) ) Finset.univ ) ) / ( 2 ^ t ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-polynomialClock">
+            <h3><em>polynomial clock</em> <code>OAI.ExactDerandomization.polynomialClock</code></h3>
+            <div class="reading"><p>Let c, k and n be natural numbers.</p>
+<p>By definition, <em title="OAI.ExactDerandomization.polynomialClock">polynomial clock</em>(c, k, n) = c · (n + 2)<sup>k</sup>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">polynomialClock</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.polynomialClock</code><pre><code>def polynomialClock (c k n : ℕ) : ℕ := c * (n + 2) ^ k</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L113">ComparatorChallenges/LogspaceEquality.lean, line 113</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( c k n : ℕ ) , ( ( OAI.ExactDerandomization.polynomialClock c k n ) = ( c * ( ( n + 2 ) ^ k ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-L">
+            <h3><em>L</em> <code>OAI.ExactDerandomization.L</code></h3>
+            <div class="reading"><p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.L">L</em></div><div>= (the set of <a class="label" href="#def-OAI-ExactDerandomization-Language" title="OAI.ExactDerandomization.Language"><em>languages</em></a> A such that there are q, w, h ∈ ℕ and an element M of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h) such that M is <a class="label" href="#def-OAI-ExactDerandomization-Machine-Deterministic" title="OAI.ExactDerandomization.Machine.Deterministic"><em>deterministic</em></a>, <a class="label" href="#def-OAI-ExactDerandomization-Machine-LogSpace" title="OAI.ExactDerandomization.Machine.LogSpace"><em>log-space</em></a> and <a class="label" href="#def-OAI-ExactDerandomization-Machine-Decides" title="OAI.ExactDerandomization.Machine.Decides"><em>decides</em></a> A).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">L</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.L</code><pre><code>def L : Set Language :=
+  {A | ∃ (q w h : ℕ) (M : Machine q w h),
+    M.Deterministic ∧ M.LogSpace ∧ M.Decides A}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L115">ComparatorChallenges/LogspaceEquality.lean, line 115</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.ExactDerandomization.L = { A : OAI.ExactDerandomization.Language | ( ∃ q w h : ℕ , ∃ M : ( OAI.ExactDerandomization.Machine q w h ) , ( ( OAI.ExactDerandomization.Machine.Deterministic M ) ∧ ( OAI.ExactDerandomization.Machine.LogSpace M ) ∧ ( OAI.ExactDerandomization.Machine.Decides M A ) ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-RL">
+            <h3><em>RL</em> <code>OAI.ExactDerandomization.RL</code></h3>
+            <div class="reading"><p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.RL">RL</em></div><div>= (the set of <a class="label" href="#def-OAI-ExactDerandomization-Language" title="OAI.ExactDerandomization.Language"><em>languages</em></a> A such that there are q, w, h ∈ ℕ and an element M of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h) such that M is <a class="label" href="#def-OAI-ExactDerandomization-Machine-LogSpace" title="OAI.ExactDerandomization.Machine.LogSpace"><em>log-space</em></a> and there are c, k ∈ ℕ such that 0 &lt; c and for every <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a> x, M <a class="label" href="#def-OAI-ExactDerandomization-Machine-HaltsBy" title="OAI.ExactDerandomization.Machine.HaltsBy"><em>halts</em></a> on x within <a class="label" href="#def-OAI-ExactDerandomization-polynomialClock" title="OAI.ExactDerandomization.polynomialClock"><em>polynomial clock</em></a>(c, k, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)) steps and (if x ∈ A, then 1 / 2 ≤ <a class="label" href="#def-OAI-ExactDerandomization-Machine-acceptanceProbability" title="OAI.ExactDerandomization.Machine.acceptanceProbability"><em>acceptance probability</em></a>(M, x, <a class="label" href="#def-OAI-ExactDerandomization-polynomialClock" title="OAI.ExactDerandomization.polynomialClock"><em>polynomial clock</em></a>(c, k, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)))) and (if x ∉ A, then <a class="label" href="#def-OAI-ExactDerandomization-Machine-acceptanceProbability" title="OAI.ExactDerandomization.Machine.acceptanceProbability"><em>acceptance probability</em></a>(M, x, <a class="label" href="#def-OAI-ExactDerandomization-polynomialClock" title="OAI.ExactDerandomization.polynomialClock"><em>polynomial clock</em></a>(c, k, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x))) = 0)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">RL</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.RL</code><pre><code>def RL : Set Language :=
+  {A | ∃ (q w h : ℕ) (M : Machine q w h),
+    M.LogSpace ∧ ∃ (c k : ℕ), 0 &lt; c ∧ ∀ x : Word,
+      M.HaltsBy x (polynomialClock c k x.length) ∧
+      (x ∈ A → (1 / 2 : ℚ) ≤ M.acceptanceProbability x
+        (polynomialClock c k x.length)) ∧
+      (x ∉ A → M.acceptanceProbability x (polynomialClock c k x.length) = 0)}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L119">ComparatorChallenges/LogspaceEquality.lean, line 119</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.ExactDerandomization.RL = { A : OAI.ExactDerandomization.Language | ( ∃ q w h : ℕ , ∃ M : ( OAI.ExactDerandomization.Machine q w h ) , ( ( OAI.ExactDerandomization.Machine.LogSpace M ) ∧ ( ∃ c k : ℕ , ( ( 0 &lt; c ) ∧ ( ∀ x : OAI.ExactDerandomization.Word , ( ( OAI.ExactDerandomization.Machine.HaltsBy M x ( OAI.ExactDerandomization.polynomialClock c k ( List.length x ) ) ) ∧ ( ( ∀ ( _ : ( x ∈ A ) ) , ( ( 1 / 2 ) ≤ ( OAI.ExactDerandomization.Machine.acceptanceProbability M x ( OAI.ExactDerandomization.polynomialClock c k ( List.length x ) ) ) ) ) ∧ ( ∀ ( _ : ( x ∉ A ) ) , ( ( OAI.ExactDerandomization.Machine.acceptanceProbability M x ( OAI.ExactDerandomization.polynomialClock c k ( List.length x ) ) ) = 0 ) ) ) ) ) ) ) ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-ExactDerandomization-BPL">
+            <h3><em>BPL</em> <code>OAI.ExactDerandomization.BPL</code></h3>
+            <div class="reading"><p>By definition,</p><div class="display broken"><div><em title="OAI.ExactDerandomization.BPL">BPL</em></div><div>= (the set of <a class="label" href="#def-OAI-ExactDerandomization-Language" title="OAI.ExactDerandomization.Language"><em>languages</em></a> A such that there are q, w, h ∈ ℕ and an element M of <a class="label" href="#def-OAI-ExactDerandomization-Machine" title="OAI.ExactDerandomization.Machine"><em>machine</em></a>(q, w, h) such that M is <a class="label" href="#def-OAI-ExactDerandomization-Machine-LogSpace" title="OAI.ExactDerandomization.Machine.LogSpace"><em>log-space</em></a> and there are c, k ∈ ℕ such that 0 &lt; c and for every <a class="label" href="#def-OAI-ExactDerandomization-Word" title="OAI.ExactDerandomization.Word"><em>word</em></a> x, M <a class="label" href="#def-OAI-ExactDerandomization-Machine-HaltsBy" title="OAI.ExactDerandomization.Machine.HaltsBy"><em>halts</em></a> on x within <a class="label" href="#def-OAI-ExactDerandomization-polynomialClock" title="OAI.ExactDerandomization.polynomialClock"><em>polynomial clock</em></a>(c, k, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)) steps and (if x ∈ A, then 2 / 3 ≤ <a class="label" href="#def-OAI-ExactDerandomization-Machine-acceptanceProbability" title="OAI.ExactDerandomization.Machine.acceptanceProbability"><em>acceptance probability</em></a>(M, x, <a class="label" href="#def-OAI-ExactDerandomization-polynomialClock" title="OAI.ExactDerandomization.polynomialClock"><em>polynomial clock</em></a>(c, k, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x)))) and (if x ∉ A, then <a class="label" href="#def-OAI-ExactDerandomization-Machine-acceptanceProbability" title="OAI.ExactDerandomization.Machine.acceptanceProbability"><em>acceptance probability</em></a>(M, x, <a class="label" href="#def-OAI-ExactDerandomization-polynomialClock" title="OAI.ExactDerandomization.polynomialClock"><em>polynomial clock</em></a>(c, k, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x))) ≤ 1 / 3)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">BPL</code></summary>
+              <div class="source"><code class="name">OAI.ExactDerandomization.BPL</code><pre><code>def BPL : Set Language :=
+  {A | ∃ (q w h : ℕ) (M : Machine q w h),
+    M.LogSpace ∧ ∃ (c k : ℕ), 0 &lt; c ∧ ∀ x : Word,
+      M.HaltsBy x (polynomialClock c k x.length) ∧
+      (x ∈ A → (2 / 3 : ℚ) ≤ M.acceptanceProbability x
+        (polynomialClock c k x.length)) ∧
+      (x ∉ A → M.acceptanceProbability x (polynomialClock c k x.length) ≤ (1 / 3 : ℚ))}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L127">ComparatorChallenges/LogspaceEquality.lean, line 127</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.ExactDerandomization.BPL = { A : OAI.ExactDerandomization.Language | ( ∃ q w h : ℕ , ∃ M : ( OAI.ExactDerandomization.Machine q w h ) , ( ( OAI.ExactDerandomization.Machine.LogSpace M ) ∧ ( ∃ c k : ℕ , ( ( 0 &lt; c ) ∧ ( ∀ x : OAI.ExactDerandomization.Word , ( ( OAI.ExactDerandomization.Machine.HaltsBy M x ( OAI.ExactDerandomization.polynomialClock c k ( List.length x ) ) ) ∧ ( ( ∀ ( _ : ( x ∈ A ) ) , ( ( 2 / 3 ) ≤ ( OAI.ExactDerandomization.Machine.acceptanceProbability M x ( OAI.ExactDerandomization.polynomialClock c k ( List.length x ) ) ) ) ) ∧ ( ∀ ( _ : ( x ∉ A ) ) , ( ( OAI.ExactDerandomization.Machine.acceptanceProbability M x ( OAI.ExactDerandomization.polynomialClock c k ( List.length x ) ) ) ≤ ( 1 / 3 ) ) ) ) ) ) ) ) ) ) } )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="exact-logarithmic-space-derandomization" aria-labelledby="exact-logarithmic-space-derandomization-title">
+  <h2 id="exact-logarithmic-space-derandomization-title"><span class="locator"><code>exact_logarithmic_space_derandomization</code></span> <span class="title">Exact equality of deterministic and randomized logarithmic space</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/103.md">lean/docs/103.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization proves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖫</mi><mo>=</mo><mrow><mi>𝖱</mi><mi>𝖫</mi></mrow><mo>=</mo><mrow><mi>𝖡</mi><mi>𝖯</mi><mi>𝖫</mi></mrow></mrow><annotation encoding="application/x-tex">\mathsf L=\mathsf{RL}=\mathsf{BPL}</annotation></semantics></math> for binary languages in an explicit Turing-machine model with logarithmic workspace. The randomized classes use polynomial time: <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖱</mi><mi>𝖫</mi></mrow><annotation encoding="application/x-tex">\mathsf{RL}</annotation></semantics></math> never accepts a no-instance and accepts a yes-instance with probability at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>, while <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝖡</mi><mi>𝖯</mi><mi>𝖫</mi></mrow><annotation encoding="application/x-tex">\mathsf{BPL}</annotation></semantics></math> has acceptance probability at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">2/3</annotation></semantics></math> on yes-instances and at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math> on no-instances. Thus bounded-error randomness does not enlarge deterministic logarithmic space in this model.</p>
+<p>The selected theorem asserts equality of the language classes. The paper's explicit compiler and numerical running-time bounds are not separately stated in this Comparator target.</p></blockquote><details class="terms"><summary>The paper of result 103 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Exact-Derandomization-of-Logarithmic-Space-L-equals-RL-equals-BPL-September-23-2026/paper.pdf">Exact derandomization of logarithmic space: L = RL = BPL</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.ExactDerandomization.exact_logarithmic_space_derandomization"><p><a class="label" href="#def-OAI-ExactDerandomization-L" title="OAI.ExactDerandomization.L"><em>L</em></a> = <a class="label" href="#def-OAI-ExactDerandomization-RL" title="OAI.ExactDerandomization.RL"><em>RL</em></a> and <a class="label" href="#def-OAI-ExactDerandomization-RL" title="OAI.ExactDerandomization.RL"><em>RL</em></a> = <a class="label" href="#def-OAI-ExactDerandomization-BPL" title="OAI.ExactDerandomization.BPL"><em>BPL</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">exact_logarithmic_space_derandomization</code></summary>
+    <div class="source"><code class="name">OAI.ExactDerandomization.exact_logarithmic_space_derandomization</code><pre><code>theorem exact_logarithmic_space_derandomization :
+    L = RL ∧ RL = BPL</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L136">ComparatorChallenges/LogspaceEquality.lean, line 136</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ( OAI.ExactDerandomization.L = OAI.ExactDerandomization.RL ) ∧ ( OAI.ExactDerandomization.RL = OAI.ExactDerandomization.BPL ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (52)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-ExactDerandomization-Machine-acceptanceProbability"><td><em>acceptance probability</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>acceptanceProbability</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-acceptanceProbability">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L106">ComparatorChallenges/LogspaceEquality.lean, line 106</a></td></tr><tr id="label-OAI-ExactDerandomization-Action"><td><em>action</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Action</code></td><td><a href="#def-OAI-ExactDerandomization-Action">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L39">ComparatorChallenges/LogspaceEquality.lean, line 39</a></td></tr><tr id="label-OAI-ExactDerandomization-Action-mk"><td><em>action mk</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Action.<wbr>mk</code></td><td><a href="#def-OAI-ExactDerandomization-Action-mk">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-InputSymbol-bit"><td><em>bit</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>InputSymbol.<wbr>bit</code></td><td><a href="#def-OAI-ExactDerandomization-InputSymbol-bit">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-BPL"><td><em>BPL</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>BPL</code></td><td><a href="#def-OAI-ExactDerandomization-BPL">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L127">ComparatorChallenges/LogspaceEquality.lean, line 127</a></td></tr><tr id="label-Nat-clog"><td><em>ceiling logarithm</em></td><td>the least k with b^k ≥ n, ⌈log_b n⌉; 0 when b ≤ 1 or n ≤ 1 (Lean's convention)</td><td><code>Nat.<wbr>clog</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Log.lean#L335">Mathlib/Data/Nat/Log.lean, line 335</a></td></tr><tr id="label-OAI-ExactDerandomization-CoinTape"><td><em>coin tape</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>CoinTape</code></td><td><a href="#def-OAI-ExactDerandomization-CoinTape">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L11">ComparatorChallenges/LogspaceEquality.lean, line 11</a></td></tr><tr id="label-OAI-ExactDerandomization-Configuration"><td><em>configuration</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Configuration</code></td><td><a href="#def-OAI-ExactDerandomization-Configuration">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L51">ComparatorChallenges/LogspaceEquality.lean, line 51</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-run"><td><em>configuration at step</em></td><td>the configuration of the machine on x with the coin tape after t steps</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>run</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-run">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L79">ComparatorChallenges/LogspaceEquality.lean, line 79</a></td></tr><tr id="label-OAI-ExactDerandomization-Configuration-mk"><td><em>configuration mk</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Configuration.<wbr>mk</code></td><td><a href="#def-OAI-ExactDerandomization-Configuration-mk">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-Decides"><td><em>decides</em></td><td>on every word x, after some number of steps, the machine outputs true when x ∈ A and false otherwise, for every coin tape</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>Decides</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-Decides">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L98">ComparatorChallenges/LogspaceEquality.lean, line 98</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-Deterministic"><td><em>deterministic</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>Deterministic</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-Deterministic">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L92">ComparatorChallenges/LogspaceEquality.lean, line 92</a></td></tr><tr id="label-OAI-ExactDerandomization-Direction"><td><em>direction</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Direction</code></td><td><a href="#def-OAI-ExactDerandomization-Direction">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L13">ComparatorChallenges/LogspaceEquality.lean, line 13</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-ExactDerandomization-Machine-HaltsBy"><td><em>halts</em></td><td>for every coin tape, the machine has an output after t steps</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>HaltsBy</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-HaltsBy">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L95">ComparatorChallenges/LogspaceEquality.lean, line 95</a></td></tr><tr id="label-Finset-image"><td><em>image</em></td><td></td><td><code>Finset.<wbr>image</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Image.lean#L279">Mathlib/Data/Finset/Image.lean, line 279</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-initial"><td><em>initial configuration</em></td><td>the configuration in the initial state with every head at 0 and every work cell false</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>initial</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-initial">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L61">ComparatorChallenges/LogspaceEquality.lean, line 61</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-initialState"><td><em>initial state</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>initialState</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-initialState">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Configuration-inputPos"><td><em>input head positions</em></td><td>the position of each input head, in {0, …, n + 1}</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Configuration.<wbr>inputPos</code></td><td><a href="#def-OAI-ExactDerandomization-Configuration-inputPos">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Action-inputMove"><td><em>input move</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Action.<wbr>inputMove</code></td><td><a href="#def-OAI-ExactDerandomization-Action-inputMove">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-InputSymbol"><td><em>input symbol</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>InputSymbol</code></td><td><a href="#def-OAI-ExactDerandomization-InputSymbol">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L17">ComparatorChallenges/LogspaceEquality.lean, line 17</a></td></tr><tr id="label-OAI-ExactDerandomization-readInput"><td><em>input tape symbol</em></td><td>the symbol at position i of the input tape: the left marker at 0, the bits of x, then the right marker</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>readInput</code></td><td><a href="#def-OAI-ExactDerandomization-readInput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L33">ComparatorChallenges/LogspaceEquality.lean, line 33</a></td></tr><tr id="label-OAI-ExactDerandomization-L"><td><em>L</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>L</code></td><td><a href="#def-OAI-ExactDerandomization-L">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L115">ComparatorChallenges/LogspaceEquality.lean, line 115</a></td></tr><tr id="label-OAI-ExactDerandomization-Language"><td><em>language</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Language</code></td><td><a href="#def-OAI-ExactDerandomization-Language">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L10">ComparatorChallenges/LogspaceEquality.lean, line 10</a></td></tr><tr id="label-OAI-ExactDerandomization-Direction-left"><td><em>left</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Direction.<wbr>left</code></td><td><a href="#def-OAI-ExactDerandomization-Direction-left">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-InputSymbol-leftMarker"><td><em>left marker</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>InputSymbol.<wbr>leftMarker</code></td><td><a href="#def-OAI-ExactDerandomization-InputSymbol-leftMarker">IR definition</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-OAI-ExactDerandomization-Machine-LogSpace"><td><em>log-space</em></td><td>for some c &gt; 0, on every word x, coin tape and step t, the work cells visited are at most c · ⌈log₂(|x| + 2)⌉</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>LogSpace</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-LogSpace">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L88">ComparatorChallenges/LogspaceEquality.lean, line 88</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine"><td><em>machine</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine</code></td><td><a href="#def-OAI-ExactDerandomization-Machine">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L45">ComparatorChallenges/LogspaceEquality.lean, line 45</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-mk"><td><em>machine mk</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>mk</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-mk">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Direction-moveInput"><td><em>moved input position</em></td><td>the input head position moved one cell left (not below 0), kept, or moved right (not beyond n + 1)</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Direction.<wbr>moveInput</code></td><td><a href="#def-OAI-ExactDerandomization-Direction-moveInput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L27">ComparatorChallenges/LogspaceEquality.lean, line 27</a></td></tr><tr id="label-OAI-ExactDerandomization-Direction-move"><td><em>moved position</em></td><td>the position z moved one cell left, kept, or moved one cell right</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Direction.<wbr>move</code></td><td><a href="#def-OAI-ExactDerandomization-Direction-move">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L21">ComparatorChallenges/LogspaceEquality.lean, line 21</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-step"><td><em>next configuration</em></td><td>the configuration after one step with the coin b: unchanged once the machine has an output, else the transition applied</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>step</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-step">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L67">ComparatorChallenges/LogspaceEquality.lean, line 67</a></td></tr><tr id="label-OAI-ExactDerandomization-Action-nextState"><td><em>next state</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Action.<wbr>nextState</code></td><td><a href="#def-OAI-ExactDerandomization-Action-nextState">IR definition</a></td></tr><tr id="label-Option-none"><td><em>none</em></td><td></td><td><code>Option.<wbr>none</code></td><td></td></tr><tr id="label-OAI-ExactDerandomization-Machine-output"><td><em>output</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>output</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-output">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-polynomialClock"><td><em>polynomial clock</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>polynomialClock</code></td><td><a href="#def-OAI-ExactDerandomization-polynomialClock">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L113">ComparatorChallenges/LogspaceEquality.lean, line 113</a></td></tr><tr id="label-OAI-ExactDerandomization-Direction-right"><td><em>right</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Direction.<wbr>right</code></td><td><a href="#def-OAI-ExactDerandomization-Direction-right">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-InputSymbol-rightMarker"><td><em>right marker</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>InputSymbol.<wbr>rightMarker</code></td><td><a href="#def-OAI-ExactDerandomization-InputSymbol-rightMarker">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-RL"><td><em>RL</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>RL</code></td><td><a href="#def-OAI-ExactDerandomization-RL">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L119">ComparatorChallenges/LogspaceEquality.lean, line 119</a></td></tr><tr id="label-Option-some"><td><em>some</em></td><td></td><td><code>Option.<wbr>some</code></td><td></td></tr><tr id="label-OAI-ExactDerandomization-Configuration-state"><td><em>state</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Configuration.<wbr>state</code></td><td><a href="#def-OAI-ExactDerandomization-Configuration-state">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Direction-stay"><td><em>stay</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Direction.<wbr>stay</code></td><td><a href="#def-OAI-ExactDerandomization-Direction-stay">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-transition"><td><em>transition</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>transition</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-transition">IR definition</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-OAI-ExactDerandomization-Word"><td><em>word</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Word</code></td><td><a href="#def-OAI-ExactDerandomization-Word">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L9">ComparatorChallenges/LogspaceEquality.lean, line 9</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-spaceThrough"><td><em>work cells visited</em></td><td>the number of distinct work cells at which the head stands at the times 0, …, t, summed over the work tapes</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>spaceThrough</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-spaceThrough">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L84">ComparatorChallenges/LogspaceEquality.lean, line 84</a></td></tr><tr id="label-OAI-ExactDerandomization-Configuration-workPos"><td><em>work head positions</em></td><td>the position of each work head, an integer</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Configuration.<wbr>workPos</code></td><td><a href="#def-OAI-ExactDerandomization-Configuration-workPos">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Action-workMove"><td><em>work move</em></td><td></td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Action.<wbr>workMove</code></td><td><a href="#def-OAI-ExactDerandomization-Action-workMove">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Configuration-work"><td><em>work tape contents</em></td><td>the bit in each cell of each work tape</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Configuration.<wbr>work</code></td><td><a href="#def-OAI-ExactDerandomization-Configuration-work">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Action-write"><td><em>written bits</em></td><td>the bit written on each work tape</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Action.<wbr>write</code></td><td><a href="#def-OAI-ExactDerandomization-Action-write">IR definition</a></td></tr><tr id="label-OAI-ExactDerandomization-Machine-extendCoins"><td><em>zero-padded coin tape</em></td><td>the coin tape that reads bits(s) for s &lt; t and false after</td><td><code>OAI.<wbr>ExactDerandomization.<wbr>Machine.<wbr>extendCoins</code></td><td><a href="#def-OAI-ExactDerandomization-Machine-extendCoins">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/LogspaceEquality.lean#L103">ComparatorChallenges/LogspaceEquality.lean, line 103</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/LogspaceEquality.md">the checked readings</a> (SHA-256 <code>726b21579b51…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 99 of 99 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/103.md">lean/docs/103.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>About IR · PutnamBench in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">PutnamBench in IR</a>
+    <nav aria-label="Project"><a href="index.html">All pages</a><a href="conventions.html">How to read</a><a href="https://github.com/trishullab/PutnamBench/tree/5fb50bbcdc24954889e571005dee91c199384360/lean4/src">The Lean project</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">trishullab/PutnamBench at 5fb50bb</p>
+      <h1>PutnamBench in controlled English, with links to the problems in words</h1>
+    </header>
+    <main class="about">
+
+<p>This project reads the problem statements of PutnamBench in Lean 4,
+as <a
+href="https://github.com/trishullab/PutnamBench">trishullab/PutnamBench</a>
+gives them (commit <code>5fb50bb</code>, 672 problems), as short
+controlled English: the IR (Intermediate Representation) statement. The
+Lean kernel checks every IR statement against the statement's whole
+type. Next to each one, the pages link to the problem in words, so that
+a reader can compare the two.</p>
+<p>The pages hold 666 of its 672 problems. 656 have a checked IR
+statement; for the other ten, the page gives the tool's message.</p>
+<p><strong>Tool version.</strong> The readings were made with a
+development version of ir-tool: <a
+href="https://github.com/pengzhang91/lean-ir-tool/releases/tag/v0.2">v0.2</a>
+with changes planned for the next version. The project adds a grammar
+extension, which writes calculus, sets and polynomials as a textbook
+does. Its rules and the project's words were proposed and audited in
+rounds by Claude (the tool's <code>Rounds/README.md</code>); the grammar
+still writes every reading, and Lean checks it.</p>
+<p><strong>Signatures.</strong> The core rules of ir-tool v0.2 are all
+reviewed by the author; the rule cards count only a project's own
+signatures, so they show 0. Not signed yet: the grammar extension (154
+rules, and other English for eleven core rules) and the project's words
+(592 labels, 68 frames and 3 phrases such as “a rational function over
+ℚ”).</p>
+<p><a
+href="https://pengzhang91.github.io/lean-ir-examples/putnambench/Web/index.html">Web
+pages</a> · <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/Readings/README.md">Reading index</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/Readings/RUN-LOG.md">Check log</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/Readings/Glossary/RUN-LOG.md">Glossary log</a> · <a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/RULE-CARDS.md">Rule cards</a></p>
+<h2 id="what-lean-checks">What Lean checks</h2>
+<p>The tool's README says <a
+href="https://github.com/pengzhang91/lean-ir-tool/tree/v0.2#how-it-works">how
+a reading is made and checked</a> and <a
+href="https://github.com/pengzhang91/lean-ir-tool/tree/v0.2#what-is-checked-and-what-is-trusted">what
+is checked, and what is trusted</a>. What is particular to this
+example:</p>
+<ul>
+<li><strong>What a person still checks:</strong> the rule cards (<a
+href="https://github.com/pengzhang91/lean-ir-examples/blob/main/putnambench/RULE-CARDS.md">RULE-CARDS.md</a>), the <a
+href="https://pengzhang91.github.io/lean-ir-examples/putnambench/Web/conventions.html">conventions</a>,
+the grammar extension and the project's words (the signatures above). An
+italic label stands for one Lean constant; the page's label table says
+which one.</li>
+<li><strong>The problems in words</strong> are the comments (docstrings)
+above the statements in trishullab/PutnamBench. The pages link to them
+and do not quote them. Lean does not check them.</li>
+<li><strong>The answers.</strong> About half of the problems ask for an
+answer, which PutnamBench leaves open in Lean, with the expected one in
+a comment. The pages read it as a label such as <em>answer to Putnam
+YYYY XN</em> and do not show its value.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>The statements are those of the files in <code>lean4/src</code> of
+trishullab/PutnamBench at commit <code>5fb50bb</code>.
+<code>PutnamBench/</code> here holds each statement twice, copied
+without its comments: as an axiom <code>PutnamBenchInput.NAME</code>,
+and as the theorem <code>PutnamBench.NAME</code>, proved from the axiom,
+which the pages read. An answer that the source leaves open
+(<code>abbrev … := sorry</code>) is an axiom here. These files supply no
+solutions.</li>
+<li>Six problems are on no page, as Lean does not accept them with the
+Mathlib used here: <code>putnam_1966_a4</code>,
+<code>putnam_1971_a4</code>, <code>putnam_1987_a4</code>,
+<code>putnam_2021_a1</code>, <code>putnam_2022_a5</code> and
+<code>putnam_2025_a3</code>.</li>
+<li><code>Calculus/</code> holds the Lean side of some words, such as
+“the area of S”: short names for Mathlib terms, which the checked
+readings import. No statement depends on it.</li>
+<li>The Lean project is Lean v4.34.1 with Mathlib <code>d13f23b</code>,
+newer than the source's v4.33.1.</li>
+<li>This folder holds the results only. The project's
+<code>Grammar/</code>, <code>Tables/</code> and <code>make.py</code>,
+which some of the files name, are not included, nor is the tool, whose
+names <code>IRStatement.natSub</code> and
+<code>IRStatement.natDiv</code> the checked Lean and
+<code>Calculus/</code> use.</li>
+</ul>
+<h2 id="license">License</h2>
+<p>The Lean statements are from <a
+href="https://github.com/trishullab/PutnamBench">trishullab/PutnamBench</a>,
+whose Lean 4 part is under the <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/LICENSE">Apache License
+2.0</a>.</p>
+
+    </main>
+  </div>
+</body>
+</html>

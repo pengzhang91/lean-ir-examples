@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EditDistance · The sharp exponential scale of edit-distance distortion (result 099) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page EditDistance &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The sharp exponential scale of edit-distance distortion (result 099)</h1>
+      <p class="authors">ComparatorChallenges/EditDistance.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#edit-distance-main"><span>·</span>Matching exponential-scale bounds for edit-distance distortion</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="BinaryEditLower.html">← BinaryEditLower</a><a href="index.html">All pages</a><a href="FiniteCircle.html">FiniteCircle →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (11)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. An item of the entry of an inductive property may begin with its constructor's name in Lean, in code, and the project's description of it where the project gives one; neither is part of the reading, and the checker takes them out before it reads the entry.</p>
+          <div class="definition" id="def-OAI-EditDistortion-Step">
+            <h3><em>single edit</em> <code>OAI.EditDistortion.Step</code></h3>
+            <div class="reading"><p>Let substitutions be a Boolean. Let Alpha be a type.</p>
+<p>All of the following hold:</p><ul><li><span class="rule"><code>insert</code></span> Let p and q be words over Alpha. Let a be an element of Alpha. Then p ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(a, q) is obtained from p ++ q by a <em title="OAI.EditDistortion.Step">single edit</em> with substitution flag substitutions.</li><li><span class="rule"><code>delete</code></span> Let p and q be words over Alpha. Let a be an element of Alpha. Then p ++ q is obtained from p ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(a, q) by a <em title="OAI.EditDistortion.Step">single edit</em> with substitution flag substitutions.</li><li><span class="rule"><code>substitute</code></span> Suppose that substitutions = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>. Let p and q be words over Alpha. Let a and b be elements of Alpha. Then p ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(b, q) is obtained from p ++ <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(a, q) by a <em title="OAI.EditDistortion.Step">single edit</em> with substitution flag substitutions.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Step</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.Step</code><p class="doc"><span>Docstring.</span> A single unit-cost insertion, deletion, or (when enabled) substitution.</p><pre><code>inductive Step (substitutions : Bool) {Alpha : Type u} : List Alpha → List Alpha → Prop
+  | insert (p q : List Alpha) (a : Alpha) : Step substitutions (p ++ q) (p ++ a :: q)
+  | delete (p q : List Alpha) (a : Alpha) : Step substitutions (p ++ a :: q) (p ++ q)
+  | substitute (h : substitutions = true) (p q : List Alpha) (a b : Alpha) :
+      Step substitutions (p ++ a :: q) (p ++ b :: q)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L9">ComparatorChallenges/EditDistance.lean, line 9</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( substitutions : Bool ) , ∀ ( Alpha : Type _ ) , ( ∀ ( p q : ( List Alpha ) ) , ∀ ( a : Alpha ) , ( OAI.EditDistortion.Step substitutions ( p ++ q ) ( p ++ ( List.cons a q ) ) ) ) ∧ ( ( ∀ ( p q : ( List Alpha ) ) , ∀ ( a : Alpha ) , ( OAI.EditDistortion.Step substitutions ( p ++ ( List.cons a q ) ) ( p ++ q ) ) ) ∧ ( ∀ ( _ : ( substitutions = Bool.true ) ) , ∀ ( p q : ( List Alpha ) ) , ∀ ( a b : Alpha ) , ( OAI.EditDistortion.Step substitutions ( p ++ ( List.cons a q ) ) ( p ++ ( List.cons b q ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-Script">
+            <h3><em>edit script</em> <code>OAI.EditDistortion.Script</code></h3>
+            <div class="reading"><p>Let substitutions be a Boolean. Let Alpha be a type.</p>
+<p>All of the following hold:</p><ul><li>x is obtained from x by an <em title="OAI.EditDistortion.Script">edit script</em> of length 0 with substitution flag substitutions for every word x over Alpha.</li><li>Let n ∈ ℕ. Let x, y and z be words over Alpha. Suppose that y is obtained from x by a <a class="label" href="#def-OAI-EditDistortion-Step" title="OAI.EditDistortion.Step"><em>single edit</em></a> with substitution flag substitutions. Suppose that z is obtained from y by an <em title="OAI.EditDistortion.Script">edit script</em> of length n with substitution flag substitutions. Then z is obtained from x by an <em title="OAI.EditDistortion.Script">edit script</em> of length n + 1 with substitution flag substitutions.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Script</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.Script</code><p class="doc"><span>Docstring.</span> An unrestricted script of exactly n unit edits.</p><pre><code>inductive Script (substitutions : Bool) {Alpha : Type u} : ℕ → List Alpha → List Alpha → Prop
+  | nil (x : List Alpha) : Script substitutions 0 x x
+  | cons {n : ℕ} {x y z : List Alpha} (first : Step substitutions x y)
+      (rest : Script substitutions n y z) : Script substitutions (n + 1) x z</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L16">ComparatorChallenges/EditDistance.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( substitutions : Bool ) , ∀ ( Alpha : Type _ ) , ( ( ∀ x : ( List Alpha ) , ( OAI.EditDistortion.Script substitutions 0 x x ) ) ) ∧ ( ∀ ( n : ℕ ) , ∀ ( x y z : ( List Alpha ) ) , ∀ ( _ : ( OAI.EditDistortion.Step substitutions x y ) ) , ∀ ( _ : ( OAI.EditDistortion.Script substitutions n y z ) ) , ( OAI.EditDistortion.Script substitutions ( n + 1 ) x z ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-edit">
+            <h3><em>edit distance</em> <code>OAI.EditDistortion.edit</code></h3>
+            <div class="reading"><p>Let Alpha be a type. Let x and y be words over Alpha.</p>
+<p>By definition, <em title="OAI.EditDistortion.edit">edit distance</em>(x, y) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {n ∈ ℕ : y is obtained from x by an <a class="label" href="#def-OAI-EditDistortion-Script" title="OAI.EditDistortion.Script"><em>edit script</em></a> of length n with substitution flag <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">edit</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.edit</code><p class="doc"><span>Docstring.</span> Minimum script length. Scripts always exist (delete x and insert y).</p><pre><code>noncomputable def edit {Alpha : Type u} (x y : List Alpha) : ℕ :=
+  sInf {n | Script true n x y}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L22">ComparatorChallenges/EditDistance.lean, line 22</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Alpha : Type _ ) , ∀ ( x y : ( List Alpha ) ) , ( ( OAI.EditDistortion.edit x y ) = ( InfSet.sInf { n : ℕ | ( OAI.EditDistortion.Script Bool.true n x y ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-L1">
+            <h3><em>ℓ₁</em> <code>OAI.EditDistortion.L1</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.EditDistortion.L1">ℓ₁</em> = <a class="label" href="#label-lp" title="lp"><em>ℓp space</em></a>((the constant function (the type ℝ)), 1).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">L1</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.L1</code><pre><code>abbrev L1 := lp (fun _ : ℕ =&gt; ℝ) 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L26">ComparatorChallenges/EditDistance.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.EditDistortion.L1 = ( lp ( fun _ =&gt; ℝ ) 1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-distortion">
+            <h3><em>distortion</em> <code>OAI.EditDistortion.distortion</code></h3>
+            <div class="reading"><p>Let X be a type. Let ρ be a function from X and X to ℝ. Let f be an embedding of X into <a class="label" href="#def-OAI-EditDistortion-L1" title="OAI.EditDistortion.L1"><em>ℓ₁</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.EditDistortion.distortion">distortion</em>(ρ, f)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there are elements x and y of X such that x ≠ y and r = ‖f(x) − f(y)‖ / ρ(x, y)}) · <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there are elements x and y of X such that x ≠ y and r = ρ(x, y) / ‖f(x) − f(y)‖}).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">distortion</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.distortion</code><p class="doc"><span>Docstring.</span> The product of the two maximal distance ratios.</p><pre><code>noncomputable def distortion {X : Type u} (ρ : X → X → ℝ) (f : X ↪ L1) : ℝ :=
+  sSup {r : ℝ | ∃ x y : X, x ≠ y ∧ r = ‖f x - f y‖ / ρ x y} *
+    sSup {r : ℝ | ∃ x y : X, x ≠ y ∧ r = ρ x y / ‖f x - f y‖}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L28">ComparatorChallenges/EditDistance.lean, line 28</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : Type _ ) , ∀ ( ρ : ( X → X → ℝ ) ) , ∀ ( f : ( X ↪ OAI.EditDistortion.L1 ) ) , ( ( OAI.EditDistortion.distortion ρ f ) = ( ( SupSet.sSup { r : ℝ | ( ∃ x y : X , ( ( x ≠ y ) ∧ ( r = ( ( Norm.norm ( ( f x ) - ( f y ) ) ) / ( ρ x y ) ) ) ) ) } ) * ( SupSet.sSup { r : ℝ | ( ∃ x y : X , ( ( x ≠ y ) ∧ ( r = ( ( ρ x y ) / ( Norm.norm ( ( f x ) - ( f y ) ) ) ) ) ) ) } ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-leastDistortion">
+            <h3><em>least ℓ₁ distortion</em> <code>OAI.EditDistortion.leastDistortion</code></h3>
+            <div class="reading"><p>Let X be a type. Let ρ be a function from X and X to ℝ.</p>
+<p>By definition, the <em title="OAI.EditDistortion.leastDistortion">least ℓ₁ distortion</em> of ρ = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of <a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(<a class="label" href="#def-OAI-EditDistortion-distortion" title="OAI.EditDistortion.distortion"><em>distortion</em></a>(ρ)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">leastDistortion</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.leastDistortion</code><p class="doc"><span>Docstring.</span> The infimum over injective maps to real absolutely summable sequences.</p><pre><code>noncomputable def leastDistortion {X : Type u} (ρ : X → X → ℝ) : ℝ :=
+  sInf (Set.range (distortion ρ))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L33">ComparatorChallenges/EditDistance.lean, line 33</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( X : Type _ ) , ∀ ( ρ : ( X → X → ℝ ) ) , ( ( OAI.EditDistortion.leastDistortion ρ ) = ( InfSet.sInf ( Set.range ( OAI.EditDistortion.distortion ρ ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-Words">
+            <h3><em>bounded-length word</em> <code>OAI.EditDistortion.Words</code></h3>
+            <div class="reading"><p>Let Alpha be a type. Let d ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.EditDistortion.Words">bounded-length word</em>(Alpha, d) are members of (the set of words x over Alpha such that <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(x) ≤ d).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Words</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.Words</code><pre><code>abbrev Words (Alpha : Type u) (d : ℕ) := {x : List Alpha // x.length ≤ d}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L37">ComparatorChallenges/EditDistance.lean, line 37</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Alpha : Type _ ) , ∀ ( d : ℕ ) , ( ( OAI.EditDistortion.Words Alpha d ) = ( ↥ { x : ( List Alpha ) | ( ( List.length x ) ≤ d ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-E">
+            <h3><em>edit distortion</em> <code>OAI.EditDistortion.E</code></h3>
+            <div class="reading"><p>Let Alpha be a type. Let d ∈ ℕ.</p>
+<p>By definition, <em title="OAI.EditDistortion.E">edit distortion</em>(Alpha, d) = the <a class="label" href="#def-OAI-EditDistortion-leastDistortion" title="OAI.EditDistortion.leastDistortion"><em>least ℓ₁ distortion</em></a> of (x ∈ <a class="label" href="#def-OAI-EditDistortion-Words" title="OAI.EditDistortion.Words"><em>bounded-length word</em></a>(Alpha, d) ↦ (y ∈ <a class="label" href="#def-OAI-EditDistortion-Words" title="OAI.EditDistortion.Words"><em>bounded-length word</em></a>(Alpha, d) ↦ (<a class="label" href="#def-OAI-EditDistortion-edit" title="OAI.EditDistortion.edit"><em>edit distance</em></a>((x : (List Alpha)), (y : (List Alpha))) : ℝ))).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">E</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.E</code><pre><code>noncomputable def E (Alpha : Type u) (d : ℕ) : ℝ :=
+  leastDistortion (fun x y : Words Alpha d =&gt; (edit x.val y.val : ℝ))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L39">ComparatorChallenges/EditDistance.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Alpha : Type _ ) , ∀ ( d : ℕ ) , ( ( OAI.EditDistortion.E Alpha d ) = ( OAI.EditDistortion.leastDistortion ( fun ( x : ( OAI.EditDistortion.Words Alpha d ) ) =&gt; ( fun ( y : ( OAI.EditDistortion.Words Alpha d ) ) =&gt; ( ( OAI.EditDistortion.edit ( x : ( List Alpha ) ) ( y : ( List Alpha ) ) ) : ℝ ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-exponentScale">
+            <h3><em>exponential scale</em> <code>OAI.EditDistortion.exponentScale</code></h3>
+            <div class="reading"><p>Let c ∈ ℝ. Let d ∈ ℕ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.EditDistortion.exponentScale">exponential scale</em>(c, d) = <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(c · √(<a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(d) · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(<a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(d)))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">exponentScale</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.exponentScale</code><pre><code>noncomputable def exponentScale (c : ℝ) (d : ℕ) : ℝ :=
+  Real.exp (c * Real.sqrt (Real.log (d : ℝ) * Real.log (Real.log (d : ℝ))))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L42">ComparatorChallenges/EditDistance.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( c : ℝ ) , ∀ ( d : ℕ ) , ( ( OAI.EditDistortion.exponentScale c d ) = ( Real.exp ( c * ( Real.sqrt ( ( Real.log d ) * ( Real.log ( Real.log d ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-alphabetSup">
+            <h3><em>supremum over alphabets</em> <code>OAI.EditDistortion.alphabetSup</code></h3>
+            <div class="reading"><p>Let d ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.EditDistortion.alphabetSup">supremum over alphabets</em>(d)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>({r ∈ ℝ : there is n ∈ ℕ such that 2 ≤ n and r = <a class="label" href="#def-OAI-EditDistortion-E" title="OAI.EditDistortion.E"><em>edit distortion</em></a>({0, …, n − 1}, d)}).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">alphabetSup</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.alphabetSup</code><p class="doc"><span>Docstring.</span> Supremum over finite alphabet cardinalities.</p><pre><code>noncomputable def alphabetSup (d : ℕ) : ℝ :=
+  sSup {r : ℝ | ∃ n : ℕ, 2 ≤ n ∧ r = E (Fin n) d}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L45">ComparatorChallenges/EditDistance.lean, line 45</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( d : ℕ ) , ( ( OAI.EditDistortion.alphabetSup d ) = ( SupSet.sSup { r : ℝ | ( ∃ n : ℕ , ( ( 2 ≤ n ) ∧ ( r = ( OAI.EditDistortion.E ( Fin n ) d ) ) ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-EditDistortion-BinaryWitness">
+            <h3><em>binary witness</em> <code>OAI.EditDistortion.BinaryWitness</code></h3>
+            <div class="reading"><p>Let c ∈ ℝ. Let d ∈ ℕ.</p>
+<p>By definition, length cap d has a <em title="OAI.EditDistortion.BinaryWitness">binary witness</em> with constant c if and only if the following holds.</p>
+<p>There is n ∈ ℕ with the following properties:</p><ul><li>n ≤ d.</li><li>There is a set S of lists of Booleans with the following properties:<ul><li>S is <a class="label" href="#label-Set-Finite" title="Set.Finite"><em>finite</em></a>.</li><li>S is <a class="label" href="#label-Set-Nonempty" title="Set.Nonempty"><em>nonempty</em></a>.</li><li>w has length n for every w ∈ S.</li><li><a class="label" href="#def-OAI-EditDistortion-exponentScale" title="OAI.EditDistortion.exponentScale"><em>exponential scale</em></a>(c, d) ≤ the <a class="label" href="#def-OAI-EditDistortion-leastDistortion" title="OAI.EditDistortion.leastDistortion"><em>least ℓ₁ distortion</em></a> of (x ∈ S ↦ (y ∈ S ↦ (<a class="label" href="#def-OAI-EditDistortion-edit" title="OAI.EditDistortion.edit"><em>edit distance</em></a>((x : (List Bool)), (y : (List Bool))) : ℝ))).</li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">BinaryWitness</code></summary>
+              <div class="source"><code class="name">OAI.EditDistortion.BinaryWitness</code><p class="doc"><span>Docstring.</span> A finite nonempty subset of binary words of one common length.</p><pre><code>def BinaryWitness (c : ℝ) (d : ℕ) : Prop :=
+  ∃ n : ℕ, n ≤ d ∧ ∃ S : Set (List Bool), S.Finite ∧ S.Nonempty ∧
+    (∀ w ∈ S, w.length = n) ∧
+    exponentScale c d ≤ leastDistortion (fun x y : S =&gt; (edit x.val y.val : ℝ))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L49">ComparatorChallenges/EditDistance.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( c : ℝ ) , ∀ ( d : ℕ ) , ( ( OAI.EditDistortion.BinaryWitness c d ) ) ↔ ( ( ∃ n : ℕ , ( ( n ≤ d ) ) ∧ ( ( ∃ S : ( Set ( List Bool ) ) , ( ( Set.Finite S ) ) ∧ ( ( ( Set.Nonempty S ) ) ∧ ( ( ( ∀ w ∈ S , ( List.length w = n ) ) ) ∧ ( ( ( OAI.EditDistortion.exponentScale c d ) ≤ ( OAI.EditDistortion.leastDistortion ( fun ( x : S ) =&gt; ( fun ( y : S ) =&gt; ( ( OAI.EditDistortion.edit ( x : ( List Bool ) ) ( y : ( List Bool ) ) ) : ℝ ) ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="edit-distance-main" aria-labelledby="edit-distance-main-title">
+  <h2 id="edit-distance-main-title"><span class="locator"><code>edit_distance_main</code></span> <span class="title">Matching exponential-scale bounds for edit-distance distortion</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/099.md">lean/docs/099.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization determines the exponential scale of the least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion of unit-cost edit distance on strings of length at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. For every sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, uniformly over finite alphabets with at least two symbols, the distortion lies between <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(c\sqrt{\log d\,\log\log d})</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(C\sqrt{\log d\,\log\log d})</annotation></semantics></math> for absolute constants <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c,C&gt;0</annotation></semantics></math>. The lower bound has a witness consisting of binary strings of one common length, and the same scale controls the supremum over finite alphabets.</p>
+<p>The formalization gives two finite-circle constructions of binary strings whose least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(c\sqrt{\log d\,\log\log d})</annotation></semantics></math> for all sufficiently large length caps <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>. The witnesses use strings of one common length and include the binary coding transfers with their stated uniform bounds.</p>
+<p>It also gives a finite histogram embedding with distortion at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(C\sqrt{\log d\,\log\log d})</annotation></semantics></math> for all strings of length at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, uniformly over finite alphabets, including the empty string. Thus the lower and upper exponential scales agree up to absolute constants.</p>
+<p>The formalization gives two lower-bound constructions for the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion of ordinary edit distance on binary words. For every sufficiently large length cap <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>, each construction supplies a finite set of at least two binary words of one common length at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> whose least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> distortion is at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">exp</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>c</mi><msqrt><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>d</mi></mrow></msqrt><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\exp(c\sqrt{\log d\,\log\log d})</annotation></semantics></math> for an absolute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>.</p>
+<p>The selected statements are the binary lower bounds. The paper's constant-distortion binary conversion and the companion upper embedding theorem are outside them.</p></blockquote><details class="terms"><summary>The papers of result 099 (3)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Edit-Distance-in-l1-Matching-Bounds-up-to-Constants-in-the-Exponent-September-27-2026/paper.pdf">Edit Distance in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math>: Matching Bounds up to Constants in the Exponent</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Finite-Circle-Obstructions-Binary-Codes-and-Histogram-Embeddings-for-Edit-Distance-September-27-2026/paper.pdf">Finite-Circle Obstructions, Binary Codes, and Histogram Embeddings for Edit Distance</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Tree-Constructions-for-the-l1-Distortion-of-Binary-Edit-Distance-September-27-2026/paper.pdf">Tree Constructions for the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mn>1</mn></msub><annotation encoding="application/x-tex">\ell_1</annotation></semantics></math> Distortion of Binary Edit Distance</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.edit_distance_main"><p>There are c, C ∈ ℝ with the following properties:</p><ul><li>0 &lt; c.</li><li>0 &lt; C.</li><li>There is d₀ ∈ ℕ, depending only on c and C, with the following property. Let d ≥ d₀. Let E = <a class="label" href="#def-OAI-EditDistortion-exponentScale" title="OAI.EditDistortion.exponentScale"><em>exponential scale</em></a>(c, d). Let K = <a class="label" href="#def-OAI-EditDistortion-exponentScale" title="OAI.EditDistortion.exponentScale"><em>exponential scale</em></a>(C, d). All of the following hold:<ul><li>Let Alpha be a finite type. Suppose that 2 ≤ the number of elements of Alpha. Then E ≤ <a class="label" href="#def-OAI-EditDistortion-E" title="OAI.EditDistortion.E"><em>edit distortion</em></a>(Alpha, d) and <a class="label" href="#def-OAI-EditDistortion-E" title="OAI.EditDistortion.E"><em>edit distortion</em></a>(Alpha, d) ≤ K.</li><li>length cap d has a <a class="label" href="#def-OAI-EditDistortion-BinaryWitness" title="OAI.EditDistortion.BinaryWitness"><em>binary witness</em></a> with constant c.</li><li>E ≤ <a class="label" href="#def-OAI-EditDistortion-alphabetSup" title="OAI.EditDistortion.alphabetSup"><em>supremum over alphabets</em></a>(d).</li><li><a class="label" href="#def-OAI-EditDistortion-alphabetSup" title="OAI.EditDistortion.alphabetSup"><em>supremum over alphabets</em></a>(d) ≤ K.</li></ul></li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">edit_distance_main</code></summary>
+    <div class="source"><code class="name">OAI.edit_distance_main</code><pre><code>theorem edit_distance_main : EditDistortion.MainClaim.{u}</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L67">ComparatorChallenges/EditDistance.lean, line 67</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ∃ c C : ℝ , ( ( 0 &lt; c ) ) ∧ ( ( ( 0 &lt; C ) ) ∧ ( depends_only% [ c , C ] ( ∃ d₀ : ℕ , ∀ ( d : ℕ ) , ∀ ( _ : d₀ ≤ d ) , let E := ( OAI.EditDistortion.exponentScale c d ) ; let K := ( OAI.EditDistortion.exponentScale C d ) ; ( ∀ ( Alpha : Type _ ) [ Fintype Alpha ] , ∀ ( _ : ( 2 ≤ ( Fintype.card Alpha ) ) ) , ( ( E ≤ ( OAI.EditDistortion.E Alpha d ) ) ∧ ( ( OAI.EditDistortion.E Alpha d ) ≤ K ) ) ) ∧ ( ( ( OAI.EditDistortion.BinaryWitness c d ) ) ∧ ( ( ( E ≤ ( OAI.EditDistortion.alphabetSup d ) ) ) ∧ ( ( ( OAI.EditDistortion.alphabetSup d ) ≤ K ) ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (22)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-EditDistortion-BinaryWitness"><td><em>binary witness</em></td><td>a finite nonempty set of binary words of one common length n ≤ d whose least ℓ₁ distortion under edit distance is at least exp(c √(log d · log log d))</td><td><code>OAI.<wbr>EditDistortion.<wbr>BinaryWitness</code></td><td><a href="#def-OAI-EditDistortion-BinaryWitness">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L50">ComparatorChallenges/EditDistance.lean, line 50</a></td></tr><tr id="label-OAI-EditDistortion-Words"><td><em>bounded-length word</em></td><td>a word over the alphabet of length at most d, the empty word included</td><td><code>OAI.<wbr>EditDistortion.<wbr>Words</code></td><td><a href="#def-OAI-EditDistortion-Words">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L37">ComparatorChallenges/EditDistance.lean, line 37</a></td></tr><tr id="label-OAI-EditDistortion-distortion"><td><em>distortion</em></td><td>the distortion of an injective map f into ℓ₁ for the distance ρ: the supremum of ‖f(x) − f(y)‖ / ρ(x, y) times the supremum of ρ(x, y) / ‖f(x) − f(y)‖, over x ≠ y (Lean's supremum: 0 for an empty or unbounded set, so a one-point space or an unbounded ratio gives 0, not 1 or ∞)</td><td><code>OAI.<wbr>EditDistortion.<wbr>distortion</code></td><td><a href="#def-OAI-EditDistortion-distortion">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L29">ComparatorChallenges/EditDistance.lean, line 29</a></td></tr><tr id="label-OAI-EditDistortion-edit"><td><em>edit distance</em></td><td>the unit-cost edit distance: the least number of insertions, deletions and substitutions of one symbol that turn x into y</td><td><code>OAI.<wbr>EditDistortion.<wbr>edit</code></td><td><a href="#def-OAI-EditDistortion-edit">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L22">ComparatorChallenges/EditDistance.lean, line 22</a></td></tr><tr id="label-OAI-EditDistortion-E"><td><em>edit distortion</em></td><td>the least ℓ₁ distortion of unit-cost edit distance on the words over the alphabet of length at most d</td><td><code>OAI.<wbr>EditDistortion.<wbr>E</code></td><td><a href="#def-OAI-EditDistortion-E">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L39">ComparatorChallenges/EditDistance.lean, line 39</a></td></tr><tr id="label-OAI-EditDistortion-Script"><td><em>edit script</em></td><td>y is obtained from x by n edit steps; substitutions are allowed only when the flag is true</td><td><code>OAI.<wbr>EditDistortion.<wbr>Script</code></td><td><a href="#def-OAI-EditDistortion-Script">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L16">ComparatorChallenges/EditDistance.lean, line 16</a></td></tr><tr id="label-Real-exp"><td><em>exp</em></td><td></td><td><code>Real.<wbr>exp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Exponential.lean#L80">Mathlib/Analysis/Complex/Exponential.lean, line 80</a></td></tr><tr id="label-OAI-EditDistortion-exponentScale"><td><em>exponential scale</em></td><td>the exponential scale exp(c √(log d · log log d))</td><td><code>OAI.<wbr>EditDistortion.<wbr>exponentScale</code></td><td><a href="#def-OAI-EditDistortion-exponentScale">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L42">ComparatorChallenges/EditDistance.lean, line 42</a></td></tr><tr id="label-Set-Finite"><td><em>finite</em></td><td></td><td><code>Set.<wbr>Finite</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/Finite/Defs.lean#L185">Mathlib/Basic/Finite/Defs.lean, line 185</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-OAI-EditDistortion-leastDistortion"><td><em>least ℓ₁ distortion</em></td><td>the infimum of the distortions of the embeddings of X into ℓ₁, for the distance ρ</td><td><code>OAI.<wbr>EditDistortion.<wbr>leastDistortion</code></td><td><a href="#def-OAI-EditDistortion-leastDistortion">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L34">ComparatorChallenges/EditDistance.lean, line 34</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-List-cons"><td><em>list with head</em></td><td>the list whose first entry is a, followed by the entries of l</td><td><code>List.<wbr>cons</code></td><td></td></tr><tr id="label-Real-log"><td><em>natural logarithm</em></td><td>the natural logarithm (Lean's log, with log 0 = 0 and log |x| for negative x)</td><td><code>Real.<wbr>log</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean#L44">Mathlib/Analysis/SpecialFunctions/Log/Basic.lean, line 44</a></td></tr><tr id="label-Set-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Set.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Defs.lean#L280">Mathlib/Data/Set/Defs.lean, line 280</a></td></tr><tr id="label-Set-range"><td><em>range</em></td><td></td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr><tr id="label-OAI-EditDistortion-Step"><td><em>single edit</em></td><td>y is obtained from x by inserting or deleting one symbol, or by substituting one when the flag is true</td><td><code>OAI.<wbr>EditDistortion.<wbr>Step</code></td><td><a href="#def-OAI-EditDistortion-Step">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L9">ComparatorChallenges/EditDistance.lean, line 9</a></td></tr><tr id="label-SupSet-sSup"><td><em>supremum</em></td><td>the supremum of a set; Lean's convention: for a set of reals that is empty or not bounded above it is 0</td><td><code>SupSet.<wbr>sSup</code></td><td></td></tr><tr id="label-OAI-EditDistortion-alphabetSup"><td><em>supremum over alphabets</em></td><td>the supremum of the edit distortion over the alphabets {0, …, n − 1}, n ≥ 2 (Lean's supremum: 0 when the values are unbounded)</td><td><code>OAI.<wbr>EditDistortion.<wbr>alphabetSup</code></td><td><a href="#def-OAI-EditDistortion-alphabetSup">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L46">ComparatorChallenges/EditDistance.lean, line 46</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-lp"><td><em>ℓp space</em></td><td>the space ℓp of sequences x with Σ‖x_i‖^p finite (bounded sequences for p = ∞), with the ℓp norm</td><td><code>lp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Normed/Lp/lpSpace.lean#L371">Mathlib/Analysis/Normed/Lp/lpSpace.lean, line 371</a></td></tr><tr id="label-OAI-EditDistortion-L1"><td><em>ℓ₁</em></td><td>the space ℓ₁ of absolutely summable real sequences</td><td><code>OAI.<wbr>EditDistortion.<wbr>L1</code></td><td><a href="#def-OAI-EditDistortion-L1">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/EditDistance.lean#L26">ComparatorChallenges/EditDistance.lean, line 26</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/EditDistance.md">the checked readings</a> (SHA-256 <code>34c36e62dab1…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/099.md">lean/docs/099.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

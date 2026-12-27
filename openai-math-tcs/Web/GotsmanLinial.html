@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>GotsmanLinial · Average sensitivity of polynomial threshold functions (result 127) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page GotsmanLinial &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Average sensitivity of polynomial threshold functions (result 127)</h1>
+      <p class="authors">ComparatorChallenges/GotsmanLinial.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#gotsmanLinialStatement"><span>·</span>Average sensitivity of polynomial threshold functions</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="MatchingPSD.html">← MatchingPSD</a><a href="index.html">All pages</a><a href="Superstring.html">Superstring →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let p be an element of <a class="label" href="#label-MvPolynomial" title="MvPolynomial"><em>multivariate polynomial ring</em></a>({0, …, n − 1}, ℝ).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (9)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-Cube">
+            <h3><em>Boolean cube</em> <code>OAI.LeanBlast.GotsmanLinial.Cube</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.LeanBlast.GotsmanLinial.Cube">Boolean cube</em>(n) are functions from {0, …, n − 1} to Bool.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Cube</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.Cube</code><pre><code>abbrev Cube (n : ℕ) := Fin n → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L13">ComparatorChallenges/GotsmanLinial.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.LeanBlast.GotsmanLinial.Cube n ) = ( ( Fin n ) → Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-cubeCoord">
+            <h3><em>plus-minus-one point</em> <code>OAI.LeanBlast.GotsmanLinial.cubeCoord</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let x be an element of <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n). Let i ∈ {0, …, n − 1}.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.LeanBlast.GotsmanLinial.cubeCoord">plus-minus-one point</em>(x, i) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1</td><td>if x(i) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>,</td></tr><tr><td>−1</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">cubeCoord</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.cubeCoord</code><pre><code>def cubeCoord {n : ℕ} (x : Cube n) (i : Fin n) : ℝ :=
+  if x i then 1 else -1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L15">ComparatorChallenges/GotsmanLinial.lean, line 15</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( x : ( OAI.LeanBlast.GotsmanLinial.Cube n ) ) , ∀ ( i : ( Fin n ) ) , ( ( OAI.LeanBlast.GotsmanLinial.cubeCoord x i ) = ( if ir_h : ( ( x i ) = Bool.true ) then 1 else ( - 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-flip">
+            <h3><em>flip</em> <code>OAI.LeanBlast.GotsmanLinial.flip</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let i ∈ {0, …, n − 1}. Let x be an element of <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n).</p>
+<p>By definition, <em title="OAI.LeanBlast.GotsmanLinial.flip">flip</em>(i, x) = x with i sent to ¬x(i).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">flip</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.flip</code><pre><code>def flip {n : ℕ} (i : Fin n) (x : Cube n) : Cube n :=
+  Function.update x i (!(x i))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L18">ComparatorChallenges/GotsmanLinial.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( i : ( Fin n ) ) , ∀ ( x : ( OAI.LeanBlast.GotsmanLinial.Cube n ) ) , ( ( OAI.LeanBlast.GotsmanLinial.flip i x ) = ( Function.update x i ( Bool.not ( x i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-thresholdSign">
+            <h3><em>threshold sign</em> <code>OAI.LeanBlast.GotsmanLinial.thresholdSign</code></h3>
+            <div class="reading"><p>Let t ∈ ℝ.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.LeanBlast.GotsmanLinial.thresholdSign">threshold sign</em>(t) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1</td><td>if 0 ≤ t,</td></tr><tr><td>−1</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">thresholdSign</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.thresholdSign</code><pre><code>noncomputable def thresholdSign (t : ℝ) : ℝ :=
+  if 0 ≤ t then 1 else -1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L21">ComparatorChallenges/GotsmanLinial.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( t : ℝ ) , ( ( OAI.LeanBlast.GotsmanLinial.thresholdSign t ) = ( if ir_h : ( 0 ≤ t ) then 1 else ( - 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-sensitiveVertices">
+            <h3><em>sensitive vertices</em> <code>OAI.LeanBlast.GotsmanLinial.sensitiveVertices</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let f be a function from <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n) to ℝ. Let i ∈ {0, …, n − 1}.</p>
+<p>By definition, <em title="OAI.LeanBlast.GotsmanLinial.sensitiveVertices">sensitive vertices</em>(f, i) = {x ∈ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a> : f(x) ≠ f(<a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-flip" title="OAI.LeanBlast.GotsmanLinial.flip"><em>flip</em></a>(i, x))}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sensitiveVertices</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.sensitiveVertices</code><pre><code>noncomputable def sensitiveVertices {n : ℕ} (f : Cube n → ℝ) (i : Fin n) :
+    Finset (Cube n) := by
+  classical
+  exact Finset.univ.filter fun x =&gt; f x ≠ f (flip i x)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L24">ComparatorChallenges/GotsmanLinial.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f : ( ( OAI.LeanBlast.GotsmanLinial.Cube n ) → ℝ ) ) , ∀ ( i : ( Fin n ) ) , ( ( OAI.LeanBlast.GotsmanLinial.sensitiveVertices f i ) = ( Finset.filter ( fun x =&gt; ( ( f x ) ≠ ( f ( OAI.LeanBlast.GotsmanLinial.flip i x ) ) ) ) Finset.univ ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-averageSensitivity">
+            <h3><em>average sensitivity</em> <code>OAI.LeanBlast.GotsmanLinial.averageSensitivity</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let f be a function from <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.LeanBlast.GotsmanLinial.averageSensitivity">average sensitivity</em>(f) = <span class="bigop big" title="over all i ∈ {0, …, n − 1}"><span class="above">n − 1</span><span class="sign">∑</span><span class="below">i = 0</span></span> ((#<a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-sensitiveVertices" title="OAI.LeanBlast.GotsmanLinial.sensitiveVertices"><em>sensitive vertices</em></a>(f, i) : ℝ) / 2<sup>n</sup>).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">averageSensitivity</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.averageSensitivity</code><pre><code>noncomputable def averageSensitivity {n : ℕ} (f : Cube n → ℝ) : ℝ :=
+  ∑ i : Fin n, ((sensitiveVertices f i).card : ℝ) / (2 : ℝ) ^ n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L29">ComparatorChallenges/GotsmanLinial.lean, line 29</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f : ( ( OAI.LeanBlast.GotsmanLinial.Cube n ) → ℝ ) ) , ( ( OAI.LeanBlast.GotsmanLinial.averageSensitivity f ) = ( ∑ ( i : ( Fin n ) ) , ( ( ( Finset.card ( OAI.LeanBlast.GotsmanLinial.sensitiveVertices f i ) ) : ℝ ) / ( 2 ^ n ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-IsMultilinear">
+            <h3><em>is multilinear</em> <code>OAI.LeanBlast.GotsmanLinial.IsMultilinear</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, p <em title="OAI.LeanBlast.GotsmanLinial.IsMultilinear">is multilinear</em> if and only if the following holds.</p>
+<p>Let m ∈ <a class="label" href="#label-MvPolynomial-support" title="MvPolynomial.support"><em>support</em></a>(p). Let i ∈ {0, …, n − 1}.</p>
+<p>Then m(i) ≤ 1.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let p be an element of <a class="label" href="#label-MvPolynomial" title="MvPolynomial"><em>multivariate polynomial ring</em></a>({0, …, n − 1}, ℝ).</p>
+<p>By definition, p <em title="OAI.LeanBlast.GotsmanLinial.IsMultilinear">is multilinear</em> if and only if the following holds.</p>
+<p>Let m ∈ <a class="label" href="#label-MvPolynomial-support" title="MvPolynomial.support"><em>support</em></a>(p). Let i ∈ {0, …, n − 1}.</p>
+<p>Then m(i) ≤ 1.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">IsMultilinear</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.IsMultilinear</code><pre><code>def IsMultilinear {n : ℕ} (p : MvPolynomial (Fin n) ℝ) : Prop :=
+  ∀ m ∈ p.support, ∀ i : Fin n, m i ≤ 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L32">ComparatorChallenges/GotsmanLinial.lean, line 32</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( p : ( MvPolynomial ( Fin n ) ℝ ) ) , ( ( OAI.LeanBlast.GotsmanLinial.IsMultilinear p ) ) ↔ ( ∀ m ∈ ( MvPolynomial.support p ) , ∀ ( i : ( Fin n ) ) , ( ( m i ) ≤ 1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-polynomialValue">
+            <h3><em>value at the cube point</em> <code>OAI.LeanBlast.GotsmanLinial.polynomialValue</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be an element of <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n).</p>
+<p>By definition,</p><div class="display"><em title="OAI.LeanBlast.GotsmanLinial.polynomialValue">value at the cube point</em>(p, x) = <a class="label" href="#label-MvPolynomial-eval" title="MvPolynomial.eval"><em>evaluation at</em></a>(<a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-cubeCoord" title="OAI.LeanBlast.GotsmanLinial.cubeCoord"><em>plus-minus-one point</em></a>(x))(p).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let p be an element of <a class="label" href="#label-MvPolynomial" title="MvPolynomial"><em>multivariate polynomial ring</em></a>({0, …, n − 1}, ℝ). Let x be an element of <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n).</p>
+<p>By definition,</p><div class="display"><em title="OAI.LeanBlast.GotsmanLinial.polynomialValue">value at the cube point</em>(p, x) = <a class="label" href="#label-MvPolynomial-eval" title="MvPolynomial.eval"><em>evaluation at</em></a>(<a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-cubeCoord" title="OAI.LeanBlast.GotsmanLinial.cubeCoord"><em>plus-minus-one point</em></a>(x))(p).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">polynomialValue</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.polynomialValue</code><pre><code>noncomputable def polynomialValue {n : ℕ} (p : MvPolynomial (Fin n) ℝ)
+    (x : Cube n) : ℝ :=
+  MvPolynomial.eval (cubeCoord x) p</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L35">ComparatorChallenges/GotsmanLinial.lean, line 35</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( p : ( MvPolynomial ( Fin n ) ℝ ) ) , ∀ ( x : ( OAI.LeanBlast.GotsmanLinial.Cube n ) ) , ( ( OAI.LeanBlast.GotsmanLinial.polynomialValue p x ) = ( ( MvPolynomial.eval ( OAI.LeanBlast.GotsmanLinial.cubeCoord x ) ) p ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LeanBlast-GotsmanLinial-polynomialThreshold">
+            <h3><em>polynomial threshold function</em> <code>OAI.LeanBlast.GotsmanLinial.polynomialThreshold</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let x be an element of <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n).</p>
+<p>By definition,</p><div class="display"><em title="OAI.LeanBlast.GotsmanLinial.polynomialThreshold">polynomial threshold function</em>(p, x) = <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-thresholdSign" title="OAI.LeanBlast.GotsmanLinial.thresholdSign"><em>threshold sign</em></a>(<a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-polynomialValue" title="OAI.LeanBlast.GotsmanLinial.polynomialValue"><em>value at the cube point</em></a>(p, x)).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let p be an element of <a class="label" href="#label-MvPolynomial" title="MvPolynomial"><em>multivariate polynomial ring</em></a>({0, …, n − 1}, ℝ). Let x be an element of <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-Cube" title="OAI.LeanBlast.GotsmanLinial.Cube"><em>Boolean cube</em></a>(n).</p>
+<p>By definition,</p><div class="display"><em title="OAI.LeanBlast.GotsmanLinial.polynomialThreshold">polynomial threshold function</em>(p, x) = <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-thresholdSign" title="OAI.LeanBlast.GotsmanLinial.thresholdSign"><em>threshold sign</em></a>(<a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-polynomialValue" title="OAI.LeanBlast.GotsmanLinial.polynomialValue"><em>value at the cube point</em></a>(p, x)).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">polynomialThreshold</code></summary>
+              <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.polynomialThreshold</code><pre><code>noncomputable def polynomialThreshold {n : ℕ} (p : MvPolynomial (Fin n) ℝ) :
+    Cube n → ℝ :=
+  fun x =&gt; thresholdSign (polynomialValue p x)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L39">ComparatorChallenges/GotsmanLinial.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( p : ( MvPolynomial ( Fin n ) ℝ ) ) , ∀ ( x : ( OAI.LeanBlast.GotsmanLinial.Cube n ) ) , ( ( OAI.LeanBlast.GotsmanLinial.polynomialThreshold p x ) = ( OAI.LeanBlast.GotsmanLinial.thresholdSign ( OAI.LeanBlast.GotsmanLinial.polynomialValue p x ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="gotsmanLinialStatement" aria-labelledby="gotsmanLinialStatement-title">
+  <h2 id="gotsmanLinialStatement-title"><span class="locator"><code>gotsmanLinialStatement</code></span> <span class="title">Average sensitivity of polynomial threshold functions</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/127.md">lean/docs/127.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalized result proves the average-sensitivity bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>8</mn><mi>d</mi><msqrt><mi>n</mi></msqrt></mrow><annotation encoding="application/x-tex">8d\sqrt n</annotation></semantics></math> for every Boolean threshold function defined by a real multilinear polynomial of degree at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> on the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-dimensional cube. The sign convention assigns value <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> at zero. This establishes the stated asymptotic bound, rather than the separate conjecture identifying exact extremizers.</p></blockquote><details class="terms"><summary>The paper of result 127 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Average-Sensitivity-of-Polynomial-Threshold-Functions-September-25-2026/main.pdf">Average sensitivity of polynomial threshold functions</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.LeanBlast.GotsmanLinial.gotsmanLinialStatement"><p>Let n and d be natural numbers.</p>
+<p>Suppose that 1 ≤ n. Suppose that 1 ≤ d. Suppose that d ≤ n.</p>
+<p>Let p be an element of <a class="label" href="#label-MvPolynomial" title="MvPolynomial"><em>multivariate polynomial ring</em></a>({0, …, n − 1}, ℝ).</p>
+<p>Suppose that p <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-IsMultilinear" title="OAI.LeanBlast.GotsmanLinial.IsMultilinear"><em>is multilinear</em></a>. Suppose that <a class="label" href="#label-MvPolynomial-totalDegree" title="MvPolynomial.totalDegree"><em>total degree</em></a>(p) ≤ d.</p>
+<p>Then <a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-averageSensitivity" title="OAI.LeanBlast.GotsmanLinial.averageSensitivity"><em>average sensitivity</em></a>(<a class="label" href="#def-OAI-LeanBlast-GotsmanLinial-polynomialThreshold" title="OAI.LeanBlast.GotsmanLinial.polynomialThreshold"><em>polynomial threshold function</em></a>(p)) ≤ 8 · d · √n.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">gotsmanLinialStatement</code></summary>
+    <div class="source"><code class="name">OAI.LeanBlast.GotsmanLinial.gotsmanLinialStatement</code><pre><code>theorem gotsmanLinialStatement : GotsmanLinialStatement</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L49">ComparatorChallenges/GotsmanLinial.lean, line 49</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n d : ℕ ) , ∀ ( _ : ( 1 ≤ n ) ) , ∀ ( _ : ( 1 ≤ d ) ) , ∀ ( _ : ( d ≤ n ) ) , ∀ ( p : ( MvPolynomial ( Fin n ) ℝ ) ) , ∀ ( _ : ( OAI.LeanBlast.GotsmanLinial.IsMultilinear p ) ) , ∀ ( _ : ( ( MvPolynomial.totalDegree p ) ≤ d ) ) , ( ( OAI.LeanBlast.GotsmanLinial.averageSensitivity ( OAI.LeanBlast.GotsmanLinial.polynomialThreshold p ) ) ≤ ( ( 8 * d ) * ( Real.sqrt n ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (15)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-LeanBlast-GotsmanLinial-averageSensitivity"><td><em>average sensitivity</em></td><td></td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>averageSensitivity</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-averageSensitivity">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L29">ComparatorChallenges/GotsmanLinial.lean, line 29</a></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-Cube"><td><em>Boolean cube</em></td><td>the n-dimensional cube, as the bit vectors of length n (a bit true stands for the coordinate 1, false for −1)</td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>Cube</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-Cube">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L13">ComparatorChallenges/GotsmanLinial.lean, line 13</a></td></tr><tr id="label-MvPolynomial-eval"><td><em>evaluation at</em></td><td>the value of a polynomial at the given point</td><td><code>MvPolynomial.<wbr>eval</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Eval.lean#L256">Mathlib/Algebra/MvPolynomial/Eval.lean, line 256</a></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-flip"><td><em>flip</em></td><td></td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>flip</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-flip">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L18">ComparatorChallenges/GotsmanLinial.lean, line 18</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-IsMultilinear"><td><em>is multilinear</em></td><td></td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>IsMultilinear</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-IsMultilinear">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L32">ComparatorChallenges/GotsmanLinial.lean, line 32</a></td></tr><tr id="label-MvPolynomial"><td><em>multivariate polynomial ring</em></td><td>the polynomials in the variables I with coefficients in F</td><td><code>MvPolynomial</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Basic.lean#L82">Mathlib/Algebra/MvPolynomial/Basic.lean, line 82</a></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-cubeCoord"><td><em>plus-minus-one point</em></td><td>the point of {−1, 1}^n of a cube vertex: coordinate 1 for true, −1 for false</td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>cubeCoord</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-cubeCoord">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L15">ComparatorChallenges/GotsmanLinial.lean, line 15</a></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-polynomialThreshold"><td><em>polynomial threshold function</em></td><td>the function x ↦ sign(p(x)) on the cube, with the sign 1 at zero</td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>polynomialThreshold</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-polynomialThreshold">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L39">ComparatorChallenges/GotsmanLinial.lean, line 39</a></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-sensitiveVertices"><td><em>sensitive vertices</em></td><td></td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>sensitiveVertices</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-sensitiveVertices">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L24">ComparatorChallenges/GotsmanLinial.lean, line 24</a></td></tr><tr id="label-MvPolynomial-support"><td><em>support</em></td><td></td><td><code>MvPolynomial.<wbr>support</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Basic.lean#L462">Mathlib/Algebra/MvPolynomial/Basic.lean, line 462</a></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-thresholdSign"><td><em>threshold sign</em></td><td>1 for a nonnegative number, −1 for a negative one (the sign with value 1 at zero)</td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>thresholdSign</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-thresholdSign">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L21">ComparatorChallenges/GotsmanLinial.lean, line 21</a></td></tr><tr id="label-MvPolynomial-totalDegree"><td><em>total degree</em></td><td></td><td><code>MvPolynomial.<wbr>totalDegree</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Degrees.lean#L432">Mathlib/Algebra/MvPolynomial/Degrees.lean, line 432</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-OAI-LeanBlast-GotsmanLinial-polynomialValue"><td><em>value at the cube point</em></td><td>the value of the polynomial at the ±1 point of the cube vertex</td><td><code>OAI.<wbr>LeanBlast.<wbr>GotsmanLinial.<wbr>polynomialValue</code></td><td><a href="#def-OAI-LeanBlast-GotsmanLinial-polynomialValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/GotsmanLinial.lean#L35">ComparatorChallenges/GotsmanLinial.lean, line 35</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/GotsmanLinial.md">the checked readings</a> (SHA-256 <code>d59707246008…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/127.md">lean/docs/127.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

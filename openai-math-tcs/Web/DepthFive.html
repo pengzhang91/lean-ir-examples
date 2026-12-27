@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DepthFive · Homogeneous depth-five lower bounds for iterated matrix multiplication (result 135) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page DepthFive &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Homogeneous depth-five lower bounds for iterated matrix multiplication (result 135)</h1>
+      <p class="authors">ComparatorChallenges/DepthFive.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Homogeneous depth-five bounds for iterated matrix multiplication</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="GeneralizedStarHeight.html">← GeneralizedStarHeight</a><a href="index.html">All pages</a><a href="OneTapeSpace.html">OneTapeSpace →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let c be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(K, n).</p></div>
+          </div><div class="ir-setting" id="throughout-b">
+            <h3>Setting B</h3>
+            <div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (15)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-Problem335-D5Leaf">
+            <h3><em>circuit leaf</em> <code>OAI.Problem335.D5Leaf</code></h3>
+            <div class="reading"><p>Let K be a type. Let n ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-Problem335-D5Leaf-scalar" title="OAI.Problem335.D5Leaf.scalar"><em>scalar leaf</em></a>(n, k) is an element of <em title="OAI.Problem335.D5Leaf">circuit leaf</em>(K, n) for every element k of K.</li><li><a class="label" href="#def-OAI-Problem335-D5Leaf-variable" title="OAI.Problem335.D5Leaf.variable"><em>variable leaf</em></a>(K, p) is an element of <em title="OAI.Problem335.D5Leaf">circuit leaf</em>(K, n) for every tuple p in {0, …, n − 1} × {0, …, n − 1} × {0, …, n − 1}.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">D5Leaf</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.D5Leaf</code><pre><code>inductive D5Leaf (K : Type u) (n : ℕ) where
+  | scalar : K → D5Leaf K n
+  | variable : (Fin n × Fin n × Fin n) → D5Leaf K n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L12">ComparatorChallenges/DepthFive.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) , ∀ ( n : ℕ ) , ( ( ∀ k : K , ( IRStatement.Glossary.IsElement ( OAI.Problem335.D5Leaf K n ) ( ir_named% OAI.Problem335.D5Leaf.scalar [n] n k ) ) ) ) ∧ ( ( ∀ p : ( ( Fin n ) × ( ( Fin n ) × ( Fin n ) )) , ( IRStatement.Glossary.IsElement ( OAI.Problem335.D5Leaf K n ) ( ir_named% OAI.Problem335.D5Leaf.variable [K] K p ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>scalar leaf</em> and <em>variable leaf</em></summary>
+            <div class="definition" id="def-OAI-Problem335-D5Leaf-scalar">
+            <h3><em>scalar leaf</em> <code>OAI.Problem335.D5Leaf.scalar</code></h3>
+            <div class="reading"><p>Let K be a type. Let n ∈ ℕ. Let k be an element of K.</p>
+<p>Then <em title="OAI.Problem335.D5Leaf.scalar">scalar leaf</em>(n, k) is an element of <a class="label" href="#def-OAI-Problem335-D5Leaf" title="OAI.Problem335.D5Leaf"><em>circuit leaf</em></a>(K, n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">scalar</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.D5Leaf.scalar</code><pre><code>  | scalar : K → D5Leaf K n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L13">ComparatorChallenges/DepthFive.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) , ∀ ( n : ℕ ) , ∀ ( k : K ) , ( IRStatement.Glossary.IsElement ( OAI.Problem335.D5Leaf K n ) ( ir_named% OAI.Problem335.D5Leaf.scalar [n] n k ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-D5Leaf-variable">
+            <h3><em>variable leaf</em> <code>OAI.Problem335.D5Leaf.variable</code></h3>
+            <div class="reading"><p>Let K be a type. Let n ∈ ℕ. Let p be a tuple in {0, …, n − 1} × {0, …, n − 1} × {0, …, n − 1}.</p>
+<p>Then <em title="OAI.Problem335.D5Leaf.variable">variable leaf</em>(K, p) is an element of <a class="label" href="#def-OAI-Problem335-D5Leaf" title="OAI.Problem335.D5Leaf"><em>circuit leaf</em></a>(K, n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">variable</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.D5Leaf.variable</code><pre><code>  | variable : (Fin n × Fin n × Fin n) → D5Leaf K n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L14">ComparatorChallenges/DepthFive.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) , ∀ ( n : ℕ ) , ∀ ( p : ( ( Fin n ) × ( ( Fin n ) × ( Fin n ) )) ) , ( IRStatement.Glossary.IsElement ( OAI.Problem335.D5Leaf K n ) ( ir_named% OAI.Problem335.D5Leaf.variable [K] K p ) )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-d5LeafDegree">
+            <h3><em>leaf degree</em> <code>OAI.Problem335.d5LeafDegree</code></h3>
+            <div class="reading"><p>Let K be a type. Let n ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.Problem335.d5LeafDegree">leaf degree</em>(<a class="label" href="#def-OAI-Problem335-D5Leaf-scalar" title="OAI.Problem335.D5Leaf.scalar"><em>scalar leaf</em></a>(n, a)) = 0 for every element a of K.</li><li><em title="OAI.Problem335.d5LeafDegree">leaf degree</em>(<a class="label" href="#def-OAI-Problem335-D5Leaf-variable" title="OAI.Problem335.D5Leaf.variable"><em>variable leaf</em></a>(K, a)) = 1 for every tuple a in {0, …, n − 1} × {0, …, n − 1} × {0, …, n − 1}.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">d5LeafDegree</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.d5LeafDegree</code><pre><code>def d5LeafDegree {K : Type u} {n : ℕ} : D5Leaf K n → ℕ
+  | D5Leaf.scalar _ =&gt; 0
+  | D5Leaf.variable _ =&gt; 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L16">ComparatorChallenges/DepthFive.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) , ∀ ( n : ℕ ) , ( ( ∀ a : K , ( ( OAI.Problem335.d5LeafDegree ( ir_named% OAI.Problem335.D5Leaf.scalar [n] n a ) ) = 0 ) ) ) ∧ ( ( ∀ a : ( ( Fin n ) × ( ( Fin n ) × ( Fin n ) )) , ( ( OAI.Problem335.d5LeafDegree ( ir_named% OAI.Problem335.D5Leaf.variable [K] K a ) ) = 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit">
+            <h3><em>homogeneous depth-five circuit</em> <code>OAI.Problem335.Depth5Circuit</code></h3>
+            <div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n and leafCount be natural numbers. Let leaves be a function from {0, …, leafCount − 1} to <a class="label" href="#def-OAI-Problem335-D5Leaf" title="OAI.Problem335.D5Leaf"><em>circuit leaf</em></a>(K, n). Let bottomCount ∈ ℕ. Let bottomInputs be a function from {0, …, bottomCount − 1} to lists of pairs in K × {0, …, leafCount − 1}. Let bottomDegree be a function from {0, …, bottomCount − 1} to ℕ.</p>
+<p>Suppose that for every i ∈ {0, …, bottomCount − 1}, <a class="label" href="#def-OAI-Problem335-d5LeafDegree" title="OAI.Problem335.d5LeafDegree"><em>leaf degree</em></a>(leaves((the second component of e))) = bottomDegree(i) for every e ∈ bottomInputs(i). Suppose that for every i ∈ {0, …, bottomCount − 1}, if bottomInputs(i) = [], then bottomDegree(i) = 0.</p>
+<p>Let lowerCount ∈ ℕ. Let lowerInputs be a function from {0, …, lowerCount − 1} to lists of elements of {0, …, bottomCount − 1}. Let middleCount ∈ ℕ. Let middleInputs be a function from {0, …, middleCount − 1} to lists of pairs in K × {0, …, lowerCount − 1}. Let middleDegree be a function from {0, …, middleCount − 1} to ℕ.</p>
+<p>Suppose that for every i ∈ {0, …, middleCount − 1}, <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of bottomDegree(x) for the entries x of lowerInputs((the second component of e)))) = middleDegree(i) for every e ∈ middleInputs(i). Suppose that for every i ∈ {0, …, middleCount − 1}, if middleInputs(i) = [], then middleDegree(i) = 0.</p>
+<p>Let upperCount ∈ ℕ. Let upperInputs be a function from {0, …, upperCount − 1} to lists of elements of {0, …, middleCount − 1}. Let outputInputs be a list of pairs in K × {0, …, upperCount − 1}. Let outputDegree ∈ ℕ.</p>
+<p>Suppose that <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of middleDegree(y) for the entries y of upperInputs((the second component of e)))) = outputDegree for every e ∈ outputInputs. Suppose that if outputInputs = [], then outputDegree = 0.</p>
+<p>Together, these make the element of <em title="OAI.Problem335.Depth5Circuit">homogeneous depth-five circuit</em>(K, n) whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.leafCount"><em>number of leaves</em></a> is leafCount, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.leaves"><em>leaves</em></a> are leaves, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomCount"><em>number of bottom sum gates</em></a> is bottomCount, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomInputs"><em>bottom sum gate inputs</em></a> are bottomInputs, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomDegree"><em>bottom sum gate formal degree</em></a> is bottomDegree, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerCount"><em>number of lower product gates</em></a> is lowerCount, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerInputs"><em>lower product gate inputs</em></a> are lowerInputs, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleCount"><em>number of middle sum gates</em></a> is middleCount, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleInputs"><em>middle sum gate inputs</em></a> are middleInputs, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleDegree"><em>middle sum gate formal degree</em></a> is middleDegree, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperCount"><em>number of upper product gates</em></a> is upperCount, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperInputs"><em>upper product gate inputs</em></a> are upperInputs, whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.outputInputs"><em>output gate inputs</em></a> are outputInputs and whose <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.outputDegree"><em>output gate formal degree</em></a> is outputDegree.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Depth5Circuit</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit</code><pre><code>structure Depth5Circuit (K : Type u) [CommSemiring K] (n : ℕ) where
+  leafCount : ℕ
+  leaves : Fin leafCount → D5Leaf K n
+  bottomCount : ℕ
+  bottomInputs : Fin bottomCount → List (K × Fin leafCount)
+  bottomDegree : Fin bottomCount → ℕ
+  bottomHomogeneous :
+    ∀ i entry, entry ∈ bottomInputs i → d5LeafDegree (leaves entry.2) = bottomDegree i
+  bottomEmpty :
+    ∀ i, bottomInputs i = [] → bottomDegree i = 0
+  lowerCount : ℕ
+  lowerInputs : Fin lowerCount → List (Fin bottomCount)
+  middleCount : ℕ
+  middleInputs : Fin middleCount → List (K × Fin lowerCount)
+  middleDegree : Fin middleCount → ℕ
+  middleHomogeneous :
+    ∀ i entry, entry ∈ middleInputs i →
+      ((lowerInputs entry.2).map bottomDegree).sum = middleDegree i
+  middleEmpty :
+    ∀ i, middleInputs i = [] → middleDegree i = 0
+  upperCount : ℕ
+  upperInputs : Fin upperCount → List (Fin middleCount)
+  outputInputs : List (K × Fin upperCount)
+  outputDegree : ℕ
+  outputHomogeneous :
+    ∀ entry, entry ∈ outputInputs →
+      ((upperInputs entry.2).map middleDegree).sum = outputDegree
+  outputEmpty :
+    outputInputs = [] → outputDegree = 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L20">ComparatorChallenges/DepthFive.lean, line 20</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n leafCount : ℕ ) , ∀ ( leaves : ( ( Fin leafCount ) → ( OAI.Problem335.D5Leaf K n ) ) ) , ∀ ( bottomCount : ℕ ) , ∀ ( bottomInputs : ( ( Fin bottomCount ) → ( List ( K × ( Fin leafCount ) ) ) ) ) , ∀ ( bottomDegree : ( ( Fin bottomCount ) → ℕ ) ) , ∀ ( _ : ( ∀ i : ( Fin bottomCount ) , ( ∀ e ∈ ( bottomInputs i ) , ( ( OAI.Problem335.d5LeafDegree ( leaves ( Prod.snd e ) ) ) = ( bottomDegree i ) ) ) ) ) , ∀ ( _ : ( ∀ i : ( Fin bottomCount ) , ( ∀ ( _ : ( ( bottomInputs i ) = [] ) ) , ( ( bottomDegree i ) = 0 ) ) ) ) , ∀ ( lowerCount : ℕ ) , ∀ ( lowerInputs : ( ( Fin lowerCount ) → ( List ( Fin bottomCount ) ) ) ) , ∀ ( middleCount : ℕ ) , ∀ ( middleInputs : ( ( Fin middleCount ) → ( List ( K × ( Fin lowerCount ) ) ) ) ) , ∀ ( middleDegree : ( ( Fin middleCount ) → ℕ ) ) , ∀ ( _ : ( ∀ i : ( Fin middleCount ) , ( ∀ e ∈ ( middleInputs i ) , ( ( List.sum ( List.map ( fun x =&gt; ( bottomDegree x ) ) ( lowerInputs ( Prod.snd e ) ) ) ) = ( middleDegree i ) ) ) ) ) , ∀ ( _ : ( ∀ i : ( Fin middleCount ) , ( ∀ ( _ : ( ( middleInputs i ) = [] ) ) , ( ( middleDegree i ) = 0 ) ) ) ) , ∀ ( upperCount : ℕ ) , ∀ ( upperInputs : ( ( Fin upperCount ) → ( List ( Fin middleCount ) ) ) ) , ∀ ( outputInputs : ( List ( K × ( Fin upperCount ) ) ) ) , ∀ ( outputDegree : ℕ ) , ∀ ( _ : ( ∀ e ∈ outputInputs , ( ( List.sum ( List.map ( fun y =&gt; ( middleDegree y ) ) ( upperInputs ( Prod.snd e ) ) ) ) = outputDegree ) ) ) , ∀ ( _ : ( ∀ ( _ : ( outputInputs = [] ) ) , ( outputDegree = 0 ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.Problem335.Depth5Circuit K n ) ( OAI.Problem335.Depth5Circuit.mk (bottomHomogeneous := by assumption) (bottomEmpty := by assumption) (middleHomogeneous := by assumption) (middleEmpty := by assumption) (outputHomogeneous := by assumption) (outputEmpty := by assumption) ( leafCount := leafCount ) ( leaves := leaves ) ( bottomCount := bottomCount ) ( bottomInputs := bottomInputs ) ( bottomDegree := bottomDegree ) ( lowerCount := lowerCount ) ( lowerInputs := lowerInputs ) ( middleCount := middleCount ) ( middleInputs := middleInputs ) ( middleDegree := middleDegree ) ( upperCount := upperCount ) ( upperInputs := upperInputs ) ( outputInputs := outputInputs ) ( outputDegree := outputDegree ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>mk</em> and its fields <em>number of leaves</em>, <em>leaves</em>, <em>number of bottom sum gates</em>, <em>bottom sum gate inputs</em>, <em>bottom sum gate formal degree</em>, <em>number of lower product gates</em>, <em>lower product gate inputs</em>, <em>number of middle sum gates</em>, <em>middle sum gate inputs</em>, <em>middle sum gate formal degree</em>, <em>number of upper product gates</em>, <em>upper product gate inputs</em>, <em>output gate inputs</em> and <em>output gate formal degree</em></summary>
+            <div class="definition" id="def-OAI-Problem335-Depth5Circuit-mk">
+            <h3><em>mk</em> <code>OAI.Problem335.Depth5Circuit.mk</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.mk">mk</em> is the constructor of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.mk</code><pre><code>structure Depth5Circuit (K : Type u) [CommSemiring K] (n : ℕ) where
+  leafCount : ℕ
+  leaves : Fin leafCount → D5Leaf K n
+  bottomCount : ℕ
+  bottomInputs : Fin bottomCount → List (K × Fin leafCount)
+  bottomDegree : Fin bottomCount → ℕ
+  bottomHomogeneous :
+    ∀ i entry, entry ∈ bottomInputs i → d5LeafDegree (leaves entry.2) = bottomDegree i
+  bottomEmpty :
+    ∀ i, bottomInputs i = [] → bottomDegree i = 0
+  lowerCount : ℕ
+  lowerInputs : Fin lowerCount → List (Fin bottomCount)
+  middleCount : ℕ
+  middleInputs : Fin middleCount → List (K × Fin lowerCount)
+  middleDegree : Fin middleCount → ℕ
+  middleHomogeneous :
+    ∀ i entry, entry ∈ middleInputs i →
+      ((lowerInputs entry.2).map bottomDegree).sum = middleDegree i
+  middleEmpty :
+    ∀ i, middleInputs i = [] → middleDegree i = 0
+  upperCount : ℕ
+  upperInputs : Fin upperCount → List (Fin middleCount)
+  outputInputs : List (K × Fin upperCount)
+  outputDegree : ℕ
+  outputHomogeneous :
+    ∀ entry, entry ∈ outputInputs →
+      ((upperInputs entry.2).map middleDegree).sum = outputDegree
+  outputEmpty :
+    outputInputs = [] → outputDegree = 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L20">ComparatorChallenges/DepthFive.lean, line 20</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-leafCount">
+            <h3><em>number of leaves</em> <code>OAI.Problem335.Depth5Circuit.leafCount</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.leafCount">number of leaves</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">leafCount</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.leafCount</code><pre><code>  leafCount : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L21">ComparatorChallenges/DepthFive.lean, line 21</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-leaves">
+            <h3><em>leaves</em> <code>OAI.Problem335.Depth5Circuit.leaves</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.leaves">leaves</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">leaves</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.leaves</code><pre><code>  leaves : Fin leafCount → D5Leaf K n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L22">ComparatorChallenges/DepthFive.lean, line 22</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-bottomCount">
+            <h3><em>number of bottom sum gates</em> <code>OAI.Problem335.Depth5Circuit.bottomCount</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.bottomCount">number of bottom sum gates</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bottomCount</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.bottomCount</code><pre><code>  bottomCount : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L23">ComparatorChallenges/DepthFive.lean, line 23</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-bottomInputs">
+            <h3><em>bottom sum gate inputs</em> <code>OAI.Problem335.Depth5Circuit.bottomInputs</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.bottomInputs">bottom sum gate inputs</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bottomInputs</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.bottomInputs</code><pre><code>  bottomInputs : Fin bottomCount → List (K × Fin leafCount)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L24">ComparatorChallenges/DepthFive.lean, line 24</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-bottomDegree">
+            <h3><em>bottom sum gate formal degree</em> <code>OAI.Problem335.Depth5Circuit.bottomDegree</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.bottomDegree">bottom sum gate formal degree</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bottomDegree</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.bottomDegree</code><pre><code>  bottomDegree : Fin bottomCount → ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L25">ComparatorChallenges/DepthFive.lean, line 25</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-lowerCount">
+            <h3><em>number of lower product gates</em> <code>OAI.Problem335.Depth5Circuit.lowerCount</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.lowerCount">number of lower product gates</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">lowerCount</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.lowerCount</code><pre><code>  lowerCount : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L30">ComparatorChallenges/DepthFive.lean, line 30</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-lowerInputs">
+            <h3><em>lower product gate inputs</em> <code>OAI.Problem335.Depth5Circuit.lowerInputs</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.lowerInputs">lower product gate inputs</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">lowerInputs</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.lowerInputs</code><pre><code>  lowerInputs : Fin lowerCount → List (Fin bottomCount)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L31">ComparatorChallenges/DepthFive.lean, line 31</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-middleCount">
+            <h3><em>number of middle sum gates</em> <code>OAI.Problem335.Depth5Circuit.middleCount</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.middleCount">number of middle sum gates</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">middleCount</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.middleCount</code><pre><code>  middleCount : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L32">ComparatorChallenges/DepthFive.lean, line 32</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-middleInputs">
+            <h3><em>middle sum gate inputs</em> <code>OAI.Problem335.Depth5Circuit.middleInputs</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.middleInputs">middle sum gate inputs</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">middleInputs</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.middleInputs</code><pre><code>  middleInputs : Fin middleCount → List (K × Fin lowerCount)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L33">ComparatorChallenges/DepthFive.lean, line 33</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-middleDegree">
+            <h3><em>middle sum gate formal degree</em> <code>OAI.Problem335.Depth5Circuit.middleDegree</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.middleDegree">middle sum gate formal degree</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">middleDegree</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.middleDegree</code><pre><code>  middleDegree : Fin middleCount → ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L34">ComparatorChallenges/DepthFive.lean, line 34</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-upperCount">
+            <h3><em>number of upper product gates</em> <code>OAI.Problem335.Depth5Circuit.upperCount</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.upperCount">number of upper product gates</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">upperCount</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.upperCount</code><pre><code>  upperCount : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L40">ComparatorChallenges/DepthFive.lean, line 40</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-upperInputs">
+            <h3><em>upper product gate inputs</em> <code>OAI.Problem335.Depth5Circuit.upperInputs</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.upperInputs">upper product gate inputs</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">upperInputs</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.upperInputs</code><pre><code>  upperInputs : Fin upperCount → List (Fin middleCount)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L41">ComparatorChallenges/DepthFive.lean, line 41</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-outputInputs">
+            <h3><em>output gate inputs</em> <code>OAI.Problem335.Depth5Circuit.outputInputs</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.outputInputs">output gate inputs</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">outputInputs</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.outputInputs</code><pre><code>  outputInputs : List (K × Fin upperCount)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L42">ComparatorChallenges/DepthFive.lean, line 42</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-Depth5Circuit-outputDegree">
+            <h3><em>output gate formal degree</em> <code>OAI.Problem335.Depth5Circuit.outputDegree</code></h3>
+            <div class="reading"><p><em title="OAI.Problem335.Depth5Circuit.outputDegree">output gate formal degree</em> is a field of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>: the entry of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">outputDegree</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.Depth5Circuit.outputDegree</code><pre><code>  outputDegree : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L43">ComparatorChallenges/DepthFive.lean, line 43</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-d5LeafValue">
+            <h3><em>leaf value</em> <code>OAI.Problem335.d5LeafValue</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a></p>
+<p>All of the following hold:</p><ul><li><em title="OAI.Problem335.d5LeafValue">leaf value</em>(<a class="label" href="#def-OAI-Problem335-D5Leaf-scalar" title="OAI.Problem335.D5Leaf.scalar"><em>scalar leaf</em></a>(n, a)) = (<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)(a) for every element a of K.</li><li><em title="OAI.Problem335.d5LeafValue">leaf value</em>(<a class="label" href="#def-OAI-Problem335-D5Leaf-variable" title="OAI.Problem335.D5Leaf.variable"><em>variable leaf</em></a>(K, a)) = <a class="label" href="#label-MvPolynomial-X" title="MvPolynomial.X"><em>polynomial variable</em></a>(a) for every tuple a in {0, …, n − 1} × {0, …, n − 1} × {0, …, n − 1}.</li></ul><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.Problem335.d5LeafValue">leaf value</em>(<a class="label" href="#def-OAI-Problem335-D5Leaf-scalar" title="OAI.Problem335.D5Leaf.scalar"><em>scalar leaf</em></a>(n, a)) = (<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)(a) for every element a of K.</li><li><em title="OAI.Problem335.d5LeafValue">leaf value</em>(<a class="label" href="#def-OAI-Problem335-D5Leaf-variable" title="OAI.Problem335.D5Leaf.variable"><em>variable leaf</em></a>(K, a)) = <a class="label" href="#label-MvPolynomial-X" title="MvPolynomial.X"><em>polynomial variable</em></a>(a) for every tuple a in {0, …, n − 1} × {0, …, n − 1} × {0, …, n − 1}.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">d5LeafValue</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.d5LeafValue</code><pre><code>def d5LeafValue {K : Type u} [CommSemiring K] {n : ℕ}
+    (x : D5Leaf K n) : MvPolynomial (Fin n × Fin n × Fin n) K :=
+  match x with
+  | D5Leaf.scalar a =&gt; MvPolynomial.C a
+  | D5Leaf.variable i =&gt; MvPolynomial.X i</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L50">ComparatorChallenges/DepthFive.lean, line 50</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ( ( ∀ a : K , ( ( OAI.Problem335.d5LeafValue ( ir_named% OAI.Problem335.D5Leaf.scalar [n] n a ) ) = ( MvPolynomial.C a ) ) ) ) ∧ ( ( ∀ a : ( ( Fin n ) × ( ( Fin n ) × ( Fin n ) )) , ( ( OAI.Problem335.d5LeafValue ( ir_named% OAI.Problem335.D5Leaf.variable [K] K a ) ) = ( MvPolynomial.X a ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-bottomValue">
+            <h3><em>bottom sum gate value</em> <code>OAI.Problem335.bottomValue</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomCount"><em>number of bottom sum gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.bottomValue">bottom sum gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of ((<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)((the first component of e)) · <a class="label" href="#def-OAI-Problem335-d5LeafValue" title="OAI.Problem335.d5LeafValue"><em>leaf value</em></a>(<a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.leaves"><em>leaves</em></a>(c, (the second component of e)))) for the entries e of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomInputs"><em>bottom sum gate inputs</em></a>(c, i))).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let c be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(K, n). Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomCount"><em>number of bottom sum gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.bottomValue">bottom sum gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of ((<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)((the first component of e)) · <a class="label" href="#def-OAI-Problem335-d5LeafValue" title="OAI.Problem335.d5LeafValue"><em>leaf value</em></a>(<a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.leaves"><em>leaves</em></a>(c, (the second component of e)))) for the entries e of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomInputs"><em>bottom sum gate inputs</em></a>(c, i))).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bottomValue</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.bottomValue</code><pre><code>def bottomValue {K : Type u} [CommSemiring K] {n : ℕ}
+    (c : Depth5Circuit K n) (i : Fin c.bottomCount) :
+    MvPolynomial (Fin n × Fin n × Fin n) K := by
+  classical
+  exact ((c.bottomInputs i).map (fun entry =&gt;
+    MvPolynomial.C entry.1 * d5LeafValue (c.leaves entry.2))).sum</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L56">ComparatorChallenges/DepthFive.lean, line 56</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ∀ ( c : ( OAI.Problem335.Depth5Circuit K n ) ) , ∀ ( i : ( Fin ( OAI.Problem335.Depth5Circuit.bottomCount c ) ) ) , ( ( OAI.Problem335.bottomValue c i ) = ( List.sum ( List.map ( fun e =&gt; ( ( MvPolynomial.C ( Prod.fst e ) ) * ( OAI.Problem335.d5LeafValue ( OAI.Problem335.Depth5Circuit.leaves c ( Prod.snd e ) ) ) ) ) ( OAI.Problem335.Depth5Circuit.bottomInputs c i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-lowerValue">
+            <h3><em>lower product gate value</em> <code>OAI.Problem335.lowerValue</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerCount"><em>number of lower product gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.lowerValue">lower product gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>((the list of <a class="label" href="#def-OAI-Problem335-bottomValue" title="OAI.Problem335.bottomValue"><em>bottom sum gate value</em></a>(c, j) for the entries j of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerInputs"><em>lower product gate inputs</em></a>(c, i))).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let c be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(K, n). Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerCount"><em>number of lower product gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.lowerValue">lower product gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>((the list of <a class="label" href="#def-OAI-Problem335-bottomValue" title="OAI.Problem335.bottomValue"><em>bottom sum gate value</em></a>(c, j) for the entries j of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerInputs"><em>lower product gate inputs</em></a>(c, i))).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">lowerValue</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.lowerValue</code><pre><code>def lowerValue {K : Type u} [CommSemiring K] {n : ℕ}
+    (c : Depth5Circuit K n) (i : Fin c.lowerCount) :
+    MvPolynomial (Fin n × Fin n × Fin n) K := by
+  classical
+  exact ((c.lowerInputs i).map (fun j =&gt; bottomValue c j)).prod</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L63">ComparatorChallenges/DepthFive.lean, line 63</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ∀ ( c : ( OAI.Problem335.Depth5Circuit K n ) ) , ∀ ( i : ( Fin ( OAI.Problem335.Depth5Circuit.lowerCount c ) ) ) , ( ( OAI.Problem335.lowerValue c i ) = ( List.prod ( List.map ( fun j =&gt; ( OAI.Problem335.bottomValue c j ) ) ( OAI.Problem335.Depth5Circuit.lowerInputs c i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-middleValue">
+            <h3><em>middle sum gate value</em> <code>OAI.Problem335.middleValue</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleCount"><em>number of middle sum gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.middleValue">middle sum gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of ((<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)((the first component of e)) · <a class="label" href="#def-OAI-Problem335-lowerValue" title="OAI.Problem335.lowerValue"><em>lower product gate value</em></a>(c, (the second component of e))) for the entries e of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleInputs"><em>middle sum gate inputs</em></a>(c, i))).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let c be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(K, n). Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleCount"><em>number of middle sum gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.middleValue">middle sum gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of ((<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)((the first component of e)) · <a class="label" href="#def-OAI-Problem335-lowerValue" title="OAI.Problem335.lowerValue"><em>lower product gate value</em></a>(c, (the second component of e))) for the entries e of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleInputs"><em>middle sum gate inputs</em></a>(c, i))).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">middleValue</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.middleValue</code><pre><code>def middleValue {K : Type u} [CommSemiring K] {n : ℕ}
+    (c : Depth5Circuit K n) (i : Fin c.middleCount) :
+    MvPolynomial (Fin n × Fin n × Fin n) K := by
+  classical
+  exact ((c.middleInputs i).map (fun entry =&gt;
+    MvPolynomial.C entry.1 * lowerValue c entry.2)).sum</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L69">ComparatorChallenges/DepthFive.lean, line 69</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ∀ ( c : ( OAI.Problem335.Depth5Circuit K n ) ) , ∀ ( i : ( Fin ( OAI.Problem335.Depth5Circuit.middleCount c ) ) ) , ( ( OAI.Problem335.middleValue c i ) = ( List.sum ( List.map ( fun e =&gt; ( ( MvPolynomial.C ( Prod.fst e ) ) * ( OAI.Problem335.lowerValue c ( Prod.snd e ) ) ) ) ( OAI.Problem335.Depth5Circuit.middleInputs c i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-upperValue">
+            <h3><em>upper product gate value</em> <code>OAI.Problem335.upperValue</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperCount"><em>number of upper product gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.upperValue">upper product gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>((the list of <a class="label" href="#def-OAI-Problem335-middleValue" title="OAI.Problem335.middleValue"><em>middle sum gate value</em></a>(c, j) for the entries j of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperInputs"><em>upper product gate inputs</em></a>(c, i))).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let c be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(K, n). Let i ∈ {0, …, <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperCount"><em>number of upper product gates</em></a>(c) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.upperValue">upper product gate value</em>(c, i)</div><div>= <a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>((the list of <a class="label" href="#def-OAI-Problem335-middleValue" title="OAI.Problem335.middleValue"><em>middle sum gate value</em></a>(c, j) for the entries j of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperInputs"><em>upper product gate inputs</em></a>(c, i))).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">upperValue</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.upperValue</code><pre><code>def upperValue {K : Type u} [CommSemiring K] {n : ℕ}
+    (c : Depth5Circuit K n) (i : Fin c.upperCount) :
+    MvPolynomial (Fin n × Fin n × Fin n) K := by
+  classical
+  exact ((c.upperInputs i).map (fun j =&gt; middleValue c j)).prod</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L76">ComparatorChallenges/DepthFive.lean, line 76</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ∀ ( c : ( OAI.Problem335.Depth5Circuit K n ) ) , ∀ ( i : ( Fin ( OAI.Problem335.Depth5Circuit.upperCount c ) ) ) , ( ( OAI.Problem335.upperValue c i ) = ( List.prod ( List.map ( fun j =&gt; ( OAI.Problem335.middleValue c j ) ) ( OAI.Problem335.Depth5Circuit.upperInputs c i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-circuitValue">
+            <h3><em>computed polynomial</em> <code>OAI.Problem335.circuitValue</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, the <em title="OAI.Problem335.circuitValue">computed polynomial</em> of c = <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of ((<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)((the first component of e)) · <a class="label" href="#def-OAI-Problem335-upperValue" title="OAI.Problem335.upperValue"><em>upper product gate value</em></a>(c, (the second component of e))) for the entries e of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.outputInputs"><em>output gate inputs</em></a>(c))).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let c be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(K, n).</p>
+<p>By definition, the <em title="OAI.Problem335.circuitValue">computed polynomial</em> of c = <a class="label" href="#label-List-sum" title="List.sum"><em>sum of entries</em></a>((the list of ((<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)((the first component of e)) · <a class="label" href="#def-OAI-Problem335-upperValue" title="OAI.Problem335.upperValue"><em>upper product gate value</em></a>(c, (the second component of e))) for the entries e of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.outputInputs"><em>output gate inputs</em></a>(c))).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">circuitValue</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.circuitValue</code><pre><code>def circuitValue {K : Type u} [CommSemiring K] {n : ℕ}
+    (c : Depth5Circuit K n) : MvPolynomial (Fin n × Fin n × Fin n) K := by
+  classical
+  exact (c.outputInputs.map (fun entry =&gt;
+    MvPolynomial.C entry.1 * upperValue c entry.2)).sum</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L82">ComparatorChallenges/DepthFive.lean, line 82</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ∀ ( c : ( OAI.Problem335.Depth5Circuit K n ) ) , ( ( OAI.Problem335.circuitValue c ) = ( List.sum ( List.map ( fun e =&gt; ( ( MvPolynomial.C ( Prod.fst e ) ) * ( OAI.Problem335.upperValue c ( Prod.snd e ) ) ) ) ( OAI.Problem335.Depth5Circuit.outputInputs c ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-circuitSize">
+            <h3><em>number of nodes</em> <code>OAI.Problem335.circuitSize</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, the <em title="OAI.Problem335.circuitSize">number of nodes</em> of c = <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.leafCount"><em>number of leaves</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomCount"><em>number of bottom sum gates</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerCount"><em>number of lower product gates</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleCount"><em>number of middle sum gates</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperCount"><em>number of upper product gates</em></a>(c) + 1.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let c be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(K, n).</p>
+<p>By definition, the <em title="OAI.Problem335.circuitSize">number of nodes</em> of c = <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.leafCount"><em>number of leaves</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.bottomCount"><em>number of bottom sum gates</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.lowerCount"><em>number of lower product gates</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.middleCount"><em>number of middle sum gates</em></a>(c) + <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit.upperCount"><em>number of upper product gates</em></a>(c) + 1.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">circuitSize</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.circuitSize</code><pre><code>def circuitSize {K : Type u} [CommSemiring K] {n : ℕ}
+    (c : Depth5Circuit K n) : ℕ :=
+  c.leafCount + c.bottomCount + c.lowerCount + c.middleCount + c.upperCount + 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L88">ComparatorChallenges/DepthFive.lean, line 88</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ∀ ( c : ( OAI.Problem335.Depth5Circuit K n ) ) , ( ( OAI.Problem335.circuitSize c ) = ( ( ( ( ( ( OAI.Problem335.Depth5Circuit.leafCount c ) + ( OAI.Problem335.Depth5Circuit.bottomCount c ) ) + ( OAI.Problem335.Depth5Circuit.lowerCount c ) ) + ( OAI.Problem335.Depth5Circuit.middleCount c ) ) + ( OAI.Problem335.Depth5Circuit.upperCount c ) ) + 1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-immLayer">
+            <h3><em>variable matrix</em> <code>OAI.Problem335.immLayer</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let t, i and j be elements of {0, …, n − 1}.</p>
+<p>By definition, <em title="OAI.Problem335.immLayer">variable matrix</em>(K, n, t, i, j) = <a class="label" href="#label-MvPolynomial-X" title="MvPolynomial.X"><em>polynomial variable</em></a>((t, i, j)).</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ. Let t, i and j be elements of {0, …, n − 1}.</p>
+<p>By definition, <em title="OAI.Problem335.immLayer">variable matrix</em>(K, n, t, i, j) = <a class="label" href="#label-MvPolynomial-X" title="MvPolynomial.X"><em>polynomial variable</em></a>((t, i, j)).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">immLayer</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.immLayer</code><pre><code>def immLayer (K : Type u) [CommSemiring K] (n : ℕ) (t : Fin n) :
+    Matrix (Fin n) (Fin n) (MvPolynomial (Fin n × Fin n × Fin n) K) :=
+  fun i j =&gt; MvPolynomial.X (t, i, j)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L92">ComparatorChallenges/DepthFive.lean, line 92</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ∀ ( t i j : ( Fin n ) ) , ( ( OAI.Problem335.immLayer K n t i j ) = ( MvPolynomial.X ( t , i , j ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-imm">
+            <h3><em>iterated matrix multiplication polynomial</em> <code>OAI.Problem335.imm</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a></p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.imm">iterated matrix multiplication polynomial</em>(K, n) =</div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td><a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(t ↦ <a class="label" href="#def-OAI-Problem335-immLayer" title="OAI.Problem335.immLayer"><em>variable matrix</em></a>(K, n, t)), ⟨0⟩, ⟨0⟩)</td><td>if 0 &lt; n,</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let K be a type that is a <a class="label" href="#label-CommSemiring" title="CommSemiring"><em>commutative semiring</em></a>. Let n ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.imm">iterated matrix multiplication polynomial</em>(K, n) =</div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td><a class="label" href="#label-List-prod" title="List.prod"><em>product</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(t ↦ <a class="label" href="#def-OAI-Problem335-immLayer" title="OAI.Problem335.immLayer"><em>variable matrix</em></a>(K, n, t)), ⟨0⟩, ⟨0⟩)</td><td>if 0 &lt; n,</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">imm</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.imm</code><pre><code>def imm (K : Type u) [CommSemiring K] (n : ℕ) :
+    MvPolynomial (Fin n × Fin n × Fin n) K := by
+  classical
+  by_cases h : 0 &lt; n
+  · let matrices :
+        List (Matrix (Fin n) (Fin n)
+          (MvPolynomial (Fin n × Fin n × Fin n) K)) :=
+      List.ofFn (fun t : Fin n =&gt; immLayer K n t)
+    exact matrices.prod ⟨0, h⟩ ⟨0, h⟩
+  · exact 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L96">ComparatorChallenges/DepthFive.lean, line 96</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( K : Type _ ) [ CommSemiring K ] , ∀ ( n : ℕ ) , ( ( OAI.Problem335.imm K n ) = ( if ir_h : ( 0 &lt; n ) then ( List.prod ( List.ofFn ( fun t =&gt; ( OAI.Problem335.immLayer K n t ) ) ) ( ⟨ 0 , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ( ⟨ 0 , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) else 0 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-ceilSqrt">
+            <h3><em>ceiling square root</em> <code>OAI.Problem335.ceilSqrt</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem335.ceilSqrt">ceiling square root</em>(n) = <a class="label" href="#label-Nat-sqrt" title="Nat.sqrt"><em>integer square root</em></a>(n) +</div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>0</td><td>if <a class="label" href="#label-Nat-sqrt" title="Nat.sqrt"><em>integer square root</em></a>(n)<sup>2</sup> = n,</td></tr><tr><td>1</td><td>otherwise.</td></tr></table></div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ceilSqrt</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.ceilSqrt</code><pre><code>def ceilSqrt (n : ℕ) : ℕ :=
+  Nat.sqrt n + if (Nat.sqrt n) ^ 2 = n then 0 else 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L107">ComparatorChallenges/DepthFive.lean, line 107</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.Problem335.ceilSqrt n ) = ( ( Nat.sqrt n ) + ( if ir_h : ( ( ( Nat.sqrt n ) ^ 2 ) = n ) then 0 else 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-ceilDiv">
+            <h3><em>ceiling quotient</em> <code>OAI.Problem335.ceilDiv</code></h3>
+            <div class="reading"><p>Let n and t be natural numbers.</p>
+<p>By definition, <em title="OAI.Problem335.ceilDiv">ceiling quotient</em>(n, t) = ⌊(n + t − 1)₊ / t⌋.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ceilDiv</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.ceilDiv</code><pre><code>def ceilDiv (n t : ℕ) : ℕ :=
+  (n + t - 1) / t</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L110">ComparatorChallenges/DepthFive.lean, line 110</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n t : ℕ ) , ( ( OAI.Problem335.ceilDiv n t ) = ( IRStatement.natDiv ( IRStatement.natSub ( n + t ) 1 ) t ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem335-upperGateBound">
+            <h3><em>explicit gate count</em> <code>OAI.Problem335.upperGateBound</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let t = <a class="label" href="#def-OAI-Problem335-ceilSqrt" title="OAI.Problem335.ceilSqrt"><em>ceiling square root</em></a>(n). Let r = <a class="label" href="#def-OAI-Problem335-ceilDiv" title="OAI.Problem335.ceilDiv"><em>ceiling quotient</em></a>(n, t).</p>
+<p>Then <em title="OAI.Problem335.upperGateBound">explicit gate count</em>(n) = 2 · n<sup>3</sup> + r · n<sup>2</sup> + r · n<sup>t + 1</sup> + n<sup>(r − 1)₊</sup> + 1.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">upperGateBound</code></summary>
+              <div class="source"><code class="name">OAI.Problem335.upperGateBound</code><pre><code>def upperGateBound (n : ℕ) : ℕ :=
+  let t := ceilSqrt n
+  let r := ceilDiv n t
+  2 * n ^ 3 + r * n ^ 2 + r * n ^ (t + 1) + n ^ (r - 1) + 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L113">ComparatorChallenges/DepthFive.lean, line 113</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , let t := ( OAI.Problem335.ceilSqrt n ) ; let r := ( OAI.Problem335.ceilDiv n t ) ; ( ( OAI.Problem335.upperGateBound n ) = ( ( ( ( ( 2 * ( n ^ 3 ) ) + ( r * ( n ^ 2 ) ) ) + ( r * ( n ^ ( t + 1 ) ) ) ) + ( n ^ ( IRStatement.natSub r 1 ) ) ) + 1 ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Homogeneous depth-five bounds for iterated matrix multiplication</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/135.md">lean/docs/135.md</a>, “Scope”</span></h3>
+    <blockquote><p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">I</mi><mi mathvariant="normal">M</mi><mi mathvariant="normal">M</mi></mrow><mrow><mi>n</mi><mo>,</mo><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">\mathrm{IMM}_{n,n}</annotation></semantics></math> be the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(1,1)</annotation></semantics></math> entry of the product of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> independent <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>×</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">n\times n</annotation></semantics></math> variable matrices. The formalization proves that, over every characteristic-zero field, syntactically homogeneous depth-five <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mi mathvariant="normal">Π</mi><mi mathvariant="normal">Σ</mi><mi mathvariant="normal">Π</mi><mi mathvariant="normal">Σ</mi></mrow><annotation encoding="application/x-tex">\Sigma\Pi\Sigma\Pi\Sigma</annotation></semantics></math> circuits computing this polynomial require at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><msqrt><mi>n</mi></msqrt><mi>/</mi><mn>400</mn></mrow></msup><annotation encoding="application/x-tex">n^{\sqrt n/400}</annotation></semantics></math> gates for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, with a threshold independent of the field. Arbitrary bottom support, finite fan-in and fan-out, and sharing are allowed.</p>
+<p>It also gives, over every field and for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math>, circuits with at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><msqrt><mi>n</mi></msqrt><mo>+</mo><mn>4</mn></mrow></msup><annotation encoding="application/x-tex">n^{\sqrt n+4}</annotation></semantics></math> gates. These are the lower and upper bounds selected from the paper.</p></blockquote><details class="terms"><summary>The paper of result 135 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Homogeneous-depth-five-lower-bounds-for-iterated-matrix-multiplication-September-25-2026/Homogeneous-depth-five-lower-bounds-for-iterated-matrix-multiplication-September-25-2026.pdf">Homogeneous depth-five lower bounds for iterated matrix multiplication</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Problem335.main"><p>All of the following hold:</p><ul><li>There is threshold ∈ ℕ with the following property. Let N ≥ threshold. Let circuit be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(ℂ, N). Suppose that the <a class="label" href="#def-OAI-Problem335-circuitValue" title="OAI.Problem335.circuitValue"><em>computed polynomial</em></a> of circuit = <a class="label" href="#def-OAI-Problem335-imm" title="OAI.Problem335.imm"><em>iterated matrix multiplication polynomial</em></a>(ℂ, N). Then in ℝ, N<sup>√N / 400</sup> ≤ the <a class="label" href="#def-OAI-Problem335-circuitSize" title="OAI.Problem335.circuitSize"><em>number of nodes</em></a> of circuit.</li><li>There is threshold ∈ ℕ with the following property. Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>. Assume that F <a class="label" href="#label-CharZero" title="CharZero"><em>has characteristic zero</em></a>. Let N ≥ threshold. Let circuit be an element of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(F, N). Suppose that the <a class="label" href="#def-OAI-Problem335-circuitValue" title="OAI.Problem335.circuitValue"><em>computed polynomial</em></a> of circuit = <a class="label" href="#def-OAI-Problem335-imm" title="OAI.Problem335.imm"><em>iterated matrix multiplication polynomial</em></a>(F, N). Then in ℝ, N<sup>√N / 400</sup> ≤ the <a class="label" href="#def-OAI-Problem335-circuitSize" title="OAI.Problem335.circuitSize"><em>number of nodes</em></a> of circuit.</li><li>Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>. Let N ≥ 2. Then there is an element circuit of <a class="label" href="#def-OAI-Problem335-Depth5Circuit" title="OAI.Problem335.Depth5Circuit"><em>homogeneous depth-five circuit</em></a>(F, N) such that the <a class="label" href="#def-OAI-Problem335-circuitValue" title="OAI.Problem335.circuitValue"><em>computed polynomial</em></a> of circuit = <a class="label" href="#def-OAI-Problem335-imm" title="OAI.Problem335.imm"><em>iterated matrix multiplication polynomial</em></a>(F, N) and the <a class="label" href="#def-OAI-Problem335-circuitSize" title="OAI.Problem335.circuitSize"><em>number of nodes</em></a> of circuit ≤ <a class="label" href="#def-OAI-Problem335-upperGateBound" title="OAI.Problem335.upperGateBound"><em>explicit gate count</em></a>(N) and in ℝ, <a class="label" href="#def-OAI-Problem335-upperGateBound" title="OAI.Problem335.upperGateBound"><em>explicit gate count</em></a>(N) ≤ N<sup>√N + 4</sup>.</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.Problem335.main</code><pre><code>theorem main :
+    (∃ threshold : ℕ, ∀ size : ℕ, threshold ≤ size →
+      ∀ circuit : Depth5Circuit ℂ size, circuitValue circuit = imm ℂ size →
+        (size : ℝ) ^ (Real.sqrt (size : ℝ) / 400) ≤ (circuitSize circuit : ℝ)) ∧
+    (∃ threshold : ℕ, ∀ (FieldType : Type u) [Field FieldType] [CharZero FieldType],
+      ∀ size : ℕ, threshold ≤ size → ∀ circuit : Depth5Circuit FieldType size,
+        circuitValue circuit = imm FieldType size →
+          (size : ℝ) ^ (Real.sqrt (size : ℝ) / 400) ≤ (circuitSize circuit : ℝ)) ∧
+    (∀ (FieldType : Type u) [Field FieldType] (size : ℕ), 2 ≤ size →
+      ∃ circuit : Depth5Circuit FieldType size, circuitValue circuit = imm FieldType size ∧
+        circuitSize circuit ≤ upperGateBound size ∧
+        (upperGateBound size : ℝ) ≤ (size : ℝ) ^ (Real.sqrt (size : ℝ) + 4))</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L118">ComparatorChallenges/DepthFive.lean, line 118</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ( ∃ threshold : ℕ , ∀ ( N : ℕ ) , ∀ ( _ : threshold ≤ N ) , ∀ ( circuit : ( OAI.Problem335.Depth5Circuit ℂ N ) ) , ∀ ( _ : ( ( OAI.Problem335.circuitValue circuit ) = ( OAI.Problem335.imm ℂ N ) ) ) , ( ( ( N ^ ( ( Real.sqrt N ) / 400 ) ) : ℝ ) ≤ ( ( OAI.Problem335.circuitSize circuit ) : ℝ ) ) ) ) ∧ ( ( ( ∃ threshold : ℕ , ∀ ( F : Type _ ) [ Field F ] , ∀ [ CharZero F ] , ∀ ( N : ℕ ) , ∀ ( _ : threshold ≤ N ) , ∀ ( circuit : ( OAI.Problem335.Depth5Circuit F N ) ) , ∀ ( _ : ( ( OAI.Problem335.circuitValue circuit ) = ( OAI.Problem335.imm F N ) ) ) , ( ( ( N ^ ( ( Real.sqrt N ) / 400 ) ) : ℝ ) ≤ ( ( OAI.Problem335.circuitSize circuit ) : ℝ ) ) ) ) ∧ ( ∀ ( F : Type _ ) [ Field F ] , ∀ ( N : ℕ ) , ∀ ( _ : 2 ≤ N ) , ( ∃ circuit : ( OAI.Problem335.Depth5Circuit F N ) , ( ( ( OAI.Problem335.circuitValue circuit ) = ( OAI.Problem335.imm F N ) ) ∧ ( ( ( OAI.Problem335.circuitSize circuit ) ≤ ( OAI.Problem335.upperGateBound N ) ) ∧ ( ( ( OAI.Problem335.upperGateBound N ) : ℝ ) ≤ ( ( N ^ ( ( Real.sqrt N ) + 4 ) ) : ℝ ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (41)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-Problem335-Depth5Circuit-bottomDegree"><td><em>bottom sum gate formal degree</em></td><td>for each bottom sum gate, the declared common degree of its inputs (a field of the circuit, not the degree of the polynomial it computes)</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>bottomDegree</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-bottomDegree">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-bottomInputs"><td><em>bottom sum gate inputs</em></td><td>for each bottom sum gate, its inputs: pairs of a coefficient and a leaf</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>bottomInputs</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-bottomInputs">IR definition</a></td></tr><tr id="label-OAI-Problem335-bottomValue"><td><em>bottom sum gate value</em></td><td>the polynomial computed at the bottom sum gate i</td><td><code>OAI.<wbr>Problem335.<wbr>bottomValue</code></td><td><a href="#def-OAI-Problem335-bottomValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L56">ComparatorChallenges/DepthFive.lean, line 56</a></td></tr><tr id="label-OAI-Problem335-ceilDiv"><td><em>ceiling quotient</em></td><td>⌈n / t⌉, computed as ⌊(n + t − 1) / t⌋</td><td><code>OAI.<wbr>Problem335.<wbr>ceilDiv</code></td><td><a href="#def-OAI-Problem335-ceilDiv">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L110">ComparatorChallenges/DepthFive.lean, line 110</a></td></tr><tr id="label-OAI-Problem335-ceilSqrt"><td><em>ceiling square root</em></td><td>⌈√n⌉: the integer square root, plus 1 unless n is a perfect square</td><td><code>OAI.<wbr>Problem335.<wbr>ceilSqrt</code></td><td><a href="#def-OAI-Problem335-ceilSqrt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L107">ComparatorChallenges/DepthFive.lean, line 107</a></td></tr><tr id="label-OAI-Problem335-D5Leaf"><td><em>circuit leaf</em></td><td>a leaf of the circuit: a scalar of K or one of the variables x(t, i, j)</td><td><code>OAI.<wbr>Problem335.<wbr>D5Leaf</code></td><td><a href="#def-OAI-Problem335-D5Leaf">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L12">ComparatorChallenges/DepthFive.lean, line 12</a></td></tr><tr id="label-CommSemiring"><td><em>commutative semiring</em></td><td>a commutative semiring</td><td><code>CommSemiring</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Ring/Defs.lean#L229">Mathlib/Algebra/Ring/Defs.lean, line 229</a></td></tr><tr id="label-OAI-Problem335-circuitValue"><td><em>computed polynomial</em></td><td>the polynomial computed at the output gate of the circuit</td><td><code>OAI.<wbr>Problem335.<wbr>circuitValue</code></td><td><a href="#def-OAI-Problem335-circuitValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L82">ComparatorChallenges/DepthFive.lean, line 82</a></td></tr><tr id="label-MvPolynomial-C"><td><em>constant polynomial</em></td><td>the constant polynomial with the given value</td><td><code>MvPolynomial.<wbr>C</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Basic.lean#L105">Mathlib/Algebra/MvPolynomial/Basic.lean, line 105</a></td></tr><tr id="label-OAI-Problem335-upperGateBound"><td><em>explicit gate count</em></td><td>2n³ + rn² + rn^(t+1) + n^((r−1)₊) + 1 with t = ⌈√n⌉ and r = ⌈n / t⌉: the count for the upper-bound construction</td><td><code>OAI.<wbr>Problem335.<wbr>upperGateBound</code></td><td><a href="#def-OAI-Problem335-upperGateBound">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L113">ComparatorChallenges/DepthFive.lean, line 113</a></td></tr><tr id="label-Field"><td><em>field</em></td><td></td><td><code>Field</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Field/Defs.lean#L180">Mathlib/Algebra/Field/Defs.lean, line 180</a></td></tr><tr id="label-CharZero"><td><em>has characteristic zero</em></td><td>the natural numbers map injectively into the type: m · 1 ≠ n · 1 for m ≠ n (in a ring this is the same as n · 1 ≠ 0 for n ≠ 0, but not in every semiring)</td><td><code>CharZero</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/CharZero/Defs.lean#L42">Mathlib/Algebra/CharZero/Defs.lean, line 42</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit"><td><em>homogeneous depth-five circuit</em></td><td>a syntactically homogeneous ΣΠΣΠΣ circuit with n × n × n variables: leaves (scalars or variables), bottom sum gates, lower product gates, middle sum gates, upper product gates and one output sum gate, every sum gate with inputs of one common degree</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L20">ComparatorChallenges/DepthFive.lean, line 20</a></td></tr><tr id="label-Nat-sqrt"><td><em>integer square root</em></td><td>the square root of n rounded down</td><td><code>Nat.<wbr>sqrt</code></td><td></td></tr><tr id="label-OAI-Problem335-imm"><td><em>iterated matrix multiplication polynomial</em></td><td>IMM_{n,n}: the (1, 1) entry of the product of n independent n × n matrices of variables (0 when n = 0)</td><td><code>OAI.<wbr>Problem335.<wbr>imm</code></td><td><a href="#def-OAI-Problem335-imm">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L96">ComparatorChallenges/DepthFive.lean, line 96</a></td></tr><tr id="label-OAI-Problem335-d5LeafDegree"><td><em>leaf degree</em></td><td>0 for a scalar leaf, 1 for a variable leaf</td><td><code>OAI.<wbr>Problem335.<wbr>d5LeafDegree</code></td><td><a href="#def-OAI-Problem335-d5LeafDegree">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L16">ComparatorChallenges/DepthFive.lean, line 16</a></td></tr><tr id="label-OAI-Problem335-d5LeafValue"><td><em>leaf value</em></td><td>the polynomial of a leaf: the constant polynomial of a scalar, the variable of a variable leaf</td><td><code>OAI.<wbr>Problem335.<wbr>d5LeafValue</code></td><td><a href="#def-OAI-Problem335-d5LeafValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L50">ComparatorChallenges/DepthFive.lean, line 50</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-leaves"><td><em>leaves</em></td><td></td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>leaves</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-leaves">IR definition</a></td></tr><tr id="label-List-ofFn"><td><em>list of values</em></td><td>the list f(0), f(1), …, f(n − 1)</td><td><code>List.<wbr>ofFn</code></td><td></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-lowerInputs"><td><em>lower product gate inputs</em></td><td>for each lower product gate, the bottom sum gates it multiplies</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>lowerInputs</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-lowerInputs">IR definition</a></td></tr><tr id="label-OAI-Problem335-lowerValue"><td><em>lower product gate value</em></td><td>the polynomial computed at the lower product gate i</td><td><code>OAI.<wbr>Problem335.<wbr>lowerValue</code></td><td><a href="#def-OAI-Problem335-lowerValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L63">ComparatorChallenges/DepthFive.lean, line 63</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-middleDegree"><td><em>middle sum gate formal degree</em></td><td>for each middle sum gate, the declared common degree of its inputs (a field of the circuit, not the degree of the polynomial it computes)</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>middleDegree</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-middleDegree">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-middleInputs"><td><em>middle sum gate inputs</em></td><td>for each middle sum gate, its inputs: pairs of a coefficient and a lower product gate</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>middleInputs</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-middleInputs">IR definition</a></td></tr><tr id="label-OAI-Problem335-middleValue"><td><em>middle sum gate value</em></td><td>the polynomial computed at the middle sum gate i</td><td><code>OAI.<wbr>Problem335.<wbr>middleValue</code></td><td><a href="#def-OAI-Problem335-middleValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L69">ComparatorChallenges/DepthFive.lean, line 69</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-mk"><td><em>mk</em></td><td></td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>mk</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-mk">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-bottomCount"><td><em>number of bottom sum gates</em></td><td>the number of sum gates of the bottom layer</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>bottomCount</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-bottomCount">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-leafCount"><td><em>number of leaves</em></td><td>the number of leaves of the circuit</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>leafCount</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-leafCount">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-lowerCount"><td><em>number of lower product gates</em></td><td>the number of product gates of the lower layer</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>lowerCount</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-lowerCount">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-middleCount"><td><em>number of middle sum gates</em></td><td>the number of sum gates of the middle layer</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>middleCount</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-middleCount">IR definition</a></td></tr><tr id="label-OAI-Problem335-circuitSize"><td><em>number of nodes</em></td><td>the number of leaves plus the number of gates, the output gate included; the source counts gates only, so an upper bound on this number gives one on gates, and a lower bound on it is weaker than the source's bound on gates</td><td><code>OAI.<wbr>Problem335.<wbr>circuitSize</code></td><td><a href="#def-OAI-Problem335-circuitSize">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L88">ComparatorChallenges/DepthFive.lean, line 88</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-upperCount"><td><em>number of upper product gates</em></td><td>the number of product gates of the upper layer</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>upperCount</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-upperCount">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-outputDegree"><td><em>output gate formal degree</em></td><td>the declared common degree of the inputs of the output sum gate (a field of the circuit, not the degree of the polynomial it computes)</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>outputDegree</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-outputDegree">IR definition</a></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-outputInputs"><td><em>output gate inputs</em></td><td>the inputs of the output sum gate: pairs of a coefficient and an upper product gate</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>outputInputs</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-outputInputs">IR definition</a></td></tr><tr id="label-MvPolynomial-X"><td><em>polynomial variable</em></td><td>the variable with the given index, as a polynomial</td><td><code>MvPolynomial.<wbr>X</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Basic.lean#L126">Mathlib/Algebra/MvPolynomial/Basic.lean, line 126</a></td></tr><tr id="label-List-prod"><td><em>product</em></td><td>the product of the entries of a list, in order</td><td><code>List.<wbr>prod</code></td><td></td></tr><tr id="label-OAI-Problem335-D5Leaf-scalar"><td><em>scalar leaf</em></td><td>the leaf holding the scalar k</td><td><code>OAI.<wbr>Problem335.<wbr>D5Leaf.<wbr>scalar</code></td><td><a href="#def-OAI-Problem335-D5Leaf-scalar">IR definition</a></td></tr><tr id="label-List-sum"><td><em>sum of entries</em></td><td>the sum of the entries of a list</td><td><code>List.<wbr>sum</code></td><td></td></tr><tr id="label-OAI-Problem335-Depth5Circuit-upperInputs"><td><em>upper product gate inputs</em></td><td>for each upper product gate, the middle sum gates it multiplies</td><td><code>OAI.<wbr>Problem335.<wbr>Depth5Circuit.<wbr>upperInputs</code></td><td><a href="#def-OAI-Problem335-Depth5Circuit-upperInputs">IR definition</a></td></tr><tr id="label-OAI-Problem335-upperValue"><td><em>upper product gate value</em></td><td>the polynomial computed at the upper product gate i</td><td><code>OAI.<wbr>Problem335.<wbr>upperValue</code></td><td><a href="#def-OAI-Problem335-upperValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L76">ComparatorChallenges/DepthFive.lean, line 76</a></td></tr><tr id="label-OAI-Problem335-D5Leaf-variable"><td><em>variable leaf</em></td><td>the leaf holding the variable x(t, i, j), the (i, j) entry of the t-th matrix</td><td><code>OAI.<wbr>Problem335.<wbr>D5Leaf.<wbr>variable</code></td><td><a href="#def-OAI-Problem335-D5Leaf-variable">IR definition</a></td></tr><tr id="label-OAI-Problem335-immLayer"><td><em>variable matrix</em></td><td>the n × n matrix whose (i, j) entry is the variable x(t, i, j)</td><td><code>OAI.<wbr>Problem335.<wbr>immLayer</code></td><td><a href="#def-OAI-Problem335-immLayer">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DepthFive.lean#L92">ComparatorChallenges/DepthFive.lean, line 92</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/DepthFive.md">the checked readings</a> (SHA-256 <code>98d82ce36683…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/135.md">lean/docs/135.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

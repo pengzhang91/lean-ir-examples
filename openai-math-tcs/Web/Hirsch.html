@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hirsch · Strongly polynomial-time linear programming (result 380) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page Hirsch &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Strongly polynomial-time linear programming (result 380)</h1>
+      <p class="authors">ComparatorChallenges/Hirsch.lean</p>
+      <p class="lede">6 statements, each as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Superpolynomial distance between vertices with a prescribed objective gap</a>
+<a href="#theorem-1-1"><span>·</span>Superpolynomial diameter allowing moves across low-dimensional faces</a>
+<a href="#superpolynomial-graph-diameter"><span>·</span>Superpolynomial edge diameter of simple rational polytopes</a>
+<a href="#graph-diameter-beats-polynomials"><span>·</span>Edge diameter eventually exceeds every polynomial in the facet count</a>
+<a href="#not-polynomialHirsch"><span>·</span>Negation of the polynomial Hirsch conjecture</a>
+<a href="#theorem-1-2"><span>·</span>Distance lower bound for prescribed dimension and facet excess</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="VPVNP.html">← VPVNP</a><a href="index.html">All pages</a><a href="LinearProgramming.html">LinearProgramming →</a></nav>
+        <div class="scope"><p>6 of 6 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let Space be a type that is a <a class="label" href="#label-NormedAddCommGroup" title="NormedAddCommGroup"><em>normed additive commutative group</em></a>. Assume that <a class="label" href="#label-NormedSpace" title="NormedSpace"><em>normed space</em></a>(ℝ, Space).</p></div>
+          </div><div class="ir-setting" id="throughout-b">
+            <h3>Setting B</h3>
+            <div class="reading"><p>Let Space be a type that is an <a class="label" href="#label-AddCommGroup" title="AddCommGroup"><em>additive commutative group</em></a>. Assume that <a class="label" href="#label-Module" title="Module"><em>module</em></a>(ℝ, Space).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (19)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-Geometry-Hirsch-IsFace">
+            <h3><em>face</em> <code>OAI.Geometry.Hirsch.IsFace</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let body and face be subsets of Space.</p>
+<p>By definition, face is a <em title="OAI.Geometry.Hirsch.IsFace">face</em> of body if and only if the following holds.</p>
+<p>face is <a class="label" href="#label-Convex" title="Convex"><em>convex</em></a> over (the type ℝ) and is an <a class="label" href="#label-IsExtreme" title="IsExtreme"><em>extreme subset</em></a> of body over (the type ℝ).</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let Space be a type that is an <a class="label" href="#label-AddCommGroup" title="AddCommGroup"><em>additive commutative group</em></a>. Assume that <a class="label" href="#label-Module" title="Module"><em>module</em></a>(ℝ, Space). Let body and face be subsets of Space.</p>
+<p>By definition, face is a <em title="OAI.Geometry.Hirsch.IsFace">face</em> of body if and only if the following holds.</p>
+<p>face is <a class="label" href="#label-Convex" title="Convex"><em>convex</em></a> over (the type ℝ) and is an <a class="label" href="#label-IsExtreme" title="IsExtreme"><em>extreme subset</em></a> of body over (the type ℝ).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">IsFace</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.IsFace</code><pre><code>structure IsFace (body face : Set Space) : Prop where
+  convex : Convex ℝ face
+  extreme : IsExtreme ℝ body face</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L19">ComparatorChallenges/Hirsch.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ AddCommGroup Space ] , ∀ [ Module ℝ Space ] , ∀ ( body face : ( Set Space ) ) , ( ( OAI.Geometry.Hirsch.IsFace body face ) ) ↔ ( ( ( Convex ℝ face ) ∧ ( IsExtreme ℝ body face ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-dim">
+            <h3><em>affine dimension</em> <code>OAI.Geometry.Hirsch.dim</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let face ⊆ Space.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Geometry.Hirsch.dim">affine dimension</em>(face) = <a class="label" href="#label-Module-finrank" title="Module.finrank"><em>vector space dimension</em></a>(ℝ, the type ↥<a class="label" href="#label-vectorSpan" title="vectorSpan"><em>vector span</em></a>(ℝ, face)).</div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let Space be a type that is an <a class="label" href="#label-AddCommGroup" title="AddCommGroup"><em>additive commutative group</em></a>. Assume that <a class="label" href="#label-Module" title="Module"><em>module</em></a>(ℝ, Space). Let face ⊆ Space.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Geometry.Hirsch.dim">affine dimension</em>(face) = <a class="label" href="#label-Module-finrank" title="Module.finrank"><em>vector space dimension</em></a>(ℝ, the type ↥<a class="label" href="#label-vectorSpan" title="vectorSpan"><em>vector span</em></a>(ℝ, face)).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dim</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.dim</code><pre><code>def dim (face : Set Space) : ℕ := finrank ℝ (vectorSpan ℝ face)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L23">ComparatorChallenges/Hirsch.lean, line 23</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ AddCommGroup Space ] , ∀ [ Module ℝ Space ] , ∀ ( face : ( Set Space ) ) , ( ( OAI.Geometry.Hirsch.dim face ) = ( Module.finrank ℝ ( ↥ ( vectorSpan ℝ face ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-facets">
+            <h3><em>facet set</em> <code>OAI.Geometry.Hirsch.facets</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let body ⊆ Space.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Geometry.Hirsch.facets">facet set</em>(body)</div><div>= {face ⊆ Space : face is a <a class="label" href="#def-OAI-Geometry-Hirsch-IsFace" title="OAI.Geometry.Hirsch.IsFace"><em>face</em></a> of body and face is <a class="label" href="#label-Set-Nonempty" title="Set.Nonempty"><em>nonempty</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(face) + 1 = <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(body)}.</div></div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let Space be a type that is an <a class="label" href="#label-AddCommGroup" title="AddCommGroup"><em>additive commutative group</em></a>. Assume that <a class="label" href="#label-Module" title="Module"><em>module</em></a>(ℝ, Space). Let body ⊆ Space.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Geometry.Hirsch.facets">facet set</em>(body)</div><div>= {face ⊆ Space : face is a <a class="label" href="#def-OAI-Geometry-Hirsch-IsFace" title="OAI.Geometry.Hirsch.IsFace"><em>face</em></a> of body and face is <a class="label" href="#label-Set-Nonempty" title="Set.Nonempty"><em>nonempty</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(face) + 1 = <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(body)}.</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">facets</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.facets</code><pre><code>def facets (body : Set Space) : Set (Set Space) :=
+  {face | IsFace body face ∧ face.Nonempty ∧ dim face + 1 = dim body}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L25">ComparatorChallenges/Hirsch.lean, line 25</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ AddCommGroup Space ] , ∀ [ Module ℝ Space ] , ∀ ( body : ( Set Space ) ) , ( ( OAI.Geometry.Hirsch.facets body ) = { face : ( Set Space ) | ( ( OAI.Geometry.Hirsch.IsFace body face ) ∧ ( ( Set.Nonempty face ) ∧ ( ( ( OAI.Geometry.Hirsch.dim face ) + 1 ) = ( OAI.Geometry.Hirsch.dim body ) ) ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Simple">
+            <h3><em>simple</em> <code>OAI.Geometry.Hirsch.Simple</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let body ⊆ Space.</p>
+<p>By definition, body is <em title="OAI.Geometry.Hirsch.Simple">simple</em> if and only if the following holds.</p>
+<p>Let point ∈ <a class="label" href="#label-Set-extremePoints" title="Set.extremePoints"><em>extreme point set</em></a>(ℝ, body).</p>
+<p>Then</p><div class="display"><a class="label" href="#label-Set-ncard" title="Set.ncard"><em>element count</em></a>((the set of face ∈ <a class="label" href="#def-OAI-Geometry-Hirsch-facets" title="OAI.Geometry.Hirsch.facets"><em>facet set</em></a>(body) such that point ∈ face)) = <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(body).</div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let Space be a type that is an <a class="label" href="#label-AddCommGroup" title="AddCommGroup"><em>additive commutative group</em></a>. Assume that <a class="label" href="#label-Module" title="Module"><em>module</em></a>(ℝ, Space). Let body ⊆ Space.</p>
+<p>By definition, body is <em title="OAI.Geometry.Hirsch.Simple">simple</em> if and only if the following holds.</p>
+<p>Let point ∈ <a class="label" href="#label-Set-extremePoints" title="Set.extremePoints"><em>extreme point set</em></a>(ℝ, body).</p>
+<p>Then</p><div class="display"><a class="label" href="#label-Set-ncard" title="Set.ncard"><em>element count</em></a>((the set of face ∈ <a class="label" href="#def-OAI-Geometry-Hirsch-facets" title="OAI.Geometry.Hirsch.facets"><em>facet set</em></a>(body) such that point ∈ face)) = <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(body).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Simple</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Simple</code><pre><code>def Simple (body : Set Space) : Prop :=
+  ∀ point ∈ body.extremePoints ℝ, {face ∈ facets body | point ∈ face}.ncard = dim body</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L28">ComparatorChallenges/Hirsch.lean, line 28</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ AddCommGroup Space ] , ∀ [ Module ℝ Space ] , ∀ ( body : ( Set Space ) ) , ( ( OAI.Geometry.Hirsch.Simple body ) ) ↔ ( ∀ point ∈ ( Set.extremePoints ℝ body ) , ( ( Set.ncard { face ∈ ( OAI.Geometry.Hirsch.facets body ) | ( point ∈ face ) } ) = ( OAI.Geometry.Hirsch.dim body ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-System">
+            <h3><em>inequality system</em> <code>OAI.Geometry.Hirsch.System</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let Row be a type. Let normal be a function from Row to <a class="label" href="#label-LinearMap" title="LinearMap"><em>linear map</em></a>(<a class="label" href="#label-RingHom-id" title="RingHom.id"><em>identity ring homomorphism</em></a>(ℝ), Space, ℝ). Let rhs be a function from Row to ℝ.</p>
+<p>Together, these make the element of <em title="OAI.Geometry.Hirsch.System">inequality system</em>(Space, Row) whose <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.normal"><em>constraint functional</em></a> is normal and whose <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.rhs"><em>constant term</em></a> is rhs.</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let Space be a type that is an <a class="label" href="#label-AddCommGroup" title="AddCommGroup"><em>additive commutative group</em></a>. Assume that <a class="label" href="#label-Module" title="Module"><em>module</em></a>(ℝ, Space). Let Row be a type. Let normal be a function from Row to <a class="label" href="#label-LinearMap" title="LinearMap"><em>linear map</em></a>(<a class="label" href="#label-RingHom-id" title="RingHom.id"><em>identity ring homomorphism</em></a>(ℝ), Space, ℝ). Let rhs be a function from Row to ℝ.</p>
+<p>Together, these make the element of <em title="OAI.Geometry.Hirsch.System">inequality system</em>(Space, Row) whose <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.normal"><em>constraint functional</em></a> is normal and whose <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.rhs"><em>constant term</em></a> is rhs.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">System</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.System</code><pre><code>structure System (Space : Type) [AddCommGroup Space] [Module ℝ Space] (Row : Type) where
+  normal : Row → Space →ₗ[ℝ] ℝ
+  rhs : Row → ℝ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L31">ComparatorChallenges/Hirsch.lean, line 31</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ AddCommGroup Space ] , ∀ [ Module ℝ Space ] , ∀ ( Row : Type _ ) , ∀ ( normal : ( Row → ( LinearMap ( RingHom.id ℝ ) Space ℝ ) ) ) , ∀ ( rhs : ( Row → ℝ ) ) , ( IRStatement.Glossary.IsElement ( OAI.Geometry.Hirsch.System Space Row ) ( OAI.Geometry.Hirsch.System.mk ( normal := normal ) ( rhs := rhs ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>system mk</em> and its fields <em>constraint functional</em> and <em>constant term</em></summary>
+            <div class="definition" id="def-OAI-Geometry-Hirsch-System-mk">
+            <h3><em>system mk</em> <code>OAI.Geometry.Hirsch.System.mk</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.System.mk">system mk</em> is the constructor of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.System.mk</code><pre><code>structure System (Space : Type) [AddCommGroup Space] [Module ℝ Space] (Row : Type) where
+  normal : Row → Space →ₗ[ℝ] ℝ
+  rhs : Row → ℝ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L31">ComparatorChallenges/Hirsch.lean, line 31</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-System-normal">
+            <h3><em>constraint functional</em> <code>OAI.Geometry.Hirsch.System.normal</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.System.normal">constraint functional</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">normal</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.System.normal</code><pre><code>  normal : Row → Space →ₗ[ℝ] ℝ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L32">ComparatorChallenges/Hirsch.lean, line 32</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-System-rhs">
+            <h3><em>constant term</em> <code>OAI.Geometry.Hirsch.System.rhs</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.System.rhs">constant term</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">rhs</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.System.rhs</code><pre><code>  rhs : Row → ℝ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L33">ComparatorChallenges/Hirsch.lean, line 33</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-System-body">
+            <h3><em>solution set</em> <code>OAI.Geometry.Hirsch.System.body</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let Row be a type. Let sys be an element of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a>(Space, Row).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Geometry.Hirsch.System.body">solution set</em>(sys)</div><div>= the set of elements point of Space such that <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.rhs"><em>constant term</em></a>(sys, row) ≤ <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.normal"><em>constraint functional</em></a>(sys, row)(point) for every element row of Row.</div></div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let Space be a type that is an <a class="label" href="#label-AddCommGroup" title="AddCommGroup"><em>additive commutative group</em></a>. Assume that <a class="label" href="#label-Module" title="Module"><em>module</em></a>(ℝ, Space). Let Row be a type. Let sys be an element of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a>(Space, Row).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Geometry.Hirsch.System.body">solution set</em>(sys)</div><div>= the set of elements point of Space such that <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.rhs"><em>constant term</em></a>(sys, row) ≤ <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.normal"><em>constraint functional</em></a>(sys, row)(point) for every element row of Row.</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">body</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.System.body</code><pre><code>def body : Set Space := {point | ∀ row, sys.rhs row ≤ sys.normal row point}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L39">ComparatorChallenges/Hirsch.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ AddCommGroup Space ] , ∀ [ Module ℝ Space ] , ∀ ( Row : Type _ ) , ∀ ( sys : ( OAI.Geometry.Hirsch.System Space Row ) ) , ( ( OAI.Geometry.Hirsch.System.body sys ) = { point : Space | ( ∀ row : Row , ( ( OAI.Geometry.Hirsch.System.rhs sys row ) ≤ ( ( OAI.Geometry.Hirsch.System.normal sys row ) point ) ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Vertex">
+            <h3><em>vertex set</em> <code>OAI.Geometry.Hirsch.Vertex</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let body ⊆ Space.</p>
+<p>By definition, elements of <em title="OAI.Geometry.Hirsch.Vertex">vertex set</em>(body) are members of <a class="label" href="#label-Set-extremePoints" title="Set.extremePoints"><em>extreme point set</em></a>(ℝ, body).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let Space be a type that is a <a class="label" href="#label-NormedAddCommGroup" title="NormedAddCommGroup"><em>normed additive commutative group</em></a>. Assume that <a class="label" href="#label-NormedSpace" title="NormedSpace"><em>normed space</em></a>(ℝ, Space). Let body ⊆ Space.</p>
+<p>By definition, elements of <em title="OAI.Geometry.Hirsch.Vertex">vertex set</em>(body) are members of <a class="label" href="#label-Set-extremePoints" title="Set.extremePoints"><em>extreme point set</em></a>(ℝ, body).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Vertex</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Vertex</code><pre><code>abbrev Vertex (body : Set Space) := ↥(body.extremePoints ℝ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L49">ComparatorChallenges/Hirsch.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ NormedAddCommGroup Space ] , ∀ [ NormedSpace ℝ Space ] , ∀ ( body : ( Set Space ) ) , ( ( OAI.Geometry.Hirsch.Vertex body ) = ( ↥ ( Set.extremePoints ℝ body ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-graph">
+            <h3><em>step graph</em> <code>OAI.Geometry.Hirsch.graph</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let body ⊆ Space. Let k ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Geometry.Hirsch.graph">step graph</em>(body, k)</div><div>= <a class="label" href="#label-SimpleGraph-mk" title="SimpleGraph.mk"><em>simple graph with adjacency</em></a>((first ∈ <a class="label" href="#def-OAI-Geometry-Hirsch-Vertex" title="OAI.Geometry.Hirsch.Vertex"><em>vertex set</em></a>(body) ↦ the property last ∈ <a class="label" href="#def-OAI-Geometry-Hirsch-Vertex" title="OAI.Geometry.Hirsch.Vertex"><em>vertex set</em></a>(body) ↦ first ≠ last and there is face ⊆ Space such that face is a <a class="label" href="#def-OAI-Geometry-Hirsch-IsFace" title="OAI.Geometry.Hirsch.IsFace"><em>face</em></a> of body and <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(face) ≤ k and (first : Space) ∈ face and (last : Space) ∈ face), <a class="label" href="#label-OAI-Geometry-Hirsch-graph-_proof_1" title="OAI.Geometry.Hirsch.graph._proof_1"><em>proof 1</em></a>(body, k), <a class="label" href="#label-OAI-Geometry-Hirsch-graph-_proof_2" title="OAI.Geometry.Hirsch.graph._proof_2"><em>proof 2</em></a>(body, k)).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let Space be a type that is a <a class="label" href="#label-NormedAddCommGroup" title="NormedAddCommGroup"><em>normed additive commutative group</em></a>. Assume that <a class="label" href="#label-NormedSpace" title="NormedSpace"><em>normed space</em></a>(ℝ, Space). Let body ⊆ Space. Let k ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Geometry.Hirsch.graph">step graph</em>(body, k)</div><div>= <a class="label" href="#label-SimpleGraph-mk" title="SimpleGraph.mk"><em>simple graph with adjacency</em></a>((first ∈ <a class="label" href="#def-OAI-Geometry-Hirsch-Vertex" title="OAI.Geometry.Hirsch.Vertex"><em>vertex set</em></a>(body) ↦ the property last ∈ <a class="label" href="#def-OAI-Geometry-Hirsch-Vertex" title="OAI.Geometry.Hirsch.Vertex"><em>vertex set</em></a>(body) ↦ first ≠ last and there is face ⊆ Space such that face is a <a class="label" href="#def-OAI-Geometry-Hirsch-IsFace" title="OAI.Geometry.Hirsch.IsFace"><em>face</em></a> of body and <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(face) ≤ k and (first : Space) ∈ face and (last : Space) ∈ face), <a class="label" href="#label-OAI-Geometry-Hirsch-graph-_proof_1" title="OAI.Geometry.Hirsch.graph._proof_1"><em>proof 1</em></a>(body, k), <a class="label" href="#label-OAI-Geometry-Hirsch-graph-_proof_2" title="OAI.Geometry.Hirsch.graph._proof_2"><em>proof 2</em></a>(body, k)).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">graph</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.graph</code><pre><code>def graph (body : Set Space) (moves : ℕ) : SimpleGraph (Vertex body) where
+  Adj first last := first ≠ last ∧ ∃ face, IsFace body face ∧ dim face ≤ moves ∧
+    first.val ∈ face ∧ last.val ∈ face
+  symm := ⟨by rintro _ _ ⟨hn, face, hf, hd, hx, hy⟩; exact ⟨hn.symm, face, hf, hd, hy, hx⟩⟩
+  loopless := ⟨fun _ hh =&gt; hh.1 rfl⟩</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L51">ComparatorChallenges/Hirsch.lean, line 51</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ NormedAddCommGroup Space ] , ∀ [ NormedSpace ℝ Space ] , ∀ ( body : ( Set Space ) ) , ∀ ( k : ℕ ) , ( ( OAI.Geometry.Hirsch.graph body k ) = ( SimpleGraph.mk ( fun ( first : ( OAI.Geometry.Hirsch.Vertex body ) ) =&gt; ( fun ( last : ( OAI.Geometry.Hirsch.Vertex body ) ) =&gt; ( ( first ≠ last ) ∧ ( ∃ face : ( Set Space ) , ( ( OAI.Geometry.Hirsch.IsFace body face ) ∧ ( ( ( OAI.Geometry.Hirsch.dim face ) ≤ k ) ∧ ( ( ( first : Space ) ∈ face ) ∧ ( ( last : Space ) ∈ face ) ) ) ) ) ) ) ) ( OAI.Geometry.Hirsch.graph._proof_1 body k ) ( OAI.Geometry.Hirsch.graph._proof_2 body k ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope">
+            <h3><em>rational polytope</em> <code>OAI.Geometry.Hirsch.Polytope</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Assume that <a class="label" href="#label-FiniteDimensional" title="FiniteDimensional"><em>finite-dimensional</em></a>(ℝ, Space). Let Coord be a type. Let basis be an element of <a class="label" href="#label-Module-Basis" title="Module.Basis"><em>basis</em></a>(Coord, ℝ, Space). Let Row be a type that is <a class="label" href="#label-Finite" title="Finite"><em>finite</em></a>. Let sys be an element of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a>(Space, Row).</p>
+<p>Suppose that for every element row of Row, for every element coord of Coord, there is value ∈ ℚ such that <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.normal"><em>constraint functional</em></a>(sys, row)(basis(coord)) = <a class="label" href="#label-Rat-cast" title="Rat.cast"><em>real value</em></a>(value). Suppose that for every element row of Row, there is value ∈ ℚ such that <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.rhs"><em>constant term</em></a>(sys, row) = <a class="label" href="#label-Rat-cast" title="Rat.cast"><em>real value</em></a>(value). Suppose that <a class="label" href="#def-OAI-Geometry-Hirsch-System-body" title="OAI.Geometry.Hirsch.System.body"><em>solution set</em></a>(sys) <a class="label" href="#label-IsCompact" title="IsCompact"><em>is compact</em></a>. Suppose that <a class="label" href="#def-OAI-Geometry-Hirsch-System-body" title="OAI.Geometry.Hirsch.System.body"><em>solution set</em></a>(sys) is <a class="label" href="#label-Set-Nonempty" title="Set.Nonempty"><em>nonempty</em></a>.</p>
+<p>Together, these make the <em title="OAI.Geometry.Hirsch.Polytope">rational polytope</em> whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.Space"><em>ambient space</em></a> is Space, whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.Coord"><em>coordinate index type</em></a> is Coord, whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.basis"><em>coordinate basis</em></a> is basis, whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.Row"><em>inequality index type</em></a> is Row and whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.sys"><em>defining system</em></a> is sys.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let Space be a type that is a <a class="label" href="#label-NormedAddCommGroup" title="NormedAddCommGroup"><em>normed additive commutative group</em></a>. Assume that <a class="label" href="#label-NormedSpace" title="NormedSpace"><em>normed space</em></a>(ℝ, Space). Assume that <a class="label" href="#label-FiniteDimensional" title="FiniteDimensional"><em>finite-dimensional</em></a>(ℝ, Space). Let Coord be a type. Let basis be an element of <a class="label" href="#label-Module-Basis" title="Module.Basis"><em>basis</em></a>(Coord, ℝ, Space). Let Row be a type that is <a class="label" href="#label-Finite" title="Finite"><em>finite</em></a>. Let sys be an element of <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System"><em>inequality system</em></a>(Space, Row).</p>
+<p>Suppose that for every element row of Row, for every element coord of Coord, there is value ∈ ℚ such that <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.normal"><em>constraint functional</em></a>(sys, row)(basis(coord)) = <a class="label" href="#label-Rat-cast" title="Rat.cast"><em>real value</em></a>(value). Suppose that for every element row of Row, there is value ∈ ℚ such that <a class="label" href="#def-OAI-Geometry-Hirsch-System" title="OAI.Geometry.Hirsch.System.rhs"><em>constant term</em></a>(sys, row) = <a class="label" href="#label-Rat-cast" title="Rat.cast"><em>real value</em></a>(value). Suppose that <a class="label" href="#def-OAI-Geometry-Hirsch-System-body" title="OAI.Geometry.Hirsch.System.body"><em>solution set</em></a>(sys) <a class="label" href="#label-IsCompact" title="IsCompact"><em>is compact</em></a>. Suppose that <a class="label" href="#def-OAI-Geometry-Hirsch-System-body" title="OAI.Geometry.Hirsch.System.body"><em>solution set</em></a>(sys) is <a class="label" href="#label-Set-Nonempty" title="Set.Nonempty"><em>nonempty</em></a>.</p>
+<p>Together, these make the <em title="OAI.Geometry.Hirsch.Polytope">rational polytope</em> whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.Space"><em>ambient space</em></a> is Space, whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.Coord"><em>coordinate index type</em></a> is Coord, whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.basis"><em>coordinate basis</em></a> is basis, whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.Row"><em>inequality index type</em></a> is Row and whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.sys"><em>defining system</em></a> is sys.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Polytope</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope</code><pre><code>structure Polytope where
+  Space : Type
+  [group : NormedAddCommGroup Space]
+  [moduleSpace : NormedSpace ℝ Space]
+  [finiteDim : FiniteDimensional ℝ Space]
+  Coord : Type
+  basis : Basis Coord ℝ Space
+  Row : Type
+  [finiteRow : Finite Row]
+  sys : System Space Row
+  rationalNormal : ∀ row coord, ∃ value : ℚ, sys.normal row (basis coord) = value
+  rationalRhs : ∀ row, ∃ value : ℚ, sys.rhs row = value
+  compact : IsCompact sys.body
+  nonempty : sys.body.Nonempty</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L59">ComparatorChallenges/Hirsch.lean, line 59</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Space : Type _ ) [ NormedAddCommGroup Space ] , ∀ [ NormedSpace ℝ Space ] , ∀ [ FiniteDimensional ℝ Space ] , ∀ ( Coord : Type _ ) , ∀ ( basis : ( Module.Basis Coord ℝ Space ) ) , ∀ ( Row : Type _ ) [ Finite Row ] , ∀ ( sys : ( OAI.Geometry.Hirsch.System Space Row ) ) , ∀ ( _ : ( ∀ row : Row , ( ∀ coord : Coord , ( ∃ value : ℚ , ( ( ( OAI.Geometry.Hirsch.System.normal sys row ) ( basis coord ) ) = ( Rat.cast value ) ) ) ) ) ) , ∀ ( _ : ( ∀ row : Row , ( ∃ value : ℚ , ( ( OAI.Geometry.Hirsch.System.rhs sys row ) = ( Rat.cast value ) ) ) ) ) , ∀ ( _ : ( IsCompact ( OAI.Geometry.Hirsch.System.body sys ) ) ) , ∀ ( _ : ( Set.Nonempty ( OAI.Geometry.Hirsch.System.body sys ) ) ) , ( IRStatement.Glossary.IsElement OAI.Geometry.Hirsch.Polytope ( OAI.Geometry.Hirsch.Polytope.mk (rationalNormal := by assumption) (rationalRhs := by assumption) (compact := by assumption) (nonempty := by assumption) ( Space := Space ) ( Coord := Coord ) ( basis := basis ) ( Row := Row ) ( sys := sys ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>polytope mk</em> and its fields <em>ambient space</em>, <em>coordinate index type</em>, <em>coordinate basis</em>, <em>inequality index type</em> and <em>defining system</em></summary>
+            <div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-mk">
+            <h3><em>polytope mk</em> <code>OAI.Geometry.Hirsch.Polytope.mk</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.mk">polytope mk</em> is the constructor of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.mk</code><pre><code>structure Polytope where
+  Space : Type
+  [group : NormedAddCommGroup Space]
+  [moduleSpace : NormedSpace ℝ Space]
+  [finiteDim : FiniteDimensional ℝ Space]
+  Coord : Type
+  basis : Basis Coord ℝ Space
+  Row : Type
+  [finiteRow : Finite Row]
+  sys : System Space Row
+  rationalNormal : ∀ row coord, ∃ value : ℚ, sys.normal row (basis coord) = value
+  rationalRhs : ∀ row, ∃ value : ℚ, sys.rhs row = value
+  compact : IsCompact sys.body
+  nonempty : sys.body.Nonempty</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L59">ComparatorChallenges/Hirsch.lean, line 59</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Space">
+            <h3><em>ambient space</em> <code>OAI.Geometry.Hirsch.Polytope.Space</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.Space">ambient space</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Space</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Space</code><pre><code>  Space : Type</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L60">ComparatorChallenges/Hirsch.lean, line 60</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Coord">
+            <h3><em>coordinate index type</em> <code>OAI.Geometry.Hirsch.Polytope.Coord</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.Coord">coordinate index type</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Coord</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Coord</code><pre><code>  Coord : Type</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L64">ComparatorChallenges/Hirsch.lean, line 64</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-basis">
+            <h3><em>coordinate basis</em> <code>OAI.Geometry.Hirsch.Polytope.basis</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.basis">coordinate basis</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">basis</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.basis</code><pre><code>  basis : Basis Coord ℝ Space</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L65">ComparatorChallenges/Hirsch.lean, line 65</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Row">
+            <h3><em>inequality index type</em> <code>OAI.Geometry.Hirsch.Polytope.Row</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.Row">inequality index type</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Row</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Row</code><pre><code>  Row : Type</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L66">ComparatorChallenges/Hirsch.lean, line 66</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-sys">
+            <h3><em>defining system</em> <code>OAI.Geometry.Hirsch.Polytope.sys</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.sys">defining system</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sys</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.sys</code><pre><code>  sys : System Space Row</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L68">ComparatorChallenges/Hirsch.lean, line 68</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-body">
+            <h3><em>point set</em> <code>OAI.Geometry.Hirsch.Polytope.body</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>.</p>
+<p>By definition, <em title="OAI.Geometry.Hirsch.Polytope.body">point set</em>(poly) = <a class="label" href="#def-OAI-Geometry-Hirsch-System-body" title="OAI.Geometry.Hirsch.System.body"><em>solution set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.sys"><em>defining system</em></a>(poly)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">body</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.body</code><pre><code>abbrev body := poly.sys.body</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L80">ComparatorChallenges/Hirsch.lean, line 80</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ( ( OAI.Geometry.Hirsch.Polytope.body poly ) = ( OAI.Geometry.Hirsch.System.body ( OAI.Geometry.Hirsch.Polytope.sys poly ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-V">
+            <h3><em>polytope vertex set</em> <code>OAI.Geometry.Hirsch.Polytope.V</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>.</p>
+<p>By definition, elements of <em title="OAI.Geometry.Hirsch.Polytope.V">polytope vertex set</em>(poly) are elements of <a class="label" href="#def-OAI-Geometry-Hirsch-Vertex" title="OAI.Geometry.Hirsch.Vertex"><em>vertex set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">V</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.V</code><pre><code>abbrev V := Vertex poly.body</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L81">ComparatorChallenges/Hirsch.lean, line 81</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ( ( OAI.Geometry.Hirsch.Polytope.V poly ) = ( OAI.Geometry.Hirsch.Vertex ( OAI.Geometry.Hirsch.Polytope.body poly ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-dimension">
+            <h3><em>dimension</em> <code>OAI.Geometry.Hirsch.Polytope.dimension</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>.</p>
+<p>By definition, <em title="OAI.Geometry.Hirsch.Polytope.dimension">dimension</em>(poly) = <a class="label" href="#def-OAI-Geometry-Hirsch-dim" title="OAI.Geometry.Hirsch.dim"><em>affine dimension</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dimension</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.dimension</code><pre><code>def dimension := dim poly.body</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L82">ComparatorChallenges/Hirsch.lean, line 82</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ( ( OAI.Geometry.Hirsch.Polytope.dimension poly ) = ( OAI.Geometry.Hirsch.dim ( OAI.Geometry.Hirsch.Polytope.body poly ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-facetCount">
+            <h3><em>number of facets</em> <code>OAI.Geometry.Hirsch.Polytope.facetCount</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>.</p>
+<p>By definition, <em title="OAI.Geometry.Hirsch.Polytope.facetCount">number of facets</em>(poly) = <a class="label" href="#label-Set-ncard" title="Set.ncard"><em>element count</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-facets" title="OAI.Geometry.Hirsch.facets"><em>facet set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly))).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">facetCount</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.facetCount</code><pre><code>def facetCount := (facets poly.body).ncard</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L83">ComparatorChallenges/Hirsch.lean, line 83</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ( ( OAI.Geometry.Hirsch.Polytope.facetCount poly ) = ( Set.ncard ( OAI.Geometry.Hirsch.facets ( OAI.Geometry.Hirsch.Polytope.body poly ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-dist">
+            <h3><em>step distance</em> <code>OAI.Geometry.Hirsch.Polytope.dist</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>. Let k ∈ ℕ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Geometry.Hirsch.Polytope.dist">step distance</em>(poly, k) = <a class="label" href="#label-SimpleGraph-dist" title="SimpleGraph.dist"><em>graph distance</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly), k)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dist</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.dist</code><pre><code>abbrev dist (moves : ℕ) := (graph poly.body moves).dist</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L84">ComparatorChallenges/Hirsch.lean, line 84</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ∀ ( k : ℕ ) , ( ( OAI.Geometry.Hirsch.Polytope.dist poly k ) = ( SimpleGraph.dist ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body poly ) k ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Objective">
+            <h3><em>linear objective</em> <code>OAI.Geometry.Hirsch.Polytope.Objective</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>. Let lin be an element of <a class="label" href="#label-LinearMap" title="LinearMap"><em>linear map</em></a>(<a class="label" href="#label-RingHom-id" title="RingHom.id"><em>identity ring homomorphism</em></a>(ℝ), <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope.Space"><em>ambient space</em></a>(poly), ℝ). Let low and high be elements of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-V" title="OAI.Geometry.Hirsch.Polytope.V"><em>polytope vertex set</em></a>(poly).</p>
+<p>Suppose that for every point ∈ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly), lin(low) ≤ lin(point) ≤ lin(high). Suppose that lin(low) &lt; lin(high).</p>
+<p>Together, these make the element of <em title="OAI.Geometry.Hirsch.Polytope.Objective">linear objective</em>(poly) whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.lin"><em>objective functional</em></a> is lin, whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.low"><em>minimizing vertex</em></a> is low and whose <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.high"><em>maximizing vertex</em></a> is high.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Objective</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Objective</code><pre><code>structure Objective where
+  lin : poly.Space →ₗ[ℝ] ℝ
+  low : poly.V
+  high : poly.V
+  bounds : ∀ point ∈ poly.body, lin low.val ≤ lin point ∧ lin point ≤ lin high.val
+  positive : lin low.val &lt; lin high.val</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L86">ComparatorChallenges/Hirsch.lean, line 86</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ∀ ( lin : ( LinearMap ( RingHom.id ℝ ) ( OAI.Geometry.Hirsch.Polytope.Space poly ) ℝ ) ) , ∀ ( low high : ( OAI.Geometry.Hirsch.Polytope.V poly ) ) , ∀ ( _ : ( ∀ point ∈ ( OAI.Geometry.Hirsch.Polytope.body poly ) , ( ( ( lin low ) ≤ ( lin point ) ) ∧ ( ( lin point ) ≤ ( lin high ) ) ) ) ) , ∀ ( _ : ( ( lin low ) &lt; ( lin high ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.Geometry.Hirsch.Polytope.Objective poly ) ( OAI.Geometry.Hirsch.Polytope.Objective.mk (bounds := by assumption) (positive := by assumption) ( lin := lin ) ( low := low ) ( high := high ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>objective mk</em> and its fields <em>objective functional</em>, <em>minimizing vertex</em> and <em>maximizing vertex</em></summary>
+            <div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Objective-mk">
+            <h3><em>objective mk</em> <code>OAI.Geometry.Hirsch.Polytope.Objective.mk</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.Objective.mk">objective mk</em> is the constructor of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Objective.mk</code><pre><code>structure Objective where
+  lin : poly.Space →ₗ[ℝ] ℝ
+  low : poly.V
+  high : poly.V
+  bounds : ∀ point ∈ poly.body, lin low.val ≤ lin point ∧ lin point ≤ lin high.val
+  positive : lin low.val &lt; lin high.val</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L86">ComparatorChallenges/Hirsch.lean, line 86</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Objective-lin">
+            <h3><em>objective functional</em> <code>OAI.Geometry.Hirsch.Polytope.Objective.lin</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.Objective.lin">objective functional</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">lin</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Objective.lin</code><pre><code>  lin : poly.Space →ₗ[ℝ] ℝ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L87">ComparatorChallenges/Hirsch.lean, line 87</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Objective-low">
+            <h3><em>minimizing vertex</em> <code>OAI.Geometry.Hirsch.Polytope.Objective.low</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.Objective.low">minimizing vertex</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">low</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Objective.low</code><pre><code>  low : poly.V</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L88">ComparatorChallenges/Hirsch.lean, line 88</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Objective-high">
+            <h3><em>maximizing vertex</em> <code>OAI.Geometry.Hirsch.Polytope.Objective.high</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Polytope.Objective.high">maximizing vertex</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">high</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Objective.high</code><pre><code>  high : poly.V</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L89">ComparatorChallenges/Hirsch.lean, line 89</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Polytope-Objective-gap">
+            <h3><em>relative gap</em> <code>OAI.Geometry.Hirsch.Polytope.Objective.gap</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>. Let obj be an element of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a>(poly). Let L = <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.lin"><em>objective functional</em></a>(obj). Let first and last be elements of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-V" title="OAI.Geometry.Hirsch.Polytope.V"><em>polytope vertex set</em></a>(poly).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Geometry.Hirsch.Polytope.Objective.gap">relative gap</em>(obj, first, last)</div><div>= |L(first) − L(last)| / (L(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.high"><em>maximizing vertex</em></a>(obj)) − L(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.low"><em>minimizing vertex</em></a>(obj))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">gap</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Polytope.Objective.gap</code><pre><code>def Objective.gap {poly : Polytope} (obj : poly.Objective) (first last : poly.V) : ℝ :=
+  |obj.lin first.val - obj.lin last.val| / (obj.lin obj.high.val - obj.lin obj.low.val)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L93">ComparatorChallenges/Hirsch.lean, line 93</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ∀ ( obj : ( OAI.Geometry.Hirsch.Polytope.Objective poly ) ) , let L := ( OAI.Geometry.Hirsch.Polytope.Objective.lin obj ) ; ∀ ( first last : ( OAI.Geometry.Hirsch.Polytope.V poly ) ) , ( ( OAI.Geometry.Hirsch.Polytope.Objective.gap obj first last ) = ( ( abs ( ( L first ) - ( L last ) ) ) / ( ( L ( OAI.Geometry.Hirsch.Polytope.Objective.high obj ) ) - ( L ( OAI.Geometry.Hirsch.Polytope.Objective.low obj ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Subpolynomial">
+            <h3><em>subpolynomial</em> <code>OAI.Geometry.Hirsch.Subpolynomial</code></h3>
+            <div class="reading"><p>Let seq be a sequence of natural numbers.</p>
+<p>By definition, seq is <em title="OAI.Geometry.Hirsch.Subpolynomial">subpolynomial</em> if and only if the following holds.</p>
+<p>Let eps ∈ ℝ.</p>
+<p>Suppose that 0 &lt; eps.</p>
+<p>Then for all sufficiently large n ∈ ℕ, in ℝ, seq(n) ≤ n<sup>eps</sup>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Subpolynomial</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Subpolynomial</code><pre><code>def Subpolynomial (seq : ℕ → ℕ) : Prop :=
+  ∀ eps : ℝ, 0 &lt; eps → ∀ᶠ n : ℕ in atTop, (seq n : ℝ) ≤ (n : ℝ) ^ eps</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L98">ComparatorChallenges/Hirsch.lean, line 98</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( seq : ( ℕ → ℕ ) ) , ( ( OAI.Geometry.Hirsch.Subpolynomial seq ) ) ↔ ( ∀ ( eps : ℝ ) , ∀ ( _ : ( 0 &lt; eps ) ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( seq n ) : ℝ ) ≤ ( ( n ^ eps ) : ℝ ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Superpolynomial">
+            <h3><em>superpolynomial</em> <code>OAI.Geometry.Hirsch.Superpolynomial</code></h3>
+            <div class="reading"><p>Let seq be a sequence of natural numbers.</p>
+<p>By definition, seq is <em title="OAI.Geometry.Hirsch.Superpolynomial">superpolynomial</em> if and only if the following holds.</p>
+<p>Let exponent ∈ ℝ.</p>
+<p>Then for all sufficiently large n ∈ ℕ, in ℝ, n<sup>exponent</sup> ≤ seq(n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Superpolynomial</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Superpolynomial</code><pre><code>def Superpolynomial (seq : ℕ → ℕ) : Prop :=
+  ∀ exponent : ℝ, ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ exponent ≤ (seq n : ℝ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L101">ComparatorChallenges/Hirsch.lean, line 101</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( seq : ( ℕ → ℕ ) ) , ( ( OAI.Geometry.Hirsch.Superpolynomial seq ) ) ↔ ( ∀ ( exponent : ℝ ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( n ^ exponent ) : ℝ ) ≤ ( ( seq n ) : ℝ ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Example">
+            <h3><em>polytope with objective</em> <code>OAI.Geometry.Hirsch.Example</code></h3>
+            <div class="reading"><p>Let poly be a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a>. Let obj be an element of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective"><em>linear objective</em></a>(poly).</p>
+<p>Together, these make the <em title="OAI.Geometry.Hirsch.Example">polytope with objective</em> whose <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a> is poly and whose <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.obj"><em>chosen objective</em></a> is obj.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Example</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Example</code><pre><code>structure Example where
+  poly : Polytope
+  obj : poly.Objective</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L104">ComparatorChallenges/Hirsch.lean, line 104</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( poly : OAI.Geometry.Hirsch.Polytope ) , ∀ ( obj : ( OAI.Geometry.Hirsch.Polytope.Objective poly ) ) , ( IRStatement.Glossary.IsElement OAI.Geometry.Hirsch.Example ( OAI.Geometry.Hirsch.Example.mk ( poly := poly ) ( obj := obj ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>example mk</em> and its fields <em>underlying polytope</em> and <em>chosen objective</em></summary>
+            <div class="definition" id="def-OAI-Geometry-Hirsch-Example-mk">
+            <h3><em>example mk</em> <code>OAI.Geometry.Hirsch.Example.mk</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Example.mk">example mk</em> is the constructor of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytope with objective</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytope with objective</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Example.mk</code><pre><code>structure Example where
+  poly : Polytope
+  obj : poly.Objective</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L104">ComparatorChallenges/Hirsch.lean, line 104</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Example-poly">
+            <h3><em>underlying polytope</em> <code>OAI.Geometry.Hirsch.Example.poly</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Example.poly">underlying polytope</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytope with objective</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytope with objective</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">poly</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Example.poly</code><pre><code>  poly : Polytope</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L105">ComparatorChallenges/Hirsch.lean, line 105</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-Geometry-Hirsch-Example-obj">
+            <h3><em>chosen objective</em> <code>OAI.Geometry.Hirsch.Example.obj</code></h3>
+            <div class="reading"><p><em title="OAI.Geometry.Hirsch.Example.obj">chosen objective</em> is a field of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytope with objective</em></a>: the entry of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytope with objective</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">obj</code></summary>
+              <div class="source"><code class="name">OAI.Geometry.Hirsch.Example.obj</code><pre><code>  obj : poly.Objective</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L106">ComparatorChallenges/Hirsch.lean, line 106</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Superpolynomial distance between vertices with a prescribed objective gap</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md">lean/docs/380.md</a>, “Scope”</span></h3>
+    <blockquote><p>Rational linear programming is solvable in strongly polynomial time.</p>
+<p>Fixed rational RAM programs solve feasibility and optimization for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mi>x</mi><mo>≤</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">Ax\le b</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math> constraints and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\ge1</annotation></semantics></math> variables. Instruction counts are polynomial in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">m+d</annotation></semantics></math>, and stored rationals have bit length polynomial in the input bit length.</p>
+<p>Feasibility returns a feasible point or a Farkas certificate with at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">r+1</annotation></semantics></math> nonzero entries, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> is the rank of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>. Optimization returns an infeasibility certificate, primal and dual optima of equal value, or a feasible point and a ray with unit objective gain per step.</p>
+<p>A family of simple rational polytopes disproves the polynomial Hirsch conjecture. It has <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> facets for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, subpolynomial dimension, and edge diameter that eventually exceeds every fixed polynomial in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.</p>
+<p>For each positive subpolynomial <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k(n)</annotation></semantics></math> there is such a family even if one step can cross any face of dimension at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">k(n)</annotation></semantics></math>. For a chosen linear objective and each fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\alpha&lt;1</annotation></semantics></math>, vertices whose values differ by at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>−</mi><mi>α</mi></mrow></msup><annotation encoding="application/x-tex">n^{-\alpha}</annotation></semantics></math> of the full range are superpolynomially far apart. This includes the minimizing and maximizing vertices.</p>
+<p>For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a,b&gt;0</annotation></semantics></math> there are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>,</mo><mi>δ</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c,\delta&gt;0</annotation></semantics></math> such that for all sufficiently large <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>,</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d,e</annotation></semantics></math>, some simple rational <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>-polytope with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mi>e</mi></mrow><annotation encoding="application/x-tex">d+e</annotation></semantics></math> facets has two vertices at distance at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mi>e</mi><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>e</mi><mi>a</mi></msup><mo>,</mo><msup><mi>d</mi><mi>b</mi></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">ce\min(e^a,d^b)</annotation></semantics></math> even when steps may cross faces of dimension up to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">⌊</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>d</mi><mo>,</mo><mi>e</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>δ</mi></msup><mo stretchy="false" form="postfix">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor\min(d,e)^\delta\rfloor</annotation></semantics></math>.</p></blockquote><details class="terms"><summary>The papers of result 380 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Strongly-polynomial-linear-programming-November-24-2026/paper.pdf">Strongly polynomial linear programming</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Superpolynomial-graph-diameter-of-simple-polytopes-November-24-2026/paper.pdf">Superpolynomial graph diameter of simple polytopes</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Geometry.Hirsch.main"><p>Let k be a sequence of natural numbers.</p>
+<p>Suppose that 0 &lt; k(n) for every n ∈ ℕ. Suppose that k is <a class="label" href="#def-OAI-Geometry-Hirsch-Subpolynomial" title="OAI.Geometry.Hirsch.Subpolynomial"><em>subpolynomial</em></a>.</p>
+<p>Then there is a sequence family of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytopes with objective</em></a> with the following properties:</p><ul><li>For all sufficiently large n ∈ ℕ, <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Simple" title="OAI.Geometry.Hirsch.Simple"><em>simple</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))), 1) is <a class="label" href="#label-SimpleGraph-Connected" title="SimpleGraph.Connected"><em>connected</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-facetCount" title="OAI.Geometry.Hirsch.Polytope.facetCount"><em>number of facets</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))) = n.</li><li>(n ↦ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dimension" title="OAI.Geometry.Hirsch.Polytope.dimension"><em>dimension</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n)))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Subpolynomial" title="OAI.Geometry.Hirsch.Subpolynomial"><em>subpolynomial</em></a>.</li><li>(n ↦ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dist" title="OAI.Geometry.Hirsch.Polytope.dist"><em>step distance</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n)), k(n), <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.high"><em>maximizing vertex</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.obj"><em>chosen objective</em></a>(family(n))), <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective" title="OAI.Geometry.Hirsch.Polytope.Objective.low"><em>minimizing vertex</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.obj"><em>chosen objective</em></a>(family(n))))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Superpolynomial" title="OAI.Geometry.Hirsch.Superpolynomial"><em>superpolynomial</em></a>.</li><li>Let α ∈ ℝ. Suppose that 0 &lt; α. Suppose that α &lt; 1. Let exponent ∈ ℝ. Then for all sufficiently large n ∈ ℕ, for all elements first and last of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-V" title="OAI.Geometry.Hirsch.Polytope.V"><em>polytope vertex set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))), if (in ℝ, n<sup>−α</sup> ≤ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective-gap" title="OAI.Geometry.Hirsch.Polytope.Objective.gap"><em>relative gap</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.obj"><em>chosen objective</em></a>(family(n)), first, last)), then in ℝ, n<sup>exponent</sup> ≤ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dist" title="OAI.Geometry.Hirsch.Polytope.dist"><em>step distance</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n)), k(n), first, last).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.Geometry.Hirsch.main</code><pre><code>theorem main :
+  ∀ moves : ℕ → ℕ, (∀ n, 0 &lt; moves n) → Subpolynomial moves →
+    ∃ family : ℕ → Example,
+      (∀ᶠ n in atTop, let poly := (family n).poly
+        Simple poly.body ∧ (graph poly.body 1).Connected ∧ poly.facetCount = n) ∧
+      Subpolynomial (fun n =&gt; (family n).poly.dimension) ∧
+      Superpolynomial (fun n =&gt; (family n).poly.dist (moves n)
+        (family n).obj.high (family n).obj.low) ∧
+      ∀ alpha : ℝ, 0 &lt; alpha → alpha &lt; 1 → ∀ exponent : ℝ, ∀ᶠ n : ℕ in atTop,
+        ∀ first last : (family n).poly.V, (n : ℝ) ^ (-alpha) ≤ (family n).obj.gap first last →
+          (n : ℝ) ^ exponent ≤ (family n).poly.dist (moves n) first last</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L108">ComparatorChallenges/Hirsch.lean, line 108</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( k : ( ℕ → ℕ ) ) , ∀ ( _ : ( ∀ n : ℕ , ( 0 &lt; ( k n ) ) ) ) , ∀ ( _ : ( OAI.Geometry.Hirsch.Subpolynomial k ) ) , ( ∃ family : ( ℕ → OAI.Geometry.Hirsch.Example ) , ( ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( OAI.Geometry.Hirsch.Simple ( OAI.Geometry.Hirsch.Polytope.body ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) ) ∧ ( ( SimpleGraph.Connected ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) 1 ) ) ∧ ( ( OAI.Geometry.Hirsch.Polytope.facetCount ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) = n ) ) ) ) ) ∧ ( ( ( OAI.Geometry.Hirsch.Subpolynomial ( fun n =&gt; ( OAI.Geometry.Hirsch.Polytope.dimension ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) ) ) ) ∧ ( ( ( OAI.Geometry.Hirsch.Superpolynomial ( fun n =&gt; ( OAI.Geometry.Hirsch.Polytope.dist ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ( k n ) ( OAI.Geometry.Hirsch.Polytope.Objective.high ( OAI.Geometry.Hirsch.Example.obj ( family n ) ) ) ( OAI.Geometry.Hirsch.Polytope.Objective.low ( OAI.Geometry.Hirsch.Example.obj ( family n ) ) ) ) ) ) ) ∧ ( ∀ ( α : ℝ ) , ∀ ( _ : ( 0 &lt; α ) ) , ∀ ( _ : ( α &lt; 1 ) ) , ∀ ( exponent : ℝ ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ∀ ( first last : ( OAI.Geometry.Hirsch.Polytope.V ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) ) , ( ∀ ( _ : ( ( ( n ^ ( - α ) ) : ℝ ) ≤ ( ( OAI.Geometry.Hirsch.Polytope.Objective.gap ( OAI.Geometry.Hirsch.Example.obj ( family n ) ) first last ) : ℝ ) ) ) , ( ( ( n ^ exponent ) : ℝ ) ≤ ( ( OAI.Geometry.Hirsch.Polytope.dist ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ( k n ) first last ) : ℝ ) ) ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="theorem-1-1" aria-labelledby="theorem-1-1-title">
+  <h2 id="theorem-1-1-title"><span class="locator"><code>theorem_1_1</code></span> <span class="title">Superpolynomial diameter allowing moves across low-dimensional faces</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md">lean/docs/380.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 380 is quoted under <a href="#main"><code>main</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Geometry.Hirsch.theorem_1_1"><p>Let k be a sequence of natural numbers.</p>
+<p>Suppose that 0 &lt; k(n) for every n ∈ ℕ. Suppose that k is <a class="label" href="#def-OAI-Geometry-Hirsch-Subpolynomial" title="OAI.Geometry.Hirsch.Subpolynomial"><em>subpolynomial</em></a>.</p>
+<p>Then there is a sequence family of <a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example"><em>polytopes with objective</em></a> with the following properties:</p><ul><li>For all sufficiently large n ∈ ℕ, <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Simple" title="OAI.Geometry.Hirsch.Simple"><em>simple</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))), 1) is <a class="label" href="#label-SimpleGraph-Connected" title="SimpleGraph.Connected"><em>connected</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-facetCount" title="OAI.Geometry.Hirsch.Polytope.facetCount"><em>number of facets</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))) = n.</li><li>(n ↦ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dimension" title="OAI.Geometry.Hirsch.Polytope.dimension"><em>dimension</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n)))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Subpolynomial" title="OAI.Geometry.Hirsch.Subpolynomial"><em>subpolynomial</em></a>.</li><li>(n ↦ <a class="label" href="#label-SimpleGraph-diam" title="SimpleGraph.diam"><em>diameter</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))), k(n)))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Superpolynomial" title="OAI.Geometry.Hirsch.Superpolynomial"><em>superpolynomial</em></a>.</li><li>Let α ∈ ℝ. Suppose that 0 &lt; α. Suppose that α &lt; 1. Let exponent ∈ ℝ. Then for all sufficiently large n ∈ ℕ, for all elements first and last of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-V" title="OAI.Geometry.Hirsch.Polytope.V"><em>polytope vertex set</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n))), if (in ℝ, n<sup>−α</sup> ≤ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-Objective-gap" title="OAI.Geometry.Hirsch.Polytope.Objective.gap"><em>relative gap</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.obj"><em>chosen objective</em></a>(family(n)), first, last)), then in ℝ, n<sup>exponent</sup> ≤ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dist" title="OAI.Geometry.Hirsch.Polytope.dist"><em>step distance</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Example" title="OAI.Geometry.Hirsch.Example.poly"><em>underlying polytope</em></a>(family(n)), k(n), first, last).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">theorem_1_1</code></summary>
+    <div class="source"><code class="name">OAI.Geometry.Hirsch.theorem_1_1</code><pre><code>theorem theorem_1_1 (moves : ℕ → ℕ) (positive : ∀ n, 0 &lt; moves n) (sub : Subpolynomial moves) :
+    ∃ family : ℕ → Example,
+      (∀ᶠ n in atTop, let poly := (family n).poly
+        Simple poly.body ∧ (graph poly.body 1).Connected ∧ poly.facetCount = n) ∧
+      Subpolynomial (fun n =&gt; (family n).poly.dimension) ∧
+      Superpolynomial (fun n =&gt; (graph (family n).poly.body (moves n)).diam) ∧
+      ∀ alpha : ℝ, 0 &lt; alpha → alpha &lt; 1 → ∀ exponent : ℝ, ∀ᶠ n : ℕ in atTop,
+        ∀ first last : (family n).poly.V, (n : ℝ)^(-alpha) ≤ (family n).obj.gap first last →
+          (n : ℝ)^exponent ≤ (family n).poly.dist (moves n) first last</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L121">ComparatorChallenges/Hirsch.lean, line 121</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( k : ( ℕ → ℕ ) ) , ∀ ( _ : ( ∀ n : ℕ , ( 0 &lt; ( k n ) ) ) ) , ∀ ( _ : ( OAI.Geometry.Hirsch.Subpolynomial k ) ) , ( ∃ family : ( ℕ → OAI.Geometry.Hirsch.Example ) , ( ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( OAI.Geometry.Hirsch.Simple ( OAI.Geometry.Hirsch.Polytope.body ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) ) ∧ ( ( SimpleGraph.Connected ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) 1 ) ) ∧ ( ( OAI.Geometry.Hirsch.Polytope.facetCount ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) = n ) ) ) ) ) ∧ ( ( ( OAI.Geometry.Hirsch.Subpolynomial ( fun n =&gt; ( OAI.Geometry.Hirsch.Polytope.dimension ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) ) ) ) ∧ ( ( ( OAI.Geometry.Hirsch.Superpolynomial ( fun n =&gt; ( SimpleGraph.diam ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) ( k n ) ) ) ) ) ) ∧ ( ∀ ( α : ℝ ) , ∀ ( _ : ( 0 &lt; α ) ) , ∀ ( _ : ( α &lt; 1 ) ) , ∀ ( exponent : ℝ ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ∀ ( first last : ( OAI.Geometry.Hirsch.Polytope.V ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ) ) , ( ∀ ( _ : ( ( ( n ^ ( - α ) ) : ℝ ) ≤ ( ( OAI.Geometry.Hirsch.Polytope.Objective.gap ( OAI.Geometry.Hirsch.Example.obj ( family n ) ) first last ) : ℝ ) ) ) , ( ( ( n ^ exponent ) : ℝ ) ≤ ( ( OAI.Geometry.Hirsch.Polytope.dist ( OAI.Geometry.Hirsch.Example.poly ( family n ) ) ( k n ) first last ) : ℝ ) ) ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="superpolynomial-graph-diameter" aria-labelledby="superpolynomial-graph-diameter-title">
+  <h2 id="superpolynomial-graph-diameter-title"><span class="locator"><code>superpolynomial_graph_diameter</code></span> <span class="title">Superpolynomial edge diameter of simple rational polytopes</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md">lean/docs/380.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 380 is quoted under <a href="#main"><code>main</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Geometry.Hirsch.superpolynomial_graph_diameter"><p>There is a sequence family of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytopes</em></a> with the following property. (for all sufficiently large n ∈ ℕ, <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(family(n)) is <a class="label" href="#def-OAI-Geometry-Hirsch-Simple" title="OAI.Geometry.Hirsch.Simple"><em>simple</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(family(n)), 1) is <a class="label" href="#label-SimpleGraph-Connected" title="SimpleGraph.Connected"><em>connected</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-facetCount" title="OAI.Geometry.Hirsch.Polytope.facetCount"><em>number of facets</em></a>(family(n)) = n) and (n ↦ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dimension" title="OAI.Geometry.Hirsch.Polytope.dimension"><em>dimension</em></a>(family(n))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Subpolynomial" title="OAI.Geometry.Hirsch.Subpolynomial"><em>subpolynomial</em></a> and (n ↦ <a class="label" href="#label-SimpleGraph-diam" title="SimpleGraph.diam"><em>diameter</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(family(n)), 1))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Superpolynomial" title="OAI.Geometry.Hirsch.Superpolynomial"><em>superpolynomial</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">superpolynomial_graph_diameter</code></summary>
+    <div class="source"><code class="name">OAI.Geometry.Hirsch.superpolynomial_graph_diameter</code><pre><code>theorem superpolynomial_graph_diameter :
+    ∃ family : ℕ → Polytope,
+      (∀ᶠ n in atTop, Simple (family n).body ∧ (graph (family n).body 1).Connected ∧
+        (family n).facetCount = n) ∧
+      Subpolynomial (fun n =&gt; (family n).dimension) ∧
+      Superpolynomial (fun n =&gt; (graph (family n).body 1).diam)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L132">ComparatorChallenges/Hirsch.lean, line 132</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ∃ family : ( ℕ → OAI.Geometry.Hirsch.Polytope ) , ( ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( OAI.Geometry.Hirsch.Simple ( OAI.Geometry.Hirsch.Polytope.body ( family n ) ) ) ∧ ( ( SimpleGraph.Connected ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body ( family n ) ) 1 ) ) ∧ ( ( OAI.Geometry.Hirsch.Polytope.facetCount ( family n ) ) = n ) ) ) ) ∧ ( ( OAI.Geometry.Hirsch.Subpolynomial ( fun n =&gt; ( OAI.Geometry.Hirsch.Polytope.dimension ( family n ) ) ) ) ∧ ( OAI.Geometry.Hirsch.Superpolynomial ( fun n =&gt; ( SimpleGraph.diam ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body ( family n ) ) 1 ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="graph-diameter-beats-polynomials" aria-labelledby="graph-diameter-beats-polynomials-title">
+  <h2 id="graph-diameter-beats-polynomials-title"><span class="locator"><code>graph_diameter_beats_polynomials</code></span> <span class="title">Edge diameter eventually exceeds every polynomial in the facet count</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md">lean/docs/380.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 380 is quoted under <a href="#main"><code>main</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Geometry.Hirsch.graph_diameter_beats_polynomials"><p>There is a sequence family of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytopes</em></a> with the following properties:</p><ul><li>For all sufficiently large n ∈ ℕ, <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(family(n)) is <a class="label" href="#def-OAI-Geometry-Hirsch-Simple" title="OAI.Geometry.Hirsch.Simple"><em>simple</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(family(n)), 1) is <a class="label" href="#label-SimpleGraph-Connected" title="SimpleGraph.Connected"><em>connected</em></a> and <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-facetCount" title="OAI.Geometry.Hirsch.Polytope.facetCount"><em>number of facets</em></a>(family(n)) = n.</li><li>(n ↦ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dimension" title="OAI.Geometry.Hirsch.Polytope.dimension"><em>dimension</em></a>(family(n))) is <a class="label" href="#def-OAI-Geometry-Hirsch-Subpolynomial" title="OAI.Geometry.Hirsch.Subpolynomial"><em>subpolynomial</em></a>.</li><li>For every <a class="label" href="#label-Polynomial" title="Polynomial"><em>polynomial</em></a> p over ℝ, for all sufficiently large n ∈ ℕ, in ℝ, (the value of p at (n : ℝ)) &lt; <a class="label" href="#label-SimpleGraph-diam" title="SimpleGraph.diam"><em>diameter</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(family(n)), 1)).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">graph_diameter_beats_polynomials</code></summary>
+    <div class="source"><code class="name">OAI.Geometry.Hirsch.graph_diameter_beats_polynomials</code><pre><code>theorem graph_diameter_beats_polynomials :
+    ∃ family : ℕ → Polytope,
+      (∀ᶠ n in atTop, Simple (family n).body ∧ (graph (family n).body 1).Connected ∧
+        (family n).facetCount = n) ∧
+      Subpolynomial (fun n =&gt; (family n).dimension) ∧
+      ∀ p : Polynomial ℝ, ∀ᶠ n : ℕ in atTop, p.eval (n : ℝ) &lt; (graph (family n).body 1).diam</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L140">ComparatorChallenges/Hirsch.lean, line 140</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ∃ family : ( ℕ → OAI.Geometry.Hirsch.Polytope ) , ( ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( OAI.Geometry.Hirsch.Simple ( OAI.Geometry.Hirsch.Polytope.body ( family n ) ) ) ∧ ( ( SimpleGraph.Connected ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body ( family n ) ) 1 ) ) ∧ ( ( OAI.Geometry.Hirsch.Polytope.facetCount ( family n ) ) = n ) ) ) ) ) ∧ ( ( ( OAI.Geometry.Hirsch.Subpolynomial ( fun n =&gt; ( OAI.Geometry.Hirsch.Polytope.dimension ( family n ) ) ) ) ) ∧ ( ( ∀ p : ( Polynomial ℝ ) , ( ∀ᶠ ( n : ℕ ) in Filter.atTop , ( ( ( Polynomial.eval ( n : ℝ ) p ) : ℝ ) &lt; ( ( SimpleGraph.diam ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body ( family n ) ) 1 ) ) : ℝ ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="not-polynomialHirsch" aria-labelledby="not-polynomialHirsch-title">
+  <h2 id="not-polynomialHirsch-title"><span class="locator"><code>not_polynomialHirsch</code></span> <span class="title">Negation of the polynomial Hirsch conjecture</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md">lean/docs/380.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 380 is quoted under <a href="#main"><code>main</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Geometry.Hirsch.not_polynomialHirsch"><p>There is no coeff ∈ ℕ such that there is power ∈ ℕ such that for every <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> poly, if <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly) is <a class="label" href="#def-OAI-Geometry-Hirsch-Simple" title="OAI.Geometry.Hirsch.Simple"><em>simple</em></a>, then if <a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly), 1) is <a class="label" href="#label-SimpleGraph-Connected" title="SimpleGraph.Connected"><em>connected</em></a>, then for all elements first and last of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-V" title="OAI.Geometry.Hirsch.Polytope.V"><em>polytope vertex set</em></a>(poly), <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dist" title="OAI.Geometry.Hirsch.Polytope.dist"><em>step distance</em></a>(poly, 1, first, last) ≤ coeff · (<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-facetCount" title="OAI.Geometry.Hirsch.Polytope.facetCount"><em>number of facets</em></a>(poly) + 1)<sup>power</sup>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">not_polynomialHirsch</code></summary>
+    <div class="source"><code class="name">OAI.Geometry.Hirsch.not_polynomialHirsch</code><pre><code>theorem not_polynomialHirsch :
+  ¬ (∃ coeff power : ℕ, ∀ poly : Polytope, Simple poly.body → (graph poly.body 1).Connected →
+    ∀ first last : poly.V, poly.dist 1 first last ≤ coeff * (poly.facetCount + 1) ^ power)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L148">ComparatorChallenges/Hirsch.lean, line 148</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ¬ ( ∃ coeff : ℕ , ( ∃ power : ℕ , ( ∀ poly : OAI.Geometry.Hirsch.Polytope , ( ∀ ( _ : ( OAI.Geometry.Hirsch.Simple ( OAI.Geometry.Hirsch.Polytope.body poly ) ) ) , ( ∀ ( _ : ( SimpleGraph.Connected ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body poly ) 1 ) ) ) , ( ∀ ( first last : ( OAI.Geometry.Hirsch.Polytope.V poly ) ) , ( ( OAI.Geometry.Hirsch.Polytope.dist poly 1 first last ) ≤ ( coeff * ( ( ( OAI.Geometry.Hirsch.Polytope.facetCount poly ) + 1 ) ^ power ) ) ) ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="theorem-1-2" aria-labelledby="theorem-1-2-title">
+  <h2 id="theorem-1-2-title"><span class="locator"><code>theorem_1_2</code></span> <span class="title">Distance lower bound for prescribed dimension and facet excess</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md">lean/docs/380.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 380 is quoted under <a href="#main"><code>main</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Geometry.Hirsch.theorem_1_2"><p>Let a and b be real numbers.</p>
+<p>Suppose that 0 &lt; a. Suppose that 0 &lt; b.</p>
+<p>Then there are c, δ ∈ ℝ with the following properties:</p><ul><li>0 &lt; c.</li><li>0 &lt; δ.</li><li>There is threshold ∈ ℕ, depending only on a, b, c and δ, with the following property. Let d ∈ ℕ. Let e ∈ ℕ with threshold ≤ min(d, e). There is a <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope" title="OAI.Geometry.Hirsch.Polytope"><em>rational polytope</em></a> poly with the following properties:<ul><li><a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly) is <a class="label" href="#def-OAI-Geometry-Hirsch-Simple" title="OAI.Geometry.Hirsch.Simple"><em>simple</em></a>.</li><li><a class="label" href="#def-OAI-Geometry-Hirsch-graph" title="OAI.Geometry.Hirsch.graph"><em>step graph</em></a>(<a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-body" title="OAI.Geometry.Hirsch.Polytope.body"><em>point set</em></a>(poly), 1) is <a class="label" href="#label-SimpleGraph-Connected" title="SimpleGraph.Connected"><em>connected</em></a>.</li><li><a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dimension" title="OAI.Geometry.Hirsch.Polytope.dimension"><em>dimension</em></a>(poly) = d.</li><li><a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-facetCount" title="OAI.Geometry.Hirsch.Polytope.facetCount"><em>number of facets</em></a>(poly) = d + e.</li><li>There are elements first and last of <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-V" title="OAI.Geometry.Hirsch.Polytope.V"><em>polytope vertex set</em></a>(poly) with the following property. In ℝ, c · e · min((e : ℝ)<sup>a</sup>, (d : ℝ)<sup>b</sup>) ≤ <a class="label" href="#def-OAI-Geometry-Hirsch-Polytope-dist" title="OAI.Geometry.Hirsch.Polytope.dist"><em>step distance</em></a>(poly, <a class="label" href="#label-Nat-floor" title="Nat.floor"><em>floor</em></a>((min(d, e) : ℝ)<sup>δ</sup>), first, last).</li></ul></li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">theorem_1_2</code></summary>
+    <div class="source"><code class="name">OAI.Geometry.Hirsch.theorem_1_2</code><pre><code>theorem theorem_1_2 :
+  ∀ a b : ℝ, 0 &lt; a → 0 &lt; b → ∃ c delta : ℝ, 0 &lt; c ∧ 0 &lt; delta ∧
+    ∃ threshold : ℕ, ∀ d excess : ℕ, threshold ≤ min d excess →
+      ∃ poly : Polytope, Simple poly.body ∧ (graph poly.body 1).Connected ∧
+        poly.dimension = d ∧ poly.facetCount = d + excess ∧
+        ∃ first last : poly.V,
+          c * excess * min ((excess : ℝ) ^ a) ((d : ℝ) ^ b) ≤
+            poly.dist ⌊((min d excess : ℕ) : ℝ) ^ delta⌋₊ first last</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L153">ComparatorChallenges/Hirsch.lean, line 153</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( a b : ℝ ) , ∀ ( _ : ( 0 &lt; a ) ) , ∀ ( _ : ( 0 &lt; b ) ) , ( ∃ c δ : ℝ , ( ( 0 &lt; c ) ) ∧ ( ( ( 0 &lt; δ ) ) ∧ ( depends_only% [ a , b , c , δ ] ( ∃ threshold : ℕ , ∀ ( d : ℕ ) , ∀ ( e : ℕ ) , ∀ ( _ : ( threshold ≤ ( Min.min d e ) ) ) , ( ∃ poly : OAI.Geometry.Hirsch.Polytope , ( ( OAI.Geometry.Hirsch.Simple ( OAI.Geometry.Hirsch.Polytope.body poly ) ) ) ∧ ( ( ( SimpleGraph.Connected ( OAI.Geometry.Hirsch.graph ( OAI.Geometry.Hirsch.Polytope.body poly ) 1 ) ) ) ∧ ( ( ( ( OAI.Geometry.Hirsch.Polytope.dimension poly ) = d ) ) ∧ ( ( ( ( OAI.Geometry.Hirsch.Polytope.facetCount poly ) = ( d + e ) ) ) ∧ ( ( ∃ first last : ( OAI.Geometry.Hirsch.Polytope.V poly ) , ( ( ( ( c * e ) * ( Min.min ( ( e : ℝ ) ^ a ) ( ( d : ℝ ) ^ b ) ) ) : ℝ ) ≤ ( ( OAI.Geometry.Hirsch.Polytope.dist poly ( Nat.floor ( ( ( Min.min d e ) : ℝ ) ^ δ ) ) first last ) : ℝ ) ) ) ) ) ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (61)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-AddCommGroup"><td><em>additive commutative group</em></td><td>a commutative group written additively</td><td><code>AddCommGroup</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Group/Defs.lean#L111">Mathlib/Algebra/Group/Defs.lean, line 111</a></td></tr><tr id="label-OAI-Geometry-Hirsch-dim"><td><em>affine dimension</em></td><td>the dimension of the linear span of the differences of points of the set (the dimension of its affine hull); 0 for the empty set, as for a point</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>dim</code></td><td><a href="#def-OAI-Geometry-Hirsch-dim">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L23">ComparatorChallenges/Hirsch.lean, line 23</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Space"><td><em>ambient space</em></td><td>the finite-dimensional real normed space in which the polytope lies</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Space</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Space">IR definition</a></td></tr><tr id="label-Module-Basis"><td><em>basis</em></td><td></td><td><code>Module.<wbr>Basis</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Basis/Defs.lean#L90">Mathlib/LinearAlgebra/Basis/Defs.lean, line 90</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Example-obj"><td><em>chosen objective</em></td><td>the linear objective of a polytope with objective (the source's chosen linear objective)</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Example.<wbr>obj</code></td><td><a href="#def-OAI-Geometry-Hirsch-Example-obj">IR definition</a></td></tr><tr id="label-SimpleGraph-Connected"><td><em>connected</em></td><td></td><td><code>SimpleGraph.<wbr>Connected</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean#L314">Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean, line 314</a></td></tr><tr id="label-OAI-Geometry-Hirsch-System-rhs"><td><em>constant term</em></td><td>the constant of each inequality of the system: the inequality reads constant term ≤ constraint functional(x)</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>System.<wbr>rhs</code></td><td><a href="#def-OAI-Geometry-Hirsch-System-rhs">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-System-normal"><td><em>constraint functional</em></td><td>the linear functional of each inequality of the system</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>System.<wbr>normal</code></td><td><a href="#def-OAI-Geometry-Hirsch-System-normal">IR definition</a></td></tr><tr id="label-Convex"><td><em>convex</em></td><td>a set is convex over a field: it contains the segment between any two of its points</td><td><code>Convex</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Convex/Basic.lean#L52">Mathlib/Analysis/Convex/Basic.lean, line 52</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-basis"><td><em>coordinate basis</em></td><td>the basis of the ambient space in which the inequalities of the polytope have rational coefficients</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>basis</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-basis">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Coord"><td><em>coordinate index type</em></td><td>the type indexing the coordinate basis of the polytope's ambient space</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Coord</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Coord">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-sys"><td><em>defining system</em></td><td>the system of linear inequalities whose solution set is the polytope</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>sys</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-sys">IR definition</a></td></tr><tr id="label-SimpleGraph-diam"><td><em>diameter</em></td><td>the greatest distance between two vertices of the graph; 0 when the graph is not connected or the distances are unbounded (Lean's convention)</td><td><code>SimpleGraph.<wbr>diam</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/SimpleGraph/Diam.lean#L265">Mathlib/Combinatorics/SimpleGraph/Diam.lean, line 265</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-dimension"><td><em>dimension</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>dimension</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-dimension">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L82">ComparatorChallenges/Hirsch.lean, line 82</a></td></tr><tr id="label-Set-ncard"><td><em>element count</em></td><td>the number of elements of a set; 0 for an infinite set (Lean's convention)</td><td><code>Set.<wbr>ncard</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Card.lean#L613">Mathlib/Data/Set/Card.lean, line 613</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Example-mk"><td><em>example mk</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Example.<wbr>mk</code></td><td><a href="#def-OAI-Geometry-Hirsch-Example-mk">IR definition</a></td></tr><tr id="label-Set-extremePoints"><td><em>extreme point set</em></td><td>the points of a set that do not lie strictly inside a segment with both endpoints in the set</td><td><code>Set.<wbr>extremePoints</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Convex/Extreme.lean#L70">Mathlib/Analysis/Convex/Extreme.lean, line 70</a></td></tr><tr id="label-IsExtreme"><td><em>extreme subset</em></td><td>B is an extreme subset of A: B is contained in A, and every open segment in A that meets B has its endpoints in B</td><td><code>IsExtreme</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Convex/Extreme.lean#L63">Mathlib/Analysis/Convex/Extreme.lean, line 63</a></td></tr><tr id="label-OAI-Geometry-Hirsch-IsFace"><td><em>face</em></td><td>a convex subset F of a set S such that whenever a point of F lies strictly inside a segment with endpoints in S, both endpoints lie in F</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>IsFace</code></td><td><a href="#def-OAI-Geometry-Hirsch-IsFace">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L19">ComparatorChallenges/Hirsch.lean, line 19</a></td></tr><tr id="label-OAI-Geometry-Hirsch-facets"><td><em>facet set</em></td><td>the faces of a set that are nonempty and of dimension one less than the set</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>facets</code></td><td><a href="#def-OAI-Geometry-Hirsch-facets">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L25">ComparatorChallenges/Hirsch.lean, line 25</a></td></tr><tr id="label-Finite"><td><em>finite</em></td><td></td><td><code>Finite</code></td><td></td></tr><tr id="label-FiniteDimensional"><td><em>finite-dimensional</em></td><td>of finite dimension over the field</td><td><code>FiniteDimensional</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean#L74">Mathlib/LinearAlgebra/FiniteDimensional/Defs.lean, line 74</a></td></tr><tr id="label-Nat-floor"><td><em>floor</em></td><td></td><td><code>Nat.<wbr>floor</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/Floor/Defs.lean#L117">Mathlib/Algebra/Order/Floor/Defs.lean, line 117</a></td></tr><tr id="label-SimpleGraph-dist"><td><em>graph distance</em></td><td>the length of a shortest path between two vertices; 0 when no path joins them (Lean's convention)</td><td><code>SimpleGraph.<wbr>dist</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/SimpleGraph/Metric.lean#L206">Mathlib/Combinatorics/SimpleGraph/Metric.lean, line 206</a></td></tr><tr id="label-RingHom-id"><td><em>identity ring homomorphism</em></td><td>the identity map of a ring</td><td><code>RingHom.<wbr>id</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Ring/Hom/Defs.lean#L515">Mathlib/Algebra/Ring/Hom/Defs.lean, line 515</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Row"><td><em>inequality index type</em></td><td>the finite type indexing the inequalities that define the polytope</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Row</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Row">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-System"><td><em>inequality system</em></td><td>a family of linear inequalities rhs(i) ≤ normal(i)(x), one for each row i</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>System</code></td><td><a href="#def-OAI-Geometry-Hirsch-System">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L31">ComparatorChallenges/Hirsch.lean, line 31</a></td></tr><tr id="label-IsCompact"><td><em>is compact</em></td><td></td><td><code>IsCompact</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Topology/Defs/Filter.lean#L290">Mathlib/Topology/Defs/Filter.lean, line 290</a></td></tr><tr id="label-LinearMap"><td><em>linear map</em></td><td></td><td><code>LinearMap</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Module/LinearMap/Defs.lean#L85">Mathlib/Algebra/Module/LinearMap/Defs.lean, line 85</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Objective"><td><em>linear objective</em></td><td>a linear functional on the polytope's space together with a vertex where it is least and a vertex where it is greatest on the polytope, the least value below the greatest</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Objective</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Objective">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L86">ComparatorChallenges/Hirsch.lean, line 86</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Objective-high"><td><em>maximizing vertex</em></td><td>a vertex where the objective takes its greatest value on the polytope</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Objective.<wbr>high</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Objective-high">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Objective-low"><td><em>minimizing vertex</em></td><td>a vertex where the objective takes its least value on the polytope</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Objective.<wbr>low</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Objective-low">IR definition</a></td></tr><tr id="label-Module"><td><em>module</em></td><td></td><td><code>Module</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Module/Defs.lean#L54">Mathlib/Algebra/Module/Defs.lean, line 54</a></td></tr><tr id="label-Set-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Set.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Defs.lean#L280">Mathlib/Data/Set/Defs.lean, line 280</a></td></tr><tr id="label-NormedAddCommGroup"><td><em>normed additive commutative group</em></td><td>an additive commutative group with a norm</td><td><code>NormedAddCommGroup</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Normed/Group/Defs.lean#L247">Mathlib/Analysis/Normed/Group/Defs.lean, line 247</a></td></tr><tr id="label-NormedSpace"><td><em>normed space</em></td><td></td><td><code>NormedSpace</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Normed/Module/Basic.lean#L40">Mathlib/Analysis/Normed/Module/Basic.lean, line 40</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-facetCount"><td><em>number of facets</em></td><td>the number of facets of the polytope's point set</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>facetCount</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-facetCount">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L83">ComparatorChallenges/Hirsch.lean, line 83</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Objective-lin"><td><em>objective functional</em></td><td>the linear functional of a linear objective</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Objective.<wbr>lin</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Objective-lin">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Objective-mk"><td><em>objective mk</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Objective.<wbr>mk</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Objective-mk">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-body"><td><em>point set</em></td><td>the set of points of the polytope: the solution set of its defining inequality system; the source's polytope as a subset of the space</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>body</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-body">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L80">ComparatorChallenges/Hirsch.lean, line 80</a></td></tr><tr id="label-Polynomial"><td><em>polynomial</em></td><td>a polynomial in one variable with coefficients in the given ring R (an element of R[X])</td><td><code>Polynomial</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Polynomial/Basic.lean#L73">Mathlib/Algebra/Polynomial/Basic.lean, line 73</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-mk"><td><em>polytope mk</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>mk</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-mk">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-V"><td><em>polytope vertex set</em></td><td>the vertices of the polytope: the extreme points of its point set</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>V</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-V">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L81">ComparatorChallenges/Hirsch.lean, line 81</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Example"><td><em>polytope with objective</em></td><td>a rational polytope together with a chosen linear objective on it</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Example</code></td><td><a href="#def-OAI-Geometry-Hirsch-Example">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L104">ComparatorChallenges/Hirsch.lean, line 104</a></td></tr><tr id="label-OAI-Geometry-Hirsch-graph-_proof_1"><td><em>proof 1</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>graph.<wbr>_proof_1</code></td><td></td></tr><tr id="label-OAI-Geometry-Hirsch-graph-_proof_2"><td><em>proof 2</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>graph.<wbr>_proof_2</code></td><td></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope"><td><em>rational polytope</em></td><td>a nonempty compact set of points satisfying finitely many linear inequalities in a finite-dimensional real normed space, given together with a basis and the system of inequalities (rational coefficients in that basis, rational constant terms): the basis and the system are part of the polytope, so two polytopes with the same points but different data are different</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L59">ComparatorChallenges/Hirsch.lean, line 59</a></td></tr><tr id="label-Rat-cast"><td><em>real value</em></td><td>the rational number as a real number</td><td><code>Rat.<wbr>cast</code></td><td></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-Objective-gap"><td><em>relative gap</em></td><td>the difference of the objective's values at two vertices, in absolute value, as a fraction of the full range: the maximum minus the minimum of the objective</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>Objective.<wbr>gap</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-Objective-gap">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L93">ComparatorChallenges/Hirsch.lean, line 93</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Simple"><td><em>simple</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Simple</code></td><td><a href="#def-OAI-Geometry-Hirsch-Simple">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L28">ComparatorChallenges/Hirsch.lean, line 28</a></td></tr><tr id="label-SimpleGraph-mk"><td><em>simple graph with adjacency</em></td><td>the simple graph with a given symmetric loopless adjacency relation</td><td><code>SimpleGraph.<wbr>mk</code></td><td></td></tr><tr id="label-OAI-Geometry-Hirsch-System-body"><td><em>solution set</em></td><td>the set of points that satisfy every inequality of the system</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>System.<wbr>body</code></td><td><a href="#def-OAI-Geometry-Hirsch-System-body">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L39">ComparatorChallenges/Hirsch.lean, line 39</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Polytope-dist"><td><em>step distance</em></td><td>the distance from one vertex to another in the step graph of the polytope with steps across faces of dimension at most k; 0 when no path joins them (Lean's convention for graph distance)</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Polytope.<wbr>dist</code></td><td><a href="#def-OAI-Geometry-Hirsch-Polytope-dist">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L84">ComparatorChallenges/Hirsch.lean, line 84</a></td></tr><tr id="label-OAI-Geometry-Hirsch-graph"><td><em>step graph</em></td><td>the graph on the vertices of a set in which two distinct vertices are adjacent when some face of dimension at most k contains both; for k = 1, the edge graph</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>graph</code></td><td><a href="#def-OAI-Geometry-Hirsch-graph">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L51">ComparatorChallenges/Hirsch.lean, line 51</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Subpolynomial"><td><em>subpolynomial</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Subpolynomial</code></td><td><a href="#def-OAI-Geometry-Hirsch-Subpolynomial">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L98">ComparatorChallenges/Hirsch.lean, line 98</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Superpolynomial"><td><em>superpolynomial</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Superpolynomial</code></td><td><a href="#def-OAI-Geometry-Hirsch-Superpolynomial">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L101">ComparatorChallenges/Hirsch.lean, line 101</a></td></tr><tr id="label-OAI-Geometry-Hirsch-System-mk"><td><em>system mk</em></td><td></td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>System.<wbr>mk</code></td><td><a href="#def-OAI-Geometry-Hirsch-System-mk">IR definition</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Example-poly"><td><em>underlying polytope</em></td><td>the rational polytope of a polytope with objective</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Example.<wbr>poly</code></td><td><a href="#def-OAI-Geometry-Hirsch-Example-poly">IR definition</a></td></tr><tr id="label-Module-finrank"><td><em>vector space dimension</em></td><td>the dimension of a vector space (0 if infinite)</td><td><code>Module.<wbr>finrank</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Dimension/Finrank.lean#L62">Mathlib/LinearAlgebra/Dimension/Finrank.lean, line 62</a></td></tr><tr id="label-vectorSpan"><td><em>vector span</em></td><td></td><td><code>vectorSpan</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean#L63">Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean, line 63</a></td></tr><tr id="label-OAI-Geometry-Hirsch-Vertex"><td><em>vertex set</em></td><td>the vertices of a set: its extreme points</td><td><code>OAI.<wbr>Geometry.<wbr>Hirsch.<wbr>Vertex</code></td><td><a href="#def-OAI-Geometry-Hirsch-Vertex">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/Hirsch.lean#L49">ComparatorChallenges/Hirsch.lean, line 49</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/Hirsch.md">the checked readings</a> (SHA-256 <code>ffa53934e6e8…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 600 of 600 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/380.md">lean/docs/380.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

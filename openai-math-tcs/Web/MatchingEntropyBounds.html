@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MatchingEntropyBounds · Approximate counting and entropy of perfect matchings (result 113) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page MatchingEntropyBounds &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Approximate counting and entropy of perfect matchings (result 113)</h1>
+      <p class="authors">ComparatorChallenges/MatchingEntropyBounds.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#pointwise-entropy"><span>·</span>Refined pointwise perfect-matching entropy bounds</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="MatchingEntropy.html">← MatchingEntropy</a><a href="index.html">All pages</a><a href="MatchingFPRAS.html">MatchingFPRAS →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E).</p></div>
+          </div><div class="ir-setting" id="throughout-b">
+            <h3>Setting B</h3>
+            <div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E).</p></div>
+          </div><div class="ir-setting" id="throughout-c">
+            <h3>Setting C</h3>
+            <div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Assume that E is <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (12)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph">
+            <h3><em>loopless multigraph</em> <code>OAI.MatchingEntropyBounds.LooplessGraph</code></h3>
+            <div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Let left and right be functions from E to V.</p>
+<p>Suppose that left(e) ≠ right(e) for every element e of E.</p>
+<p>Together, these make the element of <em title="OAI.MatchingEntropyBounds.LooplessGraph">loopless multigraph</em>(V, E) whose <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph.left"><em>first endpoint</em></a> is left and whose <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph.right"><em>second endpoint</em></a> is right.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">LooplessGraph</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph</code><pre><code>structure LooplessGraph (V : Type uV) (E : Type uE) where
+  left : E → V
+  right : E → V
+  loopless : ∀ e, left e ≠ right e</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L14">ComparatorChallenges/MatchingEntropyBounds.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ ( left right : ( E → V ) ) , ∀ ( _ : ( ∀ e : E , ( ( left e ) ≠ ( right e ) ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ( OAI.MatchingEntropyBounds.LooplessGraph.mk (loopless := by assumption) ( left := left ) ( right := right ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>mk</em> and its fields <em>first endpoint</em> and <em>second endpoint</em></summary>
+            <div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-mk">
+            <h3><em>mk</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MatchingEntropyBounds.LooplessGraph.mk">mk</em> is the constructor of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>: the entry of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.mk</code><pre><code>structure LooplessGraph (V : Type uV) (E : Type uE) where
+  left : E → V
+  right : E → V
+  loopless : ∀ e, left e ≠ right e</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L14">ComparatorChallenges/MatchingEntropyBounds.lean, line 14</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-left">
+            <h3><em>first endpoint</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.left</code></h3>
+            <div class="reading"><p><em title="OAI.MatchingEntropyBounds.LooplessGraph.left">first endpoint</em> is a field of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>: the entry of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">left</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.left</code><pre><code>  left : E → V</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L15">ComparatorChallenges/MatchingEntropyBounds.lean, line 15</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-right">
+            <h3><em>second endpoint</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.right</code></h3>
+            <div class="reading"><p><em title="OAI.MatchingEntropyBounds.LooplessGraph.right">second endpoint</em> is a field of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>: the entry of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">right</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.right</code><pre><code>  right : E → V</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L16">ComparatorChallenges/MatchingEntropyBounds.lean, line 16</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-Incident">
+            <h3><em>incident</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.Incident</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let v be an element of V. Let e be an element of E.</p>
+<p>By definition, e is <em title="OAI.MatchingEntropyBounds.LooplessGraph.Incident">incident</em> to v in G if and only if the following holds.</p>
+<p><a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph.left"><em>first endpoint</em></a>(G, e) = v or <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph.right"><em>second endpoint</em></a>(G, e) = v.</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E). Let v be an element of V. Let e be an element of E.</p>
+<p>By definition, e is <em title="OAI.MatchingEntropyBounds.LooplessGraph.Incident">incident</em> to v in G if and only if the following holds.</p>
+<p><a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph.left"><em>first endpoint</em></a>(G, e) = v or <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph.right"><em>second endpoint</em></a>(G, e) = v.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Incident</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.Incident</code><pre><code>def Incident (G : LooplessGraph V E) (v : V) (e : E) : Prop :=
+  G.left e = v ∨ G.right e = v</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L24">ComparatorChallenges/MatchingEntropyBounds.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ∀ ( v : V ) , ∀ ( e : E ) , ( ( OAI.MatchingEntropyBounds.LooplessGraph.Incident G v e ) ) ↔ ( ( ( ( OAI.MatchingEntropyBounds.LooplessGraph.left G e ) = v ) ∨ ( ( OAI.MatchingEntropyBounds.LooplessGraph.right G e ) = v ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-IsPerfectMatching">
+            <h3><em>perfect matching</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let M be a finite set of elements of E.</p>
+<p>By definition, M is a <em title="OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching">perfect matching</em> of G if and only if the following holds.</p>
+<p>Let v be an element of V.</p>
+<p>Then (the property e ↦ e ∈ M and e is <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Incident" title="OAI.MatchingEntropyBounds.LooplessGraph.Incident"><em>incident</em></a> to v in G) is <a class="label" href="#label-ExistsUnique" title="ExistsUnique"><em>satisfied by exactly one element</em></a>.</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E). Let M be a finite set of elements of E.</p>
+<p>By definition, M is a <em title="OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching">perfect matching</em> of G if and only if the following holds.</p>
+<p>Let v be an element of V.</p>
+<p>Then (the property e ↦ e ∈ M and e is <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Incident" title="OAI.MatchingEntropyBounds.LooplessGraph.Incident"><em>incident</em></a> to v in G) is <a class="label" href="#label-ExistsUnique" title="ExistsUnique"><em>satisfied by exactly one element</em></a>.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">IsPerfectMatching</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching</code><pre><code>def IsPerfectMatching (G : LooplessGraph V E) (M : Finset E) : Prop :=
+  ∀ v, ∃! e, e ∈ M ∧ G.Incident v e</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L30">ComparatorChallenges/MatchingEntropyBounds.lean, line 30</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ∀ ( M : ( Finset E ) ) , ( ( OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching G M ) ) ↔ ( ∀ ( v : V ) , ( ExistsUnique ( fun e =&gt; ( ( e ∈ M ) ∧ ( OAI.MatchingEntropyBounds.LooplessGraph.Incident G v e ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-Matching">
+            <h3><em>set of perfect matchings</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.Matching</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a></p>
+<p>By definition, elements of <em title="OAI.MatchingEntropyBounds.LooplessGraph.Matching">set of perfect matchings</em>(G) are members of (the set of finite sets M of elements of E such that M is a <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-IsPerfectMatching" title="OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching"><em>perfect matching</em></a> of G).</p><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E).</p>
+<p>By definition, elements of <em title="OAI.MatchingEntropyBounds.LooplessGraph.Matching">set of perfect matchings</em>(G) are members of (the set of finite sets M of elements of E such that M is a <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-IsPerfectMatching" title="OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching"><em>perfect matching</em></a> of G).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Matching</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.Matching</code><pre><code>abbrev Matching (G : LooplessGraph V E) := {M : Finset E // G.IsPerfectMatching M}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L33">ComparatorChallenges/MatchingEntropyBounds.lean, line 33</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ( ( OAI.MatchingEntropyBounds.LooplessGraph.Matching G ) = ( ↥ { M : ( Finset E ) | ( OAI.MatchingEntropyBounds.LooplessGraph.IsPerfectMatching G M ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-indicator">
+            <h3><em>indicator vector</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.indicator</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let M be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G). Let e be an element of E.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.MatchingEntropyBounds.LooplessGraph.indicator">indicator vector</em>(G, M, e) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1</td><td>if e ∈ (M : (Finset E)),</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E). Let M be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G). Let e be an element of E.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.MatchingEntropyBounds.LooplessGraph.indicator">indicator vector</em>(G, M, e) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1</td><td>if e ∈ (M : (Finset E)),</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">indicator</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.indicator</code><pre><code>def indicator (G : LooplessGraph V E) (M : G.Matching) (e : E) : ℝ :=
+  if e ∈ M.val then 1 else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L38">ComparatorChallenges/MatchingEntropyBounds.lean, line 38</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ [ DecidableEq E ] , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ∀ ( M : ( OAI.MatchingEntropyBounds.LooplessGraph.Matching G ) ) , ∀ ( e : E ) , ( ( OAI.MatchingEntropyBounds.LooplessGraph.indicator G M e ) = ( if ir_h : ( e ∈ ( M : ( Finset E ) ) ) then 1 else 0 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-polytope">
+            <h3><em>perfect matching polytope</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.polytope</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display"><em title="OAI.MatchingEntropyBounds.LooplessGraph.polytope">perfect matching polytope</em>(G) = <a class="label" href="#label-convexHull" title="convexHull"><em>convex hull</em></a>(ℝ)(<a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(<a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-indicator" title="OAI.MatchingEntropyBounds.LooplessGraph.indicator"><em>indicator vector</em></a>(G))).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E).</p>
+<p>By definition,</p><div class="display"><em title="OAI.MatchingEntropyBounds.LooplessGraph.polytope">perfect matching polytope</em>(G) = <a class="label" href="#label-convexHull" title="convexHull"><em>convex hull</em></a>(ℝ)(<a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(<a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-indicator" title="OAI.MatchingEntropyBounds.LooplessGraph.indicator"><em>indicator vector</em></a>(G))).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">polytope</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.polytope</code><pre><code>def polytope (G : LooplessGraph V E) : Set (E → ℝ) :=
+  convexHull ℝ (Set.range G.indicator)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L41">ComparatorChallenges/MatchingEntropyBounds.lean, line 41</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ [ DecidableEq E ] , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ( ( OAI.MatchingEntropyBounds.LooplessGraph.polytope G ) = ( ( convexHull ℝ ) ( Set.range ( OAI.MatchingEntropyBounds.LooplessGraph.indicator G ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-mean">
+            <h3><em>edge marginal</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.mean</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-c">Setting C.</a> Let p be a function from <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G) to ℝ. Let e be an element of E.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MatchingEntropyBounds.LooplessGraph.mean">edge marginal</em>(G, p, e)</div><div>= <span class="bigop big" title="over all elements M of set of perfect matchings(G)"><span class="sign">∑</span><span class="below">M ∈ <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G)</span></span> (p(M) · <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-indicator" title="OAI.MatchingEntropyBounds.LooplessGraph.indicator"><em>indicator vector</em></a>(G, M, e)).</div></div><details class="full"><summary>Full definition, with Setting C in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Assume that E is <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E). Let p be a function from <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G) to ℝ. Let e be an element of E.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MatchingEntropyBounds.LooplessGraph.mean">edge marginal</em>(G, p, e)</div><div>= <span class="bigop big" title="over all elements M of set of perfect matchings(G)"><span class="sign">∑</span><span class="below">M ∈ <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G)</span></span> (p(M) · <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-indicator" title="OAI.MatchingEntropyBounds.LooplessGraph.indicator"><em>indicator vector</em></a>(G, M, e)).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mean</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.mean</code><pre><code>def mean (G : LooplessGraph V E) (p : G.Matching → ℝ) (e : E) : ℝ :=
+  ∑ M, p M * G.indicator M e</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L44">ComparatorChallenges/MatchingEntropyBounds.lean, line 44</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ [ Fintype E ] , ∀ [ DecidableEq E ] , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ∀ ( p : ( ( OAI.MatchingEntropyBounds.LooplessGraph.Matching G ) → ℝ ) ) , ∀ ( e : E ) , ( ( OAI.MatchingEntropyBounds.LooplessGraph.mean G p e ) = ( ∑ ( M : ( OAI.MatchingEntropyBounds.LooplessGraph.Matching G ) ) , ( ( p M ) * ( OAI.MatchingEntropyBounds.LooplessGraph.indicator G M e ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-probabilitySimplex">
+            <h3><em>probability simplex</em> <code>OAI.MatchingEntropyBounds.probabilitySimplex</code></h3>
+            <div class="reading"><p>Let Index be a finite type.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MatchingEntropyBounds.probabilitySimplex">probability simplex</em>(Index)</div><div>= the set of functions weights from Index to ℝ such that (0 ≤ weights(index) for every element index of Index) and (the sum of weights(index) over all elements index of Index) = 1.</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">probabilitySimplex</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.probabilitySimplex</code><pre><code>def probabilitySimplex (Index : Type uIndex) [Fintype Index] : Set (Index → ℝ) :=
+  {weights | (∀ index, 0 ≤ weights index) ∧ ∑ index, weights index = 1}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L49">ComparatorChallenges/MatchingEntropyBounds.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( Index : Type _ ) [ Fintype Index ] , ( ( OAI.MatchingEntropyBounds.probabilitySimplex Index ) = { weights : ( Index → ℝ ) | ( ( ∀ index : Index , ( 0 ≤ ( weights index ) ) ) ∧ ( ( ∑ ( index : Index ) , ( weights index ) ) = 1 ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-LooplessGraph-feasibleLaws">
+            <h3><em>matching laws with marginals</em> <code>OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-c">Setting C.</a> Let y be a function from E to ℝ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws">matching laws with marginals</em>(G, y)</div><div>= (the set of p ∈ <a class="label" href="#def-OAI-MatchingEntropyBounds-probabilitySimplex" title="OAI.MatchingEntropyBounds.probabilitySimplex"><em>probability simplex</em></a>(<a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G)) such that <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-mean" title="OAI.MatchingEntropyBounds.LooplessGraph.mean"><em>edge marginal</em></a>(G, p) = y).</div></div><details class="full"><summary>Full definition, with Setting C in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Assume that E is <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E). Let y be a function from E to ℝ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws">matching laws with marginals</em>(G, y)</div><div>= (the set of p ∈ <a class="label" href="#def-OAI-MatchingEntropyBounds-probabilitySimplex" title="OAI.MatchingEntropyBounds.probabilitySimplex"><em>probability simplex</em></a>(<a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G)) such that <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-mean" title="OAI.MatchingEntropyBounds.LooplessGraph.mean"><em>edge marginal</em></a>(G, p) = y).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">feasibleLaws</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws</code><pre><code>def LooplessGraph.feasibleLaws (G : LooplessGraph V E) (y : E → ℝ) : Set (G.Matching → ℝ) :=
+  {p | p ∈ probabilitySimplex G.Matching ∧ G.mean p = y}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L52">ComparatorChallenges/MatchingEntropyBounds.lean, line 52</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ [ Fintype E ] , ∀ [ DecidableEq E ] , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ∀ ( y : ( E → ℝ ) ) , ( ( OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws G y ) = { p ∈ ( OAI.MatchingEntropyBounds.probabilitySimplex ( OAI.MatchingEntropyBounds.LooplessGraph.Matching G ) ) | ( ( OAI.MatchingEntropyBounds.LooplessGraph.mean G p ) = y ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-entropy">
+            <h3><em>entropy</em> <code>OAI.MatchingEntropyBounds.entropy</code></h3>
+            <div class="reading"><p>Let ι be a finite type. Let p be a function from ι to ℝ.</p>
+<p>By definition, <em title="OAI.MatchingEntropyBounds.entropy">entropy</em>(p) = <span class="bigop" title="over all elements i of ι"><span class="sign">∑</span><span class="limits"><span class="below">i ∈ ι</span></span></span> <a class="label" href="#label-Real-negMulLog" title="Real.negMulLog"><em>entropy term</em></a>(p(i)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">entropy</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.entropy</code><pre><code>def entropy {ι : Type uι} [Fintype ι] (p : ι → ℝ) : ℝ :=
+  ∑ i, Real.negMulLog (p i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L55">ComparatorChallenges/MatchingEntropyBounds.lean, line 55</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ι : Type _ ) [ Fintype ι ] , ∀ ( p : ( ι → ℝ ) ) , ( ( OAI.MatchingEntropyBounds.entropy p ) = ( ∑ ( i : ι ) , ( Real.negMulLog ( p i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-maxMatchingEntropy">
+            <h3><em>supremum entropy of matching laws</em> <code>OAI.MatchingEntropyBounds.maxMatchingEntropy</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-c">Setting C.</a> Let y be a function from E to ℝ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MatchingEntropyBounds.maxMatchingEntropy">supremum entropy of matching laws</em>(G, y)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>((the image of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-feasibleLaws" title="OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws"><em>matching laws with marginals</em></a>(G, y) under <a class="label" href="#def-OAI-MatchingEntropyBounds-entropy" title="OAI.MatchingEntropyBounds.entropy"><em>entropy</em></a>)).</div></div><details class="full"><summary>Full definition, with Setting C in place</summary><div class="reading"><p>Let V and E be types in universes uV and uE, respectively. Assume that E is <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E). Let y be a function from E to ℝ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.MatchingEntropyBounds.maxMatchingEntropy">supremum entropy of matching laws</em>(G, y)</div><div>= <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>((the image of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-feasibleLaws" title="OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws"><em>matching laws with marginals</em></a>(G, y) under <a class="label" href="#def-OAI-MatchingEntropyBounds-entropy" title="OAI.MatchingEntropyBounds.entropy"><em>entropy</em></a>)).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">maxMatchingEntropy</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.maxMatchingEntropy</code><pre><code>def maxMatchingEntropy (G : LooplessGraph V E) (y : E → ℝ) : ℝ :=
+  sSup (entropy &#x27;&#x27; G.feasibleLaws y)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L58">ComparatorChallenges/MatchingEntropyBounds.lean, line 58</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ [ Fintype E ] , ∀ [ DecidableEq E ] , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ∀ ( y : ( E → ℝ ) ) , ( ( OAI.MatchingEntropyBounds.maxMatchingEntropy G y ) = ( SupSet.sSup ( Set.image OAI.MatchingEntropyBounds.entropy ( OAI.MatchingEntropyBounds.LooplessGraph.feasibleLaws G y ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatchingEntropyBounds-Refined-complementEntropy">
+            <h3><em>complement entropy</em> <code>OAI.MatchingEntropyBounds.Refined.complementEntropy</code></h3>
+            <div class="reading"><p>Let E be a finite type. Let x be a function from E to ℝ.</p>
+<p>By definition, <em title="OAI.MatchingEntropyBounds.Refined.complementEntropy">complement entropy</em>(x) = <a class="label" href="#def-OAI-MatchingEntropyBounds-entropy" title="OAI.MatchingEntropyBounds.entropy"><em>entropy</em></a>(e ↦ 1 − x(e)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">complementEntropy</code></summary>
+              <div class="source"><code class="name">OAI.MatchingEntropyBounds.Refined.complementEntropy</code><pre><code>def complementEntropy (x : E → ℝ) : ℝ := entropy (fun e =&gt; 1 - x e)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L63">ComparatorChallenges/MatchingEntropyBounds.lean, line 63</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( E : Type _ ) [ Fintype E ] , ∀ ( x : ( E → ℝ ) ) , ( ( OAI.MatchingEntropyBounds.Refined.complementEntropy x ) = ( OAI.MatchingEntropyBounds.entropy ( fun e =&gt; ( 1 - ( x e ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="pointwise-entropy" aria-labelledby="pointwise-entropy-title">
+  <h2 id="pointwise-entropy-title"><span class="locator"><code>pointwise_entropy</code></span> <span class="title">Refined pointwise perfect-matching entropy bounds</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/113.md">lean/docs/113.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization gives a fully polynomial randomized approximation scheme for counting perfect matchings in every finite simple undirected graph. For rational <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon&lt;1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>δ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\delta&lt;1/2</annotation></semantics></math>, it returns a nonnegative rational estimate with relative error at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon</annotation></semantics></math> with probability at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">1-\delta</annotation></semantics></math>. If the graph has no perfect matching, every execution returns zero.</p>
+<p>The algorithm is a fixed finite-alphabet randomized machine. Its worst-case running time is polynomial in the binary input length, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>ε</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">\varepsilon^{-1}</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msup><mi>δ</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\log(\delta^{-1})</annotation></semantics></math>, including on unsuccessful random tapes.</p>
+<p>For feasible edge marginals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> of perfect matchings in a loopless multigraph on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>m</mi></mrow><annotation encoding="application/x-tex">2m</annotation></semantics></math> vertices, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>e</mi></msub><msub><mi>x</mi><mi>e</mi></msub><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><msub><mi>x</mi><mi>e</mi></msub></mrow><annotation encoding="application/x-tex">F(x)=-\sum_e x_e\log x_e</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>−</mi><msub><mo>∑</mo><mi>e</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>x</mi><mi>e</mi></msub><mo stretchy="false" form="postfix">)</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>x</mi><mi>e</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B(x)=-\sum_e(1-x_e)\log(1-x_e)</annotation></semantics></math>, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">H(x)</annotation></semantics></math> be the maximum entropy of a matching law with those marginals. The formalization proves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>−</mo><mn>2</mn><mi>/</mi><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mi>B</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>H</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">F(x)-(2-2/m)B(x)\le H(x)\le F(x)</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m\ge1</annotation></semantics></math>, including boundary points of the polytope. It retains the earlier coefficient-eight entropy bound and the deterministic counting approximations with factors <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>512</mn><mi>n</mi></msup><annotation encoding="application/x-tex">512^n</annotation></semantics></math> for loopless graphs and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mn>18</mn><mi>n</mi></mrow></msup><annotation encoding="application/x-tex">2^{18n}</annotation></semantics></math> with singleton loops.</p>
+<p>A further statement identifies the exact face obtained by expanding a degree-three vertex into a triangle and shows that minimal faces are carried to minimal faces by the expansion. The paper's sharp global face-dimension bound is not part of that selected statement.</p></blockquote><details class="terms"><summary>The papers of result 113 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Fully-Polynomial-Randomized-Approximation-Scheme-for-Perfect-Matchings-in-General-Graphs-September-23-2026/main.pdf">A Fully Polynomial Randomized Approximation Scheme for Perfect Matchings in General Graphs</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Entropy-and-Face-Dimension-of-the-Perfect-Matching-Polytope-September-23-2026/main.pdf">Entropy and Face Dimension of the Perfect-Matching Polytope</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.MatchingEntropyBounds.Refined.pointwise_entropy"><p>Let V and E be types in universes uV and uE, respectively. Assume that V and E are <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Assume that equality on V is decidable. Assume that equality on E is decidable. Let G be an element of <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph" title="OAI.MatchingEntropyBounds.LooplessGraph"><em>loopless multigraph</em></a>(V, E). Let m ∈ ℕ.</p>
+<p>Suppose that 0 &lt; m. Suppose that (the number of elements of V) = 2 · m. Suppose that <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching" title="OAI.MatchingEntropyBounds.LooplessGraph.Matching"><em>set of perfect matchings</em></a>(G) is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>.</p>
+<p>Let x ∈ <a class="label" href="#def-OAI-MatchingEntropyBounds-LooplessGraph-polytope" title="OAI.MatchingEntropyBounds.LooplessGraph.polytope"><em>perfect matching polytope</em></a>(G). Let H = <a class="label" href="#def-OAI-MatchingEntropyBounds-maxMatchingEntropy" title="OAI.MatchingEntropyBounds.maxMatchingEntropy"><em>supremum entropy of matching laws</em></a>(G, x).</p>
+<p>Then <a class="label" href="#def-OAI-MatchingEntropyBounds-entropy" title="OAI.MatchingEntropyBounds.entropy"><em>entropy</em></a>(x) − (2 − 2 / m) · <a class="label" href="#def-OAI-MatchingEntropyBounds-Refined-complementEntropy" title="OAI.MatchingEntropyBounds.Refined.complementEntropy"><em>complement entropy</em></a>(x) ≤ H and H ≤ <a class="label" href="#def-OAI-MatchingEntropyBounds-entropy" title="OAI.MatchingEntropyBounds.entropy"><em>entropy</em></a>(x).</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">pointwise_entropy</code></summary>
+    <div class="source"><code class="name">OAI.MatchingEntropyBounds.Refined.pointwise_entropy</code><pre><code>theorem Refined.pointwise_entropy (G : LooplessGraph V E) (m : ℕ)
+    (hm : 0 &lt; m) (hV : Fintype.card V = 2 * m) (hPM : Nonempty G.Matching)
+    (x : E → ℝ) (hx : x ∈ G.polytope) :
+    entropy x - (2 - 2 / (m : ℝ)) * complementEntropy x ≤ maxMatchingEntropy G x ∧
+      maxMatchingEntropy G x ≤ entropy x</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L73">ComparatorChallenges/MatchingEntropyBounds.lean, line 73</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( V : Type uV ) ( E : Type uE ) , ∀ [ Fintype V ] , ∀ [ Fintype E ] , ∀ [ DecidableEq V ] , ∀ [ DecidableEq E ] , ∀ ( G : ( OAI.MatchingEntropyBounds.LooplessGraph V E ) ) , ∀ ( m : ℕ ) , ∀ ( _ : ( 0 &lt; m ) ) , ∀ ( _ : ( ( Fintype.card V ) = ( 2 * m ) ) ) , ∀ ( _ : ( Nonempty ( OAI.MatchingEntropyBounds.LooplessGraph.Matching G ) ) ) , ∀ x ∈ ( OAI.MatchingEntropyBounds.LooplessGraph.polytope G ) , let H := ( OAI.MatchingEntropyBounds.maxMatchingEntropy G x ) ; ( ( ( ( OAI.MatchingEntropyBounds.entropy x ) - ( ( 2 - ( 2 / m ) ) * ( OAI.MatchingEntropyBounds.Refined.complementEntropy x ) ) ) ≤ H ) ∧ ( H ≤ ( OAI.MatchingEntropyBounds.entropy x ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (22)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-MatchingEntropyBounds-Refined-complementEntropy"><td><em>complement entropy</em></td><td></td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>Refined.<wbr>complementEntropy</code></td><td><a href="#def-OAI-MatchingEntropyBounds-Refined-complementEntropy">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L63">ComparatorChallenges/MatchingEntropyBounds.lean, line 63</a></td></tr><tr id="label-convexHull"><td><em>convex hull</em></td><td></td><td><code>convexHull</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Convex/Hull.lean#L46">Mathlib/Analysis/Convex/Hull.lean, line 46</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-mean"><td><em>edge marginal</em></td><td>the edge marginal of weights p on perfect matchings: the sum of p(M) over the perfect matchings M that contain the edge (defined for any weights; the probability that the matching contains the edge when p is a law)</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>mean</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-mean">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L44">ComparatorChallenges/MatchingEntropyBounds.lean, line 44</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-entropy"><td><em>entropy</em></td><td></td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>entropy</code></td><td><a href="#def-OAI-MatchingEntropyBounds-entropy">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L55">ComparatorChallenges/MatchingEntropyBounds.lean, line 55</a></td></tr><tr id="label-Real-negMulLog"><td><em>entropy term</em></td><td>the function x -&gt; -x log x</td><td><code>Real.<wbr>negMulLog</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean#L164">Mathlib/Analysis/SpecialFunctions/Log/NegMulLog.lean, line 164</a></td></tr><tr id="label-Fintype"><td><em>finite</em></td><td>has finitely many elements, given with a list of them (Lean Fintype)</td><td><code>Fintype</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L57">Mathlib/Data/Fintype/Defs.lean, line 57</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-left"><td><em>first endpoint</em></td><td>the first endpoint of an edge</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>left</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-left">IR definition</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-Incident"><td><em>incident</em></td><td>an edge is incident to a vertex: the vertex is one of its endpoints</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>Incident</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Incident">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L24">ComparatorChallenges/MatchingEntropyBounds.lean, line 24</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-indicator"><td><em>indicator vector</em></td><td>the indicator vector of a perfect matching: 1 on its edges, 0 on the others</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>indicator</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-indicator">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L38">ComparatorChallenges/MatchingEntropyBounds.lean, line 38</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph"><td><em>loopless multigraph</em></td><td>a loopless multigraph: each edge has two distinct endpoints; parallel edges are allowed; the vertex and edge types need not be finite (the theorems assume finiteness where needed)</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L14">ComparatorChallenges/MatchingEntropyBounds.lean, line 14</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-feasibleLaws"><td><em>matching laws with marginals</em></td><td>the matching laws with those marginals: the probability laws on perfect matchings whose edge marginals are the given vector</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>feasibleLaws</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-feasibleLaws">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L52">ComparatorChallenges/MatchingEntropyBounds.lean, line 52</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-mk"><td><em>mk</em></td><td></td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>mk</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-mk">IR definition</a></td></tr><tr id="label-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-IsPerfectMatching"><td><em>perfect matching</em></td><td>a set of edges is a perfect matching: every vertex is an endpoint of exactly one of its edges</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>IsPerfectMatching</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-IsPerfectMatching">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L30">ComparatorChallenges/MatchingEntropyBounds.lean, line 30</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-polytope"><td><em>perfect matching polytope</em></td><td>the perfect matching polytope: the convex hull of the indicator vectors of the perfect matchings, the feasible edge marginals</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>polytope</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-polytope">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L41">ComparatorChallenges/MatchingEntropyBounds.lean, line 41</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-probabilitySimplex"><td><em>probability simplex</em></td><td></td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>probabilitySimplex</code></td><td><a href="#def-OAI-MatchingEntropyBounds-probabilitySimplex">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L49">ComparatorChallenges/MatchingEntropyBounds.lean, line 49</a></td></tr><tr id="label-Set-range"><td><em>range</em></td><td></td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr><tr id="label-ExistsUnique"><td><em>satisfied by exactly one element</em></td><td>a property holds for exactly one element</td><td><code>ExistsUnique</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/ExistsUnique.lean#L22">Mathlib/Basic/ExistsUnique.lean, line 22</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-right"><td><em>second endpoint</em></td><td>the second endpoint of an edge</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>right</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-right">IR definition</a></td></tr><tr id="label-OAI-MatchingEntropyBounds-LooplessGraph-Matching"><td><em>set of perfect matchings</em></td><td>the perfect matchings of a loopless multigraph</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>LooplessGraph.<wbr>Matching</code></td><td><a href="#def-OAI-MatchingEntropyBounds-LooplessGraph-Matching">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L33">ComparatorChallenges/MatchingEntropyBounds.lean, line 33</a></td></tr><tr id="label-SupSet-sSup"><td><em>supremum</em></td><td>the supremum of a set; Lean's convention: for a set of reals that is empty or not bounded above it is 0</td><td><code>SupSet.<wbr>sSup</code></td><td></td></tr><tr id="label-OAI-MatchingEntropyBounds-maxMatchingEntropy"><td><em>supremum entropy of matching laws</em></td><td>H(x) in the source, the maximum entropy of a matching law with marginals x; Lean takes the supremum of the entropies of the laws with those marginals (0 if no law has these marginals)</td><td><code>OAI.<wbr>MatchingEntropyBounds.<wbr>maxMatchingEntropy</code></td><td><a href="#def-OAI-MatchingEntropyBounds-maxMatchingEntropy">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingEntropyBounds.lean#L58">ComparatorChallenges/MatchingEntropyBounds.lean, line 58</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/MatchingEntropyBounds.md">the checked readings</a> (SHA-256 <code>2982e5d42837…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/113.md">lean/docs/113.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

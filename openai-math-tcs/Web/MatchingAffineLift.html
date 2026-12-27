@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MatchingAffineLift · Exponential semidefinite complexity of perfect matching (result 126) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page MatchingAffineLift &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Exponential semidefinite complexity of perfect matching (result 126)</h1>
+      <p class="authors">ComparatorChallenges/MatchingAffineLift.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#affine-lift-lower-bound"><span>·</span>Superpolynomial lower bound for affine semidefinite lifts</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="MetricKMedian.html">← MetricKMedian</a><a href="index.html">All pages</a><a href="MatchingPSD.html">MatchingPSD →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (5)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-PerfectMatchingPSD-Edge">
+            <h3><em>edge</em> <code>OAI.PerfectMatchingPSD.Edge</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.PerfectMatchingPSD.Edge">edge</em>(n) are members of (the set of pairs p in {0, …, n − 1} × {0, …, n − 1} such that (the first component of p) &lt; (the second component of p)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Edge</code></summary>
+              <div class="source"><code class="name">OAI.PerfectMatchingPSD.Edge</code><pre><code>abbrev Edge (n : ℕ) := {p : Fin n × Fin n // p.1 &lt; p.2}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L7">ComparatorChallenges/MatchingAffineLift.lean, line 7</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.PerfectMatchingPSD.Edge n ) = ( ↥ { p : ( ( Fin n ) × ( Fin n ) ) | ( ( Prod.fst p ) &lt; ( Prod.snd p ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-PerfectMatchingPSD-PerfectMatching">
+            <h3><em>perfect matching</em> <code>OAI.PerfectMatchingPSD.PerfectMatching</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.PerfectMatchingPSD.PerfectMatching">perfect matching</em>(n) are members of (the set of finite sets M of elements of <a class="label" href="#def-OAI-PerfectMatchingPSD-Edge" title="OAI.PerfectMatchingPSD.Edge"><em>edge</em></a>(n) such that M is <a class="label" href="#label-OAI-PerfectMatchingPSD-IsPerfectMatching" title="OAI.PerfectMatchingPSD.IsPerfectMatching"><em>a perfect matching</em></a>).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">PerfectMatching</code></summary>
+              <div class="source"><code class="name">OAI.PerfectMatchingPSD.PerfectMatching</code><pre><code>abbrev PerfectMatching (n : ℕ) :=
+  {M : Finset (Edge n) // IsPerfectMatching M}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L12">ComparatorChallenges/MatchingAffineLift.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.PerfectMatchingPSD.PerfectMatching n ) = ( ↥ { M : ( Finset ( OAI.PerfectMatchingPSD.Edge n ) ) | ( OAI.PerfectMatchingPSD.IsPerfectMatching M ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-PerfectMatchingPSD-matchingPoint">
+            <h3><em>indicator vector</em> <code>OAI.PerfectMatchingPSD.matchingPoint</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let M be an element of <a class="label" href="#def-OAI-PerfectMatchingPSD-PerfectMatching" title="OAI.PerfectMatchingPSD.PerfectMatching"><em>perfect matching</em></a>(n). Let e be an element of <a class="label" href="#def-OAI-PerfectMatchingPSD-Edge" title="OAI.PerfectMatchingPSD.Edge"><em>edge</em></a>(n).</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.PerfectMatchingPSD.matchingPoint">indicator vector</em>(M, e) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1</td><td>if e ∈ (M : (Finset <a class="label" href="#def-OAI-PerfectMatchingPSD-Edge" title="OAI.PerfectMatchingPSD.Edge"><em>edge</em></a>(n))),</td></tr><tr><td>0</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">matchingPoint</code></summary>
+              <div class="source"><code class="name">OAI.PerfectMatchingPSD.matchingPoint</code><pre><code>noncomputable def matchingPoint {n : ℕ} (M : PerfectMatching n) : Edge n → ℝ := by
+  classical
+  exact fun e =&gt; if e ∈ M.1 then 1 else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L15">ComparatorChallenges/MatchingAffineLift.lean, line 15</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( M : ( OAI.PerfectMatchingPSD.PerfectMatching n ) ) , ∀ ( e : ( OAI.PerfectMatchingPSD.Edge n ) ) , ( ( OAI.PerfectMatchingPSD.matchingPoint M e ) = ( if ir_h : ( e ∈ ( M : ( Finset ( OAI.PerfectMatchingPSD.Edge n ) ) ) ) then 1 else 0 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-PerfectMatchingPSD-matchingPolytope">
+            <h3><em>perfect matching polytope</em> <code>OAI.PerfectMatchingPSD.matchingPolytope</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.PerfectMatchingPSD.matchingPolytope">perfect matching polytope</em>(n) = <a class="label" href="#label-convexHull" title="convexHull"><em>convex hull</em></a>(ℝ)(<a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(<a class="label" href="#def-OAI-PerfectMatchingPSD-matchingPoint" title="OAI.PerfectMatchingPSD.matchingPoint"><em>indicator vector</em></a>)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">matchingPolytope</code></summary>
+              <div class="source"><code class="name">OAI.PerfectMatchingPSD.matchingPolytope</code><pre><code>noncomputable def matchingPolytope (n : ℕ) : Set (Edge n → ℝ) :=
+  convexHull ℝ (Set.range (matchingPoint (n := n)))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L19">ComparatorChallenges/MatchingAffineLift.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.PerfectMatchingPSD.matchingPolytope n ) = ( ( convexHull ℝ ) ( Set.range OAI.PerfectMatchingPSD.matchingPoint ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-PerfectMatchingPSD-HasAffineLift">
+            <h3><em>exact affine semidefinite lift</em> <code>OAI.PerfectMatchingPSD.HasAffineLift</code></h3>
+            <div class="reading"><p>Let n and r be natural numbers.</p>
+<p>By definition, the perfect matching polytope on n vertices has an <em title="OAI.PerfectMatchingPSD.HasAffineLift">exact affine semidefinite lift</em> of size r if and only if the following holds.</p>
+<p>There are an element L of <a class="label" href="#label-AffineSubspace" title="AffineSubspace"><em>affine subspace</em></a>(ℝ, <a class="label" href="#label-Matrix" title="Matrix"><em>matrix</em></a>({0, …, r − 1}, {0, …, r − 1}, ℝ)) and an element T of <a class="label" href="#label-AffineMap" title="AffineMap"><em>affine map</em></a>(ℝ, <a class="label" href="#label-Matrix" title="Matrix"><em>matrix</em></a>({0, …, r − 1}, {0, …, r − 1}, ℝ), the type (<a class="label" href="#def-OAI-PerfectMatchingPSD-Edge" title="OAI.PerfectMatchingPSD.Edge"><em>edge</em></a>(n) → ℝ)) with the following property. (the image of (the set of X ∈ L such that X is <a class="label" href="#label-Matrix-PosSemidef" title="Matrix.PosSemidef"><em>positive semidefinite</em></a>) under T) = <a class="label" href="#def-OAI-PerfectMatchingPSD-matchingPolytope" title="OAI.PerfectMatchingPSD.matchingPolytope"><em>perfect matching polytope</em></a>(n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">HasAffineLift</code></summary>
+              <div class="source"><code class="name">OAI.PerfectMatchingPSD.HasAffineLift</code><pre><code>def HasAffineLift (n r : ℕ) : Prop :=
+  ∃ (L : AffineSubspace ℝ (Matrix (Fin r) (Fin r) ℝ))
+    (T : Matrix (Fin r) (Fin r) ℝ →ᵃ[ℝ] (Edge n → ℝ)),
+    T &#x27;&#x27; {X | X ∈ L ∧ X.PosSemidef} = matchingPolytope n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L22">ComparatorChallenges/MatchingAffineLift.lean, line 22</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n r : ℕ ) , ( ( OAI.PerfectMatchingPSD.HasAffineLift n r ) ) ↔ ( ( ∃ L : ( AffineSubspace ℝ ( Matrix ( Fin r ) ( Fin r ) ℝ ) ) , ∃ T : ( AffineMap ℝ ( Matrix ( Fin r ) ( Fin r ) ℝ ) ( ( OAI.PerfectMatchingPSD.Edge n ) → ℝ ) ) , ( ( Set.image T { X ∈ L | ( Matrix.PosSemidef X ) } ) = ( OAI.PerfectMatchingPSD.matchingPolytope n ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="affine-lift-lower-bound" aria-labelledby="affine-lift-lower-bound-title">
+  <h2 id="affine-lift-lower-bound-title"><span class="locator"><code>affine_lift_lower_bound</code></span> <span class="title">Superpolynomial lower bound for affine semidefinite lifts</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/126.md">lean/docs/126.md</a>, “Scope”</span></h3>
+    <blockquote><p>The paper proves exponential PSD-rank lower bounds for positively shifted matching matrices. The linked formalization records the related superpolynomial lower bounds: for every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math>, the PSD rank of the selected perfect-matching slack matrix exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>C</mi></msup><annotation encoding="application/x-tex">n^C</annotation></semantics></math> for all sufficiently large even <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Every exact affine semidefinite lift of the perfect-matching polytope likewise requires matrix size greater than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mi>C</mi></msup><annotation encoding="application/x-tex">n^C</annotation></semantics></math>.</p>
+<p>These selected statements give superpolynomial growth. They do not state the paper's exponential bound for every fixed positive shift.</p></blockquote><details class="terms"><summary>The paper of result 126 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Exponential-PSD-rank-of-positively-shifted-matching-matrices-October-5-2026/shifted-matching-psd.pdf">Exponential PSD rank of positively shifted matching matrices</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.PerfectMatchingPSD.affine_lift_lower_bound"><p>Let C ∈ ℝ.</p>
+<p>Suppose that 0 &lt; C.</p>
+<p>Then there is n₀ ∈ ℕ with the following properties:</p><ul><li>4 ≤ n₀.</li><li>Let n ≥ n₀. Suppose that n is <a class="label" href="#label-Even" title="Even"><em>even</em></a>. Let r ∈ ℕ. Suppose that the perfect matching polytope on n vertices has an <a class="label" href="#def-OAI-PerfectMatchingPSD-HasAffineLift" title="OAI.PerfectMatchingPSD.HasAffineLift"><em>exact affine semidefinite lift</em></a> of size r. Then in ℝ, n<sup>C</sup> &lt; r.</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">affine_lift_lower_bound</code></summary>
+    <div class="source"><code class="name">OAI.PerfectMatchingPSD.affine_lift_lower_bound</code><pre><code>theorem affine_lift_lower_bound :
+    ∀ C : ℝ, 0 &lt; C → ∃ n₀ : ℕ, 4 ≤ n₀ ∧
+      ∀ n : ℕ, n₀ ≤ n → Even n → ∀ r : ℕ,
+        HasAffineLift n r → (n : ℝ) ^ C &lt; (r : ℝ)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L27">ComparatorChallenges/MatchingAffineLift.lean, line 27</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( C : ℝ ) , ∀ ( _ : ( 0 &lt; C ) ) , ( ∃ n₀ : ℕ , ( ( 4 ≤ n₀ ) ) ∧ ( ∀ ( n : ℕ ) , ∀ ( _ : n₀ ≤ n ) , ∀ ( _ : ( Even n ) ) , ∀ ( r : ℕ ) , ∀ ( _ : ( OAI.PerfectMatchingPSD.HasAffineLift n r ) ) , ( ( ( n ^ C ) : ℝ ) &lt; ( r : ℝ ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (13)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-PerfectMatchingPSD-IsPerfectMatching"><td><em>a perfect matching</em></td><td>the set M of edges on the vertices {0, …, n − 1} is a perfect matching: every vertex lies in exactly one edge of M</td><td><code>OAI.<wbr>PerfectMatchingPSD.<wbr>IsPerfectMatching</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L9">ComparatorChallenges/MatchingAffineLift.lean, line 9</a></td></tr><tr id="label-AffineMap"><td><em>affine map</em></td><td></td><td><code>AffineMap</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean#L56">Mathlib/LinearAlgebra/AffineSpace/AffineMap.lean, line 56</a></td></tr><tr id="label-AffineSubspace"><td><em>affine subspace</em></td><td></td><td><code>AffineSubspace</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean#L149">Mathlib/LinearAlgebra/AffineSpace/AffineSubspace/Defs.lean, line 149</a></td></tr><tr id="label-convexHull"><td><em>convex hull</em></td><td></td><td><code>convexHull</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Convex/Hull.lean#L46">Mathlib/Analysis/Convex/Hull.lean, line 46</a></td></tr><tr id="label-OAI-PerfectMatchingPSD-Edge"><td><em>edge</em></td><td></td><td><code>OAI.<wbr>PerfectMatchingPSD.<wbr>Edge</code></td><td><a href="#def-OAI-PerfectMatchingPSD-Edge">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L7">ComparatorChallenges/MatchingAffineLift.lean, line 7</a></td></tr><tr id="label-Even"><td><em>even</em></td><td></td><td><code>Even</code></td><td></td></tr><tr id="label-OAI-PerfectMatchingPSD-HasAffineLift"><td><em>exact affine semidefinite lift</em></td><td>an affine map sends an affine slice of the r × r positive semidefinite matrices exactly onto the perfect matching polytope on n vertices (for odd n the polytope is empty and the empty slice is such a lift)</td><td><code>OAI.<wbr>PerfectMatchingPSD.<wbr>HasAffineLift</code></td><td><a href="#def-OAI-PerfectMatchingPSD-HasAffineLift">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L22">ComparatorChallenges/MatchingAffineLift.lean, line 22</a></td></tr><tr id="label-OAI-PerfectMatchingPSD-matchingPoint"><td><em>indicator vector</em></td><td>the vector with entry 1 at the edges of the perfect matching and 0 elsewhere</td><td><code>OAI.<wbr>PerfectMatchingPSD.<wbr>matchingPoint</code></td><td><a href="#def-OAI-PerfectMatchingPSD-matchingPoint">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L15">ComparatorChallenges/MatchingAffineLift.lean, line 15</a></td></tr><tr id="label-Matrix"><td><em>matrix</em></td><td></td><td><code>Matrix</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Matrix/Defs.lean#L57">Mathlib/LinearAlgebra/Matrix/Defs.lean, line 57</a></td></tr><tr id="label-OAI-PerfectMatchingPSD-PerfectMatching"><td><em>perfect matching</em></td><td></td><td><code>OAI.<wbr>PerfectMatchingPSD.<wbr>PerfectMatching</code></td><td><a href="#def-OAI-PerfectMatchingPSD-PerfectMatching">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L12">ComparatorChallenges/MatchingAffineLift.lean, line 12</a></td></tr><tr id="label-OAI-PerfectMatchingPSD-matchingPolytope"><td><em>perfect matching polytope</em></td><td>the convex hull of the indicator vectors of the perfect matchings of the complete graph on n vertices</td><td><code>OAI.<wbr>PerfectMatchingPSD.<wbr>matchingPolytope</code></td><td><a href="#def-OAI-PerfectMatchingPSD-matchingPolytope">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatchingAffineLift.lean#L19">ComparatorChallenges/MatchingAffineLift.lean, line 19</a></td></tr><tr id="label-Matrix-PosSemidef"><td><em>positive semidefinite</em></td><td>Hermitian with nonnegative quadratic form</td><td><code>Matrix.<wbr>PosSemidef</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Matrix/PosDef.lean#L60">Mathlib/LinearAlgebra/Matrix/PosDef.lean, line 60</a></td></tr><tr id="label-Set-range"><td><em>range</em></td><td></td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/MatchingAffineLift.md">the checked readings</a> (SHA-256 <code>c89636ff82f2…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/126.md">lean/docs/126.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

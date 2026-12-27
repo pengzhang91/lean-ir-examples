@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Examples of ir-tool</title>
+  <link rel="stylesheet" href="minif2f/Web/style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">Examples of ir-tool</a>
+    <nav aria-label="Project"><a href="https://github.com/pengzhang91/lean-ir-examples">This repository</a><a href="https://github.com/pengzhang91/lean-ir-tool">ir-tool</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <h1>Lean statements in controlled English, checked by Lean</h1>
+      <p class="lede">An IR (intermediate representation) statement reads a Lean statement in short controlled English. The tool parses each saved IR statement back into Lean, and the Lean kernel checks the result against the whole type of the original statement. This does not show that the theorem is true, that the Lean statement says what the problem in words says, or how a reader understands the words. Each project's own words and grammar rules were proposed and audited by Claude; no person has signed them yet.</p>
+    </header>
+    <table class="papers">
+      <thead><tr><th scope="col">Example</th><th scope="col">What it reads</th><th scope="col" class="num">Checked by Lean</th></tr></thead>
+      <tbody>
+<tr><th scope="row"><a href="minif2f/Web/index.html">miniF2F</a></th>
+  <td><a href="minif2f/Web/index.html">Competition and textbook problems: 499 of the 500 of google-deepmind/miniF2F</a><span class="by">read with ir-tool v0.2 · begin with <a href="minif2f/Web/TestAMC.html">AMC 12</a></span></td>
+  <td class="num">493 / 499</td></tr>
+<tr><th scope="row"><a href="putnambench/Web/index.html">PutnamBench</a></th>
+  <td><a href="putnambench/Web/index.html">Problems of the Putnam competition: 666 of the 672 of trishullab/PutnamBench</a><span class="by">read with a development version of ir-tool after v0.2 · begin with <a href="putnambench/Web/Decade1960A.html#putnam-1962-a1">1962 A1</a></span></td>
+  <td class="num">656 / 666</td></tr>
+<tr><th scope="row"><a href="openai-math-tcs/Web/index.html">OpenAI TCS</a></th>
+  <td><a href="openai-math-tcs/Web/index.html">Theorems of 95 Comparator challenges in theoretical computer science from openai/math, with the definitions they reach</a><span class="by">read with ir-tool v0.2 · begin with <a href="openai-math-tcs/Web/SensitivitySeparation.html">SensitivitySeparation</a></span></td>
+  <td class="num">130 / 132</td></tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

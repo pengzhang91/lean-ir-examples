@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DirectedFeedback · The Unique Games Conjecture and optimal approximation thresholds (result 102) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page DirectedFeedback &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The Unique Games Conjecture and optimal approximation thresholds (result 102)</h1>
+      <p class="authors">ComparatorChallenges/DirectedFeedback.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Constant-factor hardness of directed feedback vertex set</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="TreeEdit.html">← TreeEdit</a><a href="index.html">All pages</a><a href="MinUncut.html">MinUncut →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (12)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-DirectedFeedback-natBits">
+            <h3><em>unary code</em> <code>OAI.DirectedFeedback.natBits</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, the <em title="OAI.DirectedFeedback.natBits">unary code</em> of n = <a class="label" href="#label-List-replicate" title="List.replicate"><em>constant list</em></a>(n, <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>) ++ [<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>].</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">natBits</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.natBits</code><p class="doc"><span>Docstring.</span> Unary self-delimiting natural numbers. Outputs are explicit, not succinct.</p><pre><code>def natBits (n : ℕ) : List Bool := List.replicate n true ++ [false]</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L7">ComparatorChallenges/DirectedFeedback.lean, line 7</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.DirectedFeedback.natBits n ) = ( ( List.replicate n Bool.true ) ++ [ Bool.false ] ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-pairBits">
+            <h3><em>pair encoding</em> <code>OAI.DirectedFeedback.pairBits</code></h3>
+            <div class="reading"><p>Let p be a pair in (List Bool) × (List Bool).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.DirectedFeedback.pairBits">pair encoding</em>(p)</div><div>= ((the <a class="label" href="#def-OAI-DirectedFeedback-natBits" title="OAI.DirectedFeedback.natBits"><em>unary code</em></a> of <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>((the first component of p))) ++ (the first component of p)) ++ (the second component of p).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">pairBits</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.pairBits</code><p class="doc"><span>Docstring.</span> The explicit framing used for an input and its NP certificate.</p><pre><code>def pairBits (p : List Bool × List Bool) : List Bool :=
+  natBits p.1.length ++ p.1 ++ p.2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L10">ComparatorChallenges/DirectedFeedback.lean, line 10</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( p : ( ( List Bool ) × ( List Bool ) ) ) , ( ( OAI.DirectedFeedback.pairBits p ) = ( ( ( OAI.DirectedFeedback.natBits ( List.length ( Prod.fst p ) ) ) ++ ( Prod.fst p ) ) ++ ( Prod.snd p ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-FiniteAlphabet">
+            <h3><em>has finite stack alphabets</em> <code>OAI.DirectedFeedback.FiniteAlphabet</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#label-Turing-FinTM2" title="Turing.FinTM2"><em>multi-stack Turing machine</em></a>.</p>
+<p>By definition, M <em title="OAI.DirectedFeedback.FiniteAlphabet">has finite stack alphabets</em> if and only if the following holds.</p>
+<p>Let k be an element of <a class="label" href="#label-Turing-FinTM2-K" title="Turing.FinTM2.K"><em>stack index</em></a>(M).</p>
+<p>Then <a class="label" href="#label-Turing-FinTM2-5d2cd3" title="Turing.FinTM2.Γ"><em>stack alphabet</em></a>(M, k) is <a class="label" href="#label-Finite" title="Finite"><em>finite</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">FiniteAlphabet</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.FiniteAlphabet</code><p class="doc"><span>Docstring.</span> Finitely many stacks and control states are already part of `FinTM2`. This additionally excludes infinite stack alphabets.</p><pre><code>def FiniteAlphabet (M : Turing.FinTM2) : Prop := ∀ k, Finite (M.Γ k)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L14">ComparatorChallenges/DirectedFeedback.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : Turing.FinTM2 ) , ( ( OAI.DirectedFeedback.FiniteAlphabet M ) ) ↔ ( ∀ ( k : ( Turing.FinTM2.K M ) ) , ( Finite ( Turing.FinTM2.Γ M k ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-NPVerifier">
+            <h3><em>NP verifier</em> <code>OAI.DirectedFeedback.NPVerifier</code></h3>
+            <div class="reading"><p>Let witnessBound be a <a class="label" href="#label-Polynomial" title="Polynomial"><em>polynomial</em></a> over ℕ. Let verify be a function from (List Bool) × (List Bool) to Bool. Let computation be an element of <a class="label" href="#label-Turing-TM2ComputableInPolyTime" title="Turing.TM2ComputableInPolyTime"><em>polynomial-time Turing computation</em></a>(<a class="label" href="#def-OAI-DirectedFeedback-pairBits" title="OAI.DirectedFeedback.pairBits"><em>pair encoding</em></a>, (b ↦ [b]), verify).</p>
+<p>Suppose that the <a class="label" href="#label-Turing-TM2ComputableAux-tm" title="Turing.TM2ComputableAux.tm"><em>underlying machine</em></a> of (the <a class="label" href="#label-Turing-TM2ComputableInPolyTime-toTM2ComputableAux" title="Turing.TM2ComputableInPolyTime.toTM2ComputableAux"><em>computation data</em></a> of computation) <a class="label" href="#def-OAI-DirectedFeedback-FiniteAlphabet" title="OAI.DirectedFeedback.FiniteAlphabet"><em>has finite stack alphabets</em></a>.</p>
+<p>Together, these make the <em title="OAI.DirectedFeedback.NPVerifier">NP verifier</em> whose <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier.witnessBound"><em>witness bound</em></a> is witnessBound, whose <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier.verify"><em>verification function</em></a> is verify and whose <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier.computation"><em>verifier computation</em></a> is computation.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">NPVerifier</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.NPVerifier</code><p class="doc"><span>Docstring.</span> Polynomially bounded certificates checked by an actual deterministic finite-alphabet machine, on the explicitly encoded input/certificate pair.</p><pre><code>structure NPVerifier where
+  witnessBound : Polynomial ℕ
+  verify : (List Bool × List Bool) → Bool
+  computation : Turing.TM2ComputableInPolyTime pairBits (fun b : Bool =&gt; [b]) verify
+  finiteAlphabet : FiniteAlphabet computation.tm</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L18">ComparatorChallenges/DirectedFeedback.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( witnessBound : ( Polynomial ℕ ) ) , ∀ ( verify : ( ( ( List Bool ) × ( List Bool ) ) → Bool ) ) , ∀ ( computation : ( Turing.TM2ComputableInPolyTime OAI.DirectedFeedback.pairBits ( fun b =&gt; [ b ] ) verify ) ) , ∀ ( _ : ( OAI.DirectedFeedback.FiniteAlphabet ( Turing.TM2ComputableAux.tm ( Turing.TM2ComputableInPolyTime.toTM2ComputableAux computation ) ) ) ) , ( IRStatement.Glossary.IsElement OAI.DirectedFeedback.NPVerifier ( OAI.DirectedFeedback.NPVerifier.mk (finiteAlphabet := by assumption) ( witnessBound := witnessBound ) ( verify := verify ) ( computation := computation ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>NP verifier mk</em> and its fields <em>witness bound</em>, <em>verification function</em> and <em>verifier computation</em></summary>
+            <div class="definition" id="def-OAI-DirectedFeedback-NPVerifier-mk">
+            <h3><em>NP verifier mk</em> <code>OAI.DirectedFeedback.NPVerifier.mk</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.NPVerifier.mk">NP verifier mk</em> is the constructor of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.NPVerifier.mk</code><p class="doc"><span>Docstring.</span> Polynomially bounded certificates checked by an actual deterministic finite-alphabet machine, on the explicitly encoded input/certificate pair.</p><pre><code>structure NPVerifier where
+  witnessBound : Polynomial ℕ
+  verify : (List Bool × List Bool) → Bool
+  computation : Turing.TM2ComputableInPolyTime pairBits (fun b : Bool =&gt; [b]) verify
+  finiteAlphabet : FiniteAlphabet computation.tm</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L20">ComparatorChallenges/DirectedFeedback.lean, line 20</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-NPVerifier-witnessBound">
+            <h3><em>witness bound</em> <code>OAI.DirectedFeedback.NPVerifier.witnessBound</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.NPVerifier.witnessBound">witness bound</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">witnessBound</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.NPVerifier.witnessBound</code><pre><code>  witnessBound : Polynomial ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L21">ComparatorChallenges/DirectedFeedback.lean, line 21</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-NPVerifier-verify">
+            <h3><em>verification function</em> <code>OAI.DirectedFeedback.NPVerifier.verify</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.NPVerifier.verify">verification function</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">verify</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.NPVerifier.verify</code><pre><code>  verify : (List Bool × List Bool) → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L22">ComparatorChallenges/DirectedFeedback.lean, line 22</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-NPVerifier-computation">
+            <h3><em>verifier computation</em> <code>OAI.DirectedFeedback.NPVerifier.computation</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.NPVerifier.computation">verifier computation</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">computation</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.NPVerifier.computation</code><pre><code>  computation : Turing.TM2ComputableInPolyTime pairBits (fun b : Bool =&gt; [b]) verify</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L23">ComparatorChallenges/DirectedFeedback.lean, line 23</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-NPVerifier-Accepts">
+            <h3><em>accepts</em> <code>OAI.DirectedFeedback.NPVerifier.Accepts</code></h3>
+            <div class="reading"><p>Let V be a <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a>. Let w be a list of Booleans.</p>
+<p>By definition, V <em title="OAI.DirectedFeedback.NPVerifier.Accepts">accepts</em> w if and only if the following holds.</p>
+<p>There is a list witness of Booleans such that <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(witness) ≤ (the value of <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier.witnessBound"><em>witness bound</em></a>(V) at <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w)) and <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier.verify"><em>verification function</em></a>(V, (w, witness)) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Accepts</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.NPVerifier.Accepts</code><pre><code>def NPVerifier.Accepts (V : NPVerifier) (input : List Bool) : Prop :=
+  ∃ witness : List Bool, witness.length ≤ V.witnessBound.eval input.length ∧
+    V.verify (input, witness) = true</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L26">ComparatorChallenges/DirectedFeedback.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : OAI.DirectedFeedback.NPVerifier ) , ∀ ( w : ( List Bool ) ) , ( ( OAI.DirectedFeedback.NPVerifier.Accepts V w ) ) ↔ ( ( ∃ witness : ( List Bool ) , ( ( ( List.length witness ) ≤ ( Polynomial.eval ( List.length w ) ( OAI.DirectedFeedback.NPVerifier.witnessBound V ) ) ) ∧ ( ( OAI.DirectedFeedback.NPVerifier.verify V ( w , witness ) ) = Bool.true ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-InNP">
+            <h3><em>in NP</em> <code>OAI.DirectedFeedback.InNP</code></h3>
+            <div class="reading"><p>Let language be a function from lists of Booleans to Prop.</p>
+<p>By definition, language is <em title="OAI.DirectedFeedback.InNP">in NP</em> if and only if the following holds.</p>
+<p>There is a <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier" title="OAI.DirectedFeedback.NPVerifier"><em>NP verifier</em></a> V, depending only on language, with the following property.</p>
+<p>Let w be a list of Booleans.</p>
+<p>Then language(w) if and only if V <a class="label" href="#def-OAI-DirectedFeedback-NPVerifier-Accepts" title="OAI.DirectedFeedback.NPVerifier.Accepts"><em>accepts</em></a> w.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">InNP</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.InNP</code><p class="doc"><span>Docstring.</span> NP is defined independently of SAT or any hardness assertion.</p><pre><code>def InNP (language : List Bool → Prop) : Prop :=
+  ∃ V : NPVerifier, ∀ input, language input ↔ V.Accepts input</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L30">ComparatorChallenges/DirectedFeedback.lean, line 30</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( language : ( ( List Bool ) → Prop ) ) , ( ( OAI.DirectedFeedback.InNP language ) ) ↔ ( depends_only% [ language ] ( ∃ V : OAI.DirectedFeedback.NPVerifier , ∀ ( w : ( List Bool ) ) , ( ( language w ) ↔ ( OAI.DirectedFeedback.NPVerifier.Accepts V w ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-Digraph">
+            <h3><em>digraph</em> <code>OAI.DirectedFeedback.Digraph</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let arcs be a list of pairs in {0, …, n − 1} × {0, …, n − 1}.</p>
+<p>Suppose that (the first component of e) ≠ (the second component of e) for every e ∈ arcs. Suppose that arcs is <a class="label" href="#label-List-Nodup" title="List.Nodup"><em>duplicate-free</em></a>.</p>
+<p>Together, these make the <em title="OAI.DirectedFeedback.Digraph">digraph</em> whose <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.n"><em>vertex count</em></a> is n and whose <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.arcs"><em>arcs</em></a> are arcs.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Digraph</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.Digraph</code><p class="doc"><span>Docstring.</span> Finite loopless digraph. Opposite arcs are permitted. Every arc is listed explicitly. No symmetric closure or undirected-cycle convention is used.</p><pre><code>structure Digraph where
+  n : ℕ
+  arcs : List (Fin n × Fin n)
+  loopless : ∀ e ∈ arcs, e.1 ≠ e.2
+  nodup : arcs.Nodup</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L34">ComparatorChallenges/DirectedFeedback.lean, line 34</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( arcs : ( List ( ( Fin n ) × ( Fin n ) ) ) ) , ∀ ( _ : ( ∀ e ∈ arcs , ( ( Prod.fst e ) ≠ ( Prod.snd e ) ) ) ) , ∀ ( _ : ( List.Nodup arcs ) ) , ( IRStatement.Glossary.IsElement OAI.DirectedFeedback.Digraph ( OAI.DirectedFeedback.Digraph.mk (loopless := by assumption) (nodup := by assumption) ( n := n ) ( arcs := arcs ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>digraph mk</em> and its fields <em>vertex count</em> and <em>arcs</em></summary>
+            <div class="definition" id="def-OAI-DirectedFeedback-Digraph-mk">
+            <h3><em>digraph mk</em> <code>OAI.DirectedFeedback.Digraph.mk</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.Digraph.mk">digraph mk</em> is the constructor of <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.Digraph.mk</code><p class="doc"><span>Docstring.</span> Finite loopless digraph. Opposite arcs are permitted. Every arc is listed explicitly. No symmetric closure or undirected-cycle convention is used.</p><pre><code>structure Digraph where
+  n : ℕ
+  arcs : List (Fin n × Fin n)
+  loopless : ∀ e ∈ arcs, e.1 ≠ e.2
+  nodup : arcs.Nodup</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L36">ComparatorChallenges/DirectedFeedback.lean, line 36</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-Digraph-n">
+            <h3><em>vertex count</em> <code>OAI.DirectedFeedback.Digraph.n</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.Digraph.n">vertex count</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">n</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.Digraph.n</code><pre><code>  n : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L37">ComparatorChallenges/DirectedFeedback.lean, line 37</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-Digraph-arcs">
+            <h3><em>arcs</em> <code>OAI.DirectedFeedback.Digraph.arcs</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.Digraph.arcs">arcs</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">arcs</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.Digraph.arcs</code><pre><code>  arcs : List (Fin n × Fin n)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L38">ComparatorChallenges/DirectedFeedback.lean, line 38</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-Digraph-dfvs">
+            <h3><em>directed feedback vertex number</em> <code>OAI.DirectedFeedback.Digraph.dfvs</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a>.</p>
+<p>By definition, the <em title="OAI.DirectedFeedback.Digraph.dfvs">directed feedback vertex number</em> of G = <a class="label" href="#label-Nat-find" title="Nat.find"><em>least witness</em></a>(<a class="label" href="#label-OAI-DirectedFeedback-Digraph-dfvs-_proof_1" title="OAI.DirectedFeedback.Digraph.dfvs._proof_1"><em>feasibility proof</em></a>(G)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dfvs</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.Digraph.dfvs</code><p class="doc"><span>Docstring.</span> Minimum number of vertices of a feedback set. No weights or auxiliary cost oracle appear in this definition.</p><pre><code>noncomputable def dfvs (G : Digraph) : ℕ := by
+  classical
+  exact Nat.find (show ∃ k : ℕ, ∃ F : Finset (Fin G.n), G.Feedback F ∧ F.card = k from
+    ⟨G.n, Finset.univ, by
+      intro r c _
+      exact ⟨0, Finset.mem_univ _⟩, by simp⟩)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L54">ComparatorChallenges/DirectedFeedback.lean, line 54</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.DirectedFeedback.Digraph ) , ( ( OAI.DirectedFeedback.Digraph.dfvs G ) = ( Nat.find ( OAI.DirectedFeedback.Digraph.dfvs._proof_1 G ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-Digraph-bits">
+            <h3><em>digraph encoding</em> <code>OAI.DirectedFeedback.Digraph.bits</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.DirectedFeedback.Digraph.bits">digraph encoding</em>(G)</div><div>= <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>(<a class="label" href="#def-OAI-DirectedFeedback-natBits" title="OAI.DirectedFeedback.natBits"><em>unary code</em></a>, (([the <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.n"><em>vertex count</em></a> of G] ++ [0, 1, …, (the <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.n"><em>vertex count</em></a> of G) − 1]) ++ [<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.arcs"><em>arcs</em></a>(G))]) ++ <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((e ∈ ({0, …, (the <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.n"><em>vertex count</em></a> of G) − 1} × {0, …, (the <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.n"><em>vertex count</em></a> of G) − 1}) ↦ [(↑(the first component of e) : ℕ), (↑(the second component of e) : ℕ)]), <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph.arcs"><em>arcs</em></a>(G))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bits</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.Digraph.bits</code><p class="doc"><span>Docstring.</span> Full explicit vertex and arc serialization, including isolated vertices.</p><pre><code>def bits (G : Digraph) : List Bool :=
+  ([G.n] ++ List.range G.n ++ [G.arcs.length] ++
+    G.arcs.flatMap (fun e =&gt; [e.1.val, e.2.val])).flatMap natBits</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L63">ComparatorChallenges/DirectedFeedback.lean, line 63</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.DirectedFeedback.Digraph ) , ( ( OAI.DirectedFeedback.Digraph.bits G ) = ( List.flatMap OAI.DirectedFeedback.natBits ( ( ( [ ( OAI.DirectedFeedback.Digraph.n G ) ] ++ ( List.range ( OAI.DirectedFeedback.Digraph.n G ) ) ) ++ [ ( List.length ( OAI.DirectedFeedback.Digraph.arcs G ) ) ] ) ++ ( List.flatMap ( fun ( e : ( ( Fin ( OAI.DirectedFeedback.Digraph.n G ) ) × ( Fin ( OAI.DirectedFeedback.Digraph.n G ) ) ) ) =&gt; [ ( ( ↑ ( Prod.fst e ) ) : ℕ ) , ( ( ↑ ( Prod.snd e ) ) : ℕ ) ] ) ( OAI.DirectedFeedback.Digraph.arcs G ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-GapInstance">
+            <h3><em>gap instance</em> <code>OAI.DirectedFeedback.GapInstance</code></h3>
+            <div class="reading"><p>Let graph be a <a class="label" href="#def-OAI-DirectedFeedback-Digraph" title="OAI.DirectedFeedback.Digraph"><em>digraph</em></a>. Let k ∈ ℕ.</p>
+<p>Suppose that 0 &lt; k.</p>
+<p>Together, these make the <em title="OAI.DirectedFeedback.GapInstance">gap instance</em> whose <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.graph"><em>graph</em></a> is graph and whose <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.k"><em>size bound</em></a> is k.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">GapInstance</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapInstance</code><p class="doc"><span>Docstring.</span> Output includes a strictly positive integer threshold.</p><pre><code>structure GapInstance where
+  graph : Digraph
+  k : ℕ
+  k_pos : 0 &lt; k</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L70">ComparatorChallenges/DirectedFeedback.lean, line 70</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( graph : OAI.DirectedFeedback.Digraph ) , ∀ ( k : ℕ ) , ∀ ( _ : ( 0 &lt; k ) ) , ( IRStatement.Glossary.IsElement OAI.DirectedFeedback.GapInstance ( OAI.DirectedFeedback.GapInstance.mk (k_pos := by assumption) ( graph := graph ) ( k := k ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>gap instance mk</em> and its fields <em>graph</em> and <em>size bound</em></summary>
+            <div class="definition" id="def-OAI-DirectedFeedback-GapInstance-mk">
+            <h3><em>gap instance mk</em> <code>OAI.DirectedFeedback.GapInstance.mk</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.GapInstance.mk">gap instance mk</em> is the constructor of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapInstance.mk</code><p class="doc"><span>Docstring.</span> Output includes a strictly positive integer threshold.</p><pre><code>structure GapInstance where
+  graph : Digraph
+  k : ℕ
+  k_pos : 0 &lt; k</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L71">ComparatorChallenges/DirectedFeedback.lean, line 71</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-GapInstance-graph">
+            <h3><em>graph</em> <code>OAI.DirectedFeedback.GapInstance.graph</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.GapInstance.graph">graph</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">graph</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapInstance.graph</code><pre><code>  graph : Digraph</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L72">ComparatorChallenges/DirectedFeedback.lean, line 72</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-GapInstance-k">
+            <h3><em>size bound</em> <code>OAI.DirectedFeedback.GapInstance.k</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.GapInstance.k">size bound</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">k</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapInstance.k</code><pre><code>  k : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L73">ComparatorChallenges/DirectedFeedback.lean, line 73</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-GapInstance-bits">
+            <h3><em>gap instance encoding</em> <code>OAI.DirectedFeedback.GapInstance.bits</code></h3>
+            <div class="reading"><p>Let I be a <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a>.</p>
+<p>By definition,</p><div class="display"><em title="OAI.DirectedFeedback.GapInstance.bits">gap instance encoding</em>(I) = (the <a class="label" href="#def-OAI-DirectedFeedback-natBits" title="OAI.DirectedFeedback.natBits"><em>unary code</em></a> of (the <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.k"><em>size bound</em></a> of I)) ++ <a class="label" href="#def-OAI-DirectedFeedback-Digraph-bits" title="OAI.DirectedFeedback.Digraph.bits"><em>digraph encoding</em></a>(<a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.graph"><em>graph</em></a>(I)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">bits</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapInstance.bits</code><pre><code>def GapInstance.bits (I : GapInstance) : List Bool :=
+  natBits I.k ++ I.graph.bits</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L76">ComparatorChallenges/DirectedFeedback.lean, line 76</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( I : OAI.DirectedFeedback.GapInstance ) , ( ( OAI.DirectedFeedback.GapInstance.bits I ) = ( ( OAI.DirectedFeedback.natBits ( OAI.DirectedFeedback.GapInstance.k I ) ) ++ ( OAI.DirectedFeedback.Digraph.bits ( OAI.DirectedFeedback.GapInstance.graph I ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-GapReduction">
+            <h3><em>gap reduction</em> <code>OAI.DirectedFeedback.GapReduction</code></h3>
+            <div class="reading"><p>Let A ∈ ℝ. Let language be a function from lists of Booleans to Prop. Let construct be a function from lists of Booleans to <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance"><em>gap instance</em></a>. Let computation be an element of <a class="label" href="#label-Turing-TM2ComputableInPolyTime" title="Turing.TM2ComputableInPolyTime"><em>polynomial-time Turing computation</em></a>(<a class="label" href="#label-id" title="id"><em>identity</em></a>, <a class="label" href="#def-OAI-DirectedFeedback-GapInstance-bits" title="OAI.DirectedFeedback.GapInstance.bits"><em>gap instance encoding</em></a>, construct).</p>
+<p>Suppose that the <a class="label" href="#label-Turing-TM2ComputableAux-tm" title="Turing.TM2ComputableAux.tm"><em>underlying machine</em></a> of (the <a class="label" href="#label-Turing-TM2ComputableInPolyTime-toTM2ComputableAux" title="Turing.TM2ComputableInPolyTime.toTM2ComputableAux"><em>computation data</em></a> of computation) <a class="label" href="#def-OAI-DirectedFeedback-FiniteAlphabet" title="OAI.DirectedFeedback.FiniteAlphabet"><em>has finite stack alphabets</em></a>. Suppose that for every list w of Booleans, if language(w), then the <a class="label" href="#def-OAI-DirectedFeedback-Digraph-dfvs" title="OAI.DirectedFeedback.Digraph.dfvs"><em>directed feedback vertex number</em></a> of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.graph"><em>graph</em></a>(construct(w)) ≤ the <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.k"><em>size bound</em></a> of construct(w). Suppose that for every list w of Booleans, if language(w) does not hold, then A · (the <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.k"><em>size bound</em></a> of construct(w)) &lt; the <a class="label" href="#def-OAI-DirectedFeedback-Digraph-dfvs" title="OAI.DirectedFeedback.Digraph.dfvs"><em>directed feedback vertex number</em></a> of <a class="label" href="#def-OAI-DirectedFeedback-GapInstance" title="OAI.DirectedFeedback.GapInstance.graph"><em>graph</em></a>(construct(w)).</p>
+<p>Together, these make the element of <em title="OAI.DirectedFeedback.GapReduction">gap reduction</em>(A, language) whose <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction.construct"><em>reduction map</em></a> is construct and whose <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction.computation"><em>reduction computation</em></a> is computation.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">GapReduction</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapReduction</code><p class="doc"><span>Docstring.</span> A strict YES/NO gap reduction implemented by a finite-alphabet machine with polynomial runtime in the raw input bit length.</p><pre><code>structure GapReduction (A : ℝ) (language : List Bool → Prop) where
+  construct : List Bool → GapInstance
+  computation : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool)
+    GapInstance.bits construct
+  finiteAlphabet : FiniteAlphabet computation.tm
+  completeness : ∀ input, language input →
+    (construct input).graph.dfvs ≤ (construct input).k
+  soundness : ∀ input, ¬ language input →
+    A * ((construct input).k : ℝ) &lt; ((construct input).graph.dfvs : ℝ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L79">ComparatorChallenges/DirectedFeedback.lean, line 79</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( A : ℝ ) , ∀ ( language : ( ( List Bool ) → Prop ) ) , ∀ ( construct : ( ( List Bool ) → OAI.DirectedFeedback.GapInstance ) ) , ∀ ( computation : ( Turing.TM2ComputableInPolyTime id OAI.DirectedFeedback.GapInstance.bits construct ) ) , ∀ ( _ : ( OAI.DirectedFeedback.FiniteAlphabet ( Turing.TM2ComputableAux.tm ( Turing.TM2ComputableInPolyTime.toTM2ComputableAux computation ) ) ) ) , ∀ ( _ : ( ∀ w : ( List Bool ) , ( ∀ ( _ : ( language w ) ) , ( ( OAI.DirectedFeedback.Digraph.dfvs ( OAI.DirectedFeedback.GapInstance.graph ( construct w ) ) ) ≤ ( OAI.DirectedFeedback.GapInstance.k ( construct w ) ) ) ) ) ) , ∀ ( _ : ( ∀ w : ( List Bool ) , ( ∀ ( _ : ( ¬ ( language w ) ) ) , ( ( A * ( OAI.DirectedFeedback.GapInstance.k ( construct w ) ) ) &lt; ( OAI.DirectedFeedback.Digraph.dfvs ( OAI.DirectedFeedback.GapInstance.graph ( construct w ) ) ) ) ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.DirectedFeedback.GapReduction A language ) ( OAI.DirectedFeedback.GapReduction.mk (finiteAlphabet := by assumption) (completeness := by assumption) (soundness := by assumption) ( construct := construct ) ( computation := computation ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>gap reduction mk</em> and its fields <em>reduction map</em> and <em>reduction computation</em></summary>
+            <div class="definition" id="def-OAI-DirectedFeedback-GapReduction-mk">
+            <h3><em>gap reduction mk</em> <code>OAI.DirectedFeedback.GapReduction.mk</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.GapReduction.mk">gap reduction mk</em> is the constructor of <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction"><em>gap reduction</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction"><em>gap reduction</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapReduction.mk</code><p class="doc"><span>Docstring.</span> A strict YES/NO gap reduction implemented by a finite-alphabet machine with polynomial runtime in the raw input bit length.</p><pre><code>structure GapReduction (A : ℝ) (language : List Bool → Prop) where
+  construct : List Bool → GapInstance
+  computation : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool)
+    GapInstance.bits construct
+  finiteAlphabet : FiniteAlphabet computation.tm
+  completeness : ∀ input, language input →
+    (construct input).graph.dfvs ≤ (construct input).k
+  soundness : ∀ input, ¬ language input →
+    A * ((construct input).k : ℝ) &lt; ((construct input).graph.dfvs : ℝ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L81">ComparatorChallenges/DirectedFeedback.lean, line 81</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-GapReduction-construct">
+            <h3><em>reduction map</em> <code>OAI.DirectedFeedback.GapReduction.construct</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.GapReduction.construct">reduction map</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction"><em>gap reduction</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction"><em>gap reduction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">construct</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapReduction.construct</code><pre><code>  construct : List Bool → GapInstance</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L82">ComparatorChallenges/DirectedFeedback.lean, line 82</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-DirectedFeedback-GapReduction-computation">
+            <h3><em>reduction computation</em> <code>OAI.DirectedFeedback.GapReduction.computation</code></h3>
+            <div class="reading"><p><em title="OAI.DirectedFeedback.GapReduction.computation">reduction computation</em> is a field of <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction"><em>gap reduction</em></a>: the entry of <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction"><em>gap reduction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">computation</code></summary>
+              <div class="source"><code class="name">OAI.DirectedFeedback.GapReduction.computation</code><pre><code>  computation : Turing.TM2ComputableInPolyTime (id : List Bool → List Bool)
+    GapInstance.bits construct</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L83">ComparatorChallenges/DirectedFeedback.lean, line 83</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Constant-factor hardness of directed feedback vertex set</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/102.md">lean/docs/102.md</a>, “Scope”</span></h3>
+    <blockquote><p>The Unique Games conjecture asks for hardness of distinguishing nearly satisfiable unique games from games of very small value. The formalized result gives, for every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>ε</mi><mo>,</mo><mi>δ</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">0&lt;\varepsilon,\delta&lt;1/2</annotation></semantics></math>, a deterministic polynomial-time reduction from binary 3SAT to nonempty unweighted simple bipartite unique games. Satisfiable inputs have value at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>ε</mi></mrow><annotation encoding="application/x-tex">1-\varepsilon</annotation></semantics></math> and unsatisfiable inputs have value at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math>. The alphabet is a fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>𝔽</mi><mn>2</mn><mi>s</mi></msubsup><annotation encoding="application/x-tex">\mathbb F_2^s</annotation></semantics></math> depending only on the errors, and every constraint is a translation.</p>
+<p>The formalized result establishes hardness of approximating Max-Cut beyond the Goemans–Williamson constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">W</mi></mrow></msub><annotation encoding="application/x-tex">\alpha_{\mathrm{GW}}</annotation></semantics></math>. For every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">W</mi></mrow></msub><mo>&lt;</mo><mi>α</mi><mo>≤</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\alpha_{\mathrm{GW}}&lt;\alpha\le1</annotation></semantics></math>, it gives a deterministic polynomial-time reduction from binary 3SAT to a strictly separated Max-Cut gap on finite simple unweighted graphs. The reduction includes the explicit positive integer scaling used in the gap statement.</p>
+<p>The formalized result gives the factor-two hardness threshold for Vertex Cover. For each integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">m\ge4</annotation></semantics></math>, a polynomial-time reduction from binary 3SAT produces simple unweighted graphs with cover density below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn><mo>+</mo><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1/2+1/m</annotation></semantics></math> on satisfiable inputs and above <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mn>1</mn><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">1-1/m</annotation></semantics></math> on unsatisfiable inputs. Consequently, any polynomial-time approximation with a fixed factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>α</mi><mo>&lt;</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">1\le\alpha&lt;2</annotation></semantics></math> would give a polynomial-time decision algorithm for 3SAT. No assumption that <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>≠</mo><mi>N</mi><mi>P</mi></mrow><annotation encoding="application/x-tex">P\ne NP</annotation></semantics></math> is built into the statement.</p>
+<p>Min-UnCut minimizes the number of edges left uncut by a bipartition. The formalization constructs a deterministic reduction from encoded <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-SAT formulas to finite simple unweighted Min-UnCut instances with arbitrarily large fixed multiplicative gaps. For every integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">K\ge2</annotation></semantics></math>, satisfiable formulas give optimum at most the output threshold, while unsatisfiable formulas give optimum strictly greater than <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> times that threshold. Runtime and output length are polynomial for each fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math>, establishing hardness for every fixed approximation factor greater than one.</p>
+<p>A directed feedback vertex set meets every directed cycle. The formalization proves hardness of approximating the minimum such set within any fixed constant factor. For every real factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A\ge1</annotation></semantics></math> and every language in NP, it constructs a polynomial-time gap reduction to unweighted directed graphs with the stated completeness and soundness separation. Thus a fixed-factor polynomial-time approximation would imply a polynomial-time algorithm for every NP language.</p></blockquote><details class="terms"><summary>The papers of result 102 (5)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Unique-Games-Theorem-September-23-2026/paper.pdf">The Unique Games Theorem</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Direct-Proof-of-Optimal-Max-Cut-Hardness-September-23-2026/paper.pdf">A Direct Proof of Optimal Max-Cut Hardness</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-Factor-Two-Hardness-Threshold-for-Vertex-Cover-September-23-2026/paper.pdf">The Factor-Two Hardness Threshold for Vertex Cover</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Constant-factor-hardness-of-Min-UnCut-September-23-2026/paper.pdf">Constant-factor hardness of Min-UnCut</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Constant-factor-hardness-of-directed-feedback-vertex-set-September-23-2026/paper.pdf">Constant-factor hardness of directed feedback vertex set</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.DirectedFeedback.main"><p>Let A ∈ ℝ with 1 ≤ A. Let language be a function from lists of Booleans to Prop.</p>
+<p>Suppose that language is <a class="label" href="#def-OAI-DirectedFeedback-InNP" title="OAI.DirectedFeedback.InNP"><em>in NP</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-DirectedFeedback-GapReduction" title="OAI.DirectedFeedback.GapReduction"><em>gap reduction</em></a>(A, language) is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.DirectedFeedback.main</code><pre><code>theorem DirectedFeedback.main : DirectedFeedback.MainStatement</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L98">ComparatorChallenges/DirectedFeedback.lean, line 98</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( A : ℝ ) , ∀ ( _ : ( 1 ≤ A ) ) , ∀ ( language : ( ( List Bool ) → Prop ) ) , ∀ ( _ : ( OAI.DirectedFeedback.InNP language ) ) , ( Nonempty ( OAI.DirectedFeedback.GapReduction A language ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (43)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-DirectedFeedback-NPVerifier-Accepts"><td><em>accepts</em></td><td>some witness of length at most the witness bound at the input length makes the verification function true</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>NPVerifier.<wbr>Accepts</code></td><td><a href="#def-OAI-DirectedFeedback-NPVerifier-Accepts">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L26">ComparatorChallenges/DirectedFeedback.lean, line 26</a></td></tr><tr id="label-OAI-DirectedFeedback-Digraph-arcs"><td><em>arcs</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>Digraph.<wbr>arcs</code></td><td><a href="#def-OAI-DirectedFeedback-Digraph-arcs">IR definition</a></td></tr><tr id="label-Turing-TM2ComputableInPolyTime-toTM2ComputableAux"><td><em>computation data</em></td><td>the machine and alphabets of a polynomial-time computation</td><td><code>Turing.<wbr>TM2ComputableInPolyTime.<wbr>toTM2ComputableAux</code></td><td></td></tr><tr id="label-List-flatMap"><td><em>concatenated images</em></td><td>the concatenation of the lists f(a) over the entries a of the list, in order</td><td><code>List.<wbr>flatMap</code></td><td></td></tr><tr id="label-List-replicate"><td><em>constant list</em></td><td>the list of n entries all equal to a</td><td><code>List.<wbr>replicate</code></td><td></td></tr><tr id="label-OAI-DirectedFeedback-Digraph"><td><em>digraph</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>Digraph</code></td><td><a href="#def-OAI-DirectedFeedback-Digraph">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L36">ComparatorChallenges/DirectedFeedback.lean, line 36</a></td></tr><tr id="label-OAI-DirectedFeedback-Digraph-bits"><td><em>digraph encoding</em></td><td>the bit list of the digraph: the unary codes of n, of 0, …, n − 1, of the number of arcs and of the ends of each arc</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>Digraph.<wbr>bits</code></td><td><a href="#def-OAI-DirectedFeedback-Digraph-bits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L64">ComparatorChallenges/DirectedFeedback.lean, line 64</a></td></tr><tr id="label-OAI-DirectedFeedback-Digraph-mk"><td><em>digraph mk</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>Digraph.<wbr>mk</code></td><td><a href="#def-OAI-DirectedFeedback-Digraph-mk">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-Digraph-dfvs"><td><em>directed feedback vertex number</em></td><td>the least size of a directed feedback vertex set of G, a set of vertices that meets every directed cycle</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>Digraph.<wbr>dfvs</code></td><td><a href="#def-OAI-DirectedFeedback-Digraph-dfvs">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L56">ComparatorChallenges/DirectedFeedback.lean, line 56</a></td></tr><tr id="label-List-Nodup"><td><em>duplicate-free</em></td><td>no entry of the list occurs twice</td><td><code>List.<wbr>Nodup</code></td><td></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-DirectedFeedback-Digraph-dfvs-_proof_1"><td><em>feasibility proof</em></td><td>the proof that some size admits a directed feedback vertex set, whose least size the directed feedback number is</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>Digraph.<wbr>dfvs.<wbr>_proof_1</code></td><td></td></tr><tr id="label-Finite"><td><em>finite</em></td><td></td><td><code>Finite</code></td><td></td></tr><tr id="label-OAI-DirectedFeedback-GapInstance"><td><em>gap instance</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapInstance</code></td><td><a href="#def-OAI-DirectedFeedback-GapInstance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L71">ComparatorChallenges/DirectedFeedback.lean, line 71</a></td></tr><tr id="label-OAI-DirectedFeedback-GapInstance-bits"><td><em>gap instance encoding</em></td><td>the bit list of the instance: the unary code of k followed by the encoding of the digraph</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapInstance.<wbr>bits</code></td><td><a href="#def-OAI-DirectedFeedback-GapInstance-bits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L76">ComparatorChallenges/DirectedFeedback.lean, line 76</a></td></tr><tr id="label-OAI-DirectedFeedback-GapInstance-mk"><td><em>gap instance mk</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapInstance.<wbr>mk</code></td><td><a href="#def-OAI-DirectedFeedback-GapInstance-mk">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-GapReduction"><td><em>gap reduction</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapReduction</code></td><td><a href="#def-OAI-DirectedFeedback-GapReduction">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L81">ComparatorChallenges/DirectedFeedback.lean, line 81</a></td></tr><tr id="label-OAI-DirectedFeedback-GapReduction-mk"><td><em>gap reduction mk</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapReduction.<wbr>mk</code></td><td><a href="#def-OAI-DirectedFeedback-GapReduction-mk">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-GapInstance-graph"><td><em>graph</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapInstance.<wbr>graph</code></td><td><a href="#def-OAI-DirectedFeedback-GapInstance-graph">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-FiniteAlphabet"><td><em>has finite stack alphabets</em></td><td>every stack alphabet Γ(k) of the multi-stack Turing machine is finite</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>FiniteAlphabet</code></td><td><a href="#def-OAI-DirectedFeedback-FiniteAlphabet">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L16">ComparatorChallenges/DirectedFeedback.lean, line 16</a></td></tr><tr id="label-id"><td><em>identity</em></td><td>the identity map</td><td><code>id</code></td><td></td></tr><tr id="label-OAI-DirectedFeedback-InNP"><td><em>in NP</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>InNP</code></td><td><a href="#def-OAI-DirectedFeedback-InNP">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L31">ComparatorChallenges/DirectedFeedback.lean, line 31</a></td></tr><tr id="label-Nat-find"><td><em>least witness</em></td><td>the least natural number with the property whose existence the given proof shows</td><td><code>Nat.<wbr>find</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Find.lean#L67">Mathlib/Data/Nat/Find.lean, line 67</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-Turing-FinTM2"><td><em>multi-stack Turing machine</em></td><td>a Turing machine with finitely many stacks, indexed by K, each with its own alphabet Γ(k) (Mathlib's FinTM2)</td><td><code>Turing.<wbr>FinTM2</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/Computable.lean#L46">Mathlib/Computability/TuringMachine/Computable.lean, line 46</a></td></tr><tr id="label-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-OAI-DirectedFeedback-NPVerifier"><td><em>NP verifier</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>NPVerifier</code></td><td><a href="#def-OAI-DirectedFeedback-NPVerifier">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L20">ComparatorChallenges/DirectedFeedback.lean, line 20</a></td></tr><tr id="label-OAI-DirectedFeedback-NPVerifier-mk"><td><em>NP verifier mk</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>NPVerifier.<wbr>mk</code></td><td><a href="#def-OAI-DirectedFeedback-NPVerifier-mk">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-pairBits"><td><em>pair encoding</em></td><td>the bit list of a pair (u, w) of bit lists: the unary code of the length of u, then u, then w</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>pairBits</code></td><td><a href="#def-OAI-DirectedFeedback-pairBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L11">ComparatorChallenges/DirectedFeedback.lean, line 11</a></td></tr><tr id="label-Polynomial"><td><em>polynomial</em></td><td>a polynomial in one variable with coefficients in the given ring R (an element of R[X])</td><td><code>Polynomial</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Polynomial/Basic.lean#L73">Mathlib/Algebra/Polynomial/Basic.lean, line 73</a></td></tr><tr id="label-Turing-TM2ComputableInPolyTime"><td><em>polynomial-time Turing computation</em></td><td>a multi-stack Turing machine (Mathlib's TM2: finitely many stacks and states; input alphabet finite, other stack alphabets arbitrary) with a polynomial p that, on the input encoding of x, halts within p(n) steps, n the length of the encoding of x, with the output encoding of f(x)</td><td><code>Turing.<wbr>TM2ComputableInPolyTime</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/Computable.lean#L179">Mathlib/Computability/TuringMachine/Computable.lean, line 179</a></td></tr><tr id="label-OAI-DirectedFeedback-GapReduction-computation"><td><em>reduction computation</em></td><td>the polynomial-time Turing machine computation of the reduction map</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapReduction.<wbr>computation</code></td><td><a href="#def-OAI-DirectedFeedback-GapReduction-computation">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-GapReduction-construct"><td><em>reduction map</em></td><td>the map from inputs to instances that the reduction computes</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapReduction.<wbr>construct</code></td><td><a href="#def-OAI-DirectedFeedback-GapReduction-construct">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-GapInstance-k"><td><em>size bound</em></td><td>the bound k on the directed feedback number in the gap instance</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>GapInstance.<wbr>k</code></td><td><a href="#def-OAI-DirectedFeedback-GapInstance-k">IR definition</a></td></tr><tr id="label-Turing-FinTM2-5d2cd3"><td><em>stack alphabet</em></td><td>the alphabet Γ(k) of the stack k of the machine</td><td><code>Turing.<wbr>FinTM2.<wbr>Γ</code></td><td></td></tr><tr id="label-Turing-FinTM2-K"><td><em>stack index</em></td><td>the type K of the stack indices of the machine</td><td><code>Turing.<wbr>FinTM2.<wbr>K</code></td><td></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-OAI-DirectedFeedback-natBits"><td><em>unary code</em></td><td>the unary code of n: n entries true followed by false</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>natBits</code></td><td><a href="#def-OAI-DirectedFeedback-natBits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/DirectedFeedback.lean#L8">ComparatorChallenges/DirectedFeedback.lean, line 8</a></td></tr><tr id="label-Turing-TM2ComputableAux-tm"><td><em>underlying machine</em></td><td>the Turing machine of a computation</td><td><code>Turing.<wbr>TM2ComputableAux.<wbr>tm</code></td><td></td></tr><tr id="label-OAI-DirectedFeedback-NPVerifier-verify"><td><em>verification function</em></td><td>the Boolean function of (input, witness) that the verifier computes</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>NPVerifier.<wbr>verify</code></td><td><a href="#def-OAI-DirectedFeedback-NPVerifier-verify">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-NPVerifier-computation"><td><em>verifier computation</em></td><td>the polynomial-time Turing machine computation of the verification function</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>NPVerifier.<wbr>computation</code></td><td><a href="#def-OAI-DirectedFeedback-NPVerifier-computation">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-Digraph-n"><td><em>vertex count</em></td><td>the number n of vertices; the vertices are 0, …, n − 1</td><td><code>OAI.<wbr>DirectedFeedback.<wbr>Digraph.<wbr>n</code></td><td><a href="#def-OAI-DirectedFeedback-Digraph-n">IR definition</a></td></tr><tr id="label-OAI-DirectedFeedback-NPVerifier-witnessBound"><td><em>witness bound</em></td><td></td><td><code>OAI.<wbr>DirectedFeedback.<wbr>NPVerifier.<wbr>witnessBound</code></td><td><a href="#def-OAI-DirectedFeedback-NPVerifier-witnessBound">IR definition</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/DirectedFeedback.md">the checked readings</a> (SHA-256 <code>0a409e778dad…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/102.md">lean/docs/102.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

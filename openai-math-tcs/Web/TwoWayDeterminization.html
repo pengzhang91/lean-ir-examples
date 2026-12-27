@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>TwoWayDeterminization · Exponential state costs for two-way automata (result 129) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page TwoWayDeterminization &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Exponential state costs for two-way automata (result 129)</h1>
+      <p class="authors">ComparatorChallenges/TwoWayDeterminization.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#explicit-family-main"><span>·</span>Same-family determinization lower bound</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="TwoWayComplementation.html">← TwoWayComplementation</a><a href="index.html">All pages</a><a href="ExactFourier.html">ExactFourier →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let Σ and Q be types in universes u_1 and u_2, respectively. Let A be an element of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>(Σ, Q).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (8)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-TwoWayComplementation-relStar">
+            <h3><em>reflexive-transitive closure</em> <code>OAI.TwoWayComplementation.relStar</code></h3>
+            <div class="reading"><p>Let α be a type. Let R be an element of <a class="label" href="#label-SetRel" title="SetRel"><em>relation</em></a>(α, α).</p>
+<p>Then</p><div class="display broken"><div><em title="OAI.TwoWayComplementation.relStar">reflexive-transitive closure</em>(R)</div><div>= the set of pairs (x, y) in α × α such that x is related to y by the <a class="label" href="#label-Relation-ReflTransGen" title="Relation.ReflTransGen"><em>reflexive transitive closure</em></a> of (a ↦ the property b ↦ (a, b) ∈ R).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">relStar</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.relStar</code><p class="doc"><span>Docstring.</span> Reflexive transitive closure, including the empty path.</p><pre><code>def relStar {α : Type*} (R : SetRel α α) : SetRel α α :=
+  {(x, y) | Relation.ReflTransGen (fun a b =&gt; (a, b) ∈ R) x y}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L9">ComparatorChallenges/TwoWayDeterminization.lean, line 9</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( R : ( SetRel α α ) ) , ( ( OAI.TwoWayComplementation.relStar R ) = { ( x , y ) : ( α × α ) | ( Relation.ReflTransGen ( fun a =&gt; ( fun b =&gt; ( ( a , b ) ∈ R ) ) ) x y ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA">
+            <h3><em>two-way nondeterministic automaton</em> <code>OAI.TwoWayComplementation.TwoNFA</code></h3>
+            <div class="reading"><p>Let Σ and Q be types in universes u_1 and u_2, respectively. Let initial be an element of Q. Let accepting ⊆ Q. Let transition be a function from Q and ({0, …, 1} ⊕ Σ) to sets of pairs in Q × {0, …, 2}.</p>
+<p>Together, these make the element of <em title="OAI.TwoWayComplementation.TwoNFA">two-way nondeterministic automaton</em>(Σ, Q) whose <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.initial"><em>initial state</em></a> is initial, whose <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.accepting"><em>accepting states</em></a> are accepting and whose <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.transition"><em>transition set</em></a> is transition.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">TwoNFA</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA</code><p class="doc"><span>Docstring.</span> A read-only 2NFA. The two endmarkers are `Sum.inl 0` and `Sum.inl 1`. Move codes 0, 1, 2 mean left, stay, right.</p><pre><code>structure TwoNFA (Sigma Q : Type*) where
+  /-- The state in which the machine starts on the left endmarker. -/
+  initial : Q
+  /-- States whose occurrence on a finite run constitutes acceptance. -/
+  accepting : Set Q
+  /-- Allowed next-state and move pairs, determined by the state and scanned symbol. -/
+  transition : Q → (Fin 2 ⊕ Sigma) → Set (Q × Fin 3)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L13">ComparatorChallenges/TwoWayDeterminization.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( «Σ» : Type u_1 ) ( Q : Type u_2 ) , ∀ ( initial : Q ) , ∀ ( accepting : ( Set Q ) ) , ∀ ( transition : ( Q → ( ( Fin ( 1 + 1 ) ) ⊕ «Σ» ) → ( Set ( Q × ( Fin ( 2 + 1 ) ) ) ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.TwoWayComplementation.TwoNFA «Σ» Q ) ( OAI.TwoWayComplementation.TwoNFA.mk ( initial := initial ) ( accepting := accepting ) ( transition := transition ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>mk</em> and its fields <em>initial state</em>, <em>accepting states</em> and <em>transition set</em></summary>
+            <div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA-mk">
+            <h3><em>mk</em> <code>OAI.TwoWayComplementation.TwoNFA.mk</code></h3>
+            <div class="reading"><p><em title="OAI.TwoWayComplementation.TwoNFA.mk">mk</em> is the constructor of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>: the entry of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA.mk</code><p class="doc"><span>Docstring.</span> A read-only 2NFA. The two endmarkers are `Sum.inl 0` and `Sum.inl 1`. Move codes 0, 1, 2 mean left, stay, right.</p><pre><code>structure TwoNFA (Sigma Q : Type*) where
+  /-- The state in which the machine starts on the left endmarker. -/
+  initial : Q
+  /-- States whose occurrence on a finite run constitutes acceptance. -/
+  accepting : Set Q
+  /-- Allowed next-state and move pairs, determined by the state and scanned symbol. -/
+  transition : Q → (Fin 2 ⊕ Sigma) → Set (Q × Fin 3)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L15">ComparatorChallenges/TwoWayDeterminization.lean, line 15</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA-initial">
+            <h3><em>initial state</em> <code>OAI.TwoWayComplementation.TwoNFA.initial</code></h3>
+            <div class="reading"><p><em title="OAI.TwoWayComplementation.TwoNFA.initial">initial state</em> is a field of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>: the entry of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">initial</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA.initial</code><p class="doc"><span>Docstring.</span> The state in which the machine starts on the left endmarker.</p><pre><code>  initial : Q</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L17">ComparatorChallenges/TwoWayDeterminization.lean, line 17</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA-accepting">
+            <h3><em>accepting states</em> <code>OAI.TwoWayComplementation.TwoNFA.accepting</code></h3>
+            <div class="reading"><p><em title="OAI.TwoWayComplementation.TwoNFA.accepting">accepting states</em> is a field of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>: the entry of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">accepting</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA.accepting</code><p class="doc"><span>Docstring.</span> States whose occurrence on a finite run constitutes acceptance.</p><pre><code>  accepting : Set Q</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L19">ComparatorChallenges/TwoWayDeterminization.lean, line 19</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA-transition">
+            <h3><em>transition set</em> <code>OAI.TwoWayComplementation.TwoNFA.transition</code></h3>
+            <div class="reading"><p><em title="OAI.TwoWayComplementation.TwoNFA.transition">transition set</em> is a field of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>: the entry of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">transition</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA.transition</code><p class="doc"><span>Docstring.</span> Allowed next-state and move pairs, determined by the state and scanned symbol.</p><pre><code>  transition : Q → (Fin 2 ⊕ Sigma) → Set (Q × Fin 3)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L21">ComparatorChallenges/TwoWayDeterminization.lean, line 21</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-tapeSymbol">
+            <h3><em>symbol at position</em> <code>OAI.TwoWayComplementation.tapeSymbol</code></h3>
+            <div class="reading"><p>Let Σ be a type. Let w be a word over Σ. Let p ∈ {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1)}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TwoWayComplementation.tapeSymbol">symbol at position</em>(w, p)</div><div>= (<a class="label" href="#label-Sum-inl" title="Sum.inl"><em>left injection</em></a>(0) if (p : ℕ) = 0, and otherwise (<a class="label" href="#label-Sum-inl" title="Sum.inl"><em>left injection</em></a>(1) if (p : ℕ) = <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1, and <a class="label" href="#label-Sum-inr" title="Sum.inr"><em>right injection</em></a>(<a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(w, ((p : ℕ) − 1)₊)) otherwise)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tapeSymbol</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.tapeSymbol</code><p class="doc"><span>Docstring.</span> Tape lookup includes two distinct endmarkers, even on empty input.</p><pre><code>def tapeSymbol {Sigma : Type*} (w : List Sigma) (p : Fin (w.length + 2)) : Fin 2 ⊕ Sigma :=
+  if hleft : p.val = 0 then .inl 0
+  else if hright : p.val = w.length + 1 then .inl 1
+  else .inr (w[p.val - 1]&#x27;(by omega))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L23">ComparatorChallenges/TwoWayDeterminization.lean, line 23</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( «Σ» : Type _ ) , ∀ ( w : ( List «Σ» ) ) , ∀ ( p : ( Fin ( ( ( List.length w ) + 1 ) + 1 ) ) ) , ( ( OAI.TwoWayComplementation.tapeSymbol w p ) = ( if ir_h : ( ( p : ℕ ) = 0 ) then ( Sum.inl 0 ) else ( if ir_h : ( ( p : ℕ ) = ( ( List.length w ) + 1 ) ) then ( Sum.inl 1 ) else ( Sum.inr ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) w ( IRStatement.natSub ( p : ℕ ) 1 ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA-step">
+            <h3><em>step relation</em> <code>OAI.TwoWayComplementation.TwoNFA.step</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let w be a word over Σ.</p>
+<p>Then</p><div class="display broken"><div><em title="OAI.TwoWayComplementation.TwoNFA.step">step relation</em>(A, w)</div><div>= the set of tuples (c, d) in (Q × {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1)}) × Q × {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1)} such that there is move ∈ {0, …, 2} such that (((the first component of d), move) : (Q × {0, …, 2})) ∈ <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.transition"><em>transition set</em></a>(A, (the first component of c), <a class="label" href="#def-OAI-TwoWayComplementation-tapeSymbol" title="OAI.TwoWayComplementation.tapeSymbol"><em>symbol at position</em></a>(w, (the second component of c))) and (↑(↑(the second component of d) : ℕ) : ℤ) = (↑(↑(the second component of c) : ℕ) : ℤ) + (↑(↑move : ℕ) : ℤ) − 1.</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let Σ and Q be types in universes u_1 and u_2, respectively. Let A be an element of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>(Σ, Q). Let w be a word over Σ.</p>
+<p>Then</p><div class="display broken"><div><em title="OAI.TwoWayComplementation.TwoNFA.step">step relation</em>(A, w)</div><div>= the set of tuples (c, d) in (Q × {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1)}) × Q × {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1)} such that there is move ∈ {0, …, 2} such that (((the first component of d), move) : (Q × {0, …, 2})) ∈ <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.transition"><em>transition set</em></a>(A, (the first component of c), <a class="label" href="#def-OAI-TwoWayComplementation-tapeSymbol" title="OAI.TwoWayComplementation.tapeSymbol"><em>symbol at position</em></a>(w, (the second component of c))) and (↑(↑(the second component of d) : ℕ) : ℤ) = (↑(↑(the second component of c) : ℕ) : ℤ) + (↑(↑move : ℕ) : ℤ) − 1.</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">step</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA.step</code><p class="doc"><span>Docstring.</span> One legal step: both head positions stay within the marked input.</p><pre><code>def step {Sigma Q : Type*} (A : TwoNFA Sigma Q) (w : List Sigma) :
+    SetRel (Q × Fin (w.length + 2)) (Q × Fin (w.length + 2)) :=
+  {(c, d) | ∃ move : Fin 3,
+    (d.1, move) ∈ A.transition c.1 (tapeSymbol w c.2) ∧
+    (d.2.val : ℤ) = (c.2.val : ℤ) + (move.val : ℤ) - 1}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L31">ComparatorChallenges/TwoWayDeterminization.lean, line 31</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( «Σ» : Type u_1 ) ( Q : Type u_2 ) , ∀ ( A : ( OAI.TwoWayComplementation.TwoNFA «Σ» Q ) ) , ∀ ( w : ( List «Σ» ) ) , ( ( OAI.TwoWayComplementation.TwoNFA.step A w ) = { ( c , d ) : ( ( Q × ( Fin ( ( ( List.length w ) + 1 ) + 1 ) ) ) × ( Q × ( Fin ( ( ( List.length w ) + 1 ) + 1 ) ) )) | ( ∃ move : ( Fin ( 2 + 1 ) ) , ( ( ( ( ( Prod.fst d ) , move ) : ( Q × ( Fin ( 2 + 1 ) ) ) ) ∈ ( OAI.TwoWayComplementation.TwoNFA.transition A ( Prod.fst c ) ( OAI.TwoWayComplementation.tapeSymbol w ( Prod.snd c ) ) ) ) ∧ ( ( ( ↑ ( ( ↑ ( Prod.snd d ) ) : ℕ ) ) : ℤ ) = ( ( ( ( ↑ ( ( ↑ ( Prod.snd c ) ) : ℕ ) ) : ℤ ) + ( ( ↑ ( ( ↑ move ) : ℕ ) ) : ℤ ) ) - 1 ) ) ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA-language">
+            <h3><em>language</em> <code>OAI.TwoWayComplementation.TwoNFA.language</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TwoWayComplementation.TwoNFA.language">language</em>(A)</div><div>= the set of words w over Σ such that there is a pair c in Q × {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1)} such that (the first component of c) ∈ <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.accepting"><em>accepting states</em></a>(A) and ((<a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.initial"><em>initial state</em></a>(A), ⟨0⟩), c) ∈ <a class="label" href="#def-OAI-TwoWayComplementation-relStar" title="OAI.TwoWayComplementation.relStar"><em>reflexive-transitive closure</em></a>(<a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA-step" title="OAI.TwoWayComplementation.TwoNFA.step"><em>step relation</em></a>(A, w)).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let Σ and Q be types in universes u_1 and u_2, respectively. Let A be an element of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>(Σ, Q).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TwoWayComplementation.TwoNFA.language">language</em>(A)</div><div>= the set of words w over Σ such that there is a pair c in Q × {0, …, (<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) + 1)} such that (the first component of c) ∈ <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.accepting"><em>accepting states</em></a>(A) and ((<a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.initial"><em>initial state</em></a>(A), ⟨0⟩), c) ∈ <a class="label" href="#def-OAI-TwoWayComplementation-relStar" title="OAI.TwoWayComplementation.relStar"><em>reflexive-transitive closure</em></a>(<a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA-step" title="OAI.TwoWayComplementation.TwoNFA.step"><em>step relation</em></a>(A, w)).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">language</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA.language</code><p class="doc"><span>Docstring.</span> Existential finite-run acceptance, allowing a run of length zero.</p><pre><code>def language {Sigma Q : Type*} (A : TwoNFA Sigma Q) : Set (List Sigma) :=
+  {w | ∃ c, c.1 ∈ A.accepting ∧
+    ((A.initial, ⟨0, by omega⟩), c) ∈ relStar (A.step w)}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L38">ComparatorChallenges/TwoWayDeterminization.lean, line 38</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( «Σ» : Type u_1 ) ( Q : Type u_2 ) , ∀ ( A : ( OAI.TwoWayComplementation.TwoNFA «Σ» Q ) ) , ( ( OAI.TwoWayComplementation.TwoNFA.language A ) = { w : ( List «Σ» ) | ( ∃ c : ( Q × ( Fin ( ( ( List.length w ) + 1 ) + 1 ) ) ) , ( ( ( Prod.fst c ) ∈ ( OAI.TwoWayComplementation.TwoNFA.accepting A ) ) ∧ ( ( ( ( OAI.TwoWayComplementation.TwoNFA.initial A ) , ( ⟨ 0 , by ( try simp only [ IRStatement.natSub , IRStatement.natDiv ] at * ) ; first | assumption | exact ⟨ _ , rfl ⟩ | omega | simp ⟩ ) ) , c ) ∈ ( OAI.TwoWayComplementation.relStar ( OAI.TwoWayComplementation.TwoNFA.step A w ) ) ) ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-TwoNFA-Deterministic">
+            <h3><em>deterministic</em> <code>OAI.TwoWayComplementation.TwoNFA.Deterministic</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, A is <em title="OAI.TwoWayComplementation.TwoNFA.Deterministic">deterministic</em> if and only if the following holds.</p>
+<p>Let q be an element of Q. Let symbol be an element of {0, …, 1} ⊕ Σ.</p>
+<p>Then <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.transition"><em>transition set</em></a>(A, q, symbol) <a class="label" href="#label-Set-Subsingleton" title="Set.Subsingleton"><em>has at most one element</em></a>.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let Σ and Q be types in universes u_1 and u_2, respectively. Let A be an element of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>(Σ, Q).</p>
+<p>By definition, A is <em title="OAI.TwoWayComplementation.TwoNFA.Deterministic">deterministic</em> if and only if the following holds.</p>
+<p>Let q be an element of Q. Let symbol be an element of {0, …, 1} ⊕ Σ.</p>
+<p>Then <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA.transition"><em>transition set</em></a>(A, q, symbol) <a class="label" href="#label-Set-Subsingleton" title="Set.Subsingleton"><em>has at most one element</em></a>.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Deterministic</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.TwoNFA.Deterministic</code><p class="doc"><span>Docstring.</span> At most one next-state/move pair at every state and scanned symbol.</p><pre><code>def TwoNFA.Deterministic {Sigma Q : Type*} (A : TwoNFA Sigma Q) : Prop :=
+  ∀ q symbol, (A.transition q symbol).Subsingleton</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L45">ComparatorChallenges/TwoWayDeterminization.lean, line 45</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( «Σ» : Type u_1 ) ( Q : Type u_2 ) , ∀ ( A : ( OAI.TwoWayComplementation.TwoNFA «Σ» Q ) ) , ( ( OAI.TwoWayComplementation.TwoNFA.Deterministic A ) ) ↔ ( ∀ ( q : Q ) , ∀ ( symbol : ( ( Fin ( 1 + 1 ) ) ⊕ «Σ» ) ) , ( Set.Subsingleton ( OAI.TwoWayComplementation.TwoNFA.transition A q symbol ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-relationProduct">
+            <h3><em>relation product</em> <code>OAI.TwoWayComplementation.relationProduct</code></h3>
+            <div class="reading"><p>Let H be a type. Let w be a list of elements of <a class="label" href="#label-SetRel" title="SetRel"><em>relation</em></a>(H, H).</p>
+<p>By definition,</p><div class="display"><em title="OAI.TwoWayComplementation.relationProduct">relation product</em>(w) = <a class="label" href="#label-List-foldr" title="List.foldr"><em>right fold</em></a>(<a class="label" href="#label-SetRel-comp" title="SetRel.comp"><em>forward composition</em></a>, <a class="label" href="#label-SetRel-id" title="SetRel.id"><em>identity relation</em></a>, w).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">relationProduct</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.relationProduct</code><p class="doc"><span>Docstring.</span> Relation product for an input word; the empty product is the identity.</p><pre><code>def relationProduct {H : Type*} (w : List (SetRel H H)) : SetRel H H :=
+  w.foldr SetRel.comp SetRel.id</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L49">ComparatorChallenges/TwoWayDeterminization.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( H : Type _ ) , ∀ ( w : ( List ( SetRel H H ) ) ) , ( ( OAI.TwoWayComplementation.relationProduct w ) = ( List.foldr SetRel.comp SetRel.id w ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-TwoWayComplementation-sourceLanguage">
+            <h3><em>relational language</em> <code>OAI.TwoWayComplementation.sourceLanguage</code></h3>
+            <div class="reading"><p>Let H be a type.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.TwoWayComplementation.sourceLanguage">relational language</em>(H)</div><div>= the set of lists w of elements of <a class="label" href="#label-SetRel" title="SetRel"><em>relation</em></a>(H, H) such that <a class="label" href="#def-OAI-TwoWayComplementation-relationProduct" title="OAI.TwoWayComplementation.relationProduct"><em>relation product</em></a>(w) is <a class="label" href="#label-Set-Nonempty" title="Set.Nonempty"><em>nonempty</em></a>.</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sourceLanguage</code></summary>
+              <div class="source"><code class="name">OAI.TwoWayComplementation.sourceLanguage</code><p class="doc"><span>Docstring.</span> The source language consists of the words with nonempty relation product.</p><pre><code>def sourceLanguage (H : Type*) : Set (List (SetRel H H)) :=
+  {w | (relationProduct w).Nonempty}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L53">ComparatorChallenges/TwoWayDeterminization.lean, line 53</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( H : Type _ ) , ( ( OAI.TwoWayComplementation.sourceLanguage H ) = { w : ( List ( SetRel H H ) ) | ( Set.Nonempty ( OAI.TwoWayComplementation.relationProduct w ) ) } )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="explicit-family-main" aria-labelledby="explicit-family-main-title">
+  <h2 id="explicit-family-main-title"><span class="locator"><code>explicit_family_main</code></span> <span class="title">Same-family determinization lower bound</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/129.md">lean/docs/129.md</a>, “Scope”</span></h3>
+    <blockquote><p>The paper asks how many states are needed to complement or determinize two-way nondeterministic finite automata. The formalization gives, for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n\ge4</annotation></semantics></math>, an explicit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>-state automaton whose complement requires at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">⌊</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>127</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\tfrac12 2^{\lfloor(n-4)/127\rfloor}-1</annotation></semantics></math> states. For the same family of relational languages and every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>131</mn></mrow><annotation encoding="application/x-tex">n\ge131</annotation></semantics></math>, every equivalent deterministic two-way automaton requires at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mstyle displaystyle="false"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">⌊</mo><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mn>4</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>127</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msup></mrow><annotation encoding="application/x-tex">\tfrac12 2^{\lfloor(n-4)/127\rfloor}</annotation></semantics></math> states.</p>
+<p>The alphabet grows with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, so neither complementation nor determinization has a polynomial state bound uniform over alphabets. The model has two endmarkers, left, right, and stay moves, and acceptance by a finite run. The separate results about one-way liveness and the Sakoda–Sipser problem are outside this scope.</p>
+<p>The formalization gives a family of one-way nondeterministic automata with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">h+3</annotation></semantics></math> states whose languages require exponentially many states for two-way deterministic recognition. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">h\ge2</annotation></semantics></math>, a deterministic recognizer with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> states satisfies <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mo stretchy="false" form="prefix">⌊</mo><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo>−</mo><mn>2</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>31</mn><mo stretchy="false" form="postfix">⌋</mo></mrow></msup><mo>≤</mo><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>2</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">2^{\lfloor(h-2)/31\rfloor}\le4(s+2)^2</annotation></semantics></math> under both acceptance conventions considered in the paper; one convention has the sharper factor <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>+</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">4(s+1)^2</annotation></semantics></math>. The alphabet may grow with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, so no alphabet-independent polynomial simulation bound holds.</p></blockquote><details class="terms"><summary>The papers of result 129 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-state-lower-bound-for-two-way-nondeterministic-complementation-September-25-2026/paper.pdf">An exponential state lower bound for two-way nondeterministic complementation</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/An-exponential-two-way-deterministic-state-lower-bound-for-one-way-liveness-September-25-2026/main.pdf">An exponential two-way deterministic state lower bound for one-way liveness</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.TwoWayComplementation.explicit_family_main"><p>Let n ≥ 4.</p>
+<p>There is an element A of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>(<a class="label" href="#label-SetRel" title="SetRel"><em>relation</em></a>({0, …, (n − 2)₊ − 1}, {0, …, (n − 2)₊ − 1}), {0, …, n − 1}) with the following property.</p>
+<p>Let L = <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA-language" title="OAI.TwoWayComplementation.TwoNFA.language"><em>language</em></a>(A).</p>
+<p>All of the following hold:</p><ul><li>L = <a class="label" href="#def-OAI-TwoWayComplementation-sourceLanguage" title="OAI.TwoWayComplementation.sourceLanguage"><em>relational language</em></a>({0, …, (n − 2)₊ − 1}).</li><li>Let Q be a type in universe u_1. Assume that Q is <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Let B be an element of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>(<a class="label" href="#label-SetRel" title="SetRel"><em>relation</em></a>({0, …, (n − 2)₊ − 1}, {0, …, (n − 2)₊ − 1}), Q). Suppose that <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA-language" title="OAI.TwoWayComplementation.TwoNFA.language"><em>language</em></a>(B) = the complement of L. Then in ℝ, (1 / 2) · 2<sup>⌊(n − 4)₊ / 127⌋</sup> − 1 ≤ (the number of elements of Q).</li><li>Suppose that 131 ≤ n. Let Q be a type in universe u_2. Assume that Q is <a class="label" href="#label-Fintype" title="Fintype"><em>finite</em></a>. Let D be an element of <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA" title="OAI.TwoWayComplementation.TwoNFA"><em>two-way nondeterministic automaton</em></a>(<a class="label" href="#label-SetRel" title="SetRel"><em>relation</em></a>({0, …, (n − 2)₊ − 1}, {0, …, (n − 2)₊ − 1}), Q). Suppose that D is <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA-Deterministic" title="OAI.TwoWayComplementation.TwoNFA.Deterministic"><em>deterministic</em></a>. Suppose that <a class="label" href="#def-OAI-TwoWayComplementation-TwoNFA-language" title="OAI.TwoWayComplementation.TwoNFA.language"><em>language</em></a>(D) = L. Then in ℝ, (1 / 2) · 2<sup>⌊(n − 4)₊ / 127⌋</sup> ≤ (the number of elements of Q).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">explicit_family_main</code></summary>
+    <div class="source"><code class="name">OAI.TwoWayComplementation.explicit_family_main</code><p class="doc"><span>Docstring.</span> Both lower bounds hold for the same n-state liveness witness.</p><pre><code>theorem explicit_family_main (n : ℕ) (hn : 4 ≤ n) :
+    ∃ A : TwoNFA (SetRel (Fin (n - 2)) (Fin (n - 2))) (Fin n),
+      A.language = sourceLanguage (Fin (n - 2)) ∧
+      (∀ (Q : Type*) [Fintype Q],
+        ∀ B : TwoNFA (SetRel (Fin (n - 2)) (Fin (n - 2))) Q,
+        B.language = A.languageᶜ →
+          (1 / 2 : ℝ) * 2 ^ ((n - 4) / 127) - 1 ≤ (Fintype.card Q : ℝ)) ∧
+      (131 ≤ n → ∀ (Q : Type*) [Fintype Q],
+        ∀ D : TwoNFA (SetRel (Fin (n - 2)) (Fin (n - 2))) Q,
+        D.Deterministic → D.language = A.language →
+          (1 / 2 : ℝ) * 2 ^ ((n - 4) / 127) ≤ (Fintype.card Q : ℝ))</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L58">ComparatorChallenges/TwoWayDeterminization.lean, line 58</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( _ : 4 ≤ n ) , ( ∃ A : ( OAI.TwoWayComplementation.TwoNFA ( SetRel ( Fin ( IRStatement.natSub n 2 ) ) ( Fin ( IRStatement.natSub n 2 ) ) ) ( Fin n ) ) , let L := ( OAI.TwoWayComplementation.TwoNFA.language A ) ; ( ( L = ( OAI.TwoWayComplementation.sourceLanguage ( Fin ( IRStatement.natSub n 2 ) ) ) ) ) ∧ ( ( ∀ ( Q : ( Type u_1 ) ) , ∀ [ Fintype Q ] , ∀ ( B : ( OAI.TwoWayComplementation.TwoNFA ( SetRel ( Fin ( IRStatement.natSub n 2 ) ) ( Fin ( IRStatement.natSub n 2 ) ) ) Q ) ) , ∀ ( _ : ( ( OAI.TwoWayComplementation.TwoNFA.language B ) = ( Compl.compl L ) ) ) , ( ( ( ( ( 1 / 2 ) * ( 2 ^ ( IRStatement.natDiv ( IRStatement.natSub n 4 ) 127 ) ) ) - 1 ) : ℝ ) ≤ ( ( Fintype.card Q ) : ℝ ) ) ) ∧ ( ∀ ( _ : ( 131 ≤ n ) ) , ∀ ( Q : ( Type u_2 ) ) , ∀ [ Fintype Q ] , ∀ ( D : ( OAI.TwoWayComplementation.TwoNFA ( SetRel ( Fin ( IRStatement.natSub n 2 ) ) ( Fin ( IRStatement.natSub n 2 ) ) ) Q ) ) , ∀ ( _ : ( OAI.TwoWayComplementation.TwoNFA.Deterministic D ) ) , ∀ ( _ : ( ( OAI.TwoWayComplementation.TwoNFA.language D ) = L ) ) , ( ( ( ( 1 / 2 ) * ( 2 ^ ( IRStatement.natDiv ( IRStatement.natSub n 4 ) 127 ) ) ) : ℝ ) ≤ ( ( Fintype.card Q ) : ℝ ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (24)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-TwoWayComplementation-TwoNFA-accepting"><td><em>accepting states</em></td><td>the set of accepting states of a two-way automaton</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA.<wbr>accepting</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA-accepting">IR definition</a></td></tr><tr id="label-OAI-TwoWayComplementation-TwoNFA-Deterministic"><td><em>deterministic</em></td><td></td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA.<wbr>Deterministic</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA-Deterministic">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L46">ComparatorChallenges/TwoWayDeterminization.lean, line 46</a></td></tr><tr id="label-GetElem-getElem"><td><em>entry</em></td><td>the entry of a list or array at a valid index i</td><td><code>GetElem.<wbr>getElem</code></td><td></td></tr><tr id="label-Fintype"><td><em>finite</em></td><td>has finitely many elements, given with a list of them (Lean Fintype)</td><td><code>Fintype</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L57">Mathlib/Data/Fintype/Defs.lean, line 57</a></td></tr><tr id="label-SetRel-comp"><td><em>forward composition</em></td><td>R first, then S: a is related to c when a R b and b S c for some b</td><td><code>SetRel.<wbr>comp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/Rel.lean#L150">Mathlib/Basic/Rel.lean, line 150</a></td></tr><tr id="label-Set-Subsingleton"><td><em>has at most one element</em></td><td>the set has at most one element</td><td><code>Set.<wbr>Subsingleton</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Subsingleton.lean#L36">Mathlib/Data/Set/Subsingleton.lean, line 36</a></td></tr><tr id="label-SetRel-id"><td><em>identity relation</em></td><td>the relation that relates each element to itself</td><td><code>SetRel.<wbr>id</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/Rel.lean#L140">Mathlib/Basic/Rel.lean, line 140</a></td></tr><tr id="label-OAI-TwoWayComplementation-TwoNFA-initial"><td><em>initial state</em></td><td>the initial state of a two-way automaton</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA.<wbr>initial</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA-initial">IR definition</a></td></tr><tr id="label-OAI-TwoWayComplementation-TwoNFA-language"><td><em>language</em></td><td></td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA.<wbr>language</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA-language">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L38">ComparatorChallenges/TwoWayDeterminization.lean, line 38</a></td></tr><tr id="label-Sum-inl"><td><em>left injection</em></td><td>an element of the first part of a disjoint union</td><td><code>Sum.<wbr>inl</code></td><td></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-OAI-TwoWayComplementation-TwoNFA-mk"><td><em>mk</em></td><td></td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA.<wbr>mk</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA-mk">IR definition</a></td></tr><tr id="label-Set-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Set.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Defs.lean#L280">Mathlib/Data/Set/Defs.lean, line 280</a></td></tr><tr id="label-Relation-ReflTransGen"><td><em>reflexive transitive closure</em></td><td>related by a chain of zero or more steps</td><td><code>Relation.<wbr>ReflTransGen</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Relation.lean#L388">Mathlib/Logic/Relation.lean, line 388</a></td></tr><tr id="label-OAI-TwoWayComplementation-relStar"><td><em>reflexive-transitive closure</em></td><td>the reflexive-transitive closure R* of a relation R</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>relStar</code></td><td><a href="#def-OAI-TwoWayComplementation-relStar">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L9">ComparatorChallenges/TwoWayDeterminization.lean, line 9</a></td></tr><tr id="label-SetRel"><td><em>relation</em></td><td>the relations between two sets, as sets of pairs</td><td><code>SetRel</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/Rel.lean#L62">Mathlib/Basic/Rel.lean, line 62</a></td></tr><tr id="label-OAI-TwoWayComplementation-relationProduct"><td><em>relation product</em></td><td>the composition of the relations of the list, from left to right (the identity for the empty list)</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>relationProduct</code></td><td><a href="#def-OAI-TwoWayComplementation-relationProduct">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L50">ComparatorChallenges/TwoWayDeterminization.lean, line 50</a></td></tr><tr id="label-OAI-TwoWayComplementation-sourceLanguage"><td><em>relational language</em></td><td>the words over relations on H whose relation product is nonempty</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>sourceLanguage</code></td><td><a href="#def-OAI-TwoWayComplementation-sourceLanguage">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L54">ComparatorChallenges/TwoWayDeterminization.lean, line 54</a></td></tr><tr id="label-List-foldr"><td><em>right fold</em></td><td>foldr(f, a, [x₁, …, xₖ]) = f(x₁, f(x₂, …f(xₖ, a)…))</td><td><code>List.<wbr>foldr</code></td><td></td></tr><tr id="label-Sum-inr"><td><em>right injection</em></td><td>an element of the second part of a disjoint union</td><td><code>Sum.<wbr>inr</code></td><td></td></tr><tr id="label-OAI-TwoWayComplementation-TwoNFA-step"><td><em>step relation</em></td><td>the relation between configurations (state, position) made by one transition of the automaton on the endmarked word</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA.<wbr>step</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA-step">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L31">ComparatorChallenges/TwoWayDeterminization.lean, line 31</a></td></tr><tr id="label-OAI-TwoWayComplementation-tapeSymbol"><td><em>symbol at position</em></td><td>the tape symbol at a position of the endmarked word: the left endmarker at 0, the i-th letter at i, the right endmarker at length + 1</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>tapeSymbol</code></td><td><a href="#def-OAI-TwoWayComplementation-tapeSymbol">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L23">ComparatorChallenges/TwoWayDeterminization.lean, line 23</a></td></tr><tr id="label-OAI-TwoWayComplementation-TwoNFA-transition"><td><em>transition set</em></td><td>the set of transitions of a two-way automaton at a state and a tape symbol</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA.<wbr>transition</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA-transition">IR definition</a></td></tr><tr id="label-OAI-TwoWayComplementation-TwoNFA"><td><em>two-way nondeterministic automaton</em></td><td>a two-way nondeterministic automaton (2NFA) with states in Q: an initial state, a set of accepting states, and for each state and tape symbol (an endmarker or a letter) a set of transitions (state, move), the move 0, 1 or 2; Q is finite only where a statement assumes it</td><td><code>OAI.<wbr>TwoWayComplementation.<wbr>TwoNFA</code></td><td><a href="#def-OAI-TwoWayComplementation-TwoNFA">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/TwoWayDeterminization.lean#L13">ComparatorChallenges/TwoWayDeterminization.lean, line 13</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/TwoWayDeterminization.md">the checked readings</a> (SHA-256 <code>1083bc649c2b…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/129.md">lean/docs/129.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

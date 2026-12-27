@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RationalHitting · Uniform black-box noncommutative identity testing across characteristics (result 116) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page RationalHitting &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Uniform black-box noncommutative identity testing across characteristics (result 116)</h1>
+      <p class="authors">ComparatorChallenges/RationalHitting.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Polynomial hitting lists for rational formulas</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="FormulaHitting.html">← FormulaHitting</a><a href="index.html">All pages</a><a href="UniformSparsestCut.html">UniformSparsestCut →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let f be an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (20)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-RationalHitting-Formula">
+            <h3><em>rational formula</em> <code>OAI.RationalHitting.Formula</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let F = <em title="OAI.RationalHitting.Formula">rational formula</em>(n).</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-RationalHitting-Formula-var" title="OAI.RationalHitting.Formula.var"><em>variable</em></a>(f) is an element of F for every f ∈ {0, …, n − 1}.</li><li><a class="label" href="#def-OAI-RationalHitting-Formula-const" title="OAI.RationalHitting.Formula.const"><em>constant</em></a>(n, r) is an element of F for every r ∈ ℚ.</li><li>For all elements f and f_1 of F, <a class="label" href="#def-OAI-RationalHitting-Formula-add" title="OAI.RationalHitting.Formula.add"><em>sum gate</em></a>(f, f_1) is an element of F.</li><li>For all elements f and f_1 of F, <a class="label" href="#def-OAI-RationalHitting-Formula-mul" title="OAI.RationalHitting.Formula.mul"><em>product gate</em></a>(f, f_1) is an element of F.</li><li><a class="label" href="#def-OAI-RationalHitting-Formula-inv" title="OAI.RationalHitting.Formula.inv"><em>inverse gate</em></a>(f) is an element of F for every element f of F.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Formula</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula</code><pre><code>inductive Formula (n : ℕ) where
+  | var : Fin n → Formula n
+  | const : ℚ → Formula n
+  | add : Formula n → Formula n → Formula n
+  | mul : Formula n → Formula n → Formula n
+  | inv : Formula n → Formula n
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L9">ComparatorChallenges/RationalHitting.lean, line 9</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , let F := ( OAI.RationalHitting.Formula n ) ; ( ( ∀ f : ( Fin n ) , ( IRStatement.Glossary.IsElement F ( OAI.RationalHitting.Formula.var f ) ) ) ) ∧ ( ( ( ∀ r : ℚ , ( IRStatement.Glossary.IsElement F ( ir_named% OAI.RationalHitting.Formula.const [n] n r ) ) ) ) ∧ ( ( ( ∀ ( f f_1 : F ) , ( IRStatement.Glossary.IsElement F ( OAI.RationalHitting.Formula.add f f_1 ) ) ) ) ∧ ( ( ( ∀ ( f f_1 : F ) , ( IRStatement.Glossary.IsElement F ( OAI.RationalHitting.Formula.mul f f_1 ) ) ) ) ∧ ( ( ∀ f : F , ( IRStatement.Glossary.IsElement F ( OAI.RationalHitting.Formula.inv f ) ) ) ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>variable</em>, <em>constant</em>, <em>sum gate</em>, <em>product gate</em> and <em>inverse gate</em></summary>
+            <div class="definition" id="def-OAI-RationalHitting-Formula-var">
+            <h3><em>variable</em> <code>OAI.RationalHitting.Formula.var</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let f ∈ {0, …, n − 1}.</p>
+<p>Then <em title="OAI.RationalHitting.Formula.var">variable</em>(f) is an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">var</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula.var</code><pre><code>  | var : Fin n → Formula n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L10">ComparatorChallenges/RationalHitting.lean, line 10</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f : ( Fin n ) ) , ( IRStatement.Glossary.IsElement ( OAI.RationalHitting.Formula n ) ( OAI.RationalHitting.Formula.var f ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Formula-const">
+            <h3><em>constant</em> <code>OAI.RationalHitting.Formula.const</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let r ∈ ℚ.</p>
+<p>Then <em title="OAI.RationalHitting.Formula.const">constant</em>(n, r) is an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">const</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula.const</code><pre><code>  | const : ℚ → Formula n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L11">ComparatorChallenges/RationalHitting.lean, line 11</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( r : ℚ ) , ( IRStatement.Glossary.IsElement ( OAI.RationalHitting.Formula n ) ( ir_named% OAI.RationalHitting.Formula.const [n] n r ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Formula-add">
+            <h3><em>sum gate</em> <code>OAI.RationalHitting.Formula.add</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let f and f_1 be elements of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p>
+<p>Then <em title="OAI.RationalHitting.Formula.add">sum gate</em>(f, f_1) is an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">add</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula.add</code><pre><code>  | add : Formula n → Formula n → Formula n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L12">ComparatorChallenges/RationalHitting.lean, line 12</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f f_1 : ( OAI.RationalHitting.Formula n ) ) , ( IRStatement.Glossary.IsElement ( OAI.RationalHitting.Formula n ) ( OAI.RationalHitting.Formula.add f f_1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Formula-mul">
+            <h3><em>product gate</em> <code>OAI.RationalHitting.Formula.mul</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let f and f_1 be elements of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p>
+<p>Then <em title="OAI.RationalHitting.Formula.mul">product gate</em>(f, f_1) is an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mul</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula.mul</code><pre><code>  | mul : Formula n → Formula n → Formula n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L13">ComparatorChallenges/RationalHitting.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f f_1 : ( OAI.RationalHitting.Formula n ) ) , ( IRStatement.Glossary.IsElement ( OAI.RationalHitting.Formula n ) ( OAI.RationalHitting.Formula.mul f f_1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Formula-inv">
+            <h3><em>inverse gate</em> <code>OAI.RationalHitting.Formula.inv</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>Then <em title="OAI.RationalHitting.Formula.inv">inverse gate</em>(f) is an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let f be an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p>
+<p>Then <em title="OAI.RationalHitting.Formula.inv">inverse gate</em>(f) is an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inv</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula.inv</code><pre><code>  | inv : Formula n → Formula n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L14">ComparatorChallenges/RationalHitting.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f : ( OAI.RationalHitting.Formula n ) ) , ( IRStatement.Glossary.IsElement ( OAI.RationalHitting.Formula n ) ( OAI.RationalHitting.Formula.inv f ) )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Formula-size">
+            <h3><em>size</em> <code>OAI.RationalHitting.Formula.size</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.RationalHitting.Formula.size">size</em>(<a class="label" href="#def-OAI-RationalHitting-Formula-var" title="OAI.RationalHitting.Formula.var"><em>variable</em></a>(a)) = 1 for every a ∈ {0, …, n − 1}.</li><li><em title="OAI.RationalHitting.Formula.size">size</em>(<a class="label" href="#def-OAI-RationalHitting-Formula-const" title="OAI.RationalHitting.Formula.const"><em>constant</em></a>(n, a)) = 1 for every a ∈ ℚ.</li><li>For all elements f and g of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n), <em title="OAI.RationalHitting.Formula.size">size</em>(<a class="label" href="#def-OAI-RationalHitting-Formula-add" title="OAI.RationalHitting.Formula.add"><em>sum gate</em></a>(f, g)) = <em title="OAI.RationalHitting.Formula.size">size</em>(f) + <em title="OAI.RationalHitting.Formula.size">size</em>(g) + 1.</li><li>For all elements f and g of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n), <em title="OAI.RationalHitting.Formula.size">size</em>(<a class="label" href="#def-OAI-RationalHitting-Formula-mul" title="OAI.RationalHitting.Formula.mul"><em>product gate</em></a>(f, g)) = <em title="OAI.RationalHitting.Formula.size">size</em>(f) + <em title="OAI.RationalHitting.Formula.size">size</em>(g) + 1.</li><li><em title="OAI.RationalHitting.Formula.size">size</em>(<a class="label" href="#def-OAI-RationalHitting-Formula-inv" title="OAI.RationalHitting.Formula.inv"><em>inverse gate</em></a>(f)) = <em title="OAI.RationalHitting.Formula.size">size</em>(f) + 1 for every element f of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">size</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula.size</code><pre><code>def size {n : ℕ} : Formula n → ℕ
+  | .var _ | .const _ =&gt; 1
+  | .add f g | .mul f g =&gt; f.size + g.size + 1
+  | .inv f =&gt; f.size + 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L19">ComparatorChallenges/RationalHitting.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( ∀ a : ( Fin n ) , ( ( OAI.RationalHitting.Formula.size ( OAI.RationalHitting.Formula.var a ) ) = 1 ) ) ) ∧ ( ( ( ∀ a : ℚ , ( ( OAI.RationalHitting.Formula.size ( ir_named% OAI.RationalHitting.Formula.const [n] n a ) ) = 1 ) ) ) ∧ ( ( ( ∀ ( f g : ( OAI.RationalHitting.Formula n ) ) , ( ( OAI.RationalHitting.Formula.size ( OAI.RationalHitting.Formula.add f g ) ) = ( ( ( OAI.RationalHitting.Formula.size f ) + ( OAI.RationalHitting.Formula.size g ) ) + 1 ) ) ) ) ∧ ( ( ( ∀ ( f g : ( OAI.RationalHitting.Formula n ) ) , ( ( OAI.RationalHitting.Formula.size ( OAI.RationalHitting.Formula.mul f g ) ) = ( ( ( OAI.RationalHitting.Formula.size f ) + ( OAI.RationalHitting.Formula.size g ) ) + 1 ) ) ) ) ∧ ( ( ∀ f : ( OAI.RationalHitting.Formula n ) , ( ( OAI.RationalHitting.Formula.size ( OAI.RationalHitting.Formula.inv f ) ) = ( ( OAI.RationalHitting.Formula.size f ) + 1 ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Formula-Eval">
+            <h3><em>evaluates to</em> <code>OAI.RationalHitting.Formula.Eval</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let R be a type that is a <a class="label" href="#label-Ring" title="Ring"><em>ring</em></a>. Let c be an element of <a class="label" href="#label-RingHom" title="RingHom"><em>ring homomorphism</em></a>(ℚ, R). Let X be a function from {0, …, n − 1} to R.</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-RationalHitting-Formula-var" title="OAI.RationalHitting.Formula.var"><em>variable</em></a>(i) <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> X(i) at X with constants mapped by c for every i ∈ {0, …, n − 1}.</li><li><a class="label" href="#def-OAI-RationalHitting-Formula-const" title="OAI.RationalHitting.Formula.const"><em>constant</em></a>(n, a) <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> c(a) at X with constants mapped by c for every a ∈ ℚ.</li><li>Let f and g be elements of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n). Let a and b be elements of R. Suppose that f <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> a at X with constants mapped by c. Suppose that g <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> b at X with constants mapped by c. Then <a class="label" href="#def-OAI-RationalHitting-Formula-add" title="OAI.RationalHitting.Formula.add"><em>sum gate</em></a>(f, g) <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> a + b at X with constants mapped by c.</li><li>Let f and g be elements of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n). Let a and b be elements of R. Suppose that f <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> a at X with constants mapped by c. Suppose that g <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> b at X with constants mapped by c. Then <a class="label" href="#def-OAI-RationalHitting-Formula-mul" title="OAI.RationalHitting.Formula.mul"><em>product gate</em></a>(f, g) <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> a · b at X with constants mapped by c.</li><li>Let f be an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n). Let a and b be elements of R. Suppose that f <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> a at X with constants mapped by c. Suppose that a · b = 1. Suppose that b · a = 1. Then <a class="label" href="#def-OAI-RationalHitting-Formula-inv" title="OAI.RationalHitting.Formula.inv"><em>inverse gate</em></a>(f) <em title="OAI.RationalHitting.Formula.Eval">evaluates to</em> b at X with constants mapped by c.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Eval</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Formula.Eval</code><p class="doc"><span>Docstring.</span> Evaluation in any rational algebra; a unary inverse requires an actual two-sided inverse of the evaluated operand, not a totalized inverse.</p><pre><code>inductive Eval {n : ℕ} {R : Type u} [Ring R]
+    (c : ℚ →+* R) (X : Fin n → R) : Formula n → R → Prop where
+  | var (i) : Eval c X (.var i) (X i)
+  | const (a) : Eval c X (.const a) (c a)
+  | add {f g a b} : Eval c X f a → Eval c X g b → Eval c X (.add f g) (a + b)
+  | mul {f g a b} : Eval c X f a → Eval c X g b → Eval c X (.mul f g) (a * b)
+  | inv {f a b} : Eval c X f a → a * b = 1 → b * a = 1 → Eval c X (.inv f) b</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L24">ComparatorChallenges/RationalHitting.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( R : Type _ ) [ Ring R ] , ∀ ( c : ( RingHom ℚ R ) ) , ∀ ( X : ( ( Fin n ) → R ) ) , ( ( ∀ i : ( Fin n ) , ( OAI.RationalHitting.Formula.Eval c X ( OAI.RationalHitting.Formula.var i ) ( X i ) ) ) ) ∧ ( ( ( ∀ a : ℚ , ( OAI.RationalHitting.Formula.Eval c X ( ir_named% OAI.RationalHitting.Formula.const [n] n a ) ( c a ) ) ) ) ∧ ( ( ∀ ( f g : ( OAI.RationalHitting.Formula n ) ) , ∀ ( a b : R ) , ∀ ( _ : ( OAI.RationalHitting.Formula.Eval c X f a ) ) , ∀ ( _ : ( OAI.RationalHitting.Formula.Eval c X g b ) ) , ( OAI.RationalHitting.Formula.Eval c X ( OAI.RationalHitting.Formula.add f g ) ( a + b ) ) ) ∧ ( ( ∀ ( f g : ( OAI.RationalHitting.Formula n ) ) , ∀ ( a b : R ) , ∀ ( _ : ( OAI.RationalHitting.Formula.Eval c X f a ) ) , ∀ ( _ : ( OAI.RationalHitting.Formula.Eval c X g b ) ) , ( OAI.RationalHitting.Formula.Eval c X ( OAI.RationalHitting.Formula.mul f g ) ( a * b ) ) ) ∧ ( ∀ ( f : ( OAI.RationalHitting.Formula n ) ) , ∀ ( a b : R ) , ∀ ( _ : ( OAI.RationalHitting.Formula.Eval c X f a ) ) , ∀ ( _ : ( ( a * b ) = 1 ) ) , ∀ ( _ : ( ( b * a ) = 1 ) ) , ( OAI.RationalHitting.Formula.Eval c X ( OAI.RationalHitting.Formula.inv f ) b ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Mat">
+            <h3><em>rational matrix</em> <code>OAI.RationalHitting.Mat</code></h3>
+            <div class="reading"><p>Let d ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.RationalHitting.Mat">rational matrix</em>(d) are elements of <a class="label" href="#label-Matrix" title="Matrix"><em>matrix</em></a>({0, …, d − 1}, {0, …, d − 1}, ℚ).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Mat</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Mat</code><pre><code>abbrev Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℚ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L36">ComparatorChallenges/RationalHitting.lean, line 36</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( d : ℕ ) , ( ( OAI.RationalHitting.Mat d ) = ( Matrix ( Fin d ) ( Fin d ) ℚ ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Tuple">
+            <h3><em>matrix tuple</em> <code>OAI.RationalHitting.Tuple</code></h3>
+            <div class="reading"><p>Let n and d be natural numbers.</p>
+<p>By definition, elements of <em title="OAI.RationalHitting.Tuple">matrix tuple</em>(n, d) are functions from {0, …, n − 1} to <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(d).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Tuple</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Tuple</code><pre><code>abbrev Tuple (n d : ℕ) := Fin n → Mat d</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L37">ComparatorChallenges/RationalHitting.lean, line 37</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n d : ℕ ) , ( ( OAI.RationalHitting.Tuple n d ) = ( ( Fin n ) → ( OAI.RationalHitting.Mat d ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Evaluates">
+            <h3><em>evaluates over matrices</em> <code>OAI.RationalHitting.Evaluates</code></h3>
+            <div class="reading"><p>Let n and d be natural numbers. Let f be an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n). Let X be an element of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, d). Let v be an element of <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(d).</p>
+<p>By definition, f <em title="OAI.RationalHitting.Evaluates">evaluates over matrices</em> at X to v if and only if f <a class="label" href="#def-OAI-RationalHitting-Formula-Eval" title="OAI.RationalHitting.Formula.Eval"><em>evaluates to</em></a> v at X with constants mapped by <a class="label" href="#label-Algebra-algebraMap" title="Algebra.algebraMap"><em>canonical map</em></a>(ℚ, <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(d)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Evaluates</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Evaluates</code><pre><code>def Evaluates {n d : ℕ} (f : Formula n) (X : Tuple n d) (v : Mat d) : Prop :=
+  f.Eval (algebraMap ℚ (Mat d)) X v</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L39">ComparatorChallenges/RationalHitting.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n d : ℕ ) , ∀ ( f : ( OAI.RationalHitting.Formula n ) ) , ∀ ( X : ( OAI.RationalHitting.Tuple n d ) ) , ∀ ( v : ( OAI.RationalHitting.Mat d ) ) , ( ( OAI.RationalHitting.Evaluates f X v ) ↔ ( OAI.RationalHitting.Formula.Eval ( Algebra.algebraMap ℚ ( OAI.RationalHitting.Mat d ) ) X f v ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Admissible">
+            <h3><em>admissible</em> <code>OAI.RationalHitting.Admissible</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, f is <em title="OAI.RationalHitting.Admissible">admissible</em> if and only if the following holds.</p>
+<p>There is d ∈ ℕ with the following properties:</p><ul><li>0 &lt; d.</li><li>There are an element X of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, d) and an element v of <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(d) with the following property. f <a class="label" href="#def-OAI-RationalHitting-Evaluates" title="OAI.RationalHitting.Evaluates"><em>evaluates over matrices</em></a> at X to v.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let f be an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p>
+<p>By definition, f is <em title="OAI.RationalHitting.Admissible">admissible</em> if and only if the following holds.</p>
+<p>There is d ∈ ℕ with the following properties:</p><ul><li>0 &lt; d.</li><li>There are an element X of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, d) and an element v of <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(d) with the following property. f <a class="label" href="#def-OAI-RationalHitting-Evaluates" title="OAI.RationalHitting.Evaluates"><em>evaluates over matrices</em></a> at X to v.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Admissible</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Admissible</code><pre><code>def Admissible {n : ℕ} (f : Formula n) : Prop :=
+  ∃ d, 0 &lt; d ∧ ∃ (X : Tuple n d), ∃ v, Evaluates f X v</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L42">ComparatorChallenges/RationalHitting.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f : ( OAI.RationalHitting.Formula n ) ) , ( ( OAI.RationalHitting.Admissible f ) ) ↔ ( ( ∃ d : ℕ , ( ( 0 &lt; d ) ) ∧ ( ( ∃ X : ( OAI.RationalHitting.Tuple n d ) , ∃ v : ( OAI.RationalHitting.Mat d ) , ( OAI.RationalHitting.Evaluates f X v ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Nonzero">
+            <h3><em>nonzero</em> <code>OAI.RationalHitting.Nonzero</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, f is <em title="OAI.RationalHitting.Nonzero">nonzero</em> if and only if the following holds.</p>
+<p>There is d ∈ ℕ with the following properties:</p><ul><li>0 &lt; d.</li><li>There are an element X of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, d) and an element v of <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(d) with the following property. f <a class="label" href="#def-OAI-RationalHitting-Evaluates" title="OAI.RationalHitting.Evaluates"><em>evaluates over matrices</em></a> at X to v and v ≠ 0.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let f be an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n).</p>
+<p>By definition, f is <em title="OAI.RationalHitting.Nonzero">nonzero</em> if and only if the following holds.</p>
+<p>There is d ∈ ℕ with the following properties:</p><ul><li>0 &lt; d.</li><li>There are an element X of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, d) and an element v of <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(d) with the following property. f <a class="label" href="#def-OAI-RationalHitting-Evaluates" title="OAI.RationalHitting.Evaluates"><em>evaluates over matrices</em></a> at X to v and v ≠ 0.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Nonzero</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Nonzero</code><pre><code>def Nonzero {n : ℕ} (f : Formula n) : Prop :=
+  ∃ d, 0 &lt; d ∧ ∃ (X : Tuple n d), ∃ v, Evaluates f X v ∧ v ≠ 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L45">ComparatorChallenges/RationalHitting.lean, line 45</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( f : ( OAI.RationalHitting.Formula n ) ) , ( ( OAI.RationalHitting.Nonzero f ) ) ↔ ( ( ∃ d : ℕ , ( ( 0 &lt; d ) ) ∧ ( ( ∃ X : ( OAI.RationalHitting.Tuple n d ) , ∃ v : ( OAI.RationalHitting.Mat d ) , ( ( OAI.RationalHitting.Evaluates f X v ) ∧ ( v ≠ 0 ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Output">
+            <h3><em>list of matrix tuples</em> <code>OAI.RationalHitting.Output</code></h3>
+            <div class="reading"><p>Let n and dimension be natural numbers.</p>
+<p>Suppose that 0 &lt; dimension.</p>
+<p>Let tuples be a list of elements of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, dimension).</p>
+<p>Together, these make the element of <em title="OAI.RationalHitting.Output">list of matrix tuples</em>(n) whose <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.dimension"><em>common dimension</em></a> is dimension and whose <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.tuples"><em>tuples</em></a> are tuples.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Output</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Output</code><p class="doc"><span>Docstring.</span> All output tuples have one common positive dimension.</p><pre><code>structure Output (n : ℕ) where
+  dimension : ℕ
+  dimension_pos : 0 &lt; dimension
+  tuples : List (Tuple n dimension)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L48">ComparatorChallenges/RationalHitting.lean, line 48</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n dimension : ℕ ) , ∀ ( _ : ( 0 &lt; dimension ) ) , ∀ ( tuples : ( List ( OAI.RationalHitting.Tuple n dimension ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.RationalHitting.Output n ) ( OAI.RationalHitting.Output.mk (dimension_pos := by assumption) ( dimension := dimension ) ( tuples := tuples ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>mk</em> and its fields <em>common dimension</em> and <em>tuples</em></summary>
+            <div class="definition" id="def-OAI-RationalHitting-Output-mk">
+            <h3><em>mk</em> <code>OAI.RationalHitting.Output.mk</code></h3>
+            <div class="reading"><p><em title="OAI.RationalHitting.Output.mk">mk</em> is the constructor of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a>: the entry of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Output.mk</code><p class="doc"><span>Docstring.</span> All output tuples have one common positive dimension.</p><pre><code>structure Output (n : ℕ) where
+  dimension : ℕ
+  dimension_pos : 0 &lt; dimension
+  tuples : List (Tuple n dimension)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L49">ComparatorChallenges/RationalHitting.lean, line 49</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Output-dimension">
+            <h3><em>common dimension</em> <code>OAI.RationalHitting.Output.dimension</code></h3>
+            <div class="reading"><p><em title="OAI.RationalHitting.Output.dimension">common dimension</em> is a field of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a>: the entry of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dimension</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Output.dimension</code><pre><code>  dimension : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L50">ComparatorChallenges/RationalHitting.lean, line 50</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Output-tuples">
+            <h3><em>tuples</em> <code>OAI.RationalHitting.Output.tuples</code></h3>
+            <div class="reading"><p><em title="OAI.RationalHitting.Output.tuples">tuples</em> is a field of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a>: the entry of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tuples</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Output.tuples</code><pre><code>  tuples : List (Tuple n dimension)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L52">ComparatorChallenges/RationalHitting.lean, line 52</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-encodeNat">
+            <h3><em>number encoding</em> <code>OAI.RationalHitting.encodeNat</code></h3>
+            <div class="reading"><p>Let a ∈ ℕ. Let ds be the list of <a class="label" href="#label-bne" title="bne"><em>differs from</em></a>(b, 0) for the entries b of <a class="label" href="#label-Nat-digits" title="Nat.digits"><em>digits</em></a>(2, a).</p>
+<p>Then <em title="OAI.RationalHitting.encodeNat">number encoding</em>(a) = (<a class="label" href="#label-List-replicate" title="List.replicate"><em>constant list</em></a>(<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(ds), <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>) ++ [<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>]) ++ ds.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeNat</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.encodeNat</code><p class="doc"><span>Docstring.</span> Little-endian unsigned binary, prefixed by a unary bit-length and a zero terminator. This is a self-delimiting binary encoding, including zero.</p><pre><code>def encodeNat (a : ℕ) : List Bool :=
+  let ds := (Nat.digits 2 a).map (fun b =&gt; b != 0)
+  List.replicate ds.length true ++ [false] ++ ds</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L54">ComparatorChallenges/RationalHitting.lean, line 54</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( a : ℕ ) , let ds := ( List.map ( fun b =&gt; ( bne b 0 ) ) ( Nat.digits 2 a ) ) ; ( ( OAI.RationalHitting.encodeNat a ) = ( ( ( List.replicate ( List.length ds ) Bool.true ) ++ [ Bool.false ] ) ++ ds ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-encodeRat">
+            <h3><em>rational encoding</em> <code>OAI.RationalHitting.encodeRat</code></h3>
+            <div class="reading"><p>Let a ∈ ℚ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.RationalHitting.encodeRat">rational encoding</em>(a)</div><div>= ([(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if the <a class="label" href="#label-Rat-num" title="Rat.num"><em>numerator</em></a> of a &lt; 0, and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise)] ++ <a class="label" href="#def-OAI-RationalHitting-encodeNat" title="OAI.RationalHitting.encodeNat"><em>number encoding</em></a>(<a class="label" href="#label-Int-natAbs" title="Int.natAbs"><em>absolute value</em></a>(the <a class="label" href="#label-Rat-num" title="Rat.num"><em>numerator</em></a> of a))) ++ <a class="label" href="#def-OAI-RationalHitting-encodeNat" title="OAI.RationalHitting.encodeNat"><em>number encoding</em></a>(the <a class="label" href="#label-Rat-den" title="Rat.den"><em>denominator</em></a> of a).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeRat</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.encodeRat</code><p class="doc"><span>Docstring.</span> Sign bit, binary numerator magnitude, and positive binary denominator. Rat.num and Rat.den are the canonical reduced numerator and denominator.</p><pre><code>def encodeRat (a : ℚ) : List Bool :=
+  [decide (a.num &lt; 0)] ++ encodeNat a.num.natAbs ++ encodeNat a.den</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L60">ComparatorChallenges/RationalHitting.lean, line 60</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( a : ℚ ) , ( ( OAI.RationalHitting.encodeRat a ) = ( ( [ ( if ir_h : ( ( Rat.num a ) &lt; 0 ) then Bool.true else Bool.false ) ] ++ ( OAI.RationalHitting.encodeNat ( Int.natAbs ( Rat.num a ) ) ) ) ++ ( OAI.RationalHitting.encodeNat ( Rat.den a ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-encodeTuple">
+            <h3><em>tuple encoding</em> <code>OAI.RationalHitting.encodeTuple</code></h3>
+            <div class="reading"><p>Let n and d be natural numbers. Let X be an element of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, d).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.RationalHitting.encodeTuple">tuple encoding</em>(X)</div><div>= <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((i ↦ <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((j ↦ <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((k ↦ <a class="label" href="#def-OAI-RationalHitting-encodeRat" title="OAI.RationalHitting.encodeRat"><em>rational encoding</em></a>(X(i, j, k))), <a class="label" href="#label-List-finRange" title="List.finRange"><em>index list</em></a>(d))), <a class="label" href="#label-List-finRange" title="List.finRange"><em>index list</em></a>(d))), <a class="label" href="#label-List-finRange" title="List.finRange"><em>index list</em></a>(n)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeTuple</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.encodeTuple</code><pre><code>def encodeTuple {n d : ℕ} (X : Tuple n d) : List Bool :=
+  (List.finRange n).flatMap fun i =&gt;
+    (List.finRange d).flatMap fun j =&gt;
+      (List.finRange d).flatMap fun k =&gt; encodeRat (X i j k)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L65">ComparatorChallenges/RationalHitting.lean, line 65</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n d : ℕ ) , ∀ ( X : ( OAI.RationalHitting.Tuple n d ) ) , ( ( OAI.RationalHitting.encodeTuple X ) = ( List.flatMap ( fun i =&gt; ( List.flatMap ( fun j =&gt; ( List.flatMap ( fun k =&gt; ( OAI.RationalHitting.encodeRat ( X i j k ) ) ) ( List.finRange d ) ) ) ( List.finRange d ) ) ) ( List.finRange n ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-encodeOutput">
+            <h3><em>output encoding</em> <code>OAI.RationalHitting.encodeOutput</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let H be an element of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.RationalHitting.encodeOutput">output encoding</em>(H)</div><div>= (<a class="label" href="#def-OAI-RationalHitting-encodeNat" title="OAI.RationalHitting.encodeNat"><em>number encoding</em></a>(<a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.dimension"><em>common dimension</em></a>(H)) ++ <a class="label" href="#def-OAI-RationalHitting-encodeNat" title="OAI.RationalHitting.encodeNat"><em>number encoding</em></a>(<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.tuples"><em>tuples</em></a>(H)))) ++ <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>(<a class="label" href="#def-OAI-RationalHitting-encodeTuple" title="OAI.RationalHitting.encodeTuple"><em>tuple encoding</em></a>, <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.tuples"><em>tuples</em></a>(H)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeOutput</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.encodeOutput</code><pre><code>def encodeOutput {n : ℕ} (H : Output n) : List Bool :=
+  encodeNat H.dimension ++ encodeNat H.tuples.length ++ H.tuples.flatMap encodeTuple</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L70">ComparatorChallenges/RationalHitting.lean, line 70</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( H : ( OAI.RationalHitting.Output n ) ) , ( ( OAI.RationalHitting.encodeOutput H ) = ( ( ( OAI.RationalHitting.encodeNat ( OAI.RationalHitting.Output.dimension H ) ) ++ ( OAI.RationalHitting.encodeNat ( List.length ( OAI.RationalHitting.Output.tuples H ) ) ) ) ++ ( List.flatMap OAI.RationalHitting.encodeTuple ( OAI.RationalHitting.Output.tuples H ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Alphabet">
+            <h3><em>tape symbol</em> <code>OAI.RationalHitting.Alphabet</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.RationalHitting.Alphabet">tape symbols</em> are elements of {0, …, 3}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Alphabet</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Alphabet</code><p class="doc"><span>Docstring.</span> 0 is blank, 1 and 2 are the two literal binary digits, 3 is work space. Fixed finite tape alphabet and finite state space; no advice or oracle.</p><pre><code>abbrev Alphabet := Fin 4</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L73">ComparatorChallenges/RationalHitting.lean, line 73</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.RationalHitting.Alphabet = ( Fin ( 3 + 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Machine">
+            <h3><em>hitting list machine</em> <code>OAI.RationalHitting.Machine</code></h3>
+            <div class="reading"><p>Let m ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.RationalHitting.Machine">hitting list machine</em>(m) are elements of <a class="label" href="#label-Turing-TM0-Machine" title="Turing.TM0.Machine"><em>single-tape machine</em></a>(<a class="label" href="#def-OAI-RationalHitting-Alphabet" title="OAI.RationalHitting.Alphabet"><em>tape symbol</em></a>, {0, …, m}).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Machine</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Machine</code><pre><code>abbrev Machine (m : ℕ) := Turing.TM0.Machine Alphabet (Fin (m + 1))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L76">ComparatorChallenges/RationalHitting.lean, line 76</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m : ℕ ) , ( ( OAI.RationalHitting.Machine m ) = ( Turing.TM0.Machine OAI.RationalHitting.Alphabet ( Fin ( m + 1 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Config">
+            <h3><em>machine configuration</em> <code>OAI.RationalHitting.Config</code></h3>
+            <div class="reading"><p>Let m ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.RationalHitting.Config">machine configuration</em>(m) are elements of <a class="label" href="#label-Turing-TM0-Cfg" title="Turing.TM0.Cfg"><em>single-tape configuration</em></a>(<a class="label" href="#def-OAI-RationalHitting-Alphabet" title="OAI.RationalHitting.Alphabet"><em>tape symbol</em></a>, {0, …, m}).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Config</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Config</code><pre><code>abbrev Config (m : ℕ) := Turing.TM0.Cfg Alphabet (Fin (m + 1))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L77">ComparatorChallenges/RationalHitting.lean, line 77</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m : ℕ ) , ( ( OAI.RationalHitting.Config m ) = ( Turing.TM0.Cfg OAI.RationalHitting.Alphabet ( Fin ( m + 1 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-run">
+            <h3><em>run</em> <code>OAI.RationalHitting.run</code></h3>
+            <div class="reading"><p>Let m ∈ ℕ. Let G be an element of <a class="label" href="#def-OAI-RationalHitting-Machine" title="OAI.RationalHitting.Machine"><em>hitting list machine</em></a>(m). Let x be an element of <a class="label" href="#def-OAI-RationalHitting-Config" title="OAI.RationalHitting.Config"><em>machine configuration</em></a>(m).</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.RationalHitting.run">run</em>(G, 0, x) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(x).</li><li><em title="OAI.RationalHitting.run">run</em>(G, t + 1, x) = <a class="label" href="#label-Option-bind" title="Option.bind"><em>optional application</em></a>(<a class="label" href="#label-Turing-TM0-step" title="Turing.TM0.step"><em>step</em></a>(G, x), <em title="OAI.RationalHitting.run">run</em>(G, t)) for every t ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">run</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.run</code><p class="doc"><span>Docstring.</span> Exactly t ordinary deterministic TM0 transitions.</p><pre><code>def run {m : ℕ} (G : Machine m) : ℕ → Config m → Option (Config m)
+  | 0, a =&gt; some a
+  | t + 1, a =&gt; (Turing.TM0.step G a).bind (run G t)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L84">ComparatorChallenges/RationalHitting.lean, line 84</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m : ℕ ) , ∀ ( G : ( OAI.RationalHitting.Machine m ) ) , ∀ ( x : ( OAI.RationalHitting.Config m ) ) , ( ( ( OAI.RationalHitting.run G 0 x ) = ( Option.some x ) ) ) ∧ ( ( ∀ t : ℕ , ( ( OAI.RationalHitting.run G ( t + 1 ) x ) = ( Option.bind ( Turing.TM0.step G x ) ( OAI.RationalHitting.run G t ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-OutputsWithin">
+            <h3><em>halts with output</em> <code>OAI.RationalHitting.OutputsWithin</code></h3>
+            <div class="reading"><p>Let m and n be natural numbers. Let G be an element of <a class="label" href="#def-OAI-RationalHitting-Machine" title="OAI.RationalHitting.Machine"><em>hitting list machine</em></a>(m). Let s and bound be natural numbers. Let H be an element of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a>(n).</p>
+<p>By definition, G <em title="OAI.RationalHitting.OutputsWithin">halts with output</em> H for size s within bound steps if and only if the following holds.</p>
+<p>There is t ∈ ℕ with the following properties:</p><ul><li>t ≤ bound.</li><li>There is an element a of <a class="label" href="#def-OAI-RationalHitting-Config" title="OAI.RationalHitting.Config"><em>machine configuration</em></a>(m) such that <a class="label" href="#def-OAI-RationalHitting-run" title="OAI.RationalHitting.run"><em>run</em></a>(G, t, <a class="label" href="#label-Turing-TM0-init" title="Turing.TM0.init"><em>initial tape configuration</em></a>(<a class="label" href="#label-OAI-RationalHitting-unaryInput" title="OAI.RationalHitting.unaryInput"><em>unary input</em></a>(n, s))) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(a) and <a class="label" href="#label-Turing-TM0-step" title="Turing.TM0.step"><em>step</em></a>(G, a) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a> and <a class="label" href="#label-Turing-Tape-right-e7ee94" title="Turing.Tape.right₀"><em>head and right part</em></a>(<a class="label" href="#label-Turing-TM0-Cfg-Tape" title="Turing.TM0.Cfg.Tape"><em>tape</em></a>(a)) = <a class="label" href="#label-Turing-ListBlank-mk" title="Turing.ListBlank.mk"><em>blank-padded list</em></a>((the list of <a class="label" href="#label-OAI-RationalHitting-tapeBit" title="OAI.RationalHitting.tapeBit"><em>bit symbol</em></a>(x) for the entries x of <a class="label" href="#def-OAI-RationalHitting-encodeOutput" title="OAI.RationalHitting.encodeOutput"><em>output encoding</em></a>(H))).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">OutputsWithin</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.OutputsWithin</code><pre><code>def OutputsWithin {m n : ℕ} (G : Machine m) (s bound : ℕ) (H : Output n) : Prop :=
+  ∃ t ≤ bound, ∃ a : Config m,
+    run G t (Turing.TM0.init (unaryInput n s)) = some a ∧
+    Turing.TM0.step G a = none ∧
+    a.Tape.right₀ = Turing.ListBlank.mk ((encodeOutput H).map tapeBit)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L89">ComparatorChallenges/RationalHitting.lean, line 89</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( m n : ℕ ) , ∀ ( G : ( OAI.RationalHitting.Machine m ) ) , ∀ ( s bound : ℕ ) , ∀ ( H : ( OAI.RationalHitting.Output n ) ) , ( ( OAI.RationalHitting.OutputsWithin G s bound H ) ) ↔ ( ( ∃ t : ℕ , ( ( t ≤ bound ) ) ∧ ( ( ∃ a : ( OAI.RationalHitting.Config m ) , ( ( ( OAI.RationalHitting.run G t ( Turing.TM0.init ( OAI.RationalHitting.unaryInput n s ) ) ) = ( Option.some a ) ) ∧ ( ( ( Turing.TM0.step G a ) = Option.none ) ∧ ( ( Turing.Tape.right₀ ( Turing.TM0.Cfg.Tape a ) ) = ( Turing.ListBlank.mk ( List.map ( fun x =&gt; ( OAI.RationalHitting.tapeBit x ) ) ( OAI.RationalHitting.encodeOutput H ) ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-Hits">
+            <h3><em>hitting list</em> <code>OAI.RationalHitting.Hits</code></h3>
+            <div class="reading"><p>Let n and s be natural numbers. Let H be an element of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a>(n).</p>
+<p>By definition, H is a <em title="OAI.RationalHitting.Hits">hitting list</em> for formulas of size at most s if and only if the following holds.</p>
+<p>Let f be an element of <a class="label" href="#def-OAI-RationalHitting-Formula" title="OAI.RationalHitting.Formula"><em>rational formula</em></a>(n) with <a class="label" href="#def-OAI-RationalHitting-Formula-size" title="OAI.RationalHitting.Formula.size"><em>size</em></a>(f) ≤ s.</p>
+<p>Suppose that f is <a class="label" href="#def-OAI-RationalHitting-Admissible" title="OAI.RationalHitting.Admissible"><em>admissible</em></a>. Suppose that f is <a class="label" href="#def-OAI-RationalHitting-Nonzero" title="OAI.RationalHitting.Nonzero"><em>nonzero</em></a>.</p>
+<p>Then there is an element X of <a class="label" href="#def-OAI-RationalHitting-Tuple" title="OAI.RationalHitting.Tuple"><em>matrix tuple</em></a>(n, <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.dimension"><em>common dimension</em></a>(H)) with the following properties:</p><ul><li>X ∈ <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.tuples"><em>tuples</em></a>(H).</li><li>There is an element v of <a class="label" href="#def-OAI-RationalHitting-Mat" title="OAI.RationalHitting.Mat"><em>rational matrix</em></a>(<a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.dimension"><em>common dimension</em></a>(H)) such that f <a class="label" href="#def-OAI-RationalHitting-Evaluates" title="OAI.RationalHitting.Evaluates"><em>evaluates over matrices</em></a> at X to v and v is <a class="label" href="#label-IsUnit" title="IsUnit"><em>invertible</em></a>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Hits</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.Hits</code><pre><code>def Hits {n : ℕ} (s : ℕ) (H : Output n) : Prop :=
+  ∀ f : Formula n, f.size ≤ s → Admissible f → Nonzero f →
+    ∃ X ∈ H.tuples, ∃ v, Evaluates f X v ∧ IsUnit v</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L95">ComparatorChallenges/RationalHitting.lean, line 95</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n s : ℕ ) , ∀ ( H : ( OAI.RationalHitting.Output n ) ) , ( ( OAI.RationalHitting.Hits s H ) ) ↔ ( ∀ ( f : ( OAI.RationalHitting.Formula n ) ) , ∀ ( _ : ( ( OAI.RationalHitting.Formula.size f ) ≤ s ) ) , ∀ ( _ : ( OAI.RationalHitting.Admissible f ) ) , ∀ ( _ : ( OAI.RationalHitting.Nonzero f ) ) , ( ∃ X : ( OAI.RationalHitting.Tuple n ( OAI.RationalHitting.Output.dimension H ) ) , ( ( X ∈ ( OAI.RationalHitting.Output.tuples H ) ) ) ∧ ( ( ∃ v : ( OAI.RationalHitting.Mat ( OAI.RationalHitting.Output.dimension H ) ) , ( ( OAI.RationalHitting.Evaluates f X v ) ∧ ( IsUnit v ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-RationalHitting-MainStatement">
+            <h3><em>polynomial-time hitting lists</em> <code>OAI.RationalHitting.MainStatement</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.RationalHitting.MainStatement">polynomial-time hitting lists</em> holds if and only if the following holds.</p>
+<p>There are m ∈ ℕ, an element G of <a class="label" href="#def-OAI-RationalHitting-Machine" title="OAI.RationalHitting.Machine"><em>hitting list machine</em></a>(m), C ∈ ℕ and k ∈ ℕ with the following properties:</p><ul><li>0 &lt; C.</li><li>0 &lt; k.</li><li>Let n and s be natural numbers. Suppose that 1 ≤ n. Suppose that 1 ≤ s. Then there is an element H of <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output"><em>list of matrix tuples</em></a>(n) such that <a class="label" href="#def-OAI-RationalHitting-Output" title="OAI.RationalHitting.Output.dimension"><em>common dimension</em></a>(H) ≤ C · (n + s + 1)<sup>k</sup> and <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#def-OAI-RationalHitting-encodeOutput" title="OAI.RationalHitting.encodeOutput"><em>output encoding</em></a>(H)) ≤ C · (n + s + 1)<sup>k</sup> and G <a class="label" href="#def-OAI-RationalHitting-OutputsWithin" title="OAI.RationalHitting.OutputsWithin"><em>halts with output</em></a> H for size s within C · (n + s + 1)<sup>k</sup> steps and H is a <a class="label" href="#def-OAI-RationalHitting-Hits" title="OAI.RationalHitting.Hits"><em>hitting list</em></a> for formulas of size at most s.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MainStatement</code></summary>
+              <div class="source"><code class="name">OAI.RationalHitting.MainStatement</code><p class="doc"><span>Docstring.</span> A fixed polynomial bound on bit time, full binary output length, and common positive dimension.</p><pre><code>def MainStatement : Prop :=
+  ∃ (m : ℕ) (G : Machine m) (C k : ℕ), 0 &lt; C ∧ 0 &lt; k ∧
+    ∀ n s : ℕ, 1 ≤ n → 1 ≤ s → ∃ H : Output n,
+      H.dimension ≤ C * (n + s + 1) ^ k ∧
+      (encodeOutput H).length ≤ C * (n + s + 1) ^ k ∧
+      OutputsWithin G s (C * (n + s + 1) ^ k) H ∧ Hits s H</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L99">ComparatorChallenges/RationalHitting.lean, line 99</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.RationalHitting.MainStatement ) ↔ ( ( ∃ m : ℕ , ∃ G : ( OAI.RationalHitting.Machine m ) , ∃ C : ℕ , ∃ k : ℕ , ( ( 0 &lt; C ) ) ∧ ( ( ( 0 &lt; k ) ) ∧ ( ∀ ( n s : ℕ ) , ∀ ( _ : ( 1 ≤ n ) ) , ∀ ( _ : ( 1 ≤ s ) ) , ( ∃ H : ( OAI.RationalHitting.Output n ) , ( ( ( OAI.RationalHitting.Output.dimension H ) ≤ ( C * ( ( ( n + s ) + 1 ) ^ k ) ) ) ∧ ( ( ( List.length ( OAI.RationalHitting.encodeOutput H ) ) ≤ ( C * ( ( ( n + s ) + 1 ) ^ k ) ) ) ∧ ( ( OAI.RationalHitting.OutputsWithin G s ( C * ( ( ( n + s ) + 1 ) ^ k ) ) H ) ∧ ( OAI.RationalHitting.Hits s H ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Polynomial hitting lists for rational formulas</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/116.md">lean/docs/116.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization gives one explicit tuple of rational matrices that simultaneously detects every nonzero division-free noncommutative formula with at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> gates in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> variables, for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>,</mo><mi>s</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n,s\ge1</annotation></semantics></math>. Evaluation at that tuple is a nonzero matrix over every characteristic-zero field.</p>
+<p>The selected theorem states this universal hitting property. The paper's deterministic polynomial bit-construction bound and matrix-dimension bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><msup><mi>s</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(ns^2)</annotation></semantics></math> are not separately asserted in it.</p>
+<p>The formalized result constructs polynomial-size hitting lists for noncommutative rational formulas with rational constants, addition, multiplication, and inverse gates. Given the number of variables and a formula-size bound, one deterministic polynomial-time machine outputs rational matrix tuples of a common positive dimension. Every admissible nonzero formula within the size bound evaluates to an invertible matrix on some listed tuple. The matrix dimension, complete binary output length, and running time are all polynomially bounded.</p></blockquote><details class="terms"><summary>The papers of result 116 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/One-Rational-Matrix-Hitting-Point-for-Noncommutative-Formulas-September-24-2026/One-Rational-Matrix-Hitting-Point-for-Noncommutative-Formulas-September-24-2026.pdf">One Rational Matrix Hitting Point for Noncommutative Formulas</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026/Polynomial-Hitting-Lists-for-Noncommutative-Rational-Formulas-September-24-2026.pdf">Polynomial Hitting Lists for Noncommutative Rational Formulas</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.RationalHitting.main"><p><a class="label" href="#def-OAI-RationalHitting-MainStatement" title="OAI.RationalHitting.MainStatement"><em>polynomial-time hitting lists</em></a> holds.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.RationalHitting.main</code><pre><code>theorem main : MainStatement</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L108">ComparatorChallenges/RationalHitting.lean, line 108</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>OAI.RationalHitting.MainStatement</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (56)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-Int-natAbs"><td><em>absolute value</em></td><td>the absolute value of an integer, as a natural number</td><td><code>Int.<wbr>natAbs</code></td><td></td></tr><tr id="label-OAI-RationalHitting-Admissible"><td><em>admissible</em></td><td></td><td><code>OAI.<wbr>RationalHitting.<wbr>Admissible</code></td><td><a href="#def-OAI-RationalHitting-Admissible">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L42">ComparatorChallenges/RationalHitting.lean, line 42</a></td></tr><tr id="label-OAI-RationalHitting-tapeBit"><td><em>bit symbol</em></td><td>the tape symbol that writes the bit b</td><td><code>OAI.<wbr>RationalHitting.<wbr>tapeBit</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L79">ComparatorChallenges/RationalHitting.lean, line 79</a></td></tr><tr id="label-Turing-ListBlank-mk"><td><em>blank-padded list</em></td><td>the tape contents given by a list, followed by blanks</td><td><code>Turing.<wbr>ListBlank.<wbr>mk</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/Tape.lean#L141">Mathlib/Computability/TuringMachine/Tape.lean, line 141</a></td></tr><tr id="label-Algebra-algebraMap"><td><em>canonical map</em></td><td>the canonical ring homomorphism of an algebra: algebraMap(R, A)(r) = r · 1</td><td><code>Algebra.<wbr>algebraMap</code></td><td></td></tr><tr id="label-OAI-RationalHitting-Output-dimension"><td><em>common dimension</em></td><td>the common dimension of the matrices of the tuples of H</td><td><code>OAI.<wbr>RationalHitting.<wbr>Output.<wbr>dimension</code></td><td><a href="#def-OAI-RationalHitting-Output-dimension">IR definition</a></td></tr><tr id="label-List-flatMap"><td><em>concatenated images</em></td><td>the concatenation of the lists f(a) over the entries a of the list, in order</td><td><code>List.<wbr>flatMap</code></td><td></td></tr><tr id="label-OAI-RationalHitting-Formula-const"><td><em>constant</em></td><td>the formula made of the rational constant r</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula.<wbr>const</code></td><td><a href="#def-OAI-RationalHitting-Formula-const">IR definition</a></td></tr><tr id="label-List-replicate"><td><em>constant list</em></td><td>the list of n entries all equal to a</td><td><code>List.<wbr>replicate</code></td><td></td></tr><tr id="label-Rat-den"><td><em>denominator</em></td><td>the positive denominator of a rational number in lowest terms</td><td><code>Rat.<wbr>den</code></td><td></td></tr><tr id="label-bne"><td><em>differs from</em></td><td>the Boolean test a ≠ b</td><td><code>bne</code></td><td></td></tr><tr id="label-Nat-digits"><td><em>digits</em></td><td></td><td><code>Nat.<wbr>digits</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Digits/Defs.lean#L78">Mathlib/Data/Nat/Digits/Defs.lean, line 78</a></td></tr><tr id="label-OAI-RationalHitting-Evaluates"><td><em>evaluates over matrices</em></td><td>f, with its constants read as scalar matrices, evaluates at the matrix tuple X to v (every inverse along the way exists)</td><td><code>OAI.<wbr>RationalHitting.<wbr>Evaluates</code></td><td><a href="#def-OAI-RationalHitting-Evaluates">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L39">ComparatorChallenges/RationalHitting.lean, line 39</a></td></tr><tr id="label-OAI-RationalHitting-Formula-Eval"><td><em>evaluates to</em></td><td>f evaluates to a at X when the constants are mapped by c: sums and products are computed, and an inverse gate has a value only when its argument is invertible</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula.<wbr>Eval</code></td><td><a href="#def-OAI-RationalHitting-Formula-Eval">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L26">ComparatorChallenges/RationalHitting.lean, line 26</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-OAI-RationalHitting-OutputsWithin"><td><em>halts with output</em></td><td>G, started on the unary encoding of n and s (n the number of variables of H), halts within bound steps, and the tape from its head rightwards holds the binary encoding of H followed by blanks</td><td><code>OAI.<wbr>RationalHitting.<wbr>OutputsWithin</code></td><td><a href="#def-OAI-RationalHitting-OutputsWithin">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L89">ComparatorChallenges/RationalHitting.lean, line 89</a></td></tr><tr id="label-Turing-Tape-right-e7ee94"><td><em>head and right part</em></td><td>the cells of a tape from the head to the right</td><td><code>Turing.<wbr>Tape.<wbr>right₀</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/Tape.lean#L431">Mathlib/Computability/TuringMachine/Tape.lean, line 431</a></td></tr><tr id="label-OAI-RationalHitting-Hits"><td><em>hitting list</em></td><td>H hits every formula of size at most s: every admissible nonzero formula in n variables of size at most s evaluates to an invertible matrix at some tuple of H</td><td><code>OAI.<wbr>RationalHitting.<wbr>Hits</code></td><td><a href="#def-OAI-RationalHitting-Hits">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L95">ComparatorChallenges/RationalHitting.lean, line 95</a></td></tr><tr id="label-OAI-RationalHitting-Machine"><td><em>hitting list machine</em></td><td>a one-tape Turing machine with tape symbols {0, …, 3} and states {0, …, m}</td><td><code>OAI.<wbr>RationalHitting.<wbr>Machine</code></td><td><a href="#def-OAI-RationalHitting-Machine">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L76">ComparatorChallenges/RationalHitting.lean, line 76</a></td></tr><tr id="label-List-finRange"><td><em>index list</em></td><td>the list 0, 1, …, n − 1 of the elements of {0, …, n − 1}</td><td><code>List.<wbr>finRange</code></td><td></td></tr><tr id="label-Turing-TM0-init"><td><em>initial tape configuration</em></td><td>the configuration of a one-tape Turing machine in its initial state with the input on the tape</td><td><code>Turing.<wbr>TM0.<wbr>init</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/PostTuringMachine.lean#L169">Mathlib/Computability/TuringMachine/PostTuringMachine.lean, line 169</a></td></tr><tr id="label-OAI-RationalHitting-Formula-inv"><td><em>inverse gate</em></td><td>the formula f⁻¹</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula.<wbr>inv</code></td><td><a href="#def-OAI-RationalHitting-Formula-inv">IR definition</a></td></tr><tr id="label-IsUnit"><td><em>invertible</em></td><td>the element has a two-sided inverse</td><td><code>IsUnit</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Group/Units/Defs.lean#L364">Mathlib/Algebra/Group/Units/Defs.lean, line 364</a></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-OAI-RationalHitting-Output"><td><em>list of matrix tuples</em></td><td>a positive dimension together with a list of n-tuples of rational matrices of that dimension</td><td><code>OAI.<wbr>RationalHitting.<wbr>Output</code></td><td><a href="#def-OAI-RationalHitting-Output">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L49">ComparatorChallenges/RationalHitting.lean, line 49</a></td></tr><tr id="label-OAI-RationalHitting-Config"><td><em>machine configuration</em></td><td>a configuration (state and tape) of a hitting list machine with states {0, …, m}</td><td><code>OAI.<wbr>RationalHitting.<wbr>Config</code></td><td><a href="#def-OAI-RationalHitting-Config">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L77">ComparatorChallenges/RationalHitting.lean, line 77</a></td></tr><tr id="label-Matrix"><td><em>matrix</em></td><td></td><td><code>Matrix</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/LinearAlgebra/Matrix/Defs.lean#L57">Mathlib/LinearAlgebra/Matrix/Defs.lean, line 57</a></td></tr><tr id="label-OAI-RationalHitting-Tuple"><td><em>matrix tuple</em></td><td>an n-tuple of d × d rational matrices</td><td><code>OAI.<wbr>RationalHitting.<wbr>Tuple</code></td><td><a href="#def-OAI-RationalHitting-Tuple">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L37">ComparatorChallenges/RationalHitting.lean, line 37</a></td></tr><tr id="label-OAI-RationalHitting-Output-mk"><td><em>mk</em></td><td></td><td><code>OAI.<wbr>RationalHitting.<wbr>Output.<wbr>mk</code></td><td><a href="#def-OAI-RationalHitting-Output-mk">IR definition</a></td></tr><tr id="label-Option-none"><td><em>none</em></td><td></td><td><code>Option.<wbr>none</code></td><td></td></tr><tr id="label-OAI-RationalHitting-Nonzero"><td><em>nonzero</em></td><td></td><td><code>OAI.<wbr>RationalHitting.<wbr>Nonzero</code></td><td><a href="#def-OAI-RationalHitting-Nonzero">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L45">ComparatorChallenges/RationalHitting.lean, line 45</a></td></tr><tr id="label-OAI-RationalHitting-encodeNat"><td><em>number encoding</em></td><td>the self-delimiting binary encoding of a natural number a: as many trues as a has binary digits, a false, then the binary digits of a, least significant first (0 is a single false)</td><td><code>OAI.<wbr>RationalHitting.<wbr>encodeNat</code></td><td><a href="#def-OAI-RationalHitting-encodeNat">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L56">ComparatorChallenges/RationalHitting.lean, line 56</a></td></tr><tr id="label-Rat-num"><td><em>numerator</em></td><td>the numerator of a rational number in lowest terms</td><td><code>Rat.<wbr>num</code></td><td></td></tr><tr id="label-Option-bind"><td><em>optional application</em></td><td>none if the value is none, and f(x) if it is x</td><td><code>Option.<wbr>bind</code></td><td></td></tr><tr id="label-OAI-RationalHitting-encodeOutput"><td><em>output encoding</em></td><td>the binary encoding of H: its dimension, the number of its tuples, then each tuple</td><td><code>OAI.<wbr>RationalHitting.<wbr>encodeOutput</code></td><td><a href="#def-OAI-RationalHitting-encodeOutput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L70">ComparatorChallenges/RationalHitting.lean, line 70</a></td></tr><tr id="label-OAI-RationalHitting-MainStatement"><td><em>polynomial-time hitting lists</em></td><td>the main result: one deterministic machine that, given n and s in unary, outputs a list of rational matrix tuples of a common positive dimension that hits every admissible nonzero rational formula of size at most s, with dimension, output length and running time at most C · (n + s + 1)^k</td><td><code>OAI.<wbr>RationalHitting.<wbr>MainStatement</code></td><td><a href="#def-OAI-RationalHitting-MainStatement">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L101">ComparatorChallenges/RationalHitting.lean, line 101</a></td></tr><tr id="label-OAI-RationalHitting-Formula-mul"><td><em>product gate</em></td><td>the formula f · g (the order of the factors matters)</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula.<wbr>mul</code></td><td><a href="#def-OAI-RationalHitting-Formula-mul">IR definition</a></td></tr><tr id="label-OAI-RationalHitting-encodeRat"><td><em>rational encoding</em></td><td>the binary encoding of a rational number: a sign bit, the encoding of the absolute value of its numerator, then its denominator</td><td><code>OAI.<wbr>RationalHitting.<wbr>encodeRat</code></td><td><a href="#def-OAI-RationalHitting-encodeRat">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L62">ComparatorChallenges/RationalHitting.lean, line 62</a></td></tr><tr id="label-OAI-RationalHitting-Formula"><td><em>rational formula</em></td><td>a noncommutative rational formula in n variables: built from rational constants and variables by sums, products and inverses</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula</code></td><td><a href="#def-OAI-RationalHitting-Formula">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L9">ComparatorChallenges/RationalHitting.lean, line 9</a></td></tr><tr id="label-OAI-RationalHitting-Mat"><td><em>rational matrix</em></td><td>a d × d matrix with rational entries</td><td><code>OAI.<wbr>RationalHitting.<wbr>Mat</code></td><td><a href="#def-OAI-RationalHitting-Mat">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L36">ComparatorChallenges/RationalHitting.lean, line 36</a></td></tr><tr id="label-Ring"><td><em>ring</em></td><td></td><td><code>Ring</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Ring/Defs.lean#L147">Mathlib/Algebra/Ring/Defs.lean, line 147</a></td></tr><tr id="label-RingHom"><td><em>ring homomorphism</em></td><td>a map between rings that preserves 0, 1, sums and products</td><td><code>RingHom</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Ring/Hom/Defs.lean#L297">Mathlib/Algebra/Ring/Hom/Defs.lean, line 297</a></td></tr><tr id="label-OAI-RationalHitting-run"><td><em>run</em></td><td></td><td><code>OAI.<wbr>RationalHitting.<wbr>run</code></td><td><a href="#def-OAI-RationalHitting-run">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L85">ComparatorChallenges/RationalHitting.lean, line 85</a></td></tr><tr id="label-Turing-TM0-Cfg"><td><em>single-tape configuration</em></td><td>a configuration of a one-tape Turing machine: a state and a tape</td><td><code>Turing.<wbr>TM0.<wbr>Cfg</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/PostTuringMachine.lean#L144">Mathlib/Computability/TuringMachine/PostTuringMachine.lean, line 144</a></td></tr><tr id="label-Turing-TM0-Machine"><td><em>single-tape machine</em></td><td>a one-tape Turing machine (Mathlib's TM0 model): a partial transition function on states and symbols</td><td><code>Turing.<wbr>TM0.<wbr>Machine</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/PostTuringMachine.lean#L135">Mathlib/Computability/TuringMachine/PostTuringMachine.lean, line 135</a></td></tr><tr id="label-OAI-RationalHitting-Formula-size"><td><em>size</em></td><td>the number of leaves and gates of a formula (each variable or constant counts 1)</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula.<wbr>size</code></td><td><a href="#def-OAI-RationalHitting-Formula-size">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L19">ComparatorChallenges/RationalHitting.lean, line 19</a></td></tr><tr id="label-Option-some"><td><em>some</em></td><td></td><td><code>Option.<wbr>some</code></td><td></td></tr><tr id="label-Turing-TM0-step"><td><em>step</em></td><td></td><td><code>Turing.<wbr>TM0.<wbr>step</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/TuringMachine/PostTuringMachine.lean#L159">Mathlib/Computability/TuringMachine/PostTuringMachine.lean, line 159</a></td></tr><tr id="label-OAI-RationalHitting-Formula-add"><td><em>sum gate</em></td><td>the formula f + g</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula.<wbr>add</code></td><td><a href="#def-OAI-RationalHitting-Formula-add">IR definition</a></td></tr><tr id="label-Turing-TM0-Cfg-Tape"><td><em>tape</em></td><td></td><td><code>Turing.<wbr>TM0.<wbr>Cfg.<wbr>Tape</code></td><td></td></tr><tr id="label-OAI-RationalHitting-Alphabet"><td><em>tape symbol</em></td><td>a tape symbol of the hitting list machine: one of the four symbols {0, …, 3}</td><td><code>OAI.<wbr>RationalHitting.<wbr>Alphabet</code></td><td><a href="#def-OAI-RationalHitting-Alphabet">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L75">ComparatorChallenges/RationalHitting.lean, line 75</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-OAI-RationalHitting-encodeTuple"><td><em>tuple encoding</em></td><td>the binary encoding of a matrix tuple, entry by entry</td><td><code>OAI.<wbr>RationalHitting.<wbr>encodeTuple</code></td><td><a href="#def-OAI-RationalHitting-encodeTuple">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L65">ComparatorChallenges/RationalHitting.lean, line 65</a></td></tr><tr id="label-OAI-RationalHitting-Output-tuples"><td><em>tuples</em></td><td></td><td><code>OAI.<wbr>RationalHitting.<wbr>Output.<wbr>tuples</code></td><td><a href="#def-OAI-RationalHitting-Output-tuples">IR definition</a></td></tr><tr id="label-OAI-RationalHitting-unaryInput"><td><em>unary input</em></td><td>the input tape of the machine holding n and s in unary</td><td><code>OAI.<wbr>RationalHitting.<wbr>unaryInput</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/RationalHitting.lean#L81">ComparatorChallenges/RationalHitting.lean, line 81</a></td></tr><tr id="label-OAI-RationalHitting-Formula-var"><td><em>variable</em></td><td>the formula made of the variable number i</td><td><code>OAI.<wbr>RationalHitting.<wbr>Formula.<wbr>var</code></td><td><a href="#def-OAI-RationalHitting-Formula-var">IR definition</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RationalHitting.md">the checked readings</a> (SHA-256 <code>869407bda22a…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/116.md">lean/docs/116.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

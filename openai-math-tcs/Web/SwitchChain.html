@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SwitchChain · Rapid mixing of graph switches for every degree sequence (result 131) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page SwitchChain &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Rapid mixing of graph switches for every degree sequence (result 131)</h1>
+      <p class="authors">ComparatorChallenges/SwitchChain.lean</p>
+      <p class="lede">3 statements, each as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#switch-chain-main"><span>·</span>Polynomial mixing and connectivity for every graphical degree sequence</a>
+<a href="#switch-chain-tv-bound"><span>·</span>Polynomial mixing and connectivity for every graphical degree sequence</a>
+<a href="#switch-connectivity"><span>·</span>Polynomial mixing and connectivity for every graphical degree sequence</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="UniformFourier.html">← UniformFourier</a><a href="index.html">All pages</a><a href="SensitivitySeparation.html">SensitivitySeparation →</a></nav>
+        <div class="scope"><p>3 of 3 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ.</p></div>
+          </div><div class="ir-setting" id="throughout-b">
+            <h3>Setting B</h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (28)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-Problem315-graphDegree">
+            <h3><em>vertex degree</em> <code>OAI.Problem315.graphDegree</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let v ∈ {0, …, n − 1}.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.graphDegree">vertex degree</em>(G, v) = (the number of w ∈ {0, …, n − 1} such that v and w are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G).</div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let n ∈ ℕ. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}). Let v ∈ {0, …, n − 1}.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.graphDegree">vertex degree</em>(G, v) = (the number of w ∈ {0, …, n − 1} such that v and w are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">graphDegree</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.graphDegree</code><pre><code>def graphDegree {n : Nat} (G : SimpleGraph (Fin n)) (v : Fin n) : Nat := by
+  classical
+  exact (Finset.univ.filter (fun w =&gt; G.Adj v w)).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L11">ComparatorChallenges/SwitchChain.lean, line 11</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( G : ( SimpleGraph ( Fin n ) ) ) , ∀ ( v : ( Fin n ) ) , ( ( OAI.Problem315.graphDegree G v ) = ( Finset.card ( Finset.filter ( fun ( w : ( Fin n ) ) =&gt; ( SimpleGraph.Adj G v w ) ) Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-Realizes">
+            <h3><em>has degree sequence</em> <code>OAI.Problem315.Realizes</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}).</p>
+<p>By definition, G <em title="OAI.Problem315.Realizes">has degree sequence</em> d on n vertices if and only if the following holds.</p>
+<p>Let v ∈ {0, …, n − 1}.</p>
+<p>Then <a class="label" href="#def-OAI-Problem315-graphDegree" title="OAI.Problem315.graphDegree"><em>vertex degree</em></a>(G, v) = d(v).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}).</p>
+<p>By definition, G <em title="OAI.Problem315.Realizes">has degree sequence</em> d on n vertices if and only if the following holds.</p>
+<p>Let v ∈ {0, …, n − 1}.</p>
+<p>Then <a class="label" href="#def-OAI-Problem315-graphDegree" title="OAI.Problem315.graphDegree"><em>vertex degree</em></a>(G, v) = d(v).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Realizes</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.Realizes</code><pre><code>def Realizes (n : Nat) (d : Fin n → Nat) (G : SimpleGraph (Fin n)) : Prop :=
+  ∀ v, graphDegree G v = d v</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L15">ComparatorChallenges/SwitchChain.lean, line 15</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( G : ( SimpleGraph ( Fin n ) ) ) , ( ( OAI.Problem315.Realizes n d G ) ) ↔ ( ∀ ( v : ( Fin n ) ) , ( ( OAI.Problem315.graphDegree G v ) = ( d v ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-GraphState">
+            <h3><em>realization</em> <code>OAI.Problem315.GraphState</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, elements of <em title="OAI.Problem315.GraphState">realization</em>(n, d) are members of (the set of elements G of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}) such that G <a class="label" href="#def-OAI-Problem315-Realizes" title="OAI.Problem315.Realizes"><em>has degree sequence</em></a> d on n vertices).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ.</p>
+<p>By definition, elements of <em title="OAI.Problem315.GraphState">realization</em>(n, d) are members of (the set of elements G of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}) such that G <a class="label" href="#def-OAI-Problem315-Realizes" title="OAI.Problem315.Realizes"><em>has degree sequence</em></a> d on n vertices).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">GraphState</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.GraphState</code><pre><code>abbrev GraphState (n : Nat) (d : Fin n → Nat) :=
+  {G : SimpleGraph (Fin n) // Realizes n d G}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L18">ComparatorChallenges/SwitchChain.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ( ( OAI.Problem315.GraphState n d ) = ( ↥ { G : ( SimpleGraph ( Fin n ) ) | ( OAI.Problem315.Realizes n d G ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-Graphical">
+            <h3><em>graphical</em> <code>OAI.Problem315.Graphical</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, d is <em title="OAI.Problem315.Graphical">graphical</em> on n vertices if and only if <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ.</p>
+<p>By definition, d is <em title="OAI.Problem315.Graphical">graphical</em> on n vertices if and only if <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) is <a class="label" href="#label-Nonempty" title="Nonempty"><em>nonempty</em></a>.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Graphical</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.Graphical</code><pre><code>def Graphical (n : Nat) (d : Fin n → Nat) : Prop :=
+  Nonempty (GraphState n d)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L21">ComparatorChallenges/SwitchChain.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ( ( OAI.Problem315.Graphical n d ) ↔ ( Nonempty ( OAI.Problem315.GraphState n d ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-FourSet">
+            <h3><em>four-vertex set</em> <code>OAI.Problem315.FourSet</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.Problem315.FourSet">four-vertex set</em>(n) are members of (the set of finite sets S of elements of {0, …, n − 1} such that #S = 4).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">FourSet</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.FourSet</code><pre><code>abbrev FourSet (n : Nat) := {S : Finset (Fin n) // S.card = 4}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L24">ComparatorChallenges/SwitchChain.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.Problem315.FourSet n ) = ( ↥ { S : ( Finset ( Fin n ) ) | ( ( Finset.card S ) = 4 ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-IsPerfectMatchingOn">
+            <h3><em>perfect matching on</em> <code>OAI.Problem315.IsPerfectMatchingOn</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let S be a finite set of elements of {0, …, n − 1}. Let M be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}).</p>
+<p>By definition, M is a <em title="OAI.Problem315.IsPerfectMatchingOn">perfect matching on</em> S if and only if the following holds.</p>
+<p>Let v ∈ {0, …, n − 1}.</p>
+<p>All of the following hold:</p><ul><li>Suppose that v ∈ S. Then (the property w ↦ v and w are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in M) is <a class="label" href="#label-ExistsUnique" title="ExistsUnique"><em>satisfied by exactly one element</em></a>.</li><li>Suppose that v ∉ S. Let w ∈ {0, …, n − 1}. Then v and w are not <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in M.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">IsPerfectMatchingOn</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.IsPerfectMatchingOn</code><pre><code>def IsPerfectMatchingOn {n : Nat} (S : Finset (Fin n))
+    (M : SimpleGraph (Fin n)) : Prop :=
+  ∀ v, (v ∈ S → ∃! w, M.Adj v w) ∧
+    (v ∉ S → ∀ w, ¬ M.Adj v w)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L26">ComparatorChallenges/SwitchChain.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( S : ( Finset ( Fin n ) ) ) , ∀ ( M : ( SimpleGraph ( Fin n ) ) ) , ( ( OAI.Problem315.IsPerfectMatchingOn S M ) ) ↔ ( ∀ ( v : ( Fin n ) ) , ( ∀ ( _ : ( v ∈ S ) ) , ( ExistsUnique ( fun w =&gt; ( SimpleGraph.Adj M v w ) ) ) ) ∧ ( ∀ ( _ : ( v ∉ S ) ) , ∀ ( w : ( Fin n ) ) , ( ¬ ( SimpleGraph.Adj M v w ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-PerfectMatching">
+            <h3><em>perfect matching</em> <code>OAI.Problem315.PerfectMatching</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let S be an element of <a class="label" href="#def-OAI-Problem315-FourSet" title="OAI.Problem315.FourSet"><em>four-vertex set</em></a>(n).</p>
+<p>By definition, elements of <em title="OAI.Problem315.PerfectMatching">perfect matching</em>(S) are members of (the set of elements M of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}) such that M is a <a class="label" href="#def-OAI-Problem315-IsPerfectMatchingOn" title="OAI.Problem315.IsPerfectMatchingOn"><em>perfect matching on</em></a> S).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">PerfectMatching</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.PerfectMatching</code><pre><code>abbrev PerfectMatching {n : Nat} (S : FourSet n) :=
+  {M : SimpleGraph (Fin n) // IsPerfectMatchingOn S.1 M}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L31">ComparatorChallenges/SwitchChain.lean, line 31</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( S : ( OAI.Problem315.FourSet n ) ) , ( ( OAI.Problem315.PerfectMatching S ) = ( ↥ { M : ( SimpleGraph ( Fin n ) ) | ( OAI.Problem315.IsPerfectMatchingOn S M ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-SwitchProposal">
+            <h3><em>switch proposal</em> <code>OAI.Problem315.SwitchProposal</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.Problem315.SwitchProposal">switch proposal</em>(n) are elements of <a class="label" href="#label-Sigma" title="Sigma"><em>dependent pair</em></a>(S ∈ <a class="label" href="#def-OAI-Problem315-FourSet" title="OAI.Problem315.FourSet"><em>four-vertex set</em></a>(n) ↦ the type ↥(the set of pairs p in <a class="label" href="#def-OAI-Problem315-PerfectMatching" title="OAI.Problem315.PerfectMatching"><em>perfect matching</em></a>(S) × <a class="label" href="#def-OAI-Problem315-PerfectMatching" title="OAI.Problem315.PerfectMatching"><em>perfect matching</em></a>(S) such that (the first component of p) ≠ (the second component of p))).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">SwitchProposal</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.SwitchProposal</code><pre><code>abbrev SwitchProposal (n : Nat) :=
+  Σ S : FourSet n,
+    {p : PerfectMatching S × PerfectMatching S // p.1 ≠ p.2}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L34">ComparatorChallenges/SwitchChain.lean, line 34</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.Problem315.SwitchProposal n ) = ( Sigma ( fun ( S : ( OAI.Problem315.FourSet n ) ) =&gt; ( ↥ { p : ( ( OAI.Problem315.PerfectMatching S ) × ( OAI.Problem315.PerfectMatching S ) ) | ( ( Prod.fst p ) ≠ ( Prod.snd p ) ) } ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-removedMatching">
+            <h3><em>removed matching</em> <code>OAI.Problem315.removedMatching</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let p be an element of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.removedMatching">removed matching</em>(p)</div><div>= (↑(the first component of (↑(the <a class="label" href="#label-Sigma-snd" title="Sigma.snd"><em>second component</em></a> of p) : (<a class="label" href="#def-OAI-Problem315-PerfectMatching" title="OAI.Problem315.PerfectMatching"><em>perfect matching</em></a>(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of p) × <a class="label" href="#def-OAI-Problem315-PerfectMatching" title="OAI.Problem315.PerfectMatching"><em>perfect matching</em></a>(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of p)))) : <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1})).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">removedMatching</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.removedMatching</code><pre><code>def removedMatching {n : Nat} (p : SwitchProposal n) : SimpleGraph (Fin n) :=
+  p.2.val.1.val</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L38">ComparatorChallenges/SwitchChain.lean, line 38</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( p : ( OAI.Problem315.SwitchProposal n ) ) , ( ( OAI.Problem315.removedMatching p ) = ( ( ↑ ( Prod.fst ( ( ↑ ( Sigma.snd p ) ) : ( ( OAI.Problem315.PerfectMatching ( Sigma.fst p ) ) × ( OAI.Problem315.PerfectMatching ( Sigma.fst p ) ) ) ) ) ) : ( SimpleGraph ( Fin n ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-addedMatching">
+            <h3><em>added matching</em> <code>OAI.Problem315.addedMatching</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let p be an element of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.addedMatching">added matching</em>(p)</div><div>= (↑(the second component of (↑(the <a class="label" href="#label-Sigma-snd" title="Sigma.snd"><em>second component</em></a> of p) : (<a class="label" href="#def-OAI-Problem315-PerfectMatching" title="OAI.Problem315.PerfectMatching"><em>perfect matching</em></a>(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of p) × <a class="label" href="#def-OAI-Problem315-PerfectMatching" title="OAI.Problem315.PerfectMatching"><em>perfect matching</em></a>(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of p)))) : <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1})).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">addedMatching</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.addedMatching</code><pre><code>def addedMatching {n : Nat} (p : SwitchProposal n) : SimpleGraph (Fin n) :=
+  p.2.val.2.val</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L41">ComparatorChallenges/SwitchChain.lean, line 41</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( p : ( OAI.Problem315.SwitchProposal n ) ) , ( ( OAI.Problem315.addedMatching p ) = ( ( ↑ ( Prod.snd ( ( ↑ ( Sigma.snd p ) ) : ( ( OAI.Problem315.PerfectMatching ( Sigma.fst p ) ) × ( OAI.Problem315.PerfectMatching ( Sigma.fst p ) ) ) ) ) ) : ( SimpleGraph ( Fin n ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-validSwitch">
+            <h3><em>valid switch</em> <code>OAI.Problem315.validSwitch</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let p be an element of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n).</p>
+<p>By definition, p is a <em title="OAI.Problem315.validSwitch">valid switch</em> for G if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>Let u and v be elements of {0, …, n − 1}. Suppose that u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in <a class="label" href="#def-OAI-Problem315-removedMatching" title="OAI.Problem315.removedMatching"><em>removed matching</em></a>(p). Then u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G.</li><li>Let u and v be elements of {0, …, n − 1}. Suppose that u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in <a class="label" href="#def-OAI-Problem315-addedMatching" title="OAI.Problem315.addedMatching"><em>added matching</em></a>(p). Then u and v are not <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G.</li></ul><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let n ∈ ℕ. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}). Let p be an element of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n).</p>
+<p>By definition, p is a <em title="OAI.Problem315.validSwitch">valid switch</em> for G if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>Let u and v be elements of {0, …, n − 1}. Suppose that u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in <a class="label" href="#def-OAI-Problem315-removedMatching" title="OAI.Problem315.removedMatching"><em>removed matching</em></a>(p). Then u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G.</li><li>Let u and v be elements of {0, …, n − 1}. Suppose that u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in <a class="label" href="#def-OAI-Problem315-addedMatching" title="OAI.Problem315.addedMatching"><em>added matching</em></a>(p). Then u and v are not <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">validSwitch</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.validSwitch</code><pre><code>def validSwitch {n : Nat} (G : SimpleGraph (Fin n))
+    (p : SwitchProposal n) : Prop :=
+  (∀ ⦃u v⦄, (removedMatching p).Adj u v → G.Adj u v) ∧
+  (∀ ⦃u v⦄, (addedMatching p).Adj u v → ¬ G.Adj u v)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L44">ComparatorChallenges/SwitchChain.lean, line 44</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( G : ( SimpleGraph ( Fin n ) ) ) , ∀ ( p : ( OAI.Problem315.SwitchProposal n ) ) , ( ( OAI.Problem315.validSwitch G p ) ) ↔ ( ( ∀ ( u v : ( Fin n ) ) , ∀ ( _ : ( SimpleGraph.Adj ( OAI.Problem315.removedMatching p ) u v ) ) , ( SimpleGraph.Adj G u v ) ) ∧ ( ∀ ( u v : ( Fin n ) ) , ∀ ( _ : ( SimpleGraph.Adj ( OAI.Problem315.addedMatching p ) u v ) ) , ( ¬ ( SimpleGraph.Adj G u v ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-replaceEdges">
+            <h3><em>edge replacement</em> <code>OAI.Problem315.replaceEdges</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ. Let G, M and N be elements of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.replaceEdges">edge replacement</em>(G, M, N)</div><div>= <a class="label" href="#label-SimpleGraph-mk" title="SimpleGraph.mk"><em>simple graph with adjacency</em></a>((u ↦ the property v ↦ (u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G and (u and v are not <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in M)) or u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in N), <a class="label" href="#label-OAI-Problem315-replaceEdges-_proof_1" title="OAI.Problem315.replaceEdges._proof_1"><em>symmetry proof</em></a>(G, M, N), <a class="label" href="#label-OAI-Problem315-replaceEdges-_proof_2" title="OAI.Problem315.replaceEdges._proof_2"><em>looplessness proof</em></a>(G, M, N)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">replaceEdges</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.replaceEdges</code><pre><code>def replaceEdges {n : Nat} (G M N : SimpleGraph (Fin n)) :
+    SimpleGraph (Fin n) where
+  Adj u v := (G.Adj u v ∧ ¬ M.Adj u v) ∨ N.Adj u v
+  symm := by
+    constructor
+    intro u v h
+    rcases h with h | h
+    · left
+      exact ⟨G.symm.symm u v h.1, fun hm =&gt; h.2 (M.symm.symm v u hm)⟩
+    · right
+      exact N.symm.symm u v h
+  loopless := by
+    constructor
+    intro v h
+    rcases h with h | h
+    · exact G.loopless.irrefl v h.1
+    · exact N.loopless.irrefl v h</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L49">ComparatorChallenges/SwitchChain.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( G M N : ( SimpleGraph ( Fin n ) ) ) , ( ( OAI.Problem315.replaceEdges G M N ) = ( SimpleGraph.mk ( fun u =&gt; ( fun v =&gt; ( ( ( SimpleGraph.Adj G u v ) ∧ ( ¬ ( SimpleGraph.Adj M u v ) ) ) ∨ ( SimpleGraph.Adj N u v ) ) ) ) ( OAI.Problem315.replaceEdges._proof_1 G M N ) ( OAI.Problem315.replaceEdges._proof_2 G M N ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-proposalResult">
+            <h3><em>switch result</em> <code>OAI.Problem315.proposalResult</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-b">Setting B.</a> Let p be an element of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n).</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.Problem315.proposalResult">switch result</em>(G, p) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td><a class="label" href="#def-OAI-Problem315-replaceEdges" title="OAI.Problem315.replaceEdges"><em>edge replacement</em></a>(G, <a class="label" href="#def-OAI-Problem315-removedMatching" title="OAI.Problem315.removedMatching"><em>removed matching</em></a>(p), <a class="label" href="#def-OAI-Problem315-addedMatching" title="OAI.Problem315.addedMatching"><em>added matching</em></a>(p))</td><td>if p is a <a class="label" href="#def-OAI-Problem315-validSwitch" title="OAI.Problem315.validSwitch"><em>valid switch</em></a> for G,</td></tr><tr><td>G</td><td>otherwise.</td></tr></table></div><details class="full"><summary>Full definition, with Setting B in place</summary><div class="reading"><p>Let n ∈ ℕ. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}). Let p be an element of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n).</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.Problem315.proposalResult">switch result</em>(G, p) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td><a class="label" href="#def-OAI-Problem315-replaceEdges" title="OAI.Problem315.replaceEdges"><em>edge replacement</em></a>(G, <a class="label" href="#def-OAI-Problem315-removedMatching" title="OAI.Problem315.removedMatching"><em>removed matching</em></a>(p), <a class="label" href="#def-OAI-Problem315-addedMatching" title="OAI.Problem315.addedMatching"><em>added matching</em></a>(p))</td><td>if p is a <a class="label" href="#def-OAI-Problem315-validSwitch" title="OAI.Problem315.validSwitch"><em>valid switch</em></a> for G,</td></tr><tr><td>G</td><td>otherwise.</td></tr></table></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">proposalResult</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.proposalResult</code><pre><code>def proposalResult {n : Nat} (G : SimpleGraph (Fin n))
+    (p : SwitchProposal n) : SimpleGraph (Fin n) := by
+  classical
+  exact
+    if validSwitch G p then
+      replaceEdges G (removedMatching p) (addedMatching p)
+    else G</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L67">ComparatorChallenges/SwitchChain.lean, line 67</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( G : ( SimpleGraph ( Fin n ) ) ) , ∀ ( p : ( OAI.Problem315.SwitchProposal n ) ) , ( ( OAI.Problem315.proposalResult G p ) = ( if ir_h : ( OAI.Problem315.validSwitch G p ) then ( OAI.Problem315.replaceEdges G ( OAI.Problem315.removedMatching p ) ( OAI.Problem315.addedMatching p ) ) else G ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-allGraphStates">
+            <h3><em>realization set</em> <code>OAI.Problem315.allGraphStates</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, <em title="OAI.Problem315.allGraphStates">realization set</em>(n, d) = <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ.</p>
+<p>By definition, <em title="OAI.Problem315.allGraphStates">realization set</em>(n, d) = <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">allGraphStates</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.allGraphStates</code><pre><code>def allGraphStates (n : Nat) (d : Fin n → Nat) :
+    Finset (GraphState n d) := by
+  classical
+  exact Finset.univ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L75">ComparatorChallenges/SwitchChain.lean, line 75</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ( ( OAI.Problem315.allGraphStates n d ) = Finset.univ )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-allProposals">
+            <h3><em>proposal set</em> <code>OAI.Problem315.allProposals</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, <em title="OAI.Problem315.allProposals">proposal set</em>(n) = <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">allProposals</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.allProposals</code><pre><code>def allProposals (n : Nat) : Finset (SwitchProposal n) := by
+  classical
+  exact Finset.univ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L80">ComparatorChallenges/SwitchChain.lean, line 80</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.Problem315.allProposals n ) = Finset.univ )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-stateCount">
+            <h3><em>number of realizations</em> <code>OAI.Problem315.stateCount</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, <em title="OAI.Problem315.stateCount">number of realizations</em>(n, d) = #<a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ.</p>
+<p>By definition, <em title="OAI.Problem315.stateCount">number of realizations</em>(n, d) = #<a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">stateCount</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.stateCount</code><pre><code>def stateCount (n : Nat) (d : Fin n → Nat) : Nat :=
+  (allGraphStates n d).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L84">ComparatorChallenges/SwitchChain.lean, line 84</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ( ( OAI.Problem315.stateCount n d ) = ( Finset.card ( OAI.Problem315.allGraphStates n d ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-switchKernel">
+            <h3><em>switch chain kernel</em> <code>OAI.Problem315.switchKernel</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let G and H be elements of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.switchKernel">switch chain kernel</em>(n, d, G, H) =</div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1 / 2</td><td>if G = H,</td></tr><tr><td>0</td><td>otherwise</td></tr></table></div><div>+ #{p ∈ <a class="label" href="#def-OAI-Problem315-allProposals" title="OAI.Problem315.allProposals"><em>proposal set</em></a>(n) : <a class="label" href="#def-OAI-Problem315-proposalResult" title="OAI.Problem315.proposalResult"><em>switch result</em></a>(G, p) = H} / (12 · (n choose 4)).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let G and H be elements of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.switchKernel">switch chain kernel</em>(n, d, G, H) =</div><div class="case-row"><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>1 / 2</td><td>if G = H,</td></tr><tr><td>0</td><td>otherwise</td></tr></table></div><div>+ #{p ∈ <a class="label" href="#def-OAI-Problem315-allProposals" title="OAI.Problem315.allProposals"><em>proposal set</em></a>(n) : <a class="label" href="#def-OAI-Problem315-proposalResult" title="OAI.Problem315.proposalResult"><em>switch result</em></a>(G, p) = H} / (12 · (n choose 4)).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">switchKernel</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.switchKernel</code><pre><code>def switchKernel (n : Nat) (d : Fin n → Nat)
+    (G H : GraphState n d) : ℝ := by
+  classical
+  exact
+    (if G = H then (1 : ℝ) / 2 else 0) +
+      (((allProposals n).filter
+          (fun p =&gt; proposalResult G.val p = H.val)).card : ℝ) /
+        (12 * (Nat.choose n 4 : ℝ))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L87">ComparatorChallenges/SwitchChain.lean, line 87</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( G H : ( OAI.Problem315.GraphState n d ) ) , ( ( OAI.Problem315.switchKernel n d G H ) = ( ( if ir_h : ( G = H ) then ( 1 / 2 ) else 0 ) + ( ( Finset.card ( Finset.filter ( fun p =&gt; ( ( OAI.Problem315.proposalResult G p ) = H ) ) ( OAI.Problem315.allProposals n ) ) ) / ( 12 * ( Nat.choose n 4 ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-kernelPow">
+            <h3><em>transition kernel power</em> <code>OAI.Problem315.kernelPow</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let t ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.kernelPow">transition kernel power</em>(n, d, t)</div><div>= <a class="label" href="#label-Nat-recAux" title="Nat.recAux"><em>natural recursion</em></a>((G ↦ (H ↦ (1 if G = H, and 0 otherwise))), (the constant function (previous ↦ (G ↦ (H ↦ <span class="bigop big" title="over all K ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">K ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> (previous(G, K) · <a class="label" href="#def-OAI-Problem315-switchKernel" title="OAI.Problem315.switchKernel"><em>switch chain kernel</em></a>(n, d, K, H)))))), t).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let t ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.kernelPow">transition kernel power</em>(n, d, t)</div><div>= <a class="label" href="#label-Nat-recAux" title="Nat.recAux"><em>natural recursion</em></a>((G ↦ (H ↦ (1 if G = H, and 0 otherwise))), (the constant function (previous ↦ (G ↦ (H ↦ <span class="bigop big" title="over all K ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">K ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> (previous(G, K) · <a class="label" href="#def-OAI-Problem315-switchKernel" title="OAI.Problem315.switchKernel"><em>switch chain kernel</em></a>(n, d, K, H)))))), t).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">kernelPow</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.kernelPow</code><pre><code>def kernelPow (n : Nat) (d : Fin n → Nat) :
+    Nat → GraphState n d → GraphState n d → ℝ := by
+  classical
+  intro t
+  induction t with
+  | zero =&gt;
+      exact fun G H =&gt; if G = H then 1 else 0
+  | succ t previous =&gt;
+      exact fun G H =&gt;
+        Finset.sum (allGraphStates n d)
+          (fun K =&gt; previous G K * switchKernel n d K H)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L96">ComparatorChallenges/SwitchChain.lean, line 96</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( t : ℕ ) , ( ( OAI.Problem315.kernelPow n d t ) = ( Nat.recAux ( fun G =&gt; ( fun H =&gt; ( if ir_h : ( G = H ) then 1 else 0 ) ) ) ( fun _ =&gt; ( fun previous =&gt; ( fun G =&gt; ( fun H =&gt; ( ∑ K ∈ ( OAI.Problem315.allGraphStates n d ) , ( ( previous G K ) * ( OAI.Problem315.switchKernel n d K H ) ) ) ) ) ) ) t ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-uniformAverage">
+            <h3><em>uniform average</em> <code>OAI.Problem315.uniformAverage</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.uniformAverage">uniform average</em>(n, d, f)</div><div>= (<span class="bigop big" title="over all G ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">G ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> f(G)) / <a class="label" href="#def-OAI-Problem315-stateCount" title="OAI.Problem315.stateCount"><em>number of realizations</em></a>(n, d).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.uniformAverage">uniform average</em>(n, d, f)</div><div>= (<span class="bigop big" title="over all G ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">G ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> f(G)) / <a class="label" href="#def-OAI-Problem315-stateCount" title="OAI.Problem315.stateCount"><em>number of realizations</em></a>(n, d).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">uniformAverage</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.uniformAverage</code><pre><code>def uniformAverage (n : Nat) (d : Fin n → Nat)
+    (f : GraphState n d → ℝ) : ℝ :=
+  Finset.sum (allGraphStates n d) (fun G =&gt; f G) /
+    (stateCount n d : ℝ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L108">ComparatorChallenges/SwitchChain.lean, line 108</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( f : ( ( OAI.Problem315.GraphState n d ) → ℝ ) ) , ( ( OAI.Problem315.uniformAverage n d f ) = ( ( ∑ G ∈ ( OAI.Problem315.allGraphStates n d ) , ( f G ) ) / ( OAI.Problem315.stateCount n d ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-uniformInner">
+            <h3><em>uniform inner product</em> <code>OAI.Problem315.uniformInner</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let f and g be functions from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.uniformInner">uniform inner product</em>(n, d, f, g) = <a class="label" href="#def-OAI-Problem315-uniformAverage" title="OAI.Problem315.uniformAverage"><em>uniform average</em></a>(n, d, (G ↦ f(G) · g(G))).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let f and g be functions from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.uniformInner">uniform inner product</em>(n, d, f, g) = <a class="label" href="#def-OAI-Problem315-uniformAverage" title="OAI.Problem315.uniformAverage"><em>uniform average</em></a>(n, d, (G ↦ f(G) · g(G))).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">uniformInner</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.uniformInner</code><pre><code>def uniformInner (n : Nat) (d : Fin n → Nat)
+    (f g : GraphState n d → ℝ) : ℝ :=
+  uniformAverage n d (fun G =&gt; f G * g G)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L113">ComparatorChallenges/SwitchChain.lean, line 113</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( f g : ( ( OAI.Problem315.GraphState n d ) → ℝ ) ) , ( ( OAI.Problem315.uniformInner n d f g ) = ( OAI.Problem315.uniformAverage n d ( fun G =&gt; ( ( f G ) * ( g G ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-uniformVariance">
+            <h3><em>uniform variance</em> <code>OAI.Problem315.uniformVariance</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.uniformVariance">uniform variance</em>(n, d, f) = <a class="label" href="#def-OAI-Problem315-uniformAverage" title="OAI.Problem315.uniformAverage"><em>uniform average</em></a>(n, d, (G ↦ (f(G) − <a class="label" href="#def-OAI-Problem315-uniformAverage" title="OAI.Problem315.uniformAverage"><em>uniform average</em></a>(n, d, f))<sup>2</sup>)).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.uniformVariance">uniform variance</em>(n, d, f) = <a class="label" href="#def-OAI-Problem315-uniformAverage" title="OAI.Problem315.uniformAverage"><em>uniform average</em></a>(n, d, (G ↦ (f(G) − <a class="label" href="#def-OAI-Problem315-uniformAverage" title="OAI.Problem315.uniformAverage"><em>uniform average</em></a>(n, d, f))<sup>2</sup>)).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">uniformVariance</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.uniformVariance</code><pre><code>def uniformVariance (n : Nat) (d : Fin n → Nat)
+    (f : GraphState n d → ℝ) : ℝ :=
+  uniformAverage n d
+    (fun G =&gt; (f G - uniformAverage n d f) ^ 2)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L117">ComparatorChallenges/SwitchChain.lean, line 117</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( f : ( ( OAI.Problem315.GraphState n d ) → ℝ ) ) , ( ( OAI.Problem315.uniformVariance n d f ) = ( OAI.Problem315.uniformAverage n d ( fun G =&gt; ( ( ( f G ) - ( OAI.Problem315.uniformAverage n d f ) ) ^ 2 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-markovApply">
+            <h3><em>Markov operator</em> <code>OAI.Problem315.markovApply</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ. Let G be an element of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.markovApply">Markov operator</em>(n, d, f, G)</div><div>= <span class="bigop big" title="over all H ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">H ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> (<a class="label" href="#def-OAI-Problem315-switchKernel" title="OAI.Problem315.switchKernel"><em>switch chain kernel</em></a>(n, d, G, H) · f(H)).</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ. Let G be an element of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.markovApply">Markov operator</em>(n, d, f, G)</div><div>= <span class="bigop big" title="over all H ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">H ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> (<a class="label" href="#def-OAI-Problem315-switchKernel" title="OAI.Problem315.switchKernel"><em>switch chain kernel</em></a>(n, d, G, H) · f(H)).</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">markovApply</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.markovApply</code><pre><code>def markovApply (n : Nat) (d : Fin n → Nat)
+    (f : GraphState n d → ℝ) (G : GraphState n d) : ℝ :=
+  Finset.sum (allGraphStates n d)
+    (fun H =&gt; switchKernel n d G H * f H)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L122">ComparatorChallenges/SwitchChain.lean, line 122</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( f : ( ( OAI.Problem315.GraphState n d ) → ℝ ) ) , ∀ ( G : ( OAI.Problem315.GraphState n d ) ) , ( ( OAI.Problem315.markovApply n d f G ) = ( ∑ H ∈ ( OAI.Problem315.allGraphStates n d ) , ( ( OAI.Problem315.switchKernel n d G H ) * ( f H ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-dirichletEnergy">
+            <h3><em>Dirichlet energy</em> <code>OAI.Problem315.dirichletEnergy</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.dirichletEnergy">Dirichlet energy</em>(n, d, f) = <a class="label" href="#def-OAI-Problem315-uniformInner" title="OAI.Problem315.uniformInner"><em>uniform inner product</em></a>(n, d, f, (G ↦ f(G) − <a class="label" href="#def-OAI-Problem315-markovApply" title="OAI.Problem315.markovApply"><em>Markov operator</em></a>(n, d, f, G))).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.Problem315.dirichletEnergy">Dirichlet energy</em>(n, d, f) = <a class="label" href="#def-OAI-Problem315-uniformInner" title="OAI.Problem315.uniformInner"><em>uniform inner product</em></a>(n, d, f, (G ↦ f(G) − <a class="label" href="#def-OAI-Problem315-markovApply" title="OAI.Problem315.markovApply"><em>Markov operator</em></a>(n, d, f, G))).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dirichletEnergy</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.dirichletEnergy</code><pre><code>def dirichletEnergy (n : Nat) (d : Fin n → Nat)
+    (f : GraphState n d → ℝ) : ℝ :=
+  uniformInner n d f (fun G =&gt; f G - markovApply n d f G)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L127">ComparatorChallenges/SwitchChain.lean, line 127</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( f : ( ( OAI.Problem315.GraphState n d ) → ℝ ) ) , ( ( OAI.Problem315.dirichletEnergy n d f ) = ( OAI.Problem315.uniformInner n d f ( fun G =&gt; ( ( f G ) - ( OAI.Problem315.markovApply n d f G ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-hasSpectralGapAtLeast">
+            <h3><em>spectral gap at least</em> <code>OAI.Problem315.hasSpectralGapAtLeast</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let γ ∈ ℝ.</p>
+<p>By definition, the switch chain of d on n vertices has <em title="OAI.Problem315.hasSpectralGapAtLeast">spectral gap at least</em> γ if and only if the following holds.</p>
+<p>Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>Then γ · <a class="label" href="#def-OAI-Problem315-uniformVariance" title="OAI.Problem315.uniformVariance"><em>uniform variance</em></a>(n, d, f) ≤ <a class="label" href="#def-OAI-Problem315-dirichletEnergy" title="OAI.Problem315.dirichletEnergy"><em>Dirichlet energy</em></a>(n, d, f).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let γ ∈ ℝ.</p>
+<p>By definition, the switch chain of d on n vertices has <em title="OAI.Problem315.hasSpectralGapAtLeast">spectral gap at least</em> γ if and only if the following holds.</p>
+<p>Let f be a function from <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d) to ℝ.</p>
+<p>Then γ · <a class="label" href="#def-OAI-Problem315-uniformVariance" title="OAI.Problem315.uniformVariance"><em>uniform variance</em></a>(n, d, f) ≤ <a class="label" href="#def-OAI-Problem315-dirichletEnergy" title="OAI.Problem315.dirichletEnergy"><em>Dirichlet energy</em></a>(n, d, f).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">hasSpectralGapAtLeast</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.hasSpectralGapAtLeast</code><pre><code>def hasSpectralGapAtLeast (n : Nat) (d : Fin n → Nat) (γ : ℝ) : Prop :=
+  ∀ f : GraphState n d → ℝ,
+    γ * uniformVariance n d f ≤ dirichletEnergy n d f</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L131">ComparatorChallenges/SwitchChain.lean, line 131</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( γ : ℝ ) , ( ( OAI.Problem315.hasSpectralGapAtLeast n d γ ) ) ↔ ( ∀ ( f : ( ( OAI.Problem315.GraphState n d ) → ℝ ) ) , ( ( γ * ( OAI.Problem315.uniformVariance n d f ) ) ≤ ( OAI.Problem315.dirichletEnergy n d f ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-tvDistanceFrom">
+            <h3><em>total variation distance to uniform</em> <code>OAI.Problem315.tvDistanceFrom</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let t ∈ ℕ. Let G be an element of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.tvDistanceFrom">total variation distance to uniform</em>(n, d, t, G)</div><div>= (1 / 2) · <span class="bigop big" title="over all H ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">H ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> |<a class="label" href="#def-OAI-Problem315-kernelPow" title="OAI.Problem315.kernelPow"><em>transition kernel power</em></a>(n, d, t, G, H) − 1 / <a class="label" href="#def-OAI-Problem315-stateCount" title="OAI.Problem315.stateCount"><em>number of realizations</em></a>(n, d)|.</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let t ∈ ℕ. Let G be an element of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.Problem315.tvDistanceFrom">total variation distance to uniform</em>(n, d, t, G)</div><div>= (1 / 2) · <span class="bigop big" title="over all H ∈ realization set(n, d)"><span class="sign">∑</span><span class="below">H ∈ <a class="label" href="#def-OAI-Problem315-allGraphStates" title="OAI.Problem315.allGraphStates"><em>realization set</em></a>(n, d)</span></span> |<a class="label" href="#def-OAI-Problem315-kernelPow" title="OAI.Problem315.kernelPow"><em>transition kernel power</em></a>(n, d, t, G, H) − 1 / <a class="label" href="#def-OAI-Problem315-stateCount" title="OAI.Problem315.stateCount"><em>number of realizations</em></a>(n, d)|.</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tvDistanceFrom</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.tvDistanceFrom</code><pre><code>def tvDistanceFrom (n : Nat) (d : Fin n → Nat)
+    (t : Nat) (G : GraphState n d) : ℝ :=
+  (1 / 2 : ℝ) *
+    Finset.sum (allGraphStates n d)
+      (fun H =&gt;
+        |kernelPow n d t G H - (1 : ℝ) / (stateCount n d : ℝ)|)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L135">ComparatorChallenges/SwitchChain.lean, line 135</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( t : ℕ ) , ∀ ( G : ( OAI.Problem315.GraphState n d ) ) , ( ( OAI.Problem315.tvDistanceFrom n d t G ) = ( ( 1 / 2 ) * ( ∑ H ∈ ( OAI.Problem315.allGraphStates n d ) , ( abs ( ( OAI.Problem315.kernelPow n d t G H ) - ( 1 / ( OAI.Problem315.stateCount n d ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-MixedAt">
+            <h3><em>mixed at</em> <code>OAI.Problem315.MixedAt</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let t ∈ ℕ.</p>
+<p>By definition, the switch chain of d on n vertices is <em title="OAI.Problem315.MixedAt">mixed at</em> time t if and only if the following holds.</p>
+<p>Let G be an element of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>Then <a class="label" href="#def-OAI-Problem315-tvDistanceFrom" title="OAI.Problem315.tvDistanceFrom"><em>total variation distance to uniform</em></a>(n, d, t, G) ≤ 1 / 4.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let t ∈ ℕ.</p>
+<p>By definition, the switch chain of d on n vertices is <em title="OAI.Problem315.MixedAt">mixed at</em> time t if and only if the following holds.</p>
+<p>Let G be an element of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>Then <a class="label" href="#def-OAI-Problem315-tvDistanceFrom" title="OAI.Problem315.tvDistanceFrom"><em>total variation distance to uniform</em></a>(n, d, t, G) ≤ 1 / 4.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MixedAt</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.MixedAt</code><pre><code>def MixedAt (n : Nat) (d : Fin n → Nat) (t : Nat) : Prop :=
+  ∀ G : GraphState n d, tvDistanceFrom n d t G ≤ (1 : ℝ) / 4</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L142">ComparatorChallenges/SwitchChain.lean, line 142</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( t : ℕ ) , ( ( OAI.Problem315.MixedAt n d t ) ) ↔ ( ∀ ( G : ( OAI.Problem315.GraphState n d ) ) , ( ( OAI.Problem315.tvDistanceFrom n d t G ) ≤ ( 1 / 4 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-mixingTime">
+            <h3><em>mixing time</em> <code>OAI.Problem315.mixingTime</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>Suppose that there is t ∈ ℕ such that the switch chain of d on n vertices is <a class="label" href="#def-OAI-Problem315-MixedAt" title="OAI.Problem315.MixedAt"><em>mixed at</em></a> time t.</p>
+<p>By definition, <em title="OAI.Problem315.mixingTime">mixing time</em>(n, d) = <a class="label" href="#label-Nat-find" title="Nat.find"><em>least witness</em></a>.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ.</p>
+<p>Suppose that there is t ∈ ℕ such that the switch chain of d on n vertices is <a class="label" href="#def-OAI-Problem315-MixedAt" title="OAI.Problem315.MixedAt"><em>mixed at</em></a> time t.</p>
+<p>By definition, <em title="OAI.Problem315.mixingTime">mixing time</em>(n, d) = <a class="label" href="#label-Nat-find" title="Nat.find"><em>least witness</em></a>.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mixingTime</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.mixingTime</code><pre><code>def mixingTime (n : Nat) (d : Fin n → Nat)
+    (h : ∃ t : Nat, MixedAt n d t) : Nat := by
+  classical
+  exact Nat.find h</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L145">ComparatorChallenges/SwitchChain.lean, line 145</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( _ : ( ∃ t : ℕ , ( OAI.Problem315.MixedAt n d t ) ) ) , ( ( OAI.Problem315.mixingTime (h := by assumption) n d ) = Nat.find (H := by assumption) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-Problem315-SwitchStep">
+            <h3><em>switch step</em> <code>OAI.Problem315.SwitchStep</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let G and H be elements of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition, H is obtained from G by a <em title="OAI.Problem315.SwitchStep">switch step</em> for d on n vertices if and only if the following holds.</p>
+<p>There is an element p of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n) such that p is a <a class="label" href="#def-OAI-Problem315-validSwitch" title="OAI.Problem315.validSwitch"><em>valid switch</em></a> for G and <a class="label" href="#def-OAI-Problem315-proposalResult" title="OAI.Problem315.proposalResult"><em>switch result</em></a>(G, p) = H.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let G and H be elements of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>By definition, H is obtained from G by a <em title="OAI.Problem315.SwitchStep">switch step</em> for d on n vertices if and only if the following holds.</p>
+<p>There is an element p of <a class="label" href="#def-OAI-Problem315-SwitchProposal" title="OAI.Problem315.SwitchProposal"><em>switch proposal</em></a>(n) such that p is a <a class="label" href="#def-OAI-Problem315-validSwitch" title="OAI.Problem315.validSwitch"><em>valid switch</em></a> for G and <a class="label" href="#def-OAI-Problem315-proposalResult" title="OAI.Problem315.proposalResult"><em>switch result</em></a>(G, p) = H.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">SwitchStep</code></summary>
+              <div class="source"><code class="name">OAI.Problem315.SwitchStep</code><pre><code>def SwitchStep (n : Nat) (d : Fin n → Nat)
+    (G H : GraphState n d) : Prop :=
+  ∃ p : SwitchProposal n,
+    validSwitch G.val p ∧ proposalResult G.val p = H.val</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L150">ComparatorChallenges/SwitchChain.lean, line 150</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( G H : ( OAI.Problem315.GraphState n d ) ) , ( ( OAI.Problem315.SwitchStep n d G H ) ) ↔ ( ( ∃ p : ( OAI.Problem315.SwitchProposal n ) , ( ( OAI.Problem315.validSwitch G p ) ∧ ( ( OAI.Problem315.proposalResult G p ) = H ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="switch-chain-main" aria-labelledby="switch-chain-main-title">
+  <h2 id="switch-chain-main-title"><span class="locator"><code>switch_chain_main</code></span> <span class="title">Polynomial mixing and connectivity for every graphical degree sequence</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/131.md">lean/docs/131.md</a>, “Scope”</span></h3>
+    <blockquote><p>The Kannan–Tetali–Vempala conjecture asks for polynomial mixing of the switch chain for every graphical degree sequence. The formalization proves the simple undirected case: for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">n\ge4</annotation></semantics></math>, the lazy chain that proposes switches on four vertices has total-variation mixing time at distance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math> at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msup><mi>n</mi><mn>8</mn></msup></mrow><annotation encoding="application/x-tex">2n^8</annotation></semantics></math>. It also proves switch connectivity, the stated exponential total-variation bound, and a spectral gap of at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>24</mn><msup><mi>n</mi><mn>2</mn></msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac linethickness="0"><mi>n</mi><mn>4</mn></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">1/(24n^2\binom n4)</annotation></semantics></math> when more than one graph realizes the degree sequence.</p>
+<p>The paper's exactly uniform sampling algorithm is outside these selected chain estimates.</p></blockquote><details class="terms"><summary>The paper of result 131 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Polynomial-Mixing-of-the-Switch-Chain-for-Every-Graphical-Degree-Sequence-September-25-2026/main.pdf">Polynomial mixing of the switch chain for every graphical degree sequence</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Problem315.switch_chain_main"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let A = <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>(<a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d)).</p>
+<p>Suppose that 4 ≤ n. Suppose that d(v) ≤ (n − 1)₊ for every v ∈ {0, …, n − 1}. Suppose that d is <a class="label" href="#def-OAI-Problem315-Graphical" title="OAI.Problem315.Graphical"><em>graphical</em></a> on n vertices.</p>
+<p>All of the following hold:</p><ul><li>There is t ∈ ℕ such that <a class="label" href="#def-OAI-Problem315-tvDistanceFrom" title="OAI.Problem315.tvDistanceFrom"><em>total variation distance to uniform</em></a>(n, d, t, G) ≤ 1 / 4 for every element G of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d); call this fact h_3. Then <a class="label" href="#def-OAI-Problem315-mixingTime" title="OAI.Problem315.mixingTime"><em>mixing time</em></a>(n, d) ≤ 2 · n<sup>8</sup>.</li><li>Suppose that #A = 1. All of the following hold:<ul><li><a class="label" href="#def-OAI-Problem315-tvDistanceFrom" title="OAI.Problem315.tvDistanceFrom"><em>total variation distance to uniform</em></a>(n, d, 0, G) ≤ 1 / 4 for every element G of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</li><li>Suppose that there is t ∈ ℕ such that <a class="label" href="#def-OAI-Problem315-tvDistanceFrom" title="OAI.Problem315.tvDistanceFrom"><em>total variation distance to uniform</em></a>(n, d, t, G) ≤ 1 / 4 for every element G of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d). Then <a class="label" href="#def-OAI-Problem315-mixingTime" title="OAI.Problem315.mixingTime"><em>mixing time</em></a>(n, d) = 0.</li></ul></li><li>Suppose that 1 &lt; #A. Then the switch chain of d on n vertices has <a class="label" href="#def-OAI-Problem315-hasSpectralGapAtLeast" title="OAI.Problem315.hasSpectralGapAtLeast"><em>spectral gap at least</em></a> 1 / (24 · n<sup>2</sup> · (n choose 4)).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">switch_chain_main</code></summary>
+    <div class="source"><code class="name">OAI.Problem315.switch_chain_main</code><pre><code>theorem switch_chain_main :
+    ∀ (n : Nat) (d : Fin n → Nat), 4 ≤ n → (∀ v, d v ≤ n - 1) → Graphical n d → ((∃ h : (∃ t : Nat, MixedAt n d t), mixingTime n d h ≤ 2 * n ^ 8) ∧ (stateCount n d = 1 → (MixedAt n d 0 ∧ ∀ h : (∃ t : Nat, MixedAt n d t), mixingTime n d h = 0)) ∧ (1 &lt; stateCount n d → hasSpectralGapAtLeast n d ((1 : ℝ) / (24 * (n : ℝ) ^ 2 * (Nat.choose n 4 : ℝ)))))</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L155">ComparatorChallenges/SwitchChain.lean, line 155</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , let A := ( ir_named% Finset.univ [α] ( OAI.Problem315.GraphState n d ) ) ; ∀ ( _ : ( 4 ≤ n ) ) , ∀ ( _ : ( ∀ v : ( Fin n ) , ( ( d v ) ≤ ( IRStatement.natSub n 1 ) ) ) ) , ∀ ( _ : ( OAI.Problem315.Graphical n d ) ) , ( ( ∃ ( h_3 : ( ∃ t : ℕ , ( ∀ G : ( OAI.Problem315.GraphState n d ) , ( ( OAI.Problem315.tvDistanceFrom n d t G ) ≤ ( 1 / 4 ) ) ) ) ) , ( ( OAI.Problem315.mixingTime (h := by assumption) n d ) ≤ ( 2 * ( n ^ 8 ) ) ) ) ) ∧ ( ( ∀ ( _ : ( ( Finset.card A ) = 1 ) ) , ( ( ∀ G : ( OAI.Problem315.GraphState n d ) , ( ( OAI.Problem315.tvDistanceFrom n d 0 G ) ≤ ( 1 / 4 ) ) ) ) ∧ ( ∀ ( _ : ( ∃ t : ℕ , ( ∀ G : ( OAI.Problem315.GraphState n d ) , ( ( OAI.Problem315.tvDistanceFrom n d t G ) ≤ ( 1 / 4 ) ) ) ) ) , ( ( OAI.Problem315.mixingTime (h := by assumption) n d ) = 0 ) ) ) ∧ ( ∀ ( _ : ( 1 &lt; ( Finset.card A ) ) ) , ( OAI.Problem315.hasSpectralGapAtLeast n d ( 1 / ( ( 24 * ( n ^ 2 ) ) * ( Nat.choose n 4 ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="switch-chain-tv-bound" aria-labelledby="switch-chain-tv-bound-title">
+  <h2 id="switch-chain-tv-bound-title"><span class="locator"><code>switch_chain_tv_bound</code></span> <span class="title">Polynomial mixing and connectivity for every graphical degree sequence</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/131.md">lean/docs/131.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 131 is quoted under <a href="#switch-chain-main"><code>switch_chain_main</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Problem315.switch_chain_tv_bound"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ. Let A = <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>(<a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d)).</p>
+<p>Suppose that 4 ≤ n. Suppose that d(v) ≤ (n − 1)₊ for every v ∈ {0, …, n − 1}. Suppose that d is <a class="label" href="#def-OAI-Problem315-Graphical" title="OAI.Problem315.Graphical"><em>graphical</em></a> on n vertices. Suppose that 1 &lt; #A.</p>
+<p>Let t ∈ ℕ. Let G be an element of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>Then</p><div class="display"><a class="label" href="#def-OAI-Problem315-tvDistanceFrom" title="OAI.Problem315.tvDistanceFrom"><em>total variation distance to uniform</em></a>(n, d, t, G) ≤ (√#A / 2) · <a class="label" href="#label-Real-exp" title="Real.exp"><em>exp</em></a>(−t / (24 · n<sup>2</sup> · (n choose 4))).</div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">switch_chain_tv_bound</code></summary>
+    <div class="source"><code class="name">OAI.Problem315.switch_chain_tv_bound</code><pre><code>theorem switch_chain_tv_bound :
+    ∀ (n : Nat) (d : Fin n → Nat), 4 ≤ n → (∀ v, d v ≤ n - 1) → Graphical n d → 1 &lt; stateCount n d → ∀ (t : Nat) (G : GraphState n d), tvDistanceFrom n d t G ≤ Real.sqrt (stateCount n d : ℝ) / 2 * Real.exp (- (t : ℝ) / (24 * (n : ℝ) ^ 2 * (Nat.choose n 4 : ℝ)))</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L159">ComparatorChallenges/SwitchChain.lean, line 159</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , let A := ( ir_named% Finset.univ [α] ( OAI.Problem315.GraphState n d ) ) ; ∀ ( _ : ( 4 ≤ n ) ) , ∀ ( _ : ( ∀ v : ( Fin n ) , ( ( d v ) ≤ ( IRStatement.natSub n 1 ) ) ) ) , ∀ ( _ : ( OAI.Problem315.Graphical n d ) ) , ∀ ( _ : ( 1 &lt; ( Finset.card A ) ) ) , ∀ ( t : ℕ ) , ∀ ( G : ( OAI.Problem315.GraphState n d ) ) , ( ( OAI.Problem315.tvDistanceFrom n d t G ) ≤ ( ( ( Real.sqrt ( Finset.card A ) ) / 2 ) * ( Real.exp ( ( - t ) / ( ( 24 * ( n ^ 2 ) ) * ( Nat.choose n 4 ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<article id="switch-connectivity" aria-labelledby="switch-connectivity-title">
+  <h2 id="switch-connectivity-title"><span class="locator"><code>switch_connectivity</code></span> <span class="title">Polynomial mixing and connectivity for every graphical degree sequence</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/131.md">lean/docs/131.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 131 is quoted under <a href="#switch-chain-main"><code>switch_chain_main</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.Problem315.switch_connectivity"><p>Let n ∈ ℕ. Let d be a function from {0, …, n − 1} to ℕ.</p>
+<p>Suppose that 4 ≤ n. Suppose that d(v) ≤ (n − 1)₊ for every v ∈ {0, …, n − 1}. Suppose that d is <a class="label" href="#def-OAI-Problem315-Graphical" title="OAI.Problem315.Graphical"><em>graphical</em></a> on n vertices.</p>
+<p>Let G and H be elements of <a class="label" href="#def-OAI-Problem315-GraphState" title="OAI.Problem315.GraphState"><em>realization</em></a>(n, d).</p>
+<p>Then G is related to H by the <a class="label" href="#label-Relation-ReflTransGen" title="Relation.ReflTransGen"><em>reflexive transitive closure</em></a> of <a class="label" href="#def-OAI-Problem315-SwitchStep" title="OAI.Problem315.SwitchStep"><em>switch step</em></a>(n, d).</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">switch_connectivity</code></summary>
+    <div class="source"><code class="name">OAI.Problem315.switch_connectivity</code><pre><code>theorem switch_connectivity :
+    ∀ (n : Nat) (d : Fin n → Nat), 4 ≤ n → (∀ v, d v ≤ n - 1) → Graphical n d → ∀ G H : GraphState n d, Relation.ReflTransGen (SwitchStep n d) G H</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L163">ComparatorChallenges/SwitchChain.lean, line 163</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( n : ℕ ) , ∀ ( d : ( ( Fin n ) → ℕ ) ) , ∀ ( _ : ( 4 ≤ n ) ) , ∀ ( _ : ( ∀ v : ( Fin n ) , ( ( d v ) ≤ ( IRStatement.natSub n 1 ) ) ) ) , ∀ ( _ : ( OAI.Problem315.Graphical n d ) ) , ∀ ( G H : ( OAI.Problem315.GraphState n d ) ) , ( Relation.ReflTransGen ( OAI.Problem315.SwitchStep n d ) G H )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (43)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-Problem315-addedMatching"><td><em>added matching</em></td><td></td><td><code>OAI.<wbr>Problem315.<wbr>addedMatching</code></td><td><a href="#def-OAI-Problem315-addedMatching">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L41">ComparatorChallenges/SwitchChain.lean, line 41</a></td></tr><tr id="label-SimpleGraph-Adj"><td><em>adjacent</em></td><td>u and v are adjacent in G: {u, v} is an edge of G</td><td><code>SimpleGraph.<wbr>Adj</code></td><td></td></tr><tr id="label-Sigma"><td><em>dependent pair</em></td><td>the pairs (k, b) with b an element of the type β(k)</td><td><code>Sigma</code></td><td></td></tr><tr id="label-OAI-Problem315-dirichletEnergy"><td><em>Dirichlet energy</em></td><td>the Dirichlet form E(f, f) of the switch chain under the uniform distribution: the uniform average of f·(f − Pf)</td><td><code>OAI.<wbr>Problem315.<wbr>dirichletEnergy</code></td><td><a href="#def-OAI-Problem315-dirichletEnergy">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L127">ComparatorChallenges/SwitchChain.lean, line 127</a></td></tr><tr id="label-OAI-Problem315-replaceEdges"><td><em>edge replacement</em></td><td>the simple graph whose edges are those of G not in M, together with those of N</td><td><code>OAI.<wbr>Problem315.<wbr>replaceEdges</code></td><td><a href="#def-OAI-Problem315-replaceEdges">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L49">ComparatorChallenges/SwitchChain.lean, line 49</a></td></tr><tr id="label-Real-exp"><td><em>exp</em></td><td></td><td><code>Real.<wbr>exp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/Complex/Exponential.lean#L80">Mathlib/Analysis/Complex/Exponential.lean, line 80</a></td></tr><tr id="label-Sigma-fst"><td><em>first component</em></td><td>the first component k of a dependent pair (k, b)</td><td><code>Sigma.<wbr>fst</code></td><td></td></tr><tr id="label-OAI-Problem315-FourSet"><td><em>four-vertex set</em></td><td>a set of four vertices of {0, …, n − 1}</td><td><code>OAI.<wbr>Problem315.<wbr>FourSet</code></td><td><a href="#def-OAI-Problem315-FourSet">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L24">ComparatorChallenges/SwitchChain.lean, line 24</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code><br><span class="implicit">shows the implicit argument <code>α</code></span></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-Problem315-Graphical"><td><em>graphical</em></td><td>d is graphical on n vertices: some simple graph on n vertices has degree d(v) at each vertex v</td><td><code>OAI.<wbr>Problem315.<wbr>Graphical</code></td><td><a href="#def-OAI-Problem315-Graphical">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L21">ComparatorChallenges/SwitchChain.lean, line 21</a></td></tr><tr id="label-OAI-Problem315-Realizes"><td><em>has degree sequence</em></td><td>G has degree sequence d on n vertices: each vertex v has degree d(v) in G</td><td><code>OAI.<wbr>Problem315.<wbr>Realizes</code></td><td><a href="#def-OAI-Problem315-Realizes">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L15">ComparatorChallenges/SwitchChain.lean, line 15</a></td></tr><tr id="label-Nat-find"><td><em>least witness</em></td><td>the least natural number with the property whose existence the given proof shows</td><td><code>Nat.<wbr>find</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Nat/Find.lean#L67">Mathlib/Data/Nat/Find.lean, line 67</a></td></tr><tr id="label-OAI-Problem315-replaceEdges-_proof_2"><td><em>looplessness proof</em></td><td>the proof that the adjacency relation of the edge replacement has no loops</td><td><code>OAI.<wbr>Problem315.<wbr>replaceEdges.<wbr>_proof_2</code></td><td></td></tr><tr id="label-OAI-Problem315-markovApply"><td><em>Markov operator</em></td><td>(Pf)(G): the sum over H of the switch chain kernel from G to H times f(H)</td><td><code>OAI.<wbr>Problem315.<wbr>markovApply</code></td><td><a href="#def-OAI-Problem315-markovApply">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L122">ComparatorChallenges/SwitchChain.lean, line 122</a></td></tr><tr id="label-OAI-Problem315-MixedAt"><td><em>mixed at</em></td><td>the switch chain of d is mixed at time t: from every starting realization, its total variation distance to uniform after t steps is at most 1/4</td><td><code>OAI.<wbr>Problem315.<wbr>MixedAt</code></td><td><a href="#def-OAI-Problem315-MixedAt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L142">ComparatorChallenges/SwitchChain.lean, line 142</a></td></tr><tr id="label-OAI-Problem315-mixingTime"><td><em>mixing time</em></td><td></td><td><code>OAI.<wbr>Problem315.<wbr>mixingTime</code></td><td><a href="#def-OAI-Problem315-mixingTime">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L145">ComparatorChallenges/SwitchChain.lean, line 145</a></td></tr><tr id="label-Nat-recAux"><td><em>natural recursion</em></td><td>the value at t of the sequence defined by its value at 0 and a rule from its value at t to its value at t + 1</td><td><code>Nat.<wbr>recAux</code></td><td></td></tr><tr id="label-Nonempty"><td><em>nonempty</em></td><td></td><td><code>Nonempty</code></td><td></td></tr><tr id="label-OAI-Problem315-stateCount"><td><em>number of realizations</em></td><td>the number of simple graphs on n vertices with degree sequence d</td><td><code>OAI.<wbr>Problem315.<wbr>stateCount</code></td><td><a href="#def-OAI-Problem315-stateCount">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L84">ComparatorChallenges/SwitchChain.lean, line 84</a></td></tr><tr id="label-OAI-Problem315-PerfectMatching"><td><em>perfect matching</em></td><td></td><td><code>OAI.<wbr>Problem315.<wbr>PerfectMatching</code></td><td><a href="#def-OAI-Problem315-PerfectMatching">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L31">ComparatorChallenges/SwitchChain.lean, line 31</a></td></tr><tr id="label-OAI-Problem315-IsPerfectMatchingOn"><td><em>perfect matching on</em></td><td>M is a perfect matching on S: each vertex of S has exactly one neighbour in M and no vertex outside S has any</td><td><code>OAI.<wbr>Problem315.<wbr>IsPerfectMatchingOn</code></td><td><a href="#def-OAI-Problem315-IsPerfectMatchingOn">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L26">ComparatorChallenges/SwitchChain.lean, line 26</a></td></tr><tr id="label-OAI-Problem315-allProposals"><td><em>proposal set</em></td><td>the finite set of all switch proposals on n vertices</td><td><code>OAI.<wbr>Problem315.<wbr>allProposals</code></td><td><a href="#def-OAI-Problem315-allProposals">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L80">ComparatorChallenges/SwitchChain.lean, line 80</a></td></tr><tr id="label-OAI-Problem315-GraphState"><td><em>realization</em></td><td>a simple graph on {0, …, n − 1} whose degree sequence is d: a state of the switch chain</td><td><code>OAI.<wbr>Problem315.<wbr>GraphState</code></td><td><a href="#def-OAI-Problem315-GraphState">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L18">ComparatorChallenges/SwitchChain.lean, line 18</a></td></tr><tr id="label-OAI-Problem315-allGraphStates"><td><em>realization set</em></td><td>the finite set of all realizations of d</td><td><code>OAI.<wbr>Problem315.<wbr>allGraphStates</code></td><td><a href="#def-OAI-Problem315-allGraphStates">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L75">ComparatorChallenges/SwitchChain.lean, line 75</a></td></tr><tr id="label-Relation-ReflTransGen"><td><em>reflexive transitive closure</em></td><td>related by a chain of zero or more steps</td><td><code>Relation.<wbr>ReflTransGen</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Relation.lean#L388">Mathlib/Logic/Relation.lean, line 388</a></td></tr><tr id="label-OAI-Problem315-removedMatching"><td><em>removed matching</em></td><td></td><td><code>OAI.<wbr>Problem315.<wbr>removedMatching</code></td><td><a href="#def-OAI-Problem315-removedMatching">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L38">ComparatorChallenges/SwitchChain.lean, line 38</a></td></tr><tr id="label-ExistsUnique"><td><em>satisfied by exactly one element</em></td><td>a property holds for exactly one element</td><td><code>ExistsUnique</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Basic/ExistsUnique.lean#L22">Mathlib/Basic/ExistsUnique.lean, line 22</a></td></tr><tr id="label-Sigma-snd"><td><em>second component</em></td><td>the second component b of a dependent pair (k, b)</td><td><code>Sigma.<wbr>snd</code></td><td></td></tr><tr id="label-SimpleGraph"><td><em>simple graph</em></td><td></td><td><code>SimpleGraph</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/SimpleGraph/Basic.lean#L95">Mathlib/Combinatorics/SimpleGraph/Basic.lean, line 95</a></td></tr><tr id="label-SimpleGraph-mk"><td><em>simple graph with adjacency</em></td><td>the simple graph with a given symmetric loopless adjacency relation</td><td><code>SimpleGraph.<wbr>mk</code></td><td></td></tr><tr id="label-OAI-Problem315-hasSpectralGapAtLeast"><td><em>spectral gap at least</em></td><td>the switch chain of d has spectral gap at least γ: γ·Var(f) ≤ E(f, f) for every function f on the realizations, variance and Dirichlet energy under the uniform distribution</td><td><code>OAI.<wbr>Problem315.<wbr>hasSpectralGapAtLeast</code></td><td><a href="#def-OAI-Problem315-hasSpectralGapAtLeast">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L131">ComparatorChallenges/SwitchChain.lean, line 131</a></td></tr><tr id="label-OAI-Problem315-switchKernel"><td><em>switch chain kernel</em></td><td>the transition probability of the lazy switch chain from G to H, for n ≥ 4: 1/2 for staying, plus 1/(12·C(n,4)) for each proposal that turns G into H (for n &lt; 4, Lean's x/0 = 0 leaves only the 1/2 for staying)</td><td><code>OAI.<wbr>Problem315.<wbr>switchKernel</code></td><td><a href="#def-OAI-Problem315-switchKernel">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L87">ComparatorChallenges/SwitchChain.lean, line 87</a></td></tr><tr id="label-OAI-Problem315-SwitchProposal"><td><em>switch proposal</em></td><td></td><td><code>OAI.<wbr>Problem315.<wbr>SwitchProposal</code></td><td><a href="#def-OAI-Problem315-SwitchProposal">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L34">ComparatorChallenges/SwitchChain.lean, line 34</a></td></tr><tr id="label-OAI-Problem315-proposalResult"><td><em>switch result</em></td><td>the graph obtained from G by the proposal p: the removed matching replaced by the added one if p is a valid switch for G, and G itself otherwise</td><td><code>OAI.<wbr>Problem315.<wbr>proposalResult</code></td><td><a href="#def-OAI-Problem315-proposalResult">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L67">ComparatorChallenges/SwitchChain.lean, line 67</a></td></tr><tr id="label-OAI-Problem315-SwitchStep"><td><em>switch step</em></td><td>H is obtained from G by a switch step: some valid switch turns G into H</td><td><code>OAI.<wbr>Problem315.<wbr>SwitchStep</code></td><td><a href="#def-OAI-Problem315-SwitchStep">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L150">ComparatorChallenges/SwitchChain.lean, line 150</a></td></tr><tr id="label-OAI-Problem315-replaceEdges-_proof_1"><td><em>symmetry proof</em></td><td>the proof that the adjacency relation of the edge replacement is symmetric</td><td><code>OAI.<wbr>Problem315.<wbr>replaceEdges.<wbr>_proof_1</code></td><td></td></tr><tr id="label-OAI-Problem315-tvDistanceFrom"><td><em>total variation distance to uniform</em></td><td>the total variation distance between the distribution of the switch chain after t steps from G and the uniform distribution on the realizations (for n ≥ 4; for n &lt; 4 the kernel is 1/2 times the identity)</td><td><code>OAI.<wbr>Problem315.<wbr>tvDistanceFrom</code></td><td><a href="#def-OAI-Problem315-tvDistanceFrom">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L135">ComparatorChallenges/SwitchChain.lean, line 135</a></td></tr><tr id="label-OAI-Problem315-kernelPow"><td><em>transition kernel power</em></td><td>the t-step transition probability of the switch chain from G to H</td><td><code>OAI.<wbr>Problem315.<wbr>kernelPow</code></td><td><a href="#def-OAI-Problem315-kernelPow">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L96">ComparatorChallenges/SwitchChain.lean, line 96</a></td></tr><tr id="label-OAI-Problem315-uniformAverage"><td><em>uniform average</em></td><td></td><td><code>OAI.<wbr>Problem315.<wbr>uniformAverage</code></td><td><a href="#def-OAI-Problem315-uniformAverage">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L108">ComparatorChallenges/SwitchChain.lean, line 108</a></td></tr><tr id="label-OAI-Problem315-uniformInner"><td><em>uniform inner product</em></td><td>the uniform average of f·g over the realizations</td><td><code>OAI.<wbr>Problem315.<wbr>uniformInner</code></td><td><a href="#def-OAI-Problem315-uniformInner">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L113">ComparatorChallenges/SwitchChain.lean, line 113</a></td></tr><tr id="label-OAI-Problem315-uniformVariance"><td><em>uniform variance</em></td><td></td><td><code>OAI.<wbr>Problem315.<wbr>uniformVariance</code></td><td><a href="#def-OAI-Problem315-uniformVariance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L117">ComparatorChallenges/SwitchChain.lean, line 117</a></td></tr><tr id="label-OAI-Problem315-validSwitch"><td><em>valid switch</em></td><td>p is a valid switch for G: every edge of the removed matching is an edge of G and no edge of the added matching is</td><td><code>OAI.<wbr>Problem315.<wbr>validSwitch</code></td><td><a href="#def-OAI-Problem315-validSwitch">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L44">ComparatorChallenges/SwitchChain.lean, line 44</a></td></tr><tr id="label-OAI-Problem315-graphDegree"><td><em>vertex degree</em></td><td>the number of neighbours of v in G</td><td><code>OAI.<wbr>Problem315.<wbr>graphDegree</code></td><td><a href="#def-OAI-Problem315-graphDegree">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SwitchChain.lean#L11">ComparatorChallenges/SwitchChain.lean, line 11</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/SwitchChain.md">the checked readings</a> (SHA-256 <code>3d67567a8a9c…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 300 of 300 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/131.md">lean/docs/131.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

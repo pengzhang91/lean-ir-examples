@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>SquareRootDegree · Boolean functions violate the square-root degree bound by arbitrary factors (result 192) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page SquareRootDegree &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Boolean functions violate the square-root degree bound by arbitrary factors (result 192)</h1>
+      <p class="authors">ComparatorChallenges/SquareRootDegree.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Unbounded violations of the square-root Fourier-degree bound</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="MatrixRemoval.html">← MatrixRemoval</a><a href="index.html">All pages</a><a href="FixedClauseThreshold.html">FixedClauseThreshold →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let ι be a finite type. Let f be a function from <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>(ι) to ℝ.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (12)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-SquareRootDegree-Cube">
+            <h3><em>sign cube</em> <code>OAI.SquareRootDegree.Cube</code></h3>
+            <div class="reading"><p>Let ι be a type.</p>
+<p>By definition, elements of <em title="OAI.SquareRootDegree.Cube">sign cube</em>(ι) are functions from ι to Bool.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Cube</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.Cube</code><pre><code>abbrev Cube (ι : Type*) := ι → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L16">ComparatorChallenges/SquareRootDegree.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ι : Type _ ) , ( ( OAI.SquareRootDegree.Cube ι ) = ( ι → Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-sign">
+            <h3><em>sign</em> <code>OAI.SquareRootDegree.sign</code></h3>
+            <div class="reading"><p>Let b be a Boolean.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.SquareRootDegree.sign">sign</em>(b) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>−1</td><td>if b = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>,</td></tr><tr><td>1</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sign</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.sign</code><pre><code>def sign (b : Bool) : ℝ := if b then -1 else 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L18">ComparatorChallenges/SquareRootDegree.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( b : Bool ) , ( ( OAI.SquareRootDegree.sign b ) = ( if ir_h : ( b = Bool.true ) then ( - 1 ) else 1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-average">
+            <h3><em>average</em> <code>OAI.SquareRootDegree.average</code></h3>
+            <div class="reading"><p>Let α be a finite type. Let f be a function from α to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.SquareRootDegree.average">average</em>(f) = ((the number of elements of α : ℝ)⁻¹) · <span class="bigop big" title="over all elements x of α"><span class="sign">∑</span><span class="below">x ∈ α</span></span> f(x).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">average</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.average</code><pre><code>def average {α : Type*} [Fintype α] (f : α → ℝ) : ℝ :=
+  (Fintype.card α : ℝ)⁻¹ * ∑ x, f x</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L20">ComparatorChallenges/SquareRootDegree.lean, line 20</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) [ Fintype α ] , ∀ ( f : ( α → ℝ ) ) , ( ( OAI.SquareRootDegree.average f ) = ( ( Inv.inv ( ( Fintype.card α ) : ℝ ) ) * ( ∑ ( x : α ) , ( f x ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-character">
+            <h3><em>character</em> <code>OAI.SquareRootDegree.character</code></h3>
+            <div class="reading"><p>Let ι be a type. Let s be a finite set of elements of ι. Let x be an element of <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>(ι).</p>
+<p>By definition, <em title="OAI.SquareRootDegree.character">character</em>(s, x) = <span class="bigop" title="over all i ∈ s"><span class="sign">∏</span><span class="limits"><span class="below">i ∈ s</span></span></span> <a class="label" href="#def-OAI-SquareRootDegree-sign" title="OAI.SquareRootDegree.sign"><em>sign</em></a>(x(i)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">character</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.character</code><pre><code>def character {ι : Type*} (s : Finset ι) (x : Cube ι) : ℝ :=
+  ∏ i ∈ s, sign (x i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L23">ComparatorChallenges/SquareRootDegree.lean, line 23</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ι : Type _ ) , ∀ ( s : ( Finset ι ) ) , ∀ ( x : ( OAI.SquareRootDegree.Cube ι ) ) , ( ( OAI.SquareRootDegree.character s x ) = ( ∏ i ∈ s , ( OAI.SquareRootDegree.sign ( x i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-fourierCoeff">
+            <h3><em>Fourier coefficient</em> <code>OAI.SquareRootDegree.fourierCoeff</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let s be a finite set of elements of ι.</p>
+<p>By definition, <em title="OAI.SquareRootDegree.fourierCoeff">Fourier coefficient</em>(f, s) = <a class="label" href="#def-OAI-SquareRootDegree-average" title="OAI.SquareRootDegree.average"><em>average</em></a>(x ↦ f(x) · <a class="label" href="#def-OAI-SquareRootDegree-character" title="OAI.SquareRootDegree.character"><em>character</em></a>(s, x)).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let ι be a finite type. Let f be a function from <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>(ι) to ℝ. Let s be a finite set of elements of ι.</p>
+<p>By definition, <em title="OAI.SquareRootDegree.fourierCoeff">Fourier coefficient</em>(f, s) = <a class="label" href="#def-OAI-SquareRootDegree-average" title="OAI.SquareRootDegree.average"><em>average</em></a>(x ↦ f(x) · <a class="label" href="#def-OAI-SquareRootDegree-character" title="OAI.SquareRootDegree.character"><em>character</em></a>(s, x)).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">fourierCoeff</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.fourierCoeff</code><pre><code>def fourierCoeff {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) (s : Finset ι) : ℝ := by
+  classical
+  exact average (fun x =&gt; f x * character s x)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L26">ComparatorChallenges/SquareRootDegree.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ι : Type _ ) [ Fintype ι ] , ∀ ( f : ( ( OAI.SquareRootDegree.Cube ι ) → ℝ ) ) , ∀ ( s : ( Finset ι ) ) , ( ( OAI.SquareRootDegree.fourierCoeff f s ) = ( OAI.SquareRootDegree.average ( fun x =&gt; ( ( f x ) * ( OAI.SquareRootDegree.character s x ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-fourierDegree">
+            <h3><em>multilinear degree</em> <code>OAI.SquareRootDegree.fourierDegree</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display"><em title="OAI.SquareRootDegree.fourierDegree">multilinear degree</em>(f) = the maximum of #x over all x ∈ {s ∈ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a> : <a class="label" href="#def-OAI-SquareRootDegree-fourierCoeff" title="OAI.SquareRootDegree.fourierCoeff"><em>Fourier coefficient</em></a>(f, s) ≠ 0}.</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let ι be a finite type. Let f be a function from <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>(ι) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.SquareRootDegree.fourierDegree">multilinear degree</em>(f) = the maximum of #x over all x ∈ {s ∈ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a> : <a class="label" href="#def-OAI-SquareRootDegree-fourierCoeff" title="OAI.SquareRootDegree.fourierCoeff"><em>Fourier coefficient</em></a>(f, s) ≠ 0}.</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">fourierDegree</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.fourierDegree</code><pre><code>def fourierDegree {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℕ := by
+  classical
+  exact (Finset.univ.filter (fun s : Finset ι =&gt; fourierCoeff f s ≠ 0)).sup Finset.card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L30">ComparatorChallenges/SquareRootDegree.lean, line 30</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ι : Type _ ) [ Fintype ι ] , ∀ ( f : ( ( OAI.SquareRootDegree.Cube ι ) → ℝ ) ) , ( ( OAI.SquareRootDegree.fourierDegree f ) = ( Finset.sup ( Finset.filter ( fun s =&gt; ( ( OAI.SquareRootDegree.fourierCoeff f s ) ≠ 0 ) ) Finset.univ ) ( fun x =&gt; ( Finset.card x ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-IsBoolean">
+            <h3><em>Boolean</em> <code>OAI.SquareRootDegree.IsBoolean</code></h3>
+            <div class="reading"><p>Let α be a type. Let f be a function from α to ℝ.</p>
+<p>By definition, f is <em title="OAI.SquareRootDegree.IsBoolean">Boolean</em> if and only if the following holds.</p>
+<p>Let x be an element of α.</p>
+<p>Then f(x) = −1 or f(x) = 1.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">IsBoolean</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.IsBoolean</code><pre><code>def IsBoolean {α : Type*} (f : α → ℝ) : Prop :=
+  ∀ x, f x = -1 ∨ f x = 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L34">ComparatorChallenges/SquareRootDegree.lean, line 34</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( f : ( α → ℝ ) ) , ( ( OAI.SquareRootDegree.IsBoolean f ) ) ↔ ( ∀ ( x : α ) , ( ( ( f x ) = ( - 1 ) ) ∨ ( ( f x ) = 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-Nonconstant">
+            <h3><em>nonconstant</em> <code>OAI.SquareRootDegree.Nonconstant</code></h3>
+            <div class="reading"><p>Let α be a type. Let f be a function from α to ℝ.</p>
+<p>By definition, f is <em title="OAI.SquareRootDegree.Nonconstant">nonconstant</em> if and only if the following holds.</p>
+<p>There are elements x and y of α with the following property. f(x) ≠ f(y).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Nonconstant</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.Nonconstant</code><pre><code>def Nonconstant {α : Type*} (f : α → ℝ) : Prop :=
+  ∃ x y, f x ≠ f y</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L37">ComparatorChallenges/SquareRootDegree.lean, line 37</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( α : Type _ ) , ∀ ( f : ( α → ℝ ) ) , ( ( OAI.SquareRootDegree.Nonconstant f ) ) ↔ ( ( ∃ x y : α , ( ( f x ) ≠ ( f y ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-singletonSum">
+            <h3><em>linear Fourier sum</em> <code>OAI.SquareRootDegree.singletonSum</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display"><em title="OAI.SquareRootDegree.singletonSum">linear Fourier sum</em>(f) = <span class="bigop big" title="over all elements i of ι"><span class="sign">∑</span><span class="below">i ∈ ι</span></span> <a class="label" href="#def-OAI-SquareRootDegree-fourierCoeff" title="OAI.SquareRootDegree.fourierCoeff"><em>Fourier coefficient</em></a>(f, {i}).</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let ι be a finite type. Let f be a function from <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>(ι) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.SquareRootDegree.singletonSum">linear Fourier sum</em>(f) = <span class="bigop big" title="over all elements i of ι"><span class="sign">∑</span><span class="below">i ∈ ι</span></span> <a class="label" href="#def-OAI-SquareRootDegree-fourierCoeff" title="OAI.SquareRootDegree.fourierCoeff"><em>Fourier coefficient</em></a>(f, {i}).</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">singletonSum</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.singletonSum</code><pre><code>def singletonSum {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℝ :=
+  ∑ i, fourierCoeff f {i}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L40">ComparatorChallenges/SquareRootDegree.lean, line 40</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ι : Type _ ) [ Fintype ι ] , ∀ ( f : ( ( OAI.SquareRootDegree.Cube ι ) → ℝ ) ) , ( ( OAI.SquareRootDegree.singletonSum f ) = ( ∑ ( i : ι ) , ( OAI.SquareRootDegree.fourierCoeff f ( { i } ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-absoluteSingletonSum">
+            <h3><em>absolute linear Fourier sum</em> <code>OAI.SquareRootDegree.absoluteSingletonSum</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition,</p><div class="display"><em title="OAI.SquareRootDegree.absoluteSingletonSum">absolute linear Fourier sum</em>(f) = <span class="bigop big" title="over all elements i of ι"><span class="sign">∑</span><span class="below">i ∈ ι</span></span> |<a class="label" href="#def-OAI-SquareRootDegree-fourierCoeff" title="OAI.SquareRootDegree.fourierCoeff"><em>Fourier coefficient</em></a>(f, {i})|.</div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let ι be a finite type. Let f be a function from <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>(ι) to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.SquareRootDegree.absoluteSingletonSum">absolute linear Fourier sum</em>(f) = <span class="bigop big" title="over all elements i of ι"><span class="sign">∑</span><span class="below">i ∈ ι</span></span> |<a class="label" href="#def-OAI-SquareRootDegree-fourierCoeff" title="OAI.SquareRootDegree.fourierCoeff"><em>Fourier coefficient</em></a>(f, {i})|.</div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">absoluteSingletonSum</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.absoluteSingletonSum</code><pre><code>def absoluteSingletonSum {ι : Type*} [Fintype ι] (f : Cube ι → ℝ) : ℝ :=
+  ∑ i, |fourierCoeff f {i}|</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L43">ComparatorChallenges/SquareRootDegree.lean, line 43</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ι : Type _ ) [ Fintype ι ] , ∀ ( f : ( ( OAI.SquareRootDegree.Cube ι ) → ℝ ) ) , ( ( OAI.SquareRootDegree.absoluteSingletonSum f ) = ( ∑ ( i : ι ) , ( abs ( OAI.SquareRootDegree.fourierCoeff f ( { i } ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-SignedViolations">
+            <h3><em>arbitrary-factor signed violation of the square-root degree bound</em> <code>OAI.SquareRootDegree.SignedViolations</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.SquareRootDegree.SignedViolations">arbitrary-factor signed violation of the square-root degree bound</em> holds if and only if the following holds.</p>
+<p>Let C ∈ ℝ.</p>
+<p>Suppose that 0 &lt; C.</p>
+<p>Then there is n ∈ ℕ with the following properties:</p><ul><li>0 &lt; n.</li><li>There is a function f from <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>({0, …, n − 1}) to ℝ such that f is <a class="label" href="#def-OAI-SquareRootDegree-IsBoolean" title="OAI.SquareRootDegree.IsBoolean"><em>Boolean</em></a> and f is <a class="label" href="#def-OAI-SquareRootDegree-Nonconstant" title="OAI.SquareRootDegree.Nonconstant"><em>nonconstant</em></a> and C · √<a class="label" href="#def-OAI-SquareRootDegree-fourierDegree" title="OAI.SquareRootDegree.fourierDegree"><em>multilinear degree</em></a>(f) &lt; <a class="label" href="#def-OAI-SquareRootDegree-singletonSum" title="OAI.SquareRootDegree.singletonSum"><em>linear Fourier sum</em></a>(f).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">SignedViolations</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.SignedViolations</code><pre><code>def SignedViolations : Prop :=
+  ∀ C : ℝ, 0 &lt; C → ∃ n : ℕ, 0 &lt; n ∧ ∃ f : Cube (Fin n) → ℝ,
+    IsBoolean f ∧ Nonconstant f ∧ C * Real.sqrt (fourierDegree f) &lt; singletonSum f</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L46">ComparatorChallenges/SquareRootDegree.lean, line 46</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.SquareRootDegree.SignedViolations ) ↔ ( ∀ ( C : ℝ ) , ∀ ( _ : ( 0 &lt; C ) ) , ( ∃ n : ℕ , ( ( 0 &lt; n ) ) ∧ ( ( ∃ f : ( ( OAI.SquareRootDegree.Cube ( Fin n ) ) → ℝ ) , ( ( OAI.SquareRootDegree.IsBoolean f ) ∧ ( ( OAI.SquareRootDegree.Nonconstant f ) ∧ ( ( C * ( Real.sqrt ( OAI.SquareRootDegree.fourierDegree f ) ) ) &lt; ( OAI.SquareRootDegree.singletonSum f ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-SquareRootDegree-AbsoluteRatios">
+            <h3><em>absolute coefficient ratios</em> <code>OAI.SquareRootDegree.AbsoluteRatios</code></h3>
+            <div class="reading"><p>By definition,</p><div class="display broken"><div><em title="OAI.SquareRootDegree.AbsoluteRatios">absolute coefficient ratios</em></div><div>= {r ∈ ℝ : there is n ∈ ℕ such that 0 &lt; n and there is a function f from <a class="label" href="#def-OAI-SquareRootDegree-Cube" title="OAI.SquareRootDegree.Cube"><em>sign cube</em></a>({0, …, n − 1}) to ℝ such that f is <a class="label" href="#def-OAI-SquareRootDegree-IsBoolean" title="OAI.SquareRootDegree.IsBoolean"><em>Boolean</em></a> and 0 &lt; <a class="label" href="#def-OAI-SquareRootDegree-fourierDegree" title="OAI.SquareRootDegree.fourierDegree"><em>multilinear degree</em></a>(f) and r = <a class="label" href="#def-OAI-SquareRootDegree-absoluteSingletonSum" title="OAI.SquareRootDegree.absoluteSingletonSum"><em>absolute linear Fourier sum</em></a>(f) / √<a class="label" href="#def-OAI-SquareRootDegree-fourierDegree" title="OAI.SquareRootDegree.fourierDegree"><em>multilinear degree</em></a>(f)}.</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">AbsoluteRatios</code></summary>
+              <div class="source"><code class="name">OAI.SquareRootDegree.AbsoluteRatios</code><pre><code>def AbsoluteRatios : Set ℝ :=
+  {r | ∃ n : ℕ, 0 &lt; n ∧ ∃ f : Cube (Fin n) → ℝ,
+    IsBoolean f ∧ 0 &lt; fourierDegree f ∧
+      r = absoluteSingletonSum f / Real.sqrt (fourierDegree f)}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L50">ComparatorChallenges/SquareRootDegree.lean, line 50</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.SquareRootDegree.AbsoluteRatios = { r : ℝ | ( ∃ n : ℕ , ( ( 0 &lt; n ) ∧ ( ∃ f : ( ( OAI.SquareRootDegree.Cube ( Fin n ) ) → ℝ ) , ( ( OAI.SquareRootDegree.IsBoolean f ) ∧ ( ( 0 &lt; ( OAI.SquareRootDegree.fourierDegree f ) ) ∧ ( r = ( ( OAI.SquareRootDegree.absoluteSingletonSum f ) / ( Real.sqrt ( OAI.SquareRootDegree.fourierDegree f ) ) ) ) ) ) ) ) ) } )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Unbounded violations of the square-root Fourier-degree bound</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/192.md">lean/docs/192.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization disproves the Gopalan–Servedio square-root degree conjecture by an unbounded factor. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math>, it gives a nonconstant Boolean function on a finite sign cube for which the sum of its linear Fourier coefficients exceeds <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msqrt><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>f</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">C\sqrt{\deg f}</annotation></semantics></math>, where <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>f</mi></mrow><annotation encoding="application/x-tex">\deg f</annotation></semantics></math> is its real multilinear degree.</p>
+<p>It also proves that the ratio of the sum of the absolute values of those coefficients to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mrow><mi mathvariant="normal">deg</mi><mo>&#8289;</mo></mrow><mi>f</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\deg f}</annotation></semantics></math> is unbounded among positive-degree Boolean functions.</p></blockquote><details class="terms"><summary>The paper of result 192 (1)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026/Unbounded-Violations-of-the-Square-Root-Degree-Bound-September-26-2026.pdf">Unbounded Violations of the Square-Root Degree Bound</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.SquareRootDegree.main"><p><a class="label" href="#def-OAI-SquareRootDegree-SignedViolations" title="OAI.SquareRootDegree.SignedViolations"><em>arbitrary-factor signed violation of the square-root degree bound</em></a> holds and (<a class="label" href="#def-OAI-SquareRootDegree-AbsoluteRatios" title="OAI.SquareRootDegree.AbsoluteRatios"><em>absolute coefficient ratios</em></a> is not <a class="label" href="#label-BddAbove" title="BddAbove"><em>bounded above</em></a>).</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.SquareRootDegree.main</code><p class="doc"><span>Docstring.</span> The two clauses of the literal main theorem. Unboundedness above is the real-valued formulation of the displayed supremum being positive infinity.</p><pre><code>theorem main : SignedViolations ∧ ¬ BddAbove AbsoluteRatios</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L57">ComparatorChallenges/SquareRootDegree.lean, line 57</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( OAI.SquareRootDegree.SignedViolations ∧ ( ¬ ( BddAbove OAI.SquareRootDegree.AbsoluteRatios ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (15)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-SquareRootDegree-AbsoluteRatios"><td><em>absolute coefficient ratios</em></td><td>the set of the ratios of the sum of the absolute values of the linear Fourier coefficients to √deg f, over the Boolean functions f of positive degree on cubes of positive dimension</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>AbsoluteRatios</code></td><td><a href="#def-OAI-SquareRootDegree-AbsoluteRatios">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L50">ComparatorChallenges/SquareRootDegree.lean, line 50</a></td></tr><tr id="label-OAI-SquareRootDegree-absoluteSingletonSum"><td><em>absolute linear Fourier sum</em></td><td>the sum of the absolute values of the linear Fourier coefficients of f</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>absoluteSingletonSum</code></td><td><a href="#def-OAI-SquareRootDegree-absoluteSingletonSum">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L43">ComparatorChallenges/SquareRootDegree.lean, line 43</a></td></tr><tr id="label-OAI-SquareRootDegree-SignedViolations"><td><em>arbitrary-factor signed violation of the square-root degree bound</em></td><td>the claim that for every C &gt; 0 some nonconstant Boolean function f on a finite sign cube has the signed sum of its linear Fourier coefficients above C·√deg f</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>SignedViolations</code></td><td><a href="#def-OAI-SquareRootDegree-SignedViolations">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L46">ComparatorChallenges/SquareRootDegree.lean, line 46</a></td></tr><tr id="label-OAI-SquareRootDegree-average"><td><em>average</em></td><td></td><td><code>OAI.<wbr>SquareRootDegree.<wbr>average</code></td><td><a href="#def-OAI-SquareRootDegree-average">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L20">ComparatorChallenges/SquareRootDegree.lean, line 20</a></td></tr><tr id="label-OAI-SquareRootDegree-IsBoolean"><td><em>Boolean</em></td><td>Boolean: every value is −1 or 1</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>IsBoolean</code></td><td><a href="#def-OAI-SquareRootDegree-IsBoolean">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L34">ComparatorChallenges/SquareRootDegree.lean, line 34</a></td></tr><tr id="label-BddAbove"><td><em>bounded above</em></td><td>having an upper bound</td><td><code>BddAbove</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Order/Bounds/Defs.lean#L39">Mathlib/Order/Bounds/Defs.lean, line 39</a></td></tr><tr id="label-OAI-SquareRootDegree-character"><td><em>character</em></td><td></td><td><code>OAI.<wbr>SquareRootDegree.<wbr>character</code></td><td><a href="#def-OAI-SquareRootDegree-character">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L23">ComparatorChallenges/SquareRootDegree.lean, line 23</a></td></tr><tr id="label-OAI-SquareRootDegree-fourierCoeff"><td><em>Fourier coefficient</em></td><td>the Fourier coefficient of f at S: the average of f times the character of S</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>fourierCoeff</code></td><td><a href="#def-OAI-SquareRootDegree-fourierCoeff">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L26">ComparatorChallenges/SquareRootDegree.lean, line 26</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-SquareRootDegree-singletonSum"><td><em>linear Fourier sum</em></td><td>the sum of the linear Fourier coefficients of f</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>singletonSum</code></td><td><a href="#def-OAI-SquareRootDegree-singletonSum">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L40">ComparatorChallenges/SquareRootDegree.lean, line 40</a></td></tr><tr id="label-OAI-SquareRootDegree-fourierDegree"><td><em>multilinear degree</em></td><td>the real multilinear degree deg f: the largest size of a set S with a nonzero Fourier coefficient</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>fourierDegree</code></td><td><a href="#def-OAI-SquareRootDegree-fourierDegree">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L30">ComparatorChallenges/SquareRootDegree.lean, line 30</a></td></tr><tr id="label-OAI-SquareRootDegree-Nonconstant"><td><em>nonconstant</em></td><td></td><td><code>OAI.<wbr>SquareRootDegree.<wbr>Nonconstant</code></td><td><a href="#def-OAI-SquareRootDegree-Nonconstant">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L37">ComparatorChallenges/SquareRootDegree.lean, line 37</a></td></tr><tr id="label-OAI-SquareRootDegree-sign"><td><em>sign</em></td><td></td><td><code>OAI.<wbr>SquareRootDegree.<wbr>sign</code></td><td><a href="#def-OAI-SquareRootDegree-sign">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L18">ComparatorChallenges/SquareRootDegree.lean, line 18</a></td></tr><tr id="label-OAI-SquareRootDegree-Cube"><td><em>sign cube</em></td><td>the finite sign cube on ι: the points ι → Bool, read as signs</td><td><code>OAI.<wbr>SquareRootDegree.<wbr>Cube</code></td><td><a href="#def-OAI-SquareRootDegree-Cube">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/SquareRootDegree.lean#L16">ComparatorChallenges/SquareRootDegree.lean, line 16</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/SquareRootDegree.md">the checked readings</a> (SHA-256 <code>f25b47ed913e…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 99 of 99 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/192.md">lean/docs/192.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

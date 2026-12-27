@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PlanarL1 · Bounded-distortion L₁ embeddings of planar and bounded-treewidth graphs (result 089) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page PlanarL1 &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Bounded-distortion L₁ embeddings of planar and bounded-treewidth graphs (result 089)</h1>
+      <p class="authors">ComparatorChallenges/PlanarL1.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#planar-graph-metrics-embed-L1"><span>·</span>Planar graph metrics in L₁</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="BoundedTreewidthL1.html">← BoundedTreewidthL1</a><a href="index.html">All pages</a><a href="SubpolynomialLp.html">SubpolynomialLp →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let V be a type. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>(V). Let length be a function from V and V to ℝ.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (2)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-PlanarL1-walkLength">
+            <h3><em>walk length</em> <code>OAI.PlanarL1.walkLength</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let u be an element of V.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.PlanarL1.walkLength">walk length</em>(length, <a class="label" href="#label-SimpleGraph-Walk-nil" title="SimpleGraph.Walk.nil"><em>empty walk</em></a>(G, u)) = 0.</li><li>Let v and w be elements of V. Suppose that u and w are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G. Let p be an element of <a class="label" href="#label-SimpleGraph-Walk" title="SimpleGraph.Walk"><em>walk</em></a>(G, w, v). Then<div class="display"><em title="OAI.PlanarL1.walkLength">walk length</em>(length, <a class="label" href="#label-SimpleGraph-Walk-cons" title="SimpleGraph.Walk.cons"><em>prepended walk</em></a>(u, p)) = length(u, w) + <em title="OAI.PlanarL1.walkLength">walk length</em>(length, p).</div></li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let V be a type. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>(V). Let length be a function from V and V to ℝ. Let u be an element of V.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.PlanarL1.walkLength">walk length</em>(length, <a class="label" href="#label-SimpleGraph-Walk-nil" title="SimpleGraph.Walk.nil"><em>empty walk</em></a>(G, u)) = 0.</li><li>Let v and w be elements of V. Suppose that u and w are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G. Let p be an element of <a class="label" href="#label-SimpleGraph-Walk" title="SimpleGraph.Walk"><em>walk</em></a>(G, w, v). Then<div class="display"><em title="OAI.PlanarL1.walkLength">walk length</em>(length, <a class="label" href="#label-SimpleGraph-Walk-cons" title="SimpleGraph.Walk.cons"><em>prepended walk</em></a>(u, p)) = length(u, w) + <em title="OAI.PlanarL1.walkLength">walk length</em>(length, p).</div></li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">walkLength</code></summary>
+              <div class="source"><code class="name">OAI.PlanarL1.walkLength</code><p class="doc"><span>Docstring.</span> The sum of edge lengths along a finite graph walk.</p><pre><code>def walkLength {V : Type} {G : SimpleGraph V} (length : V → V → ℝ)
+    {u v : V} : G.Walk u v → ℝ
+  | .nil =&gt; 0
+  | @SimpleGraph.Walk.cons _ _ u w _ _ p =&gt; length u w + walkLength length p</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/PlanarL1.lean#L21">ComparatorChallenges/PlanarL1.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type _ ) , ∀ ( G : ( SimpleGraph V ) ) , ∀ ( length : ( V → V → ℝ ) ) , ∀ ( u : V ) , ( ( ( OAI.PlanarL1.walkLength length ( ir_named% SimpleGraph.Walk.nil [G, u] G u ) ) = 0 ) ) ∧ ( ∀ ( v w : V ) , ∀ ( _ : ( SimpleGraph.Adj G u w ) ) , ∀ ( p : ( SimpleGraph.Walk G w v ) ) , ( ( OAI.PlanarL1.walkLength length ( ir_named% SimpleGraph.Walk.cons [u] (h := by assumption) u p ) ) = ( ( length u w ) + ( OAI.PlanarL1.walkLength length p ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-PlanarL1-graphDistance">
+            <h3><em>graph distance</em> <code>OAI.PlanarL1.graphDistance</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let u and v be elements of V.</p>
+<p>By definition, <em title="OAI.PlanarL1.graphDistance">graph distance</em>(G, length, u, v) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of <a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(p ∈ <a class="label" href="#label-SimpleGraph-Walk" title="SimpleGraph.Walk"><em>walk</em></a>(G, u, v) ↦ <a class="label" href="#def-OAI-PlanarL1-walkLength" title="OAI.PlanarL1.walkLength"><em>walk length</em></a>(length, p)).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let V be a type. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>(V). Let length be a function from V and V to ℝ. Let u and v be elements of V.</p>
+<p>By definition, <em title="OAI.PlanarL1.graphDistance">graph distance</em>(G, length, u, v) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of <a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(p ∈ <a class="label" href="#label-SimpleGraph-Walk" title="SimpleGraph.Walk"><em>walk</em></a>(G, u, v) ↦ <a class="label" href="#def-OAI-PlanarL1-walkLength" title="OAI.PlanarL1.walkLength"><em>walk length</em></a>(length, p)).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">graphDistance</code></summary>
+              <div class="source"><code class="name">OAI.PlanarL1.graphDistance</code><p class="doc"><span>Docstring.</span> The infimum of lengths of actual walks between the two vertices.</p><pre><code>noncomputable def graphDistance {V : Type} (G : SimpleGraph V)
+    (length : V → V → ℝ) (u v : V) : ℝ :=
+  sInf (Set.range (fun p : G.Walk u v =&gt; walkLength length p))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/PlanarL1.lean#L27">ComparatorChallenges/PlanarL1.lean, line 27</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( V : Type _ ) , ∀ ( G : ( SimpleGraph V ) ) , ∀ ( length : ( V → V → ℝ ) ) , ∀ ( u v : V ) , ( ( OAI.PlanarL1.graphDistance G length u v ) = ( InfSet.sInf ( Set.range ( fun ( p : ( SimpleGraph.Walk G u v ) ) =&gt; ( OAI.PlanarL1.walkLength length p ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="planar-graph-metrics-embed-L1" aria-labelledby="planar-graph-metrics-embed-L1-title">
+  <h2 id="planar-graph-metrics-embed-L1-title"><span class="locator"><code>planar_graph_metrics_embed_L1</code></span> <span class="title">Planar graph metrics in L₁</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/089.md">lean/docs/089.md</a>, “Scope”</span></h3>
+    <blockquote><p>The planar case of the Gupta–Newman–Rabinovich–Sinclair embedding problem asks for a universal distortion bound in <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math>. The formalized result gives one constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> for every finite connected planar graph with arbitrary positive real edge lengths: its weighted shortest-path metric embeds into real <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math> with distortion at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math>. The constant is independent of the number of vertices and the ratios between edge lengths; singleton graphs are included.</p>
+<p>The formalized result gives a uniform <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math> embedding bound for each bounded-treewidth class. For every bag-size bound <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>, there is a constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(k)</annotation></semantics></math> such that the weighted shortest-path metric of every nonempty finite connected graph with a tree decomposition of bag size at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> embeds into finite-dimensional real <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math> with distortion at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">C(k)</annotation></semantics></math>. Edge lengths may be arbitrary positive real numbers, and the constant is independent of the graph and decomposition size.</p></blockquote><details class="terms"><summary>The papers of result 089 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Planar-Graph-Metrics-Embed-into-L1-with-Constant-Distortion-September-23-2026/paper.pdf">Planar Graph Metrics Embed into <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math> with Constant Distortion</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/L1-Embeddings-of-Graphs-of-Bounded-Treewidth-September-23-2026/paper.pdf"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>L</mi><mn>1</mn></msub><annotation encoding="application/x-tex">L_1</annotation></semantics></math> Embeddings of Graphs of Bounded Treewidth</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.PlanarL1.planar_graph_metrics_embed_L1"><p>There is C ∈ ℝ with the following properties:</p><ul><li>1 ≤ C.</li><li>Let n ∈ ℕ. Let G be an element of <a class="label" href="#label-SimpleGraph" title="SimpleGraph"><em>simple graph</em></a>({0, …, n − 1}). Let length be a function from {0, …, n − 1} and {0, …, n − 1} to ℝ. Suppose that G is <a class="label" href="#label-SimpleGraph-Connected" title="SimpleGraph.Connected"><em>connected</em></a>. Suppose that G is <a class="label" href="#label-OAI-PlanarL1-IsPlanar" title="OAI.PlanarL1.IsPlanar"><em>planar</em></a>. Suppose that for all elements of {0, …, n − 1} u and v, length(u, v) = length(v, u). Suppose that for all elements of {0, …, n − 1} u and v, if u and v are <a class="label" href="#label-SimpleGraph-Adj" title="SimpleGraph.Adj"><em>adjacent</em></a> in G, then 0 &lt; length(u, v). Then there are a type Ω, an element measurable of <a class="label" href="#label-MeasurableSpace" title="MeasurableSpace"><em>measurable space</em></a>(Ω), an element μ of <a class="label" href="#label-MeasureTheory-Measure" title="MeasureTheory.Measure"><em>measure</em></a>(Ω) and a function f from {0, …, n − 1} to ↥<a class="label" href="#label-MeasureTheory-Lp" title="MeasureTheory.Lp"><em>Lebesgue space</em></a>(ℝ, 1, μ), depending only on C, n, G and length, with the following property. Let x and y be elements of {0, …, n − 1}. Then <a class="label" href="#def-OAI-PlanarL1-graphDistance" title="OAI.PlanarL1.graphDistance"><em>graph distance</em></a>(G, length, x, y) ≤ ‖f(x) − f(y)‖ and ‖f(x) − f(y)‖ ≤ C · <a class="label" href="#def-OAI-PlanarL1-graphDistance" title="OAI.PlanarL1.graphDistance"><em>graph distance</em></a>(G, length, x, y).</li></ul></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">planar_graph_metrics_embed_L1</code></summary>
+    <div class="source"><code class="name">OAI.PlanarL1.planar_graph_metrics_embed_L1</code><pre><code>theorem planar_graph_metrics_embed_L1 : MainStatement</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/PlanarL1.lean#L46">ComparatorChallenges/PlanarL1.lean, line 46</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ∃ C : ℝ , ( ( 1 ≤ C ) ) ∧ ( ∀ ( n : ℕ ) , ∀ ( G : ( SimpleGraph ( Fin n ) ) ) , ∀ ( length : ( ( Fin n ) → ( Fin n ) → ℝ ) ) , ∀ ( _ : ( SimpleGraph.Connected G ) ) , ∀ ( _ : ( OAI.PlanarL1.IsPlanar G ) ) , ∀ ( _ : ( ∀ ( u v : ( Fin n ) ) , ( ( length u v ) = ( length v u ) ) ) ) , ∀ ( _ : ( ∀ ( u v : ( Fin n ) ) , ( ∀ ( _ : ( SimpleGraph.Adj G u v ) ) , ( 0 &lt; ( length u v ) ) ) ) ) , depends_only% [ C , n , G , length ] ( ∃ Ω : Type _ , ∃ measurable : ( MeasurableSpace Ω ) , ∃ μ : ( MeasureTheory.Measure Ω ) , ∃ f : ( ( Fin n ) → ( ↥ ( MeasureTheory.Lp ℝ 1 μ ) ) ) , ∀ ( x y : ( Fin n ) ) , ( ( ( OAI.PlanarL1.graphDistance G length x y ) ≤ ( Norm.norm ( ( f x ) - ( f y ) ) ) ) ∧ ( ( Norm.norm ( ( f x ) - ( f y ) ) ) ≤ ( C * ( OAI.PlanarL1.graphDistance G length x y ) ) ) ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (14)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-SimpleGraph-Adj"><td><em>adjacent</em></td><td>u and v are adjacent in G: {u, v} is an edge of G</td><td><code>SimpleGraph.<wbr>Adj</code></td><td></td></tr><tr id="label-SimpleGraph-Connected"><td><em>connected</em></td><td></td><td><code>SimpleGraph.<wbr>Connected</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean#L314">Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.lean, line 314</a></td></tr><tr id="label-SimpleGraph-Walk-nil"><td><em>empty walk</em></td><td>the walk of length 0 at the vertex v</td><td><code>SimpleGraph.<wbr>Walk.<wbr>nil</code></td><td></td></tr><tr id="label-OAI-PlanarL1-graphDistance"><td><em>graph distance</em></td><td></td><td><code>OAI.<wbr>PlanarL1.<wbr>graphDistance</code></td><td><a href="#def-OAI-PlanarL1-graphDistance">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/PlanarL1.lean#L28">ComparatorChallenges/PlanarL1.lean, line 28</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-MeasureTheory-Lp"><td><em>Lebesgue space</em></td><td>the Lebesgue space L^p(μ) of (classes of almost everywhere equal) measurable functions with finite p-th power integral, with the Lp norm</td><td><code>MeasureTheory.<wbr>Lp</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Function/LpSpace/Basic.lean#L90">Mathlib/MeasureTheory/Function/LpSpace/Basic.lean, line 90</a></td></tr><tr id="label-MeasurableSpace"><td><em>measurable space</em></td><td></td><td><code>MeasurableSpace</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/MeasurableSpace/Defs.lean#L49">Mathlib/MeasureTheory/MeasurableSpace/Defs.lean, line 49</a></td></tr><tr id="label-MeasureTheory-Measure"><td><em>measure</em></td><td></td><td><code>MeasureTheory.<wbr>Measure</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean#L77">Mathlib/MeasureTheory/Measure/MeasureSpaceDef.lean, line 77</a></td></tr><tr id="label-OAI-PlanarL1-IsPlanar"><td><em>planar</em></td><td>G has a plane drawing: distinct points of ℝ² for the vertices and, for any two adjacent vertices, an injective continuous arc between their points whose interior avoids every vertex point; two such arcs meet at interior points only when they are arcs of the same edge</td><td><code>OAI.<wbr>PlanarL1.<wbr>IsPlanar</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/PlanarL1.lean#L9">ComparatorChallenges/PlanarL1.lean, line 9</a></td></tr><tr id="label-SimpleGraph-Walk-cons"><td><em>prepended walk</em></td><td>the walk that starts at u, goes along the edge {u, v} and then follows the walk p from v</td><td><code>SimpleGraph.<wbr>Walk.<wbr>cons</code></td><td></td></tr><tr id="label-Set-range"><td><em>range</em></td><td></td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr><tr id="label-SimpleGraph"><td><em>simple graph</em></td><td></td><td><code>SimpleGraph</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/SimpleGraph/Basic.lean#L95">Mathlib/Combinatorics/SimpleGraph/Basic.lean, line 95</a></td></tr><tr id="label-SimpleGraph-Walk"><td><em>walk</em></td><td></td><td><code>SimpleGraph.<wbr>Walk</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Combinatorics/SimpleGraph/Walk/Basic.lean#L54">Mathlib/Combinatorics/SimpleGraph/Walk/Basic.lean, line 54</a></td></tr><tr id="label-OAI-PlanarL1-walkLength"><td><em>walk length</em></td><td></td><td><code>OAI.<wbr>PlanarL1.<wbr>walkLength</code></td><td><a href="#def-OAI-PlanarL1-walkLength">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/PlanarL1.lean#L22">ComparatorChallenges/PlanarL1.lean, line 22</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/PlanarL1.md">the checked readings</a> (SHA-256 <code>56d009e8979d…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/089.md">lean/docs/089.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

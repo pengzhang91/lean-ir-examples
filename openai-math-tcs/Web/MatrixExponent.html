@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MatrixExponent · Exact square and rectangular matrix multiplication exponents over every field (result 107) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page MatrixExponent &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Exact square and rectangular matrix multiplication exponents over every field (result 107)</h1>
+      <p class="authors">ComparatorChallenges/MatrixExponent.lean</p>
+      <p class="lede">3 statements, each as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#square-exponent"><span>·</span>Exact square exponent</a>
+<a href="#dual-exponent"><span>·</span>Exact dual exponent</a>
+<a href="#rectangular-exponent"><span>·</span>Exact rectangular exponent</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="IndependentSets.html">← IndependentSets</a><a href="index.html">All pages</a><a href="PermanentCubic.html">PermanentCubic →</a></nav>
+        <div class="scope"><p>3 of 3 statements checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively. Let r and r_1 be elements of Register.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (15)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Gate">
+            <h3><em>gate</em> <code>OAI.MatrixMultiplication.Arithmetic.Gate</code></h3>
+            <div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively. Let G = <em title="OAI.MatrixMultiplication.Arithmetic.Gate">gate</em>(F, Input, Register).</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-constant" title="OAI.MatrixMultiplication.Arithmetic.Gate.constant"><em>constant gate</em></a>(Input, Register, f) is an element of G for every element f of F.</li><li><a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-input" title="OAI.MatrixMultiplication.Arithmetic.Gate.input"><em>input gate</em></a>(F, Register, x) is an element of G for every element x of Input.</li><li>For all elements r and r_1 of Register, <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-add" title="OAI.MatrixMultiplication.Arithmetic.Gate.add"><em>addition gate</em></a>(F, Input, r, r_1) is an element of G.</li><li>For all elements r and r_1 of Register, <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-sub" title="OAI.MatrixMultiplication.Arithmetic.Gate.sub"><em>subtraction gate</em></a>(F, Input, r, r_1) is an element of G.</li><li>For all elements r and r_1 of Register, <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-mul" title="OAI.MatrixMultiplication.Arithmetic.Gate.mul"><em>multiplication gate</em></a>(F, Input, r, r_1) is an element of G.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Gate</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Gate</code><pre><code>inductive Gate (F Input Register : Type*) where
+  | constant : F → Gate F Input Register
+  | input : Input → Gate F Input Register
+  | add : Register → Register → Gate F Input Register
+  | sub : Register → Register → Gate F Input Register
+  | mul : Register → Register → Gate F Input Register</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L13">ComparatorChallenges/MatrixExponent.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) ( Register : Type u_3 ) , let G := ( OAI.MatrixMultiplication.Arithmetic.Gate F Input Register ) ; ( ( ∀ f : F , ( IRStatement.Glossary.IsElement G ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.constant [Input, Register] Input Register f ) ) ) ) ∧ ( ( ( ∀ x : Input , ( IRStatement.Glossary.IsElement G ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.input [F, Register] F Register x ) ) ) ) ∧ ( ( ( ∀ ( r r_1 : Register ) , ( IRStatement.Glossary.IsElement G ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.add [F, Input] F Input r r_1 ) ) ) ) ∧ ( ( ( ∀ ( r r_1 : Register ) , ( IRStatement.Glossary.IsElement G ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.sub [F, Input] F Input r r_1 ) ) ) ) ∧ ( ( ∀ ( r r_1 : Register ) , ( IRStatement.Glossary.IsElement G ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.mul [F, Input] F Input r r_1 ) ) ) ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>constant gate</em>, <em>input gate</em>, <em>addition gate</em>, <em>subtraction gate</em> and <em>multiplication gate</em></summary>
+            <div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Gate-constant">
+            <h3><em>constant gate</em> <code>OAI.MatrixMultiplication.Arithmetic.Gate.constant</code></h3>
+            <div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively. Let f be an element of F.</p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.constant">constant gate</em>(Input, Register, f) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">constant</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Gate.constant</code><pre><code>  | constant : F → Gate F Input Register</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L14">ComparatorChallenges/MatrixExponent.lean, line 14</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) ( Register : Type u_3 ) , ∀ ( f : F ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Gate F Input Register ) ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.constant [Input, Register] Input Register f ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Gate-input">
+            <h3><em>input gate</em> <code>OAI.MatrixMultiplication.Arithmetic.Gate.input</code></h3>
+            <div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively. Let x be an element of Input.</p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.input">input gate</em>(F, Register, x) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">input</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Gate.input</code><pre><code>  | input : Input → Gate F Input Register</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L15">ComparatorChallenges/MatrixExponent.lean, line 15</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) ( Register : Type u_3 ) , ∀ ( x : Input ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Gate F Input Register ) ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.input [F, Register] F Register x ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Gate-add">
+            <h3><em>addition gate</em> <code>OAI.MatrixMultiplication.Arithmetic.Gate.add</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.add">addition gate</em>(F, Input, r, r_1) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively. Let r and r_1 be elements of Register.</p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.add">addition gate</em>(F, Input, r, r_1) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">add</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Gate.add</code><pre><code>  | add : Register → Register → Gate F Input Register</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L16">ComparatorChallenges/MatrixExponent.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) ( Register : Type u_3 ) , ∀ ( r r_1 : Register ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Gate F Input Register ) ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.add [F, Input] F Input r r_1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Gate-sub">
+            <h3><em>subtraction gate</em> <code>OAI.MatrixMultiplication.Arithmetic.Gate.sub</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.sub">subtraction gate</em>(F, Input, r, r_1) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively. Let r and r_1 be elements of Register.</p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.sub">subtraction gate</em>(F, Input, r, r_1) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">sub</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Gate.sub</code><pre><code>  | sub : Register → Register → Gate F Input Register</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L17">ComparatorChallenges/MatrixExponent.lean, line 17</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) ( Register : Type u_3 ) , ∀ ( r r_1 : Register ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Gate F Input Register ) ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.sub [F, Input] F Input r r_1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Gate-mul">
+            <h3><em>multiplication gate</em> <code>OAI.MatrixMultiplication.Arithmetic.Gate.mul</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.mul">multiplication gate</em>(F, Input, r, r_1) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively. Let r and r_1 be elements of Register.</p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Gate.mul">multiplication gate</em>(F, Input, r, r_1) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, Register).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mul</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Gate.mul</code><pre><code>  | mul : Register → Register → Gate F Input Register</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L18">ComparatorChallenges/MatrixExponent.lean, line 18</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) ( Register : Type u_3 ) , ∀ ( r r_1 : Register ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Gate F Input Register ) ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.mul [F, Input] F Input r r_1 ) )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Gate-cost">
+            <h3><em>gate cost</em> <code>OAI.MatrixMultiplication.Arithmetic.Gate.cost</code></h3>
+            <div class="reading"><p>Let F, Input and Register be types in universes u_1, u_2 and u_3, respectively.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.MatrixMultiplication.Arithmetic.Gate.cost">gate cost</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-constant" title="OAI.MatrixMultiplication.Arithmetic.Gate.constant"><em>constant gate</em></a>(Input, Register, a)) = 0 for every element a of F.</li><li><em title="OAI.MatrixMultiplication.Arithmetic.Gate.cost">gate cost</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-input" title="OAI.MatrixMultiplication.Arithmetic.Gate.input"><em>input gate</em></a>(F, Register, a)) = 0 for every element a of Input.</li><li>For all elements a and a_1 of Register, <em title="OAI.MatrixMultiplication.Arithmetic.Gate.cost">gate cost</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-add" title="OAI.MatrixMultiplication.Arithmetic.Gate.add"><em>addition gate</em></a>(F, Input, a, a_1)) = 1.</li><li>For all elements a and a_1 of Register, <em title="OAI.MatrixMultiplication.Arithmetic.Gate.cost">gate cost</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-sub" title="OAI.MatrixMultiplication.Arithmetic.Gate.sub"><em>subtraction gate</em></a>(F, Input, a, a_1)) = 1.</li><li>For all elements a and a_1 of Register, <em title="OAI.MatrixMultiplication.Arithmetic.Gate.cost">gate cost</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-mul" title="OAI.MatrixMultiplication.Arithmetic.Gate.mul"><em>multiplication gate</em></a>(F, Input, a, a_1)) = 1.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">cost</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Gate.cost</code><pre><code>def cost : Gate F Input Register → ℕ
+  | .constant _ =&gt; 0
+  | .input _ =&gt; 0
+  | .add _ _ =&gt; 1
+  | .sub _ _ =&gt; 1
+  | .mul _ _ =&gt; 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L24">ComparatorChallenges/MatrixExponent.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) ( Register : Type u_3 ) , ( ( ∀ a : F , ( ( OAI.MatrixMultiplication.Arithmetic.Gate.cost ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.constant [Input, Register] Input Register a ) ) = 0 ) ) ) ∧ ( ( ( ∀ a : Input , ( ( OAI.MatrixMultiplication.Arithmetic.Gate.cost ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.input [F, Register] F Register a ) ) = 0 ) ) ) ∧ ( ( ( ∀ ( a a_1 : Register ) , ( ( OAI.MatrixMultiplication.Arithmetic.Gate.cost ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.add [F, Input] F Input a a_1 ) ) = 1 ) ) ) ∧ ( ( ( ∀ ( a a_1 : Register ) , ( ( OAI.MatrixMultiplication.Arithmetic.Gate.cost ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.sub [F, Input] F Input a a_1 ) ) = 1 ) ) ) ∧ ( ( ∀ ( a a_1 : Register ) , ( ( OAI.MatrixMultiplication.Arithmetic.Gate.cost ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.mul [F, Input] F Input a a_1 ) ) = 1 ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Program">
+            <h3><em>straight-line program</em> <code>OAI.MatrixMultiplication.Arithmetic.Program</code></h3>
+            <div class="reading"><p>Let F and Input be types in universes u_1 and u_2, respectively.</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program-nil" title="OAI.MatrixMultiplication.Arithmetic.Program.nil"><em>empty program</em></a>(F, Input) is an element of <em title="OAI.MatrixMultiplication.Arithmetic.Program">straight-line program</em>(F, Input, 0).</li><li>Let r ∈ ℕ. Let p be an element of <em title="OAI.MatrixMultiplication.Arithmetic.Program">straight-line program</em>(F, Input, r). Let g be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, {0, …, r − 1}). Then <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program-step" title="OAI.MatrixMultiplication.Arithmetic.Program.step"><em>program extension</em></a>(p, g) is an element of <em title="OAI.MatrixMultiplication.Arithmetic.Program">straight-line program</em>(F, Input, r + 1).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Program</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Program</code><pre><code>inductive Program (F Input : Type*) : ℕ → Type _ where
+  | nil : Program F Input 0
+  | step {r : ℕ} : Program F Input r → Gate F Input (Fin r) → Program F Input (r + 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L33">ComparatorChallenges/MatrixExponent.lean, line 33</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) , ( ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Program F Input 0 ) ( ir_named% OAI.MatrixMultiplication.Arithmetic.Program.nil [F, Input] F Input ) ) ) ∧ ( ∀ ( r : ℕ ) , ∀ ( p : ( OAI.MatrixMultiplication.Arithmetic.Program F Input r ) ) , ∀ ( g : ( OAI.MatrixMultiplication.Arithmetic.Gate F Input ( Fin r ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Program F Input ( r + 1 ) ) ( OAI.MatrixMultiplication.Arithmetic.Program.step p g ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>empty program</em> and <em>program extension</em></summary>
+            <div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Program-nil">
+            <h3><em>empty program</em> <code>OAI.MatrixMultiplication.Arithmetic.Program.nil</code></h3>
+            <div class="reading"><p>Let F and Input be types in universes u_1 and u_2, respectively.</p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Program.nil">empty program</em>(F, Input) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program" title="OAI.MatrixMultiplication.Arithmetic.Program"><em>straight-line program</em></a>(F, Input, 0).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">nil</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Program.nil</code><pre><code>  | nil : Program F Input 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L34">ComparatorChallenges/MatrixExponent.lean, line 34</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Program F Input 0 ) ( ir_named% OAI.MatrixMultiplication.Arithmetic.Program.nil [F, Input] F Input ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Program-step">
+            <h3><em>program extension</em> <code>OAI.MatrixMultiplication.Arithmetic.Program.step</code></h3>
+            <div class="reading"><p>Let F and Input be types in universes u_1 and u_2, respectively. Let r ∈ ℕ. Let p be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program" title="OAI.MatrixMultiplication.Arithmetic.Program"><em>straight-line program</em></a>(F, Input, r). Let g be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, {0, …, r − 1}).</p>
+<p>Then <em title="OAI.MatrixMultiplication.Arithmetic.Program.step">program extension</em>(p, g) is an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program" title="OAI.MatrixMultiplication.Arithmetic.Program"><em>straight-line program</em></a>(F, Input, r + 1).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">step</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Program.step</code><pre><code>  | step {r : ℕ} : Program F Input r → Gate F Input (Fin r) → Program F Input (r + 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L35">ComparatorChallenges/MatrixExponent.lean, line 35</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) , ∀ ( r : ℕ ) , ∀ ( p : ( OAI.MatrixMultiplication.Arithmetic.Program F Input r ) ) , ∀ ( g : ( OAI.MatrixMultiplication.Arithmetic.Gate F Input ( Fin r ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.Program F Input ( r + 1 ) ) ( OAI.MatrixMultiplication.Arithmetic.Program.step p g ) )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-Program-cost">
+            <h3><em>program cost</em> <code>OAI.MatrixMultiplication.Arithmetic.Program.cost</code></h3>
+            <div class="reading"><p>Let F and Input be types in universes u_1 and u_2, respectively.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.MatrixMultiplication.Arithmetic.Program.cost">program cost</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program-nil" title="OAI.MatrixMultiplication.Arithmetic.Program.nil"><em>empty program</em></a>(F, Input)) = 0.</li><li>Let n ∈ ℕ. Let p be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program" title="OAI.MatrixMultiplication.Arithmetic.Program"><em>straight-line program</em></a>(F, Input, n). Let g be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, Input, {0, …, n − 1}). Then<div class="display"><em title="OAI.MatrixMultiplication.Arithmetic.Program.cost">program cost</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program-step" title="OAI.MatrixMultiplication.Arithmetic.Program.step"><em>program extension</em></a>(p, g)) = <em title="OAI.MatrixMultiplication.Arithmetic.Program.cost">program cost</em>(p) + <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-cost" title="OAI.MatrixMultiplication.Arithmetic.Gate.cost"><em>gate cost</em></a>(g).</div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">cost</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.Program.cost</code><pre><code>def cost : {r : ℕ} → Program F Input r → ℕ
+  | 0, .nil =&gt; 0
+  | _ + 1, .step p g =&gt; p.cost + g.cost</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L41">ComparatorChallenges/MatrixExponent.lean, line 41</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( Input : Type u_2 ) , ( ( ( OAI.MatrixMultiplication.Arithmetic.Program.cost ( ir_named% OAI.MatrixMultiplication.Arithmetic.Program.nil [F, Input] F Input ) ) = 0 ) ) ∧ ( ∀ ( n : ℕ ) , ∀ ( p : ( OAI.MatrixMultiplication.Arithmetic.Program F Input n ) ) , ∀ ( g : ( OAI.MatrixMultiplication.Arithmetic.Gate F Input ( Fin n ) ) ) , ( ( OAI.MatrixMultiplication.Arithmetic.Program.cost ( OAI.MatrixMultiplication.Arithmetic.Program.step p g ) ) = ( ( OAI.MatrixMultiplication.Arithmetic.Program.cost p ) + ( OAI.MatrixMultiplication.Arithmetic.Gate.cost g ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-MatrixInput">
+            <h3><em>matrix entry index</em> <code>OAI.MatrixMultiplication.Arithmetic.MatrixInput</code></h3>
+            <div class="reading"><p>Let a, b and c be natural numbers.</p>
+<p>By definition, elements of <em title="OAI.MatrixMultiplication.Arithmetic.MatrixInput">matrix entry index</em>(a, b, c) are elements of ({0, …, a − 1} × {0, …, b − 1}) ⊕ ({0, …, b − 1} × {0, …, c − 1}).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MatrixInput</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.MatrixInput</code><pre><code>abbrev MatrixInput (a b c : ℕ) := (Fin a × Fin b) ⊕ (Fin b × Fin c)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L47">ComparatorChallenges/MatrixExponent.lean, line 47</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( a b c : ℕ ) , ( ( OAI.MatrixMultiplication.Arithmetic.MatrixInput a b c ) = ( ( ( Fin a ) × ( Fin b ) ) ⊕ ( ( Fin b ) × ( Fin c ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm">
+            <h3><em>matrix multiplication algorithm</em> <code>OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm</code></h3>
+            <div class="reading"><p>Let F be a type. Let a, b, c and registers be natural numbers. Let program be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program" title="OAI.MatrixMultiplication.Arithmetic.Program"><em>straight-line program</em></a>(F, <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixInput" title="OAI.MatrixMultiplication.Arithmetic.MatrixInput"><em>matrix entry index</em></a>(a, b, c), registers). Let output be a function from {0, …, a − 1} and {0, …, c − 1} to {0, …, registers − 1}.</p>
+<p>Together, these make the element of <em title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm">matrix multiplication algorithm</em>(F, a, b, c) whose <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.registers"><em>number of registers</em></a> is registers, whose <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program"><em>underlying program</em></a> is program and whose <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.output"><em>output register</em></a> is output.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MatrixAlgorithm</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm</code><pre><code>structure MatrixAlgorithm (F : Type*) (a b c : ℕ) where
+  registers : ℕ
+  program : Program F (MatrixInput a b c) registers
+  output : Fin a → Fin c → Fin registers</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L49">ComparatorChallenges/MatrixExponent.lean, line 49</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type _ ) , ∀ ( a b c registers : ℕ ) , ∀ ( program : ( OAI.MatrixMultiplication.Arithmetic.Program F ( OAI.MatrixMultiplication.Arithmetic.MatrixInput a b c ) registers ) ) , ∀ ( output : ( ( Fin a ) → ( Fin c ) → ( Fin registers ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm F a b c ) ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.mk ( registers := registers ) ( program := program ) ( output := output ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>mk</em> and its fields <em>number of registers</em>, <em>underlying program</em> and <em>output register</em></summary>
+            <div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-mk">
+            <h3><em>mk</em> <code>OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.mk</code></h3>
+            <div class="reading"><p><em title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.mk">mk</em> is the constructor of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a>: the entry of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.mk</code><pre><code>structure MatrixAlgorithm (F : Type*) (a b c : ℕ) where
+  registers : ℕ
+  program : Program F (MatrixInput a b c) registers
+  output : Fin a → Fin c → Fin registers</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L49">ComparatorChallenges/MatrixExponent.lean, line 49</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-registers">
+            <h3><em>number of registers</em> <code>OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.registers</code></h3>
+            <div class="reading"><p><em title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.registers">number of registers</em> is a field of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a>: the entry of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">registers</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.registers</code><pre><code>  registers : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L50">ComparatorChallenges/MatrixExponent.lean, line 50</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-program">
+            <h3><em>underlying program</em> <code>OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program</code></h3>
+            <div class="reading"><p><em title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program">underlying program</em> is a field of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a>: the entry of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">program</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program</code><pre><code>  program : Program F (MatrixInput a b c) registers</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L51">ComparatorChallenges/MatrixExponent.lean, line 51</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-output">
+            <h3><em>output register</em> <code>OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.output</code></h3>
+            <div class="reading"><p><em title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.output">output register</em> is a field of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a>: the entry of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">output</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.output</code><pre><code>  output : Fin a → Fin c → Fin registers</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L52">ComparatorChallenges/MatrixExponent.lean, line 52</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-cost">
+            <h3><em>arithmetic cost</em> <code>OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.cost</code></h3>
+            <div class="reading"><p>Let F be a type. Let a, b and c be natural numbers. Let P be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a>(F, a, b, c).</p>
+<p>By definition, <em title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.cost">arithmetic cost</em>(P) = <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program-cost" title="OAI.MatrixMultiplication.Arithmetic.Program.cost"><em>program cost</em></a>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program"><em>underlying program</em></a>(P)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">cost</code></summary>
+              <div class="source"><code class="name">OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.cost</code><pre><code>def cost (P : MatrixAlgorithm F a b c) : ℕ := P.program.cost</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L58">ComparatorChallenges/MatrixExponent.lean, line 58</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type _ ) , ∀ ( a b c : ℕ ) , ∀ ( P : ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm F a b c ) ) , ( ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.cost P ) = ( OAI.MatrixMultiplication.Arithmetic.Program.cost ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program P ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-gatePolynomial">
+            <h3><em>gate polynomial</em> <code>OAI.LinearAlgebra.SpectralBooks.gatePolynomial</code></h3>
+            <div class="reading"><p>Let F, I and R be types in universes u_1, u_2 and u_3, respectively. Assume that F is a <a class="label" href="#label-CommRing" title="CommRing"><em>commutative ring</em></a>. Let g be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, I, R). Let v be a function from R to <a class="label" href="#label-MvPolynomial" title="MvPolynomial"><em>multivariate polynomial ring</em></a>(I, F).</p>
+<p>Then</p><div class="display cases"><span><em title="OAI.LinearAlgebra.SpectralBooks.gatePolynomial">gate polynomial</em>(g, v) =</span><span class="brace" style="transform:scaleY(3.4)">{</span><table><tr><td>(<a class="label" href="#label-MvPolynomial-C" title="MvPolynomial.C"><em>constant polynomial</em></a>)(c)</td><td>if g = <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-constant" title="OAI.MatrixMultiplication.Arithmetic.Gate.constant"><em>constant gate</em></a>(I, R, c), <a class="label" href="#label-MvPolynomial-X" title="MvPolynomial.X"><em>polynomial variable</em></a>(i) if g = <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-input" title="OAI.MatrixMultiplication.Arithmetic.Gate.input"><em>input gate</em></a>(F, R, i), v(i) + v(j) if g = <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-add" title="OAI.MatrixMultiplication.Arithmetic.Gate.add"><em>addition gate</em></a>(F, I, i, j), v(i) − v(j) if g = <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-sub" title="OAI.MatrixMultiplication.Arithmetic.Gate.sub"><em>subtraction gate</em></a>(F, I, i, j),</td></tr><tr><td>v(i) · v(j)</td><td>if g = <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-mul" title="OAI.MatrixMultiplication.Arithmetic.Gate.mul"><em>multiplication gate</em></a>(F, I, i, j).</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">gatePolynomial</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.gatePolynomial</code><p class="doc"><span>Docstring.</span> The polynomial produced at one gate from the polynomials in its registers.</p><pre><code>def gatePolynomial (g : Gate F I R) (v : R → MvPolynomial I F) : MvPolynomial I F :=
+  g.casesOn (fun c =&gt; C c) (fun i =&gt; X i)
+    (fun i j =&gt; v i + v j) (fun i j =&gt; v i - v j) (fun i j =&gt; v i * v j)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L76">ComparatorChallenges/MatrixExponent.lean, line 76</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( I : Type u_2 ) ( R : Type u_3 ) , ∀ [ CommRing F ] , ∀ ( g : ( OAI.MatrixMultiplication.Arithmetic.Gate F I R ) ) , ∀ ( v : ( R → ( MvPolynomial I F ) ) ) , ( ( OAI.LinearAlgebra.SpectralBooks.gatePolynomial g v ) = ( match g with | ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.constant [Input, Register] I R c ) =&gt; ( MvPolynomial.C c ) | ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.input [F, Register] F R i ) =&gt; ( MvPolynomial.X i ) | ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.add [F, Input] F I i j ) =&gt; ( ( v i ) + ( v j ) ) | ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.sub [F, Input] F I i j ) =&gt; ( ( v i ) - ( v j ) ) | ( ir_named% OAI.MatrixMultiplication.Arithmetic.Gate.mul [F, Input] F I i j ) =&gt; ( ( v i ) * ( v j ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-registerPolynomial">
+            <h3><em>register polynomial</em> <code>OAI.LinearAlgebra.SpectralBooks.registerPolynomial</code></h3>
+            <div class="reading"><p>Let F and I be types in universes u_1 and u_2, respectively. Assume that F is a <a class="label" href="#label-CommRing" title="CommRing"><em>commutative ring</em></a>.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.LinearAlgebra.SpectralBooks.registerPolynomial">register polynomial</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program-nil" title="OAI.MatrixMultiplication.Arithmetic.Program.nil"><em>empty program</em></a>(F, I)) = <a class="label" href="#label-Fin-elim0" title="Fin.elim0"><em>empty function</em></a>.</li><li>Let r ∈ ℕ. Let p be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program" title="OAI.MatrixMultiplication.Arithmetic.Program"><em>straight-line program</em></a>(F, I, r). Let K = <em title="OAI.LinearAlgebra.SpectralBooks.registerPolynomial">register polynomial</em>(p). Let g be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Gate" title="OAI.MatrixMultiplication.Arithmetic.Gate"><em>gate</em></a>(F, I, {0, …, r − 1}). Then<div class="display"><em title="OAI.LinearAlgebra.SpectralBooks.registerPolynomial">register polynomial</em>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-Program-step" title="OAI.MatrixMultiplication.Arithmetic.Program.step"><em>program extension</em></a>(p, g)) = i ↦ <a class="label" href="#label-Fin-cases" title="Fin.cases"><em>extension at zero</em></a>(<a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-gatePolynomial" title="OAI.LinearAlgebra.SpectralBooks.gatePolynomial"><em>gate polynomial</em></a>(g, K), K, i).</div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">registerPolynomial</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.registerPolynomial</code><p class="doc"><span>Docstring.</span> Formal polynomial in each register of a straight-line program.</p><pre><code>def registerPolynomial : {r : ℕ} → Program F I r → Fin r → MvPolynomial I F
+  | _, .nil =&gt; Fin.elim0
+  | _, .step p g =&gt; Fin.cases (gatePolynomial g (registerPolynomial p)) (registerPolynomial p)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L81">ComparatorChallenges/MatrixExponent.lean, line 81</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type u_1 ) ( I : Type u_2 ) , ∀ [ CommRing F ] , ( ( ( OAI.LinearAlgebra.SpectralBooks.registerPolynomial ( ir_named% OAI.MatrixMultiplication.Arithmetic.Program.nil [F, Input] F I ) ) = Fin.elim0 ) ) ∧ ( ∀ ( r : ℕ ) , ∀ ( p : ( OAI.MatrixMultiplication.Arithmetic.Program F I r ) ) , let K := ( OAI.LinearAlgebra.SpectralBooks.registerPolynomial p ) ; ∀ ( g : ( OAI.MatrixMultiplication.Arithmetic.Gate F I ( Fin r ) ) ) , ( ( OAI.LinearAlgebra.SpectralBooks.registerPolynomial ( OAI.MatrixMultiplication.Arithmetic.Program.step p g ) ) = ( fun i =&gt; ( Fin.cases ( OAI.LinearAlgebra.SpectralBooks.gatePolynomial g K ) K i ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-FormalCorrect">
+            <h3><em>formally correct</em> <code>OAI.LinearAlgebra.SpectralBooks.FormalCorrect</code></h3>
+            <div class="reading"><p>Let F be a type that is a <a class="label" href="#label-CommRing" title="CommRing"><em>commutative ring</em></a>. Let a, b and c be natural numbers. Let P be an element of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a>(F, a, b, c).</p>
+<p>By definition, P is <em title="OAI.LinearAlgebra.SpectralBooks.FormalCorrect">formally correct</em> if and only if the following holds.</p>
+<p>Let i ∈ {0, …, a − 1}. Let k ∈ {0, …, c − 1}.</p>
+<p>Then</p><div class="display broken"><div><a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-registerPolynomial" title="OAI.LinearAlgebra.SpectralBooks.registerPolynomial"><em>register polynomial</em></a>(<a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program"><em>underlying program</em></a>(P), <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.output"><em>output register</em></a>(P, i, k))</div><div>= <span class="bigop big" title="over all j ∈ {0, …, b − 1}"><span class="above">b − 1</span><span class="sign">∑</span><span class="below">j = 0</span></span> (<a class="label" href="#label-MvPolynomial-X" title="MvPolynomial.X"><em>polynomial variable</em></a>(<a class="label" href="#label-Sum-inl" title="Sum.inl"><em>left injection</em></a>((i, j))) · <a class="label" href="#label-MvPolynomial-X" title="MvPolynomial.X"><em>polynomial variable</em></a>(<a class="label" href="#label-Sum-inr" title="Sum.inr"><em>right injection</em></a>((j, k)))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">FormalCorrect</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.FormalCorrect</code><p class="doc"><span>Docstring.</span> Formal correctness in the paper, including over a finite ground field.</p><pre><code>def FormalCorrect {a b c : ℕ} (P : MatrixAlgorithm F a b c) : Prop :=
+  ∀ i k, registerPolynomial P.program (P.output i k) =
+    ∑ j : Fin b, X (Sum.inl (i, j)) * X (Sum.inr (j, k))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L86">ComparatorChallenges/MatrixExponent.lean, line 86</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type _ ) [ CommRing F ] , ∀ ( a b c : ℕ ) , ∀ ( P : ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm F a b c ) ) , ( ( OAI.LinearAlgebra.SpectralBooks.FormalCorrect P ) ) ↔ ( ∀ ( i : ( Fin a ) ) , ∀ ( k : ( Fin c ) ) , ( ( OAI.LinearAlgebra.SpectralBooks.registerPolynomial ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.program P ) ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.output P i k ) ) = ( ∑ ( j : ( Fin b ) ) , ( ( MvPolynomial.X ( Sum.inl ( i , j ) ) ) * ( MvPolynomial.X ( Sum.inr ( j , k ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-wireDimension">
+            <h3><em>rounded-up power</em> <code>OAI.LinearAlgebra.SpectralBooks.wireDimension</code></h3>
+            <div class="reading"><p>Let N ∈ ℕ. Let w ∈ ℝ.</p>
+<p>By definition, <em title="OAI.LinearAlgebra.SpectralBooks.wireDimension">rounded-up power</em>(N, w) = <a class="label" href="#label-Nat-ceil" title="Nat.ceil"><em>natural ceiling</em></a>((N : ℝ)<sup>w</sup>).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">wireDimension</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.wireDimension</code><p class="doc"><span>Docstring.</span> The integer wire dimension at scale `N` and weight `w`.</p><pre><code>def wireDimension (N : ℕ) (w : ℝ) : ℕ := ⌈(N : ℝ) ^ w⌉₊</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L93">ComparatorChallenges/MatrixExponent.lean, line 93</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( N : ℕ ) , ∀ ( w : ℝ ) , ( ( OAI.LinearAlgebra.SpectralBooks.wireDimension N w ) = ( Nat.ceil ( ( N : ℝ ) ^ w ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-FormalAdmissibleExponent">
+            <h3><em>admissible exponent</em> <code>OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent</code></h3>
+            <div class="reading"><p>Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>. Let w12, w23, w31 and τ be real numbers.</p>
+<p>By definition, τ is an <em title="OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent">admissible exponent</em> over F for the weights (w12, w23, w31) if and only if the following holds.</p>
+<p>Let ε ∈ ℝ.</p>
+<p>Suppose that 0 &lt; ε.</p>
+<p>Then there is C ∈ ℝ with the following properties:</p><ul><li>0 &lt; C.</li><li>Let N ≥ 1. Then there is an element P of <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm"><em>matrix multiplication algorithm</em></a>(F, <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-wireDimension" title="OAI.LinearAlgebra.SpectralBooks.wireDimension"><em>rounded-up power</em></a>(N, w31), <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-wireDimension" title="OAI.LinearAlgebra.SpectralBooks.wireDimension"><em>rounded-up power</em></a>(N, w12), <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-wireDimension" title="OAI.LinearAlgebra.SpectralBooks.wireDimension"><em>rounded-up power</em></a>(N, w23)) such that P is <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-FormalCorrect" title="OAI.LinearAlgebra.SpectralBooks.FormalCorrect"><em>formally correct</em></a> and <a class="label" href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-cost" title="OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.cost"><em>arithmetic cost</em></a>(P) ≤ C · N<sup>τ + ε</sup>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">FormalAdmissibleExponent</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent</code><p class="doc"><span>Docstring.</span> Admissible exponents for the rounded rectangular formats, with positive slack.</p><pre><code>def FormalAdmissibleExponent (F : Type*) [Field F] (w12 w23 w31 τ : ℝ) : Prop :=
+  ∀ ε : ℝ, 0 &lt; ε → ∃ C : ℝ, 0 &lt; C ∧ ∀ N : ℕ, 1 ≤ N →
+    ∃ P : MatrixAlgorithm F (wireDimension N w31) (wireDimension N w12) (wireDimension N w23),
+      FormalCorrect P ∧ (P.cost : ℝ) ≤ C * (N : ℝ) ^ (τ + ε)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L96">ComparatorChallenges/MatrixExponent.lean, line 96</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type _ ) [ Field F ] , ∀ ( w12 w23 w31 τ : ℝ ) , ( ( OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent F w12 w23 w31 τ ) ) ↔ ( ∀ ( ε : ℝ ) , ∀ ( _ : ( 0 &lt; ε ) ) , ( ∃ C : ℝ , ( ( 0 &lt; C ) ) ∧ ( ∀ ( N : ℕ ) , ∀ ( _ : 1 ≤ N ) , ( ∃ P : ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm F ( OAI.LinearAlgebra.SpectralBooks.wireDimension N w31 ) ( OAI.LinearAlgebra.SpectralBooks.wireDimension N w12 ) ( OAI.LinearAlgebra.SpectralBooks.wireDimension N w23 ) ) , ( ( OAI.LinearAlgebra.SpectralBooks.FormalCorrect P ) ∧ ( ( OAI.MatrixMultiplication.Arithmetic.MatrixAlgorithm.cost P ) ≤ ( C * ( N ^ ( τ + ε ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-formalOmega">
+            <h3><em>matrix multiplication exponent</em> <code>OAI.LinearAlgebra.SpectralBooks.formalOmega</code></h3>
+            <div class="reading"><p>Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>. Let w12, w23 and w31 be real numbers.</p>
+<p>By definition, <em title="OAI.LinearAlgebra.SpectralBooks.formalOmega">matrix multiplication exponent</em>(F, w12, w23, w31) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {τ ∈ ℝ : τ is an <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-FormalAdmissibleExponent" title="OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent"><em>admissible exponent</em></a> over F for the weights (w12, w23, w31)}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">formalOmega</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.formalOmega</code><p class="doc"><span>Docstring.</span> The arithmetic exponent in base size `N` at three prescribed wire weights.</p><pre><code>def formalOmega (F : Type*) [Field F] (w12 w23 w31 : ℝ) : ℝ :=
+  sInf {τ : ℝ | FormalAdmissibleExponent F w12 w23 w31 τ}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L102">ComparatorChallenges/MatrixExponent.lean, line 102</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type _ ) [ Field F ] , ∀ ( w12 w23 w31 : ℝ ) , ( ( OAI.LinearAlgebra.SpectralBooks.formalOmega F w12 w23 w31 ) = ( InfSet.sInf { τ : ℝ | ( OAI.LinearAlgebra.SpectralBooks.FormalAdmissibleExponent F w12 w23 w31 τ ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-dualExponent">
+            <h3><em>dual exponent</em> <code>OAI.LinearAlgebra.SpectralBooks.dualExponent</code></h3>
+            <div class="reading"><p>Let ω be a function from ℝ to ℝ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.LinearAlgebra.SpectralBooks.dualExponent">dual exponent</em>(ω) = <a class="label" href="#label-SupSet-sSup" title="SupSet.sSup"><em>supremum</em></a>((the set of t ∈ the closed interval [0, 1] such that ω(t) = 2)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dualExponent</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.dualExponent</code><p class="doc"><span>Docstring.</span> The supremum of the weights in `[0, 1]` at which the cost exponent is two.</p><pre><code>def dualExponent (ω : ℝ → ℝ) : ℝ :=
+  sSup {t : ℝ | t ∈ Set.Icc 0 1 ∧ ω t = 2}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L110">ComparatorChallenges/MatrixExponent.lean, line 110</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( ω : ( ℝ → ℝ ) ) , ( ( OAI.LinearAlgebra.SpectralBooks.dualExponent ω ) = ( SupSet.sSup { t ∈ ( Set.Icc 0 1 ) | ( ( ω t ) = 2 ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-LinearAlgebra-SpectralBooks-formalAlpha">
+            <h3><em>dual matrix multiplication exponent</em> <code>OAI.LinearAlgebra.SpectralBooks.formalAlpha</code></h3>
+            <div class="reading"><p>Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>.</p>
+<p>By definition,</p><div class="display"><em title="OAI.LinearAlgebra.SpectralBooks.formalAlpha">dual matrix multiplication exponent</em>(F) = <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-dualExponent" title="OAI.LinearAlgebra.SpectralBooks.dualExponent"><em>dual exponent</em></a>(<a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-formalOmega" title="OAI.LinearAlgebra.SpectralBooks.formalOmega"><em>matrix multiplication exponent</em></a>(F, 1, 1)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">formalAlpha</code></summary>
+              <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.formalAlpha</code><p class="doc"><span>Docstring.</span> The dual exponent for formal arithmetic matrix multiplication at weights `(1,1,t)`.</p><pre><code>def formalAlpha (F : Type*) [Field F] : ℝ := dualExponent (formalOmega F 1 1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L114">ComparatorChallenges/MatrixExponent.lean, line 114</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( F : Type _ ) [ Field F ] , ( ( OAI.LinearAlgebra.SpectralBooks.formalAlpha F ) = ( OAI.LinearAlgebra.SpectralBooks.dualExponent ( OAI.LinearAlgebra.SpectralBooks.formalOmega F 1 1 ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="square-exponent" aria-labelledby="square-exponent-title">
+  <h2 id="square-exponent-title"><span class="locator"><code>square_exponent</code></span> <span class="title">Exact square exponent</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/107.md">lean/docs/107.md</a>, “Scope”</span></h3>
+    <blockquote><p>Over every field <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>F</mi><annotation encoding="application/x-tex">F</annotation></semantics></math>, the square matrix multiplication exponent is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo>;</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>9</mn><mi>/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">\omega(F;1,1,1)=9/4</annotation></semantics></math>. The dual exponent, the supremum of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>∈</mo><mo stretchy="false" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">]</mo></mrow><annotation encoding="application/x-tex">t\in[0,1]</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo>;</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>,</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\omega(F;1,1,t)=2</annotation></semantics></math>, is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">\alpha(F)=1/2</annotation></semantics></math>. The model counts additions, subtractions, and multiplications in division-free programs and requires formal polynomial identities even over finite fields.</p>
+<p>Write the positive weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math> in decreasing order as <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>≥</mo><mi>y</mi><mo>≥</mo><mi>z</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x\ge y\ge z&gt;0</annotation></semantics></math>. Then</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>F</mi><mo>;</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>,</mo><mi>c</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mfrac><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi mathvariant="normal">max</mi><mrow><mo stretchy="true" form="prefix">(</mo><mn>0</mn><mo>,</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mi>z</mi><mo>−</mo><mi>x</mi><mi>y</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow><mn>2</mn></msup><mrow><mn>4</mn><mi>x</mi><mi>y</mi><mi>z</mi></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\omega(F;a,b,c)=x+y+\frac{\left[\max\left(0,(x+y)z-xy\right)\right]^2}{4xyz}.</annotation></semantics></math></p></blockquote><details class="terms"><summary>The papers of result 107 (4)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026/Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026.pdf">Complex Matrix Multiplication Below 2.258 and Rectangular Bounds</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026/Staggered-extraction-for-exact-matrix-multiplication-over-every-field-September-24-2026.pdf">Staggered extraction for exact matrix multiplication over every field</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/paper.pdf">The matrix multiplication exponent is nine fourths</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf">Euclidean geometry in the asymptotic spectrum of tensors</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.LinearAlgebra.SpectralBooks.square_exponent"><p>Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-formalOmega" title="OAI.LinearAlgebra.SpectralBooks.formalOmega"><em>matrix multiplication exponent</em></a>(F, 1, 1, 1) = 9 / 4.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">square_exponent</code></summary>
+    <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.square_exponent</code><p class="doc"><span>Docstring.</span> The square matrix multiplication exponent over every field.</p><pre><code>theorem square_exponent (F : Type*) [Field F] : formalOmega F 1 1 1 = (9 : ℝ) / 4</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L107">ComparatorChallenges/MatrixExponent.lean, line 107</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( F : Type _ ) [ Field F ] , ( ( OAI.LinearAlgebra.SpectralBooks.formalOmega F 1 1 1 ) = ( 9 / 4 ) )</code></pre></div>
+  </details>
+</article>
+<article id="dual-exponent" aria-labelledby="dual-exponent-title">
+  <h2 id="dual-exponent-title"><span class="locator"><code>dual_exponent</code></span> <span class="title">Exact dual exponent</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/107.md">lean/docs/107.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 107 is quoted under <a href="#square-exponent"><code>square_exponent</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.LinearAlgebra.SpectralBooks.dual_exponent"><p>Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-formalAlpha" title="OAI.LinearAlgebra.SpectralBooks.formalAlpha"><em>dual matrix multiplication exponent</em></a>(F) = 1 / 2.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">dual_exponent</code></summary>
+    <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.dual_exponent</code><p class="doc"><span>Docstring.</span> The dual matrix multiplication exponent over every field.</p><pre><code>theorem dual_exponent (F : Type*) [Field F] : formalAlpha F = (1 : ℝ) / 2</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L118">ComparatorChallenges/MatrixExponent.lean, line 118</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( F : Type _ ) [ Field F ] , ( ( OAI.LinearAlgebra.SpectralBooks.formalAlpha F ) = ( 1 / 2 ) )</code></pre></div>
+  </details>
+</article>
+<article id="rectangular-exponent" aria-labelledby="rectangular-exponent-title">
+  <h2 id="rectangular-exponent-title"><span class="locator"><code>rectangular_exponent</code></span> <span class="title">Exact rectangular exponent</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/107.md">lean/docs/107.md</a>, “Scope”</span></h3>
+    <p class="hint">The scope of result 107 is quoted under <a href="#square-exponent"><code>square_exponent</code></a> above.</p>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.LinearAlgebra.SpectralBooks.rectangular_exponent"><p>Let F be a type that is a <a class="label" href="#label-Field" title="Field"><em>field</em></a>. Let a, b and c be real numbers. Let A = max(a, 0). Let B = max(b, 0). Let C = max(c, 0). Let x = max(A, max(B, C)). Let z = min(A, min(B, C)). Let y = A + B + C − x − z.</p>
+<p>Then</p><div class="display"><a class="label" href="#def-OAI-LinearAlgebra-SpectralBooks-formalOmega" title="OAI.LinearAlgebra.SpectralBooks.formalOmega"><em>matrix multiplication exponent</em></a>(F, a, b, c) = x + y + max((x + y) · z − x · y, 0)<sup>2</sup> / (4 · x · y · z).</div></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">rectangular_exponent</code></summary>
+    <div class="source"><code class="name">OAI.LinearAlgebra.SpectralBooks.rectangular_exponent</code><p class="doc"><span>Docstring.</span> The exact rectangular exponent with the nonnegative parts of the weights sorted in descending order. On coordinate planes the correction term is zero.</p><pre><code>theorem rectangular_exponent (F : Type*) [Field F] (a b c : ℝ) :
+    formalOmega F a b c =
+      let A := max a 0
+      let B := max b 0
+      let C := max c 0
+      let x := max A (max B C)
+      let z := min A (min B C)
+      let y := A + B + C - x - z
+      x + y + (max ((x + y) * z - x * y) 0) ^ 2 / (4 * x * y * z)</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L123">ComparatorChallenges/MatrixExponent.lean, line 123</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>∀ ( F : Type _ ) [ Field F ] , ∀ ( a b c : ℝ ) , let A := ( Max.max a 0 ) ; let B := ( Max.max b 0 ) ; let C := ( Max.max c 0 ) ; let x := ( Max.max A ( Max.max B C ) ) ; let z := ( Min.min A ( Min.min B C ) ) ; let y := ( ( ( ( A + B ) + C ) - x ) - z ) ; ( ( OAI.LinearAlgebra.SpectralBooks.formalOmega F a b c ) = ( ( x + y ) + ( ( ( Max.max ( ( ( x + y ) * z ) - ( x * y ) ) 0 ) ^ 2 ) / ( ( ( 4 * x ) * y ) * z ) ) ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (38)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-MatrixMultiplication-Arithmetic-Gate-add"><td><em>addition gate</em></td><td>a gate adding two registers</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Gate.<wbr>add</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-add">IR definition</a></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-FormalAdmissibleExponent"><td><em>admissible exponent</em></td><td>τ is an admissible exponent over F for the weights (a, b, c) when each ε &gt; 0 has a C &gt; 0 such that, for every N ≥ 1, the product of a ⌈N^c⌉ × ⌈N^a⌉ matrix by a ⌈N^a⌉ × ⌈N^b⌉ matrix is computed by a formally correct straight-line program with at most C · N^(τ + ε) arithmetic operations (this order of the dimensions differs from the usual format ⟨N^a, N^b, N^c⟩; a known fact, not part of the definition: the exponent does not change under permuting the format)</td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>FormalAdmissibleExponent</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-FormalAdmissibleExponent">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L97">ComparatorChallenges/MatrixExponent.lean, line 97</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-cost"><td><em>arithmetic cost</em></td><td>the number of additions, subtractions and multiplications of the algorithm's program</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>MatrixAlgorithm.<wbr>cost</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-cost">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L58">ComparatorChallenges/MatrixExponent.lean, line 58</a></td></tr><tr id="label-CommRing"><td><em>commutative ring</em></td><td>a commutative ring</td><td><code>CommRing</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Ring/Defs.lean#L414">Mathlib/Algebra/Ring/Defs.lean, line 414</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Gate-constant"><td><em>constant gate</em></td><td>a gate giving a constant of F</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Gate.<wbr>constant</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-constant">IR definition</a></td></tr><tr id="label-MvPolynomial-C"><td><em>constant polynomial</em></td><td>the constant polynomial with the given value</td><td><code>MvPolynomial.<wbr>C</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Basic.lean#L105">Mathlib/Algebra/MvPolynomial/Basic.lean, line 105</a></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-dualExponent"><td><em>dual exponent</em></td><td></td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>dualExponent</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-dualExponent">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L111">ComparatorChallenges/MatrixExponent.lean, line 111</a></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-formalAlpha"><td><em>dual matrix multiplication exponent</em></td><td>α(F): the supremum of the t in [0, 1] with ω(F; 1, 1, t) = 2</td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>formalAlpha</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-formalAlpha">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L115">ComparatorChallenges/MatrixExponent.lean, line 115</a></td></tr><tr id="label-Fin-elim0"><td><em>empty function</em></td><td>the function on the empty set {0, …, −1}</td><td><code>Fin.<wbr>elim0</code></td><td></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Program-nil"><td><em>empty program</em></td><td>the program with no registers</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Program.<wbr>nil</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Program-nil">IR definition</a></td></tr><tr id="label-Fin-cases"><td><em>extension at zero</em></td><td>cases(z, s): the function on {0, …, n} with value z at 0 and s(i) at i + 1</td><td><code>Fin.<wbr>cases</code></td><td></td></tr><tr id="label-Field"><td><em>field</em></td><td></td><td><code>Field</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Field/Defs.lean#L180">Mathlib/Algebra/Field/Defs.lean, line 180</a></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-FormalCorrect"><td><em>formally correct</em></td><td>each output register holds, as a polynomial in the entries of the two matrices, the corresponding entry of their product</td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>FormalCorrect</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-FormalCorrect">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L87">ComparatorChallenges/MatrixExponent.lean, line 87</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Gate"><td><em>gate</em></td><td></td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Gate</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Gate">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L13">ComparatorChallenges/MatrixExponent.lean, line 13</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Gate-cost"><td><em>gate cost</em></td><td></td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Gate.<wbr>cost</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-cost">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L24">ComparatorChallenges/MatrixExponent.lean, line 24</a></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-gatePolynomial"><td><em>gate polynomial</em></td><td></td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>gatePolynomial</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-gatePolynomial">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L77">ComparatorChallenges/MatrixExponent.lean, line 77</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Gate-input"><td><em>input gate</em></td><td>a gate giving an input</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Gate.<wbr>input</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-input">IR definition</a></td></tr><tr id="label-Sum-inl"><td><em>left injection</em></td><td>an element of the first part of a disjoint union</td><td><code>Sum.<wbr>inl</code></td><td></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-MatrixInput"><td><em>matrix entry index</em></td><td>an entry (i, j) of the first matrix or an entry (j, k) of the second</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>MatrixInput</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixInput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L47">ComparatorChallenges/MatrixExponent.lean, line 47</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm"><td><em>matrix multiplication algorithm</em></td><td>a straight-line program over F whose inputs are the entries of an a × b and a b × c matrix, with a register chosen for each entry of the a × c output; it need not compute the product (that is the separate condition of formal correctness)</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>MatrixAlgorithm</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L49">ComparatorChallenges/MatrixExponent.lean, line 49</a></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-formalOmega"><td><em>matrix multiplication exponent</em></td><td>ω(F; a, b, c): the infimum of the admissible exponents τ, that is of those for which each ε &gt; 0 has a C &gt; 0 such that, for every N ≥ 1, the product of a ⌈N^c⌉ × ⌈N^a⌉ matrix by a ⌈N^a⌉ × ⌈N^b⌉ matrix over F is computed by a formally correct straight-line program with at most C · N^(τ + ε) arithmetic operations (this order of the dimensions differs from the usual format ⟨N^a, N^b, N^c⟩; a known fact, not part of the definition: the exponent does not change under permuting the format); the infimum is Lean's infimum in ℝ, which is 0 when no τ is admissible or the admissible τ are not bounded below</td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>formalOmega</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-formalOmega">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L103">ComparatorChallenges/MatrixExponent.lean, line 103</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-mk"><td><em>mk</em></td><td></td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>MatrixAlgorithm.<wbr>mk</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-mk">IR definition</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Gate-mul"><td><em>multiplication gate</em></td><td>a gate multiplying two registers</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Gate.<wbr>mul</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-mul">IR definition</a></td></tr><tr id="label-MvPolynomial"><td><em>multivariate polynomial ring</em></td><td>the polynomials in the variables I with coefficients in F</td><td><code>MvPolynomial</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Basic.lean#L82">Mathlib/Algebra/MvPolynomial/Basic.lean, line 82</a></td></tr><tr id="label-Nat-ceil"><td><em>natural ceiling</em></td><td>the least natural number at least x (0 for every x ≤ 0)</td><td><code>Nat.<wbr>ceil</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/Floor/Defs.lean#L121">Mathlib/Algebra/Order/Floor/Defs.lean, line 121</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-registers"><td><em>number of registers</em></td><td>the number of registers of the program</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>MatrixAlgorithm.<wbr>registers</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-registers">IR definition</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-output"><td><em>output register</em></td><td>the register holding entry (i, k) of the product</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>MatrixAlgorithm.<wbr>output</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-output">IR definition</a></td></tr><tr id="label-MvPolynomial-X"><td><em>polynomial variable</em></td><td>the variable with the given index, as a polynomial</td><td><code>MvPolynomial.<wbr>X</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/MvPolynomial/Basic.lean#L126">Mathlib/Algebra/MvPolynomial/Basic.lean, line 126</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Program-cost"><td><em>program cost</em></td><td></td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Program.<wbr>cost</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Program-cost">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L41">ComparatorChallenges/MatrixExponent.lean, line 41</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Program-step"><td><em>program extension</em></td><td>the program p followed by one more gate g, which computes a new register</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Program.<wbr>step</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Program-step">IR definition</a></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-registerPolynomial"><td><em>register polynomial</em></td><td></td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>registerPolynomial</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-registerPolynomial">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L82">ComparatorChallenges/MatrixExponent.lean, line 82</a></td></tr><tr id="label-Sum-inr"><td><em>right injection</em></td><td>an element of the second part of a disjoint union</td><td><code>Sum.<wbr>inr</code></td><td></td></tr><tr id="label-OAI-LinearAlgebra-SpectralBooks-wireDimension"><td><em>rounded-up power</em></td><td>⌈N^w⌉</td><td><code>OAI.<wbr>LinearAlgebra.<wbr>SpectralBooks.<wbr>wireDimension</code></td><td><a href="#def-OAI-LinearAlgebra-SpectralBooks-wireDimension">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L94">ComparatorChallenges/MatrixExponent.lean, line 94</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Program"><td><em>straight-line program</em></td><td>a sequence of gates, each computing a new register from an input, a constant or earlier registers</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Program</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Program">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/MatrixExponent.lean#L33">ComparatorChallenges/MatrixExponent.lean, line 33</a></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-Gate-sub"><td><em>subtraction gate</em></td><td>a gate computing register i minus register j (the first register minus the second)</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>Gate.<wbr>sub</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-Gate-sub">IR definition</a></td></tr><tr id="label-SupSet-sSup"><td><em>supremum</em></td><td>the supremum of a set; Lean's convention: for a set of reals that is empty or not bounded above it is 0</td><td><code>SupSet.<wbr>sSup</code></td><td></td></tr><tr id="label-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-program"><td><em>underlying program</em></td><td>the straight-line program of the algorithm</td><td><code>OAI.<wbr>MatrixMultiplication.<wbr>Arithmetic.<wbr>MatrixAlgorithm.<wbr>program</code></td><td><a href="#def-OAI-MatrixMultiplication-Arithmetic-MatrixAlgorithm-program">IR definition</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/MatrixExponent.md">the checked readings</a> (SHA-256 <code>912f71536394…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 300 of 300 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/107.md">lean/docs/107.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

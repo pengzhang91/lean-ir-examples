@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>KServer · Optimal-order randomized k-server on arbitrary metrics (result 110) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page KServer &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Optimal-order randomized k-server on arbitrary metrics (result 110)</h1>
+      <p class="authors">ComparatorChallenges/KServer.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main-theorem"><span>·</span>Squared-logarithmic randomized k-server on arbitrary metrics</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="NearSquareRootMultiplication.html">← NearSquareRootMultiplication</a><a href="index.html">All pages</a><a href="UniformKServer.html">UniformKServer →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let X be a type that is a <a class="label" href="#label-MetricSpace" title="MetricSpace"><em>metric space</em></a>. Let s be an element of <a class="label" href="#def-OAI-KServer-Configuration" title="OAI.KServer.Configuration"><em>server configuration</em></a>(k, X).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (9)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-KServer-Configuration">
+            <h3><em>server configuration</em> <code>OAI.KServer.Configuration</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let X be a type.</p>
+<p>By definition, elements of <em title="OAI.KServer.Configuration">server configuration</em>(k, X) are functions from {0, …, k − 1} to X.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Configuration</code></summary>
+              <div class="source"><code class="name">OAI.KServer.Configuration</code><pre><code>abbrev Configuration (k : ℕ) (X : Type u) := Fin k → X</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L13">ComparatorChallenges/KServer.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( X : Type _ ) , ( ( OAI.KServer.Configuration k X ) = ( ( Fin k ) → X ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-LabelDistribution">
+            <h3><em>distribution over servers</em> <code>OAI.KServer.LabelDistribution</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.KServer.LabelDistribution">distribution over servers</em>(k) are members of (the set of functions probability from {0, …, k − 1} to ℝ such that (0 ≤ probability(label) for every label ∈ {0, …, k − 1}) and <span class="bigop" title="over all label ∈ {0, …, k − 1}"><span class="sign">∑</span><span class="limits"><span class="above">k − 1</span><span class="below">label = 0</span></span></span> probability(label) = 1).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">LabelDistribution</code></summary>
+              <div class="source"><code class="name">OAI.KServer.LabelDistribution</code><pre><code>def LabelDistribution (k : ℕ) :=
+  {probability : Fin k → ℝ //
+    (∀ label, 0 ≤ probability label) ∧ ∑ label, probability label = 1}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L15">ComparatorChallenges/KServer.lean, line 15</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ( ( OAI.KServer.LabelDistribution k ) = ( ↥ { probability : ( ( Fin k ) → ℝ ) | ( ( ∀ label : ( Fin k ) , ( 0 ≤ ( probability label ) ) ) ∧ ( ( ∑ ( label : ( Fin k ) ) , ( probability label ) ) = 1 ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-Policy">
+            <h3><em>policy</em> <code>OAI.KServer.Policy</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let X be a type.</p>
+<p>By definition, elements of <em title="OAI.KServer.Policy">policy</em>(k, X) are functions from lists of pairs in X × {0, …, k − 1} and X to <a class="label" href="#def-OAI-KServer-LabelDistribution" title="OAI.KServer.LabelDistribution"><em>distribution over servers</em></a>(k).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Policy</code></summary>
+              <div class="source"><code class="name">OAI.KServer.Policy</code><pre><code>abbrev Policy (k : ℕ) (X : Type u) :=
+  List (X × Fin k) → X → LabelDistribution k</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L19">ComparatorChallenges/KServer.lean, line 19</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( X : Type _ ) , ( ( OAI.KServer.Policy k X ) = ( ( List ( X × ( Fin k ) ) ) → X → ( OAI.KServer.LabelDistribution k ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-serve">
+            <h3><em>configuration after move</em> <code>OAI.KServer.serve</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let X be a type. Let s be an element of <a class="label" href="#def-OAI-KServer-Configuration" title="OAI.KServer.Configuration"><em>server configuration</em></a>(k, X). Let label ∈ {0, …, k − 1}. Let request be an element of X.</p>
+<p>By definition,</p><div class="display"><em title="OAI.KServer.serve">configuration after move</em>(s, label, request) = s with label sent to request.</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">serve</code></summary>
+              <div class="source"><code class="name">OAI.KServer.serve</code><pre><code>def serve {k : ℕ} {X : Type u} (s : Configuration k X)
+    (label : Fin k) (request : X) : Configuration k X :=
+  Function.update s label request</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L22">ComparatorChallenges/KServer.lean, line 22</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( X : Type _ ) , ∀ ( s : ( OAI.KServer.Configuration k X ) ) , ∀ ( label : ( Fin k ) ) , ∀ ( request : X ) , ( ( OAI.KServer.serve s label request ) = ( Function.update s label request ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-serviceCost">
+            <h3><em>service cost</em> <code>OAI.KServer.serviceCost</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>All of the following hold:</p><ul><li><em title="OAI.KServer.serviceCost">service cost</em>(s, [], x_2) = 0 for every function x_2 from {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>([]) − 1} to {0, …, k − 1}.</li><li>Let request be an element of X. Let requests be a word over X. Let labels be a function from {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(request, requests)) − 1} to {0, …, k − 1}. Then<div class="display broken"><div><em title="OAI.KServer.serviceCost">service cost</em>(s, <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(request, requests), labels)</div><div>= <a class="label" href="#label-Dist-dist" title="Dist.dist"><em>distance</em></a>(s(labels(0)), request) + <em title="OAI.KServer.serviceCost">service cost</em>(<a class="label" href="#def-OAI-KServer-serve" title="OAI.KServer.serve"><em>configuration after move</em></a>(s, labels(0), request), requests, (index ↦ labels(<a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(index)))).</div></div></li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let k ∈ ℕ. Let X be a type that is a <a class="label" href="#label-MetricSpace" title="MetricSpace"><em>metric space</em></a>. Let s be an element of <a class="label" href="#def-OAI-KServer-Configuration" title="OAI.KServer.Configuration"><em>server configuration</em></a>(k, X).</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.KServer.serviceCost">service cost</em>(s, [], x_2) = 0 for every function x_2 from {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>([]) − 1} to {0, …, k − 1}.</li><li>Let request be an element of X. Let requests be a word over X. Let labels be a function from {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(request, requests)) − 1} to {0, …, k − 1}. Then<div class="display broken"><div><em title="OAI.KServer.serviceCost">service cost</em>(s, <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(request, requests), labels)</div><div>= <a class="label" href="#label-Dist-dist" title="Dist.dist"><em>distance</em></a>(s(labels(0)), request) + <em title="OAI.KServer.serviceCost">service cost</em>(<a class="label" href="#def-OAI-KServer-serve" title="OAI.KServer.serve"><em>configuration after move</em></a>(s, labels(0), request), requests, (index ↦ labels(<a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(index)))).</div></div></li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">serviceCost</code></summary>
+              <div class="source"><code class="name">OAI.KServer.serviceCost</code><pre><code>def serviceCost {k : ℕ} {X : Type u} [MetricSpace X]
+    (s : Configuration k X) : (requests : List X) → (Fin requests.length → Fin k) → ℝ
+  | [], _ =&gt; 0
+  | request :: requests, labels =&gt;
+      dist (s (labels 0)) request +
+        serviceCost (serve s (labels 0) request) requests (fun index =&gt; labels index.succ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L26">ComparatorChallenges/KServer.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( X : Type _ ) [ MetricSpace X ] , ∀ ( s : ( OAI.KServer.Configuration k X ) ) , ( ( ∀ x_2 : ( ( Fin ( List.length [] ) ) → ( Fin k ) ) , ( ( OAI.KServer.serviceCost s [] x_2 ) = 0 ) ) ) ∧ ( ∀ ( request : X ) , ∀ ( requests : ( List X ) ) , ∀ ( labels : ( ( Fin ( List.length ( List.cons request requests ) ) ) → ( Fin k ) ) ) , ( ( OAI.KServer.serviceCost s ( List.cons request requests ) labels ) = ( ( Dist.dist ( s ( labels 0 ) ) request ) + ( OAI.KServer.serviceCost ( OAI.KServer.serve s ( labels 0 ) request ) requests ( fun index =&gt; ( labels ( Fin.succ index ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-pathProbability">
+            <h3><em>path probability</em> <code>OAI.KServer.pathProbability</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let X be a type. Let A be an element of <a class="label" href="#def-OAI-KServer-Policy" title="OAI.KServer.Policy"><em>policy</em></a>(k, X). Let history be a list of pairs in X × {0, …, k − 1}.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.KServer.pathProbability">path probability</em>(A, history, [], x_2) = 1 for every function x_2 from {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>([]) − 1} to {0, …, k − 1}.</li><li>Let request be an element of X. Let requests be a word over X. Let labels be a function from {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(request, requests)) − 1} to {0, …, k − 1}. Then<div class="display broken"><div><em title="OAI.KServer.pathProbability">path probability</em>(A, history, <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(request, requests), labels)</div><div>= <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying function</em></a>(A(history, request), labels(0)) · <em title="OAI.KServer.pathProbability">path probability</em>(A, history ++ [(request, labels(0))], requests, (index ↦ labels(<a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(index)))).</div></div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">pathProbability</code></summary>
+              <div class="source"><code class="name">OAI.KServer.pathProbability</code><pre><code>def pathProbability {k : ℕ} {X : Type u} (A : Policy k X)
+    (history : List (X × Fin k)) :
+    (requests : List X) → (Fin requests.length → Fin k) → ℝ
+  | [], _ =&gt; 1
+  | request :: requests, labels =&gt;
+      (A history request).val (labels 0) *
+        pathProbability A (history ++ [(request, labels 0)]) requests
+          (fun index =&gt; labels index.succ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L33">ComparatorChallenges/KServer.lean, line 33</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( X : Type _ ) , ∀ ( A : ( OAI.KServer.Policy k X ) ) , ∀ ( history : ( List ( X × ( Fin k ) ) ) ) , ( ( ∀ x_2 : ( ( Fin ( List.length [] ) ) → ( Fin k ) ) , ( ( OAI.KServer.pathProbability A history [] x_2 ) = 1 ) ) ) ∧ ( ∀ ( request : X ) , ∀ ( requests : ( List X ) ) , ∀ ( labels : ( ( Fin ( List.length ( List.cons request requests ) ) ) → ( Fin k ) ) ) , ( ( OAI.KServer.pathProbability A history ( List.cons request requests ) labels ) = ( ( Subtype.val ( A history request ) ( labels 0 ) ) * ( OAI.KServer.pathProbability A ( history ++ [ ( request , ( labels 0 ) ) ] ) requests ( fun index =&gt; ( labels ( Fin.succ index ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-expectedCost">
+            <h3><em>expected movement</em> <code>OAI.KServer.expectedCost</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let X be a type that is a <a class="label" href="#label-MetricSpace" title="MetricSpace"><em>metric space</em></a>. Let A be an element of <a class="label" href="#def-OAI-KServer-Policy" title="OAI.KServer.Policy"><em>policy</em></a>(k, X). Let s be an element of <a class="label" href="#def-OAI-KServer-Configuration" title="OAI.KServer.Configuration"><em>server configuration</em></a>(k, X). Let requests be a word over X.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.KServer.expectedCost">expected movement</em>(A, s, requests)</div><div>= the sum of (<a class="label" href="#def-OAI-KServer-pathProbability" title="OAI.KServer.pathProbability"><em>path probability</em></a>(A, [], requests, labels) · <a class="label" href="#def-OAI-KServer-serviceCost" title="OAI.KServer.serviceCost"><em>service cost</em></a>(s, requests, labels)) over all functions labels from {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(requests) − 1} to {0, …, k − 1}.</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">expectedCost</code></summary>
+              <div class="source"><code class="name">OAI.KServer.expectedCost</code><pre><code>def expectedCost {k : ℕ} {X : Type u} [MetricSpace X]
+    (A : Policy k X) (s : Configuration k X) (requests : List X) : ℝ :=
+  ∑ labels : Fin requests.length → Fin k,
+    pathProbability A [] requests labels * serviceCost s requests labels</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L42">ComparatorChallenges/KServer.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( X : Type _ ) [ MetricSpace X ] , ∀ ( A : ( OAI.KServer.Policy k X ) ) , ∀ ( s : ( OAI.KServer.Configuration k X ) ) , ∀ ( requests : ( List X ) ) , ( ( OAI.KServer.expectedCost A s requests ) = ( ∑ ( labels : ( ( Fin ( List.length requests ) ) → ( Fin k ) ) ) , ( ( OAI.KServer.pathProbability A [] requests labels ) * ( OAI.KServer.serviceCost s requests labels ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-optimalCost">
+            <h3><em>offline optimum</em> <code>OAI.KServer.optimalCost</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let requests be a word over X.</p>
+<p>By definition, <em title="OAI.KServer.optimalCost">offline optimum</em>(s, requests) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of <a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(<a class="label" href="#def-OAI-KServer-serviceCost" title="OAI.KServer.serviceCost"><em>service cost</em></a>(s, requests)).</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let k ∈ ℕ. Let X be a type that is a <a class="label" href="#label-MetricSpace" title="MetricSpace"><em>metric space</em></a>. Let s be an element of <a class="label" href="#def-OAI-KServer-Configuration" title="OAI.KServer.Configuration"><em>server configuration</em></a>(k, X). Let requests be a word over X.</p>
+<p>By definition, <em title="OAI.KServer.optimalCost">offline optimum</em>(s, requests) = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of <a class="label" href="#label-Set-range" title="Set.range"><em>range</em></a>(<a class="label" href="#def-OAI-KServer-serviceCost" title="OAI.KServer.serviceCost"><em>service cost</em></a>(s, requests)).</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">optimalCost</code></summary>
+              <div class="source"><code class="name">OAI.KServer.optimalCost</code><pre><code>def optimalCost {k : ℕ} {X : Type u} [MetricSpace X]
+    (s : Configuration k X) (requests : List X) : ℝ :=
+  sInf (Set.range (serviceCost s requests))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L47">ComparatorChallenges/KServer.lean, line 47</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( X : Type _ ) [ MetricSpace X ] , ∀ ( s : ( OAI.KServer.Configuration k X ) ) , ∀ ( requests : ( List X ) ) , ( ( OAI.KServer.optimalCost s requests ) = ( InfSet.sInf ( Set.range ( OAI.KServer.serviceCost s requests ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-KServer-MainStatement">
+            <h3><em>squared-logarithmic competitive ratio for randomized k-server</em> <code>OAI.KServer.MainStatement</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.KServer.MainStatement">squared-logarithmic competitive ratio for randomized k-server</em> holds if and only if the following holds.</p>
+<p>There is C ∈ ℝ with the following properties:</p><ul><li>0 &lt; C.</li><li>Let k ≥ 2. Let X be a type. Let m be an element of <a class="label" href="#label-MetricSpace" title="MetricSpace"><em>metric space</em></a>(X). Suppose that there is a function embedding from {0, …, k} to X such that embedding is injective. Let s be an element of <a class="label" href="#def-OAI-KServer-Configuration" title="OAI.KServer.Configuration"><em>server configuration</em></a>(k, X). There are an element A of <a class="label" href="#def-OAI-KServer-Policy" title="OAI.KServer.Policy"><em>policy</em></a>(k, X) and B ∈ ℝ with the following properties:<ul><li>0 ≤ B.</li><li>Suppose that s is injective. Then B = 0.</li><li><a class="label" href="#def-OAI-KServer-expectedCost" title="OAI.KServer.expectedCost"><em>expected movement</em></a>(A, s, requests) ≤ C · <a class="label" href="#label-Real-log" title="Real.log"><em>natural logarithm</em></a>(k + 1)<sup>2</sup> · <a class="label" href="#def-OAI-KServer-optimalCost" title="OAI.KServer.optimalCost"><em>offline optimum</em></a>(s, requests) + B for every word requests over X.</li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MainStatement</code></summary>
+              <div class="source"><code class="name">OAI.KServer.MainStatement</code><pre><code>def MainStatement : Prop :=
+  ∃ C : ℝ, 0 &lt; C ∧ ∀ (k : ℕ), 2 ≤ k →
+    ∀ (X : Type u) (_ : MetricSpace X),
+      (∃ embedding : Fin (k + 1) → X, Function.Injective embedding) →
+      ∀ s : Configuration k X,
+        ∃ A : Policy k X, ∃ B : ℝ,
+          0 ≤ B ∧ (Function.Injective s → B = 0) ∧
+          ∀ requests : List X,
+            expectedCost A s requests ≤
+              C * (Real.log (k + 1)) ^ 2 * optimalCost s requests + B</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L51">ComparatorChallenges/KServer.lean, line 51</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.KServer.MainStatement ) ↔ ( ( ∃ C : ℝ , ( ( 0 &lt; C ) ) ∧ ( ∀ ( k : ℕ ) , ∀ ( _ : 2 ≤ k ) , ∀ ( X : Type _ ) , ∀ ( m : ( MetricSpace X ) ) , ∀ ( _ : ( ∃ embedding : ( ( Fin ( k + 1 ) ) → X ) , ( Function.Injective embedding ) ) ) , ∀ ( s : ( OAI.KServer.Configuration k X ) ) , ( ∃ A : ( OAI.KServer.Policy k X ) , ∃ B : ℝ , ( ( 0 ≤ B ) ) ∧ ( ( ∀ ( _ : ( Function.Injective s ) ) , ( B = 0 ) ) ∧ ( ( ∀ requests : ( List X ) , ( ( OAI.KServer.expectedCost A s requests ) ≤ ( ( ( C * ( ( Real.log ( k + 1 ) ) ^ 2 ) ) * ( OAI.KServer.optimalCost s requests ) ) + B ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="main-theorem" aria-labelledby="main-theorem-title">
+  <h2 id="main-theorem-title"><span class="locator"><code>main_theorem</code></span> <span class="title">Squared-logarithmic randomized k-server on arbitrary metrics</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/110.md">lean/docs/110.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization proves an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O((\log(k+1))^2)</annotation></semantics></math> competitive ratio for randomized <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-server against oblivious finite request sequences. For every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math>, every metric space containing at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k+1</annotation></semantics></math> points, and every initial configuration, one policy works for all request sequences, including in infinite and unbounded spaces.</p>
+<p>The bound permits a configuration-dependent additive constant, which is zero when the initial server positions are distinct. The universal multiplicative constant is independent of the metric and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>.</p>
+<p>The formalization constructs one uniform randomized bit algorithm for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-server on finite rational metrics, for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">2\le k&lt;n</annotation></semantics></math>. Its expected movement on every oblivious finite request sequence is at most an absolute multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>k</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(\log(k+1))^2</annotation></semantics></math> times the offline optimum, plus a finite instance-dependent additive constant.</p>
+<p>Preprocessing is polynomial in the encoded input length, and each request is processed in time polynomial in that length and the binary length of the request counter. Every processed request returns a legal server index. The additive movement constant is not claimed to be polynomially bounded.</p></blockquote><details class="terms"><summary>The papers of result 110 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Squared-logarithmic-randomized-k-server-on-arbitrary-metrics-September-24-2026/Squared-logarithmic-randomized-k-server-on-arbitrary-metrics-September-24-2026.pdf">Squared-logarithmic randomized <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-server on arbitrary metrics</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Uniform-computation-of-the-squared-logarithmic-k-server-bound-September-24-2026/Uniform-computation-of-the-squared-logarithmic-k-server-bound-September-24-2026.pdf">Uniform computation of the squared-logarithmic <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-server bound</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.KServer.main_theorem"><p><a class="label" href="#def-OAI-KServer-MainStatement" title="OAI.KServer.MainStatement"><em>squared-logarithmic competitive ratio for randomized k-server</em></a> holds.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main_theorem</code></summary>
+    <div class="source"><code class="name">OAI.KServer.main_theorem</code><pre><code>theorem main_theorem : MainStatement.{u}</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L62">ComparatorChallenges/KServer.lean, line 62</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>OAI.KServer.MainStatement</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (18)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-KServer-serve"><td><em>configuration after move</em></td><td>the configuration after the given server moves onto the request, the other servers staying</td><td><code>OAI.<wbr>KServer.<wbr>serve</code></td><td><a href="#def-OAI-KServer-serve">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L22">ComparatorChallenges/KServer.lean, line 22</a></td></tr><tr id="label-Dist-dist"><td><em>distance</em></td><td>the distance of two points of a metric space</td><td><code>Dist.<wbr>dist</code></td><td></td></tr><tr id="label-OAI-KServer-LabelDistribution"><td><em>distribution over servers</em></td><td>a probability distribution on the server labels 0, ..., k-1: nonnegative weights summing to 1</td><td><code>OAI.<wbr>KServer.<wbr>LabelDistribution</code></td><td><a href="#def-OAI-KServer-LabelDistribution">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L15">ComparatorChallenges/KServer.lean, line 15</a></td></tr><tr id="label-OAI-KServer-expectedCost"><td><em>expected movement</em></td><td>the expected movement of a policy on a request sequence: over all sequences of server labels, the probability that the policy chooses them times the cost of serving the requests with them</td><td><code>OAI.<wbr>KServer.<wbr>expectedCost</code></td><td><a href="#def-OAI-KServer-expectedCost">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L42">ComparatorChallenges/KServer.lean, line 42</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-List-cons"><td><em>list with head</em></td><td>the list whose first entry is a, followed by the entries of l</td><td><code>List.<wbr>cons</code></td><td></td></tr><tr id="label-MetricSpace"><td><em>metric space</em></td><td></td><td><code>MetricSpace</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Topology/MetricSpace/Defs.lean#L70">Mathlib/Topology/MetricSpace/Defs.lean, line 70</a></td></tr><tr id="label-Real-log"><td><em>natural logarithm</em></td><td>the natural logarithm (Lean's log, with log 0 = 0 and log |x| for negative x)</td><td><code>Real.<wbr>log</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean#L44">Mathlib/Analysis/SpecialFunctions/Log/Basic.lean, line 44</a></td></tr><tr id="label-OAI-KServer-optimalCost"><td><em>offline optimum</em></td><td>the offline optimum: the least service cost of the request sequence over all choices of the server that serves each request</td><td><code>OAI.<wbr>KServer.<wbr>optimalCost</code></td><td><a href="#def-OAI-KServer-optimalCost">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L47">ComparatorChallenges/KServer.lean, line 47</a></td></tr><tr id="label-OAI-KServer-pathProbability"><td><em>path probability</em></td><td></td><td><code>OAI.<wbr>KServer.<wbr>pathProbability</code></td><td><a href="#def-OAI-KServer-pathProbability">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L33">ComparatorChallenges/KServer.lean, line 33</a></td></tr><tr id="label-OAI-KServer-Policy"><td><em>policy</em></td><td></td><td><code>OAI.<wbr>KServer.<wbr>Policy</code></td><td><a href="#def-OAI-KServer-Policy">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L19">ComparatorChallenges/KServer.lean, line 19</a></td></tr><tr id="label-Set-range"><td><em>range</em></td><td></td><td><code>Set.<wbr>range</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Set/Operations.lean#L173">Mathlib/Data/Set/Operations.lean, line 173</a></td></tr><tr id="label-OAI-KServer-Configuration"><td><em>server configuration</em></td><td>an initial configuration: the positions of the k servers, a map from the server labels 0, ..., k-1 to points; two servers may share a point</td><td><code>OAI.<wbr>KServer.<wbr>Configuration</code></td><td><a href="#def-OAI-KServer-Configuration">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L13">ComparatorChallenges/KServer.lean, line 13</a></td></tr><tr id="label-OAI-KServer-serviceCost"><td><em>service cost</em></td><td></td><td><code>OAI.<wbr>KServer.<wbr>serviceCost</code></td><td><a href="#def-OAI-KServer-serviceCost">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L26">ComparatorChallenges/KServer.lean, line 26</a></td></tr><tr id="label-OAI-KServer-MainStatement"><td><em>squared-logarithmic competitive ratio for randomized k-server</em></td><td>the source's claim: an O((log(k+1))^2) competitive ratio for randomized k-server against oblivious finite request sequences, on every metric space with at least k+1 points, with an additive constant that is zero when the initial server positions are distinct</td><td><code>OAI.<wbr>KServer.<wbr>MainStatement</code></td><td><a href="#def-OAI-KServer-MainStatement">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/KServer.lean#L51">ComparatorChallenges/KServer.lean, line 51</a></td></tr><tr id="label-Fin-succ"><td><em>successor</em></td><td>the next element: i + 1 in {0, ..., n}</td><td><code>Fin.<wbr>succ</code></td><td></td></tr><tr id="label-Subtype-val"><td><em>underlying function</em></td><td>the function underlying a probability distribution on the server labels</td><td><code>Subtype.<wbr>val</code></td><td></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/KServer.md">the checked readings</a> (SHA-256 <code>b85f72b1e35e…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/110.md">lean/docs/110.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>FixedClauseThreshold · Limiting random SAT thresholds, sharp variance and computability (result 235) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page FixedClauseThreshold &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Limiting random SAT thresholds, sharp variance and computability (result 235)</h1>
+      <p class="authors">ComparatorChallenges/FixedClauseThreshold.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>Limiting satisfiability threshold for every fixed k ≥ 3</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="SquareRootDegree.html">← SquareRootDegree</a><a href="index.html">All pages</a><a href="SATComputability.html">SATComputability →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (8)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources.</p>
+          <div class="definition" id="def-OAI-FixedClauseThreshold-Assignment">
+            <h3><em>assignment</em> <code>OAI.FixedClauseThreshold.Assignment</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, elements of <em title="OAI.FixedClauseThreshold.Assignment">assignment</em>(n) are functions from {0, …, n − 1} to Bool.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Assignment</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.Assignment</code><pre><code>abbrev Assignment (n : ℕ) := Fin n → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L21">ComparatorChallenges/FixedClauseThreshold.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.FixedClauseThreshold.Assignment n ) = ( ( Fin n ) → Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FixedClauseThreshold-ProperClause">
+            <h3><em>proper clause</em> <code>OAI.FixedClauseThreshold.ProperClause</code></h3>
+            <div class="reading"><p>Let n and k be natural numbers.</p>
+<p>By definition, elements of <em title="OAI.FixedClauseThreshold.ProperClause">proper clause</em>(n, k) are members of (the set of functions C from {0, …, n − 1} to optional elements of Bool such that (the number of i ∈ {0, …, n − 1} such that <a class="label" href="#label-Option-isSome" title="Option.isSome"><em>has a value</em></a>(C(i)) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>) = k).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ProperClause</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.ProperClause</code><pre><code>abbrev ProperClause (n k : ℕ) :=
+  { C : Fin n → Option Bool // (Finset.univ.filter fun i =&gt; (C i).isSome).card = k }</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L23">ComparatorChallenges/FixedClauseThreshold.lean, line 23</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n k : ℕ ) , ( ( OAI.FixedClauseThreshold.ProperClause n k ) = ( ↥ { C : ( ( Fin n ) → ( Option Bool ) ) | ( ( Finset.card ( Finset.filter ( fun ( i : ( Fin n ) ) =&gt; ( ( Option.isSome ( C i ) ) = Bool.true ) ) Finset.univ ) ) = k ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FixedClauseThreshold-Formula">
+            <h3><em>formula</em> <code>OAI.FixedClauseThreshold.Formula</code></h3>
+            <div class="reading"><p>Let n, k and m be natural numbers.</p>
+<p>By definition, elements of <em title="OAI.FixedClauseThreshold.Formula">formula</em>(n, k, m) are functions from {0, …, m − 1} to <a class="label" href="#def-OAI-FixedClauseThreshold-ProperClause" title="OAI.FixedClauseThreshold.ProperClause"><em>proper clause</em></a>(n, k).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Formula</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.Formula</code><pre><code>abbrev Formula (n k m : ℕ) := Fin m → ProperClause n k</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L26">ComparatorChallenges/FixedClauseThreshold.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n k m : ℕ ) , ( ( OAI.FixedClauseThreshold.Formula n k m ) = ( ( Fin m ) → ( OAI.FixedClauseThreshold.ProperClause n k ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FixedClauseThreshold-SatisfiesClause">
+            <h3><em>satisfies clause</em> <code>OAI.FixedClauseThreshold.SatisfiesClause</code></h3>
+            <div class="reading"><p>Let n and k be natural numbers. Let σ be an element of <a class="label" href="#def-OAI-FixedClauseThreshold-Assignment" title="OAI.FixedClauseThreshold.Assignment"><em>assignment</em></a>(n). Let C be an element of <a class="label" href="#def-OAI-FixedClauseThreshold-ProperClause" title="OAI.FixedClauseThreshold.ProperClause"><em>proper clause</em></a>(n, k).</p>
+<p>By definition, σ <em title="OAI.FixedClauseThreshold.SatisfiesClause">satisfies clause</em> C if and only if the following holds.</p>
+<p>There is i ∈ {0, …, n − 1} such that <a class="label" href="#label-Subtype-val" title="Subtype.val"><em>underlying element</em></a>(C, i) = <a class="label" href="#label-Option-some" title="Option.some"><em>some</em></a>(σ(i)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">SatisfiesClause</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.SatisfiesClause</code><pre><code>def SatisfiesClause {n k : ℕ} (σ : Assignment n) (C : ProperClause n k) : Prop :=
+  ∃ i : Fin n, C.val i = some (σ i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L28">ComparatorChallenges/FixedClauseThreshold.lean, line 28</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n k : ℕ ) , ∀ ( σ : ( OAI.FixedClauseThreshold.Assignment n ) ) , ∀ ( C : ( OAI.FixedClauseThreshold.ProperClause n k ) ) , ( ( OAI.FixedClauseThreshold.SatisfiesClause σ C ) ) ↔ ( ( ∃ i : ( Fin n ) , ( ( Subtype.val C i ) = ( Option.some ( σ i ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FixedClauseThreshold-Satisfies">
+            <h3><em>satisfies</em> <code>OAI.FixedClauseThreshold.Satisfies</code></h3>
+            <div class="reading"><p>Let n, k and m be natural numbers. Let σ be an element of <a class="label" href="#def-OAI-FixedClauseThreshold-Assignment" title="OAI.FixedClauseThreshold.Assignment"><em>assignment</em></a>(n). Let F be an element of <a class="label" href="#def-OAI-FixedClauseThreshold-Formula" title="OAI.FixedClauseThreshold.Formula"><em>formula</em></a>(n, k, m).</p>
+<p>By definition, σ <em title="OAI.FixedClauseThreshold.Satisfies">satisfies</em> F if and only if the following holds.</p>
+<p>Let j ∈ {0, …, m − 1}.</p>
+<p>Then σ <a class="label" href="#def-OAI-FixedClauseThreshold-SatisfiesClause" title="OAI.FixedClauseThreshold.SatisfiesClause"><em>satisfies clause</em></a> F(j).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Satisfies</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.Satisfies</code><pre><code>def Satisfies {n k m : ℕ} (σ : Assignment n) (F : Formula n k m) : Prop :=
+  ∀ j, SatisfiesClause σ (F j)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L31">ComparatorChallenges/FixedClauseThreshold.lean, line 31</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n k m : ℕ ) , ∀ ( σ : ( OAI.FixedClauseThreshold.Assignment n ) ) , ∀ ( F : ( OAI.FixedClauseThreshold.Formula n k m ) ) , ( ( OAI.FixedClauseThreshold.Satisfies σ F ) ) ↔ ( ∀ ( j : ( Fin m ) ) , ( OAI.FixedClauseThreshold.SatisfiesClause σ ( F j ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FixedClauseThreshold-Satisfiable">
+            <h3><em>satisfiable</em> <code>OAI.FixedClauseThreshold.Satisfiable</code></h3>
+            <div class="reading"><p>Let n, k and m be natural numbers. Let F be an element of <a class="label" href="#def-OAI-FixedClauseThreshold-Formula" title="OAI.FixedClauseThreshold.Formula"><em>formula</em></a>(n, k, m).</p>
+<p>By definition, F is <em title="OAI.FixedClauseThreshold.Satisfiable">satisfiable</em> if and only if the following holds.</p>
+<p>There is an element σ of <a class="label" href="#def-OAI-FixedClauseThreshold-Assignment" title="OAI.FixedClauseThreshold.Assignment"><em>assignment</em></a>(n) such that σ <a class="label" href="#def-OAI-FixedClauseThreshold-Satisfies" title="OAI.FixedClauseThreshold.Satisfies"><em>satisfies</em></a> F.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Satisfiable</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.Satisfiable</code><pre><code>def Satisfiable {n k m : ℕ} (F : Formula n k m) : Prop :=
+  ∃ σ : Assignment n, Satisfies σ F</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L34">ComparatorChallenges/FixedClauseThreshold.lean, line 34</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n k m : ℕ ) , ∀ ( F : ( OAI.FixedClauseThreshold.Formula n k m ) ) , ( ( OAI.FixedClauseThreshold.Satisfiable F ) ) ↔ ( ( ∃ σ : ( OAI.FixedClauseThreshold.Assignment n ) , ( OAI.FixedClauseThreshold.Satisfies σ F ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FixedClauseThreshold-properSATProbability">
+            <h3><em>satisfiability probability</em> <code>OAI.FixedClauseThreshold.properSATProbability</code></h3>
+            <div class="reading"><p>Let n, k and m be natural numbers.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.FixedClauseThreshold.properSATProbability">satisfiability probability</em>(n, k, m)</div><div>= (the number of elements of ↥(the set of elements F of <a class="label" href="#def-OAI-FixedClauseThreshold-Formula" title="OAI.FixedClauseThreshold.Formula"><em>formula</em></a>(n, k, m) such that F is <a class="label" href="#def-OAI-FixedClauseThreshold-Satisfiable" title="OAI.FixedClauseThreshold.Satisfiable"><em>satisfiable</em></a>)) / (the number of elements of <a class="label" href="#def-OAI-FixedClauseThreshold-Formula" title="OAI.FixedClauseThreshold.Formula"><em>formula</em></a>(n, k, m)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">properSATProbability</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.properSATProbability</code><pre><code>noncomputable def properSATProbability (n k m : ℕ) : ℝ := by
+  classical
+  exact (Fintype.card { F : Formula n k m // Satisfiable F } : ℝ) /
+    (Fintype.card (Formula n k m) : ℝ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L37">ComparatorChallenges/FixedClauseThreshold.lean, line 37</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n k m : ℕ ) , ( ( OAI.FixedClauseThreshold.properSATProbability n k m ) = ( ( Fintype.card ( ↥ { F : ( OAI.FixedClauseThreshold.Formula n k m ) | ( OAI.FixedClauseThreshold.Satisfiable F ) } ) ) / ( Fintype.card ( OAI.FixedClauseThreshold.Formula n k m ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-FixedClauseThreshold-HasLimitingThreshold">
+            <h3><em>has a limiting threshold</em> <code>OAI.FixedClauseThreshold.HasLimitingThreshold</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ.</p>
+<p>By definition, k <em title="OAI.FixedClauseThreshold.HasLimitingThreshold">has a limiting threshold</em> if and only if the following holds.</p>
+<p>There is α ∈ ℝ with the following properties:</p><ul><li>0 &lt; α.</li><li>Let c ∈ ℝ with 0 ≤ c. Suppose that c &lt; α. Then <a class="label" href="#def-OAI-FixedClauseThreshold-properSATProbability" title="OAI.FixedClauseThreshold.properSATProbability"><em>satisfiability probability</em></a>(n, k, <a class="label" href="#label-Nat-floor" title="Nat.floor"><em>floor</em></a>(c · n)) → 1 as n → ∞ in ℕ.</li><li>Let c ∈ ℝ. Suppose that α &lt; c. Then <a class="label" href="#def-OAI-FixedClauseThreshold-properSATProbability" title="OAI.FixedClauseThreshold.properSATProbability"><em>satisfiability probability</em></a>(n, k, <a class="label" href="#label-Nat-floor" title="Nat.floor"><em>floor</em></a>(c · n)) → 0 as n → ∞ in ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">HasLimitingThreshold</code></summary>
+              <div class="source"><code class="name">OAI.FixedClauseThreshold.HasLimitingThreshold</code><pre><code>def HasLimitingThreshold (k : ℕ) : Prop :=
+  ∃ α : ℝ, 0 &lt; α ∧
+    (∀ c : ℝ, 0 ≤ c → c &lt; α →
+      Filter.Tendsto (fun n : ℕ =&gt; properSATProbability n k ⌊c * (n : ℝ)⌋₊)
+        Filter.atTop (nhds 1)) ∧
+    (∀ c : ℝ, α &lt; c →
+      Filter.Tendsto (fun n : ℕ =&gt; properSATProbability n k ⌊c * (n : ℝ)⌋₊)
+        Filter.atTop (nhds 0))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L42">ComparatorChallenges/FixedClauseThreshold.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ( ( OAI.FixedClauseThreshold.HasLimitingThreshold k ) ) ↔ ( ( ∃ α : ℝ , ( ( 0 &lt; α ) ) ∧ ( ( ∀ ( c : ℝ ) , ∀ ( _ : ( 0 ≤ c ) ) , ∀ ( _ : ( c &lt; α ) ) , ( Filter.Tendsto ( fun ( n : ℕ ) =&gt; ( OAI.FixedClauseThreshold.properSATProbability n k ( Nat.floor ( c * n ) ) ) ) Filter.atTop ( nhds 1 ) ) ) ∧ ( ∀ ( c : ℝ ) , ∀ ( _ : ( α &lt; c ) ) , ( Filter.Tendsto ( fun ( n : ℕ ) =&gt; ( OAI.FixedClauseThreshold.properSATProbability n k ( Nat.floor ( c * n ) ) ) ) Filter.atTop ( nhds 0 ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">Limiting satisfiability threshold for every fixed k ≥ 3</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/235.md">lean/docs/235.md</a>, “Scope”</span></h3>
+    <blockquote><p>The random <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-SAT threshold problem asks whether satisfiability changes at one limiting clause density. The formalization proves that every fixed integer <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k\ge3</annotation></semantics></math> has a finite positive threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>k</mi></msub><annotation encoding="application/x-tex">\alpha_k</annotation></semantics></math>: for every fixed density <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&lt;</mo><msub><mi>α</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">c&lt;\alpha_k</annotation></semantics></math>, the satisfiability probability tends to one as the number of variables grows, while for every <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><msub><mi>α</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">c&gt;\alpha_k</annotation></semantics></math> it tends to zero. Clauses use distinct variables with independent uniform signs and are sampled independently with replacement. The statement makes no assertion at the threshold itself.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>n</mi></msub><annotation encoding="application/x-tex">H_n</annotation></semantics></math> be the first unsatisfiable prefix length in random <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-SAT with independent uniformly signed clauses on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> distinct variables, sampled with replacement. The formalization proves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>H</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msub><mi mathvariant="normal">Θ</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{Var}(H_n)=\Theta_k(n)</annotation></semantics></math> for every fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k\ge4</annotation></semantics></math>. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math>, it proves a positive linear lower bound and an <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math> upper bound. The same upper bounds hold after clipping at any fixed positive multiple of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, and linear lower bounds hold for sufficiently high clipping levels.</p>
+<p>The linked supplements prove sharpness of the separate survival-lifetime and clause-replacement estimates used in the argument. They do not show that the logarithmic factor in the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math> variance bound is necessary.</p>
+<p>The formalization proves that the limiting threshold <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> for uniform random <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>3</mn><annotation encoding="application/x-tex">3</annotation></semantics></math>-SAT is a computable positive real. Satisfiability tends to one at every fixed density below <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math> and to zero at every fixed density above it. One deterministic machine produces a rational number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>q</mi><mi>r</mi></msub><annotation encoding="application/x-tex">q_r</annotation></semantics></math> for every requested precision <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><msub><mi>q</mi><mi>r</mi></msub><mo>−</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msup><mn>2</mn><mrow><mi>−</mi><mi>r</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|q_r-\alpha|\le2^{-r}</annotation></semantics></math>. No computable rate of finite-size convergence is assumed in the statement.</p></blockquote><details class="terms"><summary>The papers of result 235 (3)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-Limiting-Satisfiability-Threshold-for-Every-Fixed-Clause-Size-September-25-2026/article.pdf">A Limiting Satisfiability Threshold for Every Fixed Clause Size</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Variance-of-the-Random-k-SAT-Hitting-Time-September-27-2026/article.pdf">Variance of the Random <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-SAT Hitting Time</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Computing-the-Random-3-SAT-Threshold-September-27-2026/article.pdf">Computing the Random 3-SAT Threshold</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.FixedClauseThreshold.main"><p>For every k ≥ 3, k <a class="label" href="#def-OAI-FixedClauseThreshold-HasLimitingThreshold" title="OAI.FixedClauseThreshold.HasLimitingThreshold"><em>has a limiting threshold</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.FixedClauseThreshold.main</code><pre><code>theorem main (k : ℕ) (hk : 3 ≤ k) : HasLimitingThreshold k</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L51">ComparatorChallenges/FixedClauseThreshold.lean, line 51</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( ∀ ( k : ℕ ) , 3 ≤ k → ( OAI.FixedClauseThreshold.HasLimitingThreshold k ) )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (13)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-FixedClauseThreshold-Assignment"><td><em>assignment</em></td><td></td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>Assignment</code></td><td><a href="#def-OAI-FixedClauseThreshold-Assignment">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L21">ComparatorChallenges/FixedClauseThreshold.lean, line 21</a></td></tr><tr id="label-Nat-floor"><td><em>floor</em></td><td></td><td><code>Nat.<wbr>floor</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Algebra/Order/Floor/Defs.lean#L117">Mathlib/Algebra/Order/Floor/Defs.lean, line 117</a></td></tr><tr id="label-OAI-FixedClauseThreshold-Formula"><td><em>formula</em></td><td></td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>Formula</code></td><td><a href="#def-OAI-FixedClauseThreshold-Formula">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L26">ComparatorChallenges/FixedClauseThreshold.lean, line 26</a></td></tr><tr id="label-OAI-FixedClauseThreshold-HasLimitingThreshold"><td><em>has a limiting threshold</em></td><td>k has a finite positive threshold α_k: for every fixed density c &lt; α_k the satisfiability probability with ⌊c·n⌋ clauses tends to one as the number n of variables grows, and for every c &gt; α_k it tends to zero</td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>HasLimitingThreshold</code></td><td><a href="#def-OAI-FixedClauseThreshold-HasLimitingThreshold">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L42">ComparatorChallenges/FixedClauseThreshold.lean, line 42</a></td></tr><tr id="label-Option-isSome"><td><em>has a value</em></td><td>the Boolean test that an optional value is some value (not none)</td><td><code>Option.<wbr>isSome</code></td><td></td></tr><tr id="label-OAI-FixedClauseThreshold-ProperClause"><td><em>proper clause</em></td><td>a clause on k distinct variables among n with a sign on each: a partial map from the variables to signs defined at exactly k of them</td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>ProperClause</code></td><td><a href="#def-OAI-FixedClauseThreshold-ProperClause">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L23">ComparatorChallenges/FixedClauseThreshold.lean, line 23</a></td></tr><tr id="label-OAI-FixedClauseThreshold-properSATProbability"><td><em>satisfiability probability</em></td><td>the probability that m clauses on k distinct variables among n, with independent uniform signs, sampled independently with replacement, are satisfiable together</td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>properSATProbability</code></td><td><a href="#def-OAI-FixedClauseThreshold-properSATProbability">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L37">ComparatorChallenges/FixedClauseThreshold.lean, line 37</a></td></tr><tr id="label-OAI-FixedClauseThreshold-Satisfiable"><td><em>satisfiable</em></td><td></td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>Satisfiable</code></td><td><a href="#def-OAI-FixedClauseThreshold-Satisfiable">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L34">ComparatorChallenges/FixedClauseThreshold.lean, line 34</a></td></tr><tr id="label-OAI-FixedClauseThreshold-Satisfies"><td><em>satisfies</em></td><td>the assignment satisfies every clause of the formula</td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>Satisfies</code></td><td><a href="#def-OAI-FixedClauseThreshold-Satisfies">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L31">ComparatorChallenges/FixedClauseThreshold.lean, line 31</a></td></tr><tr id="label-OAI-FixedClauseThreshold-SatisfiesClause"><td><em>satisfies clause</em></td><td>the assignment gives some variable of the clause the clause's sign on it</td><td><code>OAI.<wbr>FixedClauseThreshold.<wbr>SatisfiesClause</code></td><td><a href="#def-OAI-FixedClauseThreshold-SatisfiesClause">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/FixedClauseThreshold.lean#L28">ComparatorChallenges/FixedClauseThreshold.lean, line 28</a></td></tr><tr id="label-Option-some"><td><em>some</em></td><td></td><td><code>Option.<wbr>some</code></td><td></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-Subtype-val"><td><em>underlying element</em></td><td>the element itself, forgetting the proof that it has the property</td><td><code>Subtype.<wbr>val</code></td><td></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/FixedClauseThreshold.md">the checked readings</a> (SHA-256 <code>5c7fe75a9e81…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/235.md">lean/docs/235.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

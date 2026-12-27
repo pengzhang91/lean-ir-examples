@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WLIdentification · The computational complexity of Weisfeiler–Leman refinement (result 133) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page WLIdentification &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>The computational complexity of Weisfeiler–Leman refinement (result 133)</h1>
+      <p class="authors">ComparatorChallenges/WLIdentification.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#main"><span>·</span>EXPTIME-completeness of Weisfeiler–Leman graph identification</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="VariableWL.html">← VariableWL</a><a href="index.html">All pages</a><a href="WeisfeilerLeman.html">WeisfeilerLeman →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let c be an element of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>(M).</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (30)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-WLIdentification-Graph">
+            <h3><em>graph</em> <code>OAI.WLIdentification.Graph</code></h3>
+            <div class="reading"><p>Let order ∈ ℕ. Let edge be a function from {0, …, order − 1} and {0, …, order − 1} to Bool.</p>
+<p>Suppose that for all elements of {0, …, order − 1} u and v, edge(u, v) = edge(v, u). Suppose that edge(u, u) = <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> for every u ∈ {0, …, order − 1}.</p>
+<p>Together, these make the <em title="OAI.WLIdentification.Graph">graph</em> whose <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a> is order and whose <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.edge"><em>adjacency matrix</em></a> is edge.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Graph</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Graph</code><pre><code>structure Graph where
+  order : ℕ
+  edge : Fin order → Fin order → Bool
+  symmetric : ∀ u v, edge u v = edge v u
+  loopless : ∀ u, edge u u = false</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L7">ComparatorChallenges/WLIdentification.lean, line 7</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( order : ℕ ) , ∀ ( edge : ( ( Fin order ) → ( Fin order ) → Bool ) ) , ∀ ( _ : ( ∀ ( u v : ( Fin order ) ) , ( ( edge u v ) = ( edge v u ) ) ) ) , ∀ ( _ : ( ∀ u : ( Fin order ) , ( ( edge u u ) = Bool.false ) ) ) , ( IRStatement.Glossary.IsElement OAI.WLIdentification.Graph ( OAI.WLIdentification.Graph.mk (symmetric := by assumption) (loopless := by assumption) ( order := order ) ( edge := edge ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>graph mk</em> and its fields <em>order</em> and <em>adjacency matrix</em></summary>
+            <div class="definition" id="def-OAI-WLIdentification-Graph-mk">
+            <h3><em>graph mk</em> <code>OAI.WLIdentification.Graph.mk</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Graph.mk">graph mk</em> is the constructor of <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Graph.mk</code><pre><code>structure Graph where
+  order : ℕ
+  edge : Fin order → Fin order → Bool
+  symmetric : ∀ u v, edge u v = edge v u
+  loopless : ∀ u, edge u u = false</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L7">ComparatorChallenges/WLIdentification.lean, line 7</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Graph-order">
+            <h3><em>order</em> <code>OAI.WLIdentification.Graph.order</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Graph.order">order</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">order</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Graph.order</code><pre><code>  order : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L8">ComparatorChallenges/WLIdentification.lean, line 8</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Graph-edge">
+            <h3><em>adjacency matrix</em> <code>OAI.WLIdentification.Graph.edge</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Graph.edge">adjacency matrix</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">edge</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Graph.edge</code><pre><code>  edge : Fin order → Fin order → Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L9">ComparatorChallenges/WLIdentification.lean, line 9</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Isomorphic">
+            <h3><em>isomorphic</em> <code>OAI.WLIdentification.Isomorphic</code></h3>
+            <div class="reading"><p>Let G and H be <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graphs</em></a>.</p>
+<p>By definition, G and H are <em title="OAI.WLIdentification.Isomorphic">isomorphic</em> if and only if the following holds.</p>
+<p>There is a bijection e from elements of {0, …, <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a>(G) − 1} to {0, …, <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a>(H) − 1}, depending only on G and H, with the following property.</p>
+<p>Let u and v be elements of {0, …, <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a>(G) − 1}.</p>
+<p>Then <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.edge"><em>adjacency matrix</em></a>(G, u, v) = <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.edge"><em>adjacency matrix</em></a>(H, e(u), e(v)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Isomorphic</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Isomorphic</code><pre><code>def Isomorphic (G H : Graph) : Prop :=
+  ∃ e : Fin G.order ≃ Fin H.order, ∀ u v, G.edge u v = H.edge (e u) (e v)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L13">ComparatorChallenges/WLIdentification.lean, line 13</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G H : OAI.WLIdentification.Graph ) , ( ( OAI.WLIdentification.Isomorphic G H ) ) ↔ ( depends_only% [ G , H ] ( ∃ e : ( ( Fin ( OAI.WLIdentification.Graph.order G ) ) ≃ ( Fin ( OAI.WLIdentification.Graph.order H ) ) ) , ∀ ( u v : ( Fin ( OAI.WLIdentification.Graph.order G ) ) ) , ( ( OAI.WLIdentification.Graph.edge G u v ) = ( OAI.WLIdentification.Graph.edge H ( e u ) ( e v ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-neighborColor">
+            <h3><em>color refinement color</em> <code>OAI.WLIdentification.neighborColor</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>. Let f ∈ {0, …, <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a>(G) − 1}.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.WLIdentification.neighborColor">color refinement color</em>(G, 0, f) = .</li><li><em title="OAI.WLIdentification.neighborColor">color refinement color</em>(G, s + 1, f) = (<em title="OAI.WLIdentification.neighborColor">color refinement color</em>(G, s, f), <a class="label" href="#label-Multiset-map" title="Multiset.map"><em>multiset image</em></a>(<em title="OAI.WLIdentification.neighborColor">color refinement color</em>(G, s), <a class="label" href="#label-Finset-val" title="Finset.val"><em>underlying multiset</em></a>({w ∈ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a> : <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.edge"><em>adjacency matrix</em></a>(G, f, w) = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>}))) for every s ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">neighborColor</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.neighborColor</code><pre><code>def neighborColor (G : Graph) : (s : ℕ) → Fin G.order → NeighborColor s
+  | 0, _ =&gt; ()
+  | s + 1, v =&gt; (neighborColor G s v,
+      (Finset.univ.filter (fun w =&gt; G.edge v w = true)).val.map (neighborColor G s))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L21">ComparatorChallenges/WLIdentification.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.WLIdentification.Graph ) , ∀ ( f : ( Fin ( OAI.WLIdentification.Graph.order G ) ) ) , ( ( ( OAI.WLIdentification.neighborColor G 0 f ) = () ) ) ∧ ( ( ∀ s : ℕ , ( ( OAI.WLIdentification.neighborColor G ( s + 1 ) f ) = ( ( OAI.WLIdentification.neighborColor G s f ) , ( Multiset.map ( OAI.WLIdentification.neighborColor G s ) ( Finset.val ( Finset.filter ( fun w =&gt; ( ( OAI.WLIdentification.Graph.edge G f w ) = Bool.true ) ) Finset.univ ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-neighborHistogram">
+            <h3><em>color refinement histogram</em> <code>OAI.WLIdentification.neighborHistogram</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>. Let s ∈ ℕ.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.WLIdentification.neighborHistogram">color refinement histogram</em>(G, s)</div><div>= <a class="label" href="#label-Multiset-map" title="Multiset.map"><em>multiset image</em></a>(<a class="label" href="#def-OAI-WLIdentification-neighborColor" title="OAI.WLIdentification.neighborColor"><em>color refinement color</em></a>(G, s), <a class="label" href="#label-Finset-val" title="Finset.val"><em>underlying multiset</em></a>(<a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">neighborHistogram</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.neighborHistogram</code><pre><code>def neighborHistogram (G : Graph) (s : ℕ) : Multiset (NeighborColor s) :=
+  Finset.univ.val.map (neighborColor G s)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L26">ComparatorChallenges/WLIdentification.lean, line 26</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.WLIdentification.Graph ) , ∀ ( s : ℕ ) , ( ( OAI.WLIdentification.neighborHistogram G s ) = ( Multiset.map ( OAI.WLIdentification.neighborColor G s ) ( Finset.val Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-tupleColor">
+            <h3><em>tuple color</em> <code>OAI.WLIdentification.tupleColor</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>. Let k ∈ ℕ. Let x be a function from {0, …, k − 1} to {0, …, <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a>(G) − 1}.</p>
+<p>All of the following hold:</p><ul><li><div class="display broken"><div><em title="OAI.WLIdentification.tupleColor">tuple color</em>(G, k, 0, x)</div><div>= ((i ↦ (j ↦ (<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a> if x(i) = x(j), and <a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a> otherwise))), (i ↦ (j ↦ <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.edge"><em>adjacency matrix</em></a>(G, x(i), x(j))))).</div></div></li><li><em title="OAI.WLIdentification.tupleColor">tuple color</em>(G, k, s + 1, x) = (<em title="OAI.WLIdentification.tupleColor">tuple color</em>(G, k, s, x), <a class="label" href="#label-Multiset-map" title="Multiset.map"><em>multiset image</em></a>((z ↦ (i ↦ <em title="OAI.WLIdentification.tupleColor">tuple color</em>(G, k, s, (x with i sent to z)))), <a class="label" href="#label-Finset-val" title="Finset.val"><em>underlying multiset</em></a>(<a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>))) for every s ∈ ℕ.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tupleColor</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.tupleColor</code><p class="doc"><span>Docstring.</span> Joint update: one multiset of whole replacement vectors, not independent marginals.</p><pre><code>def tupleColor (G : Graph) (k : ℕ) : (s : ℕ) → (Fin k → Fin G.order) → TupleColor k s
+  | 0, v =&gt; (fun i j =&gt; decide (v i = v j), fun i j =&gt; G.edge (v i) (v j))
+  | s + 1, v =&gt; (tupleColor G k s v,
+      Finset.univ.val.map (fun z =&gt; fun i =&gt; tupleColor G k s (Function.update v i z)))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L33">ComparatorChallenges/WLIdentification.lean, line 33</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.WLIdentification.Graph ) , ∀ ( k : ℕ ) , ∀ ( x : ( ( Fin k ) → ( Fin ( OAI.WLIdentification.Graph.order G ) ) ) ) , ( ( ( OAI.WLIdentification.tupleColor G k 0 x ) = ( ( fun i =&gt; ( fun j =&gt; ( if ir_h : ( ( x i ) = ( x j ) ) then Bool.true else Bool.false ) ) ) , ( fun i =&gt; ( fun j =&gt; ( OAI.WLIdentification.Graph.edge G ( x i ) ( x j ) ) ) ) ) ) ) ∧ ( ( ∀ s : ℕ , ( ( OAI.WLIdentification.tupleColor G k ( s + 1 ) x ) = ( ( OAI.WLIdentification.tupleColor G k s x ) , ( Multiset.map ( fun z =&gt; ( fun i =&gt; ( OAI.WLIdentification.tupleColor G k s ( Function.update x i z ) ) ) ) ( Finset.val Finset.univ ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-tupleHistogram">
+            <h3><em>tuple color histogram</em> <code>OAI.WLIdentification.tupleHistogram</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>. Let k and s be natural numbers.</p>
+<p>By definition,</p><div class="display"><em title="OAI.WLIdentification.tupleHistogram">tuple color histogram</em>(G, k, s) = <a class="label" href="#label-Multiset-map" title="Multiset.map"><em>multiset image</em></a>(<a class="label" href="#def-OAI-WLIdentification-tupleColor" title="OAI.WLIdentification.tupleColor"><em>tuple color</em></a>(G, k, s), <a class="label" href="#label-Finset-val" title="Finset.val"><em>underlying multiset</em></a>(<a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>)).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tupleHistogram</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.tupleHistogram</code><pre><code>def tupleHistogram (G : Graph) (k s : ℕ) : Multiset (TupleColor k s) :=
+  Finset.univ.val.map (tupleColor G k s)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L39">ComparatorChallenges/WLIdentification.lean, line 39</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.WLIdentification.Graph ) , ∀ ( k s : ℕ ) , ( ( OAI.WLIdentification.tupleHistogram G k s ) = ( Multiset.map ( OAI.WLIdentification.tupleColor G k s ) ( Finset.val Finset.univ ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Equivalent">
+            <h3><em>Weisfeiler-Leman equivalent</em> <code>OAI.WLIdentification.Equivalent</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let G and H be <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graphs</em></a>.</p>
+<p>By definition, G and H are <em title="OAI.WLIdentification.Equivalent">Weisfeiler-Leman equivalent</em> in dimension k if and only if <a class="label" href="#label-ite" title="ite"><em>conditional</em></a>(<a class="label" href="#label-Eq" title="Eq"><em>equality</em></a>(k, 1), the type ((s : ℕ) → <a class="label" href="#label-Eq" title="Eq"><em>equality</em></a>(<a class="label" href="#def-OAI-WLIdentification-neighborHistogram" title="OAI.WLIdentification.neighborHistogram"><em>color refinement histogram</em></a>(G, s), <a class="label" href="#def-OAI-WLIdentification-neighborHistogram" title="OAI.WLIdentification.neighborHistogram"><em>color refinement histogram</em></a>(H, s))), the type ((s : ℕ) → <a class="label" href="#label-Eq" title="Eq"><em>equality</em></a>(<a class="label" href="#def-OAI-WLIdentification-tupleHistogram" title="OAI.WLIdentification.tupleHistogram"><em>tuple color histogram</em></a>(G, k, s), <a class="label" href="#def-OAI-WLIdentification-tupleHistogram" title="OAI.WLIdentification.tupleHistogram"><em>tuple color histogram</em></a>(H, k, s)))).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Equivalent</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Equivalent</code><pre><code>def Equivalent (k : ℕ) (G H : Graph) : Prop :=
+  if k = 1 then ∀ s, neighborHistogram G s = neighborHistogram H s
+  else ∀ s, tupleHistogram G k s = tupleHistogram H k s</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L42">ComparatorChallenges/WLIdentification.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( G H : OAI.WLIdentification.Graph ) , ( ( OAI.WLIdentification.Equivalent k G H ) ↔ ( ite ( Eq k 1 ) ( ( s : ℕ ) → ( Eq ( OAI.WLIdentification.neighborHistogram G s ) ( OAI.WLIdentification.neighborHistogram H s ) ) ) ( ( s : ℕ ) → ( Eq ( OAI.WLIdentification.tupleHistogram G k s ) ( OAI.WLIdentification.tupleHistogram H k s ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Identifies">
+            <h3><em>Weisfeiler-Leman refinement identifies</em> <code>OAI.WLIdentification.Identifies</code></h3>
+            <div class="reading"><p>Let k ∈ ℕ. Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>.</p>
+<p>By definition, <em title="OAI.WLIdentification.Identifies">Weisfeiler-Leman refinement identifies</em> G in dimension k if and only if the following holds.</p>
+<p>Let H be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>.</p>
+<p>Suppose that G and H are <a class="label" href="#def-OAI-WLIdentification-Equivalent" title="OAI.WLIdentification.Equivalent"><em>Weisfeiler-Leman equivalent</em></a> in dimension k.</p>
+<p>Then G and H are <a class="label" href="#def-OAI-WLIdentification-Isomorphic" title="OAI.WLIdentification.Isomorphic"><em>isomorphic</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Identifies</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Identifies</code><p class="doc"><span>Docstring.</span> There is no restriction to mates from a graph construction or to a selected order.</p><pre><code>def Identifies (k : ℕ) (G : Graph) : Prop :=
+  ∀ H : Graph, Equivalent k G H → Isomorphic G H</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L46">ComparatorChallenges/WLIdentification.lean, line 46</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k : ℕ ) , ∀ ( G : OAI.WLIdentification.Graph ) , ( ( OAI.WLIdentification.Identifies k G ) ) ↔ ( ∀ ( H : OAI.WLIdentification.Graph ) , ∀ ( _ : ( OAI.WLIdentification.Equivalent k G H ) ) , ( OAI.WLIdentification.Isomorphic G H ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-WLdim">
+            <h3><em>Weisfeiler-Leman dimension</em> <code>OAI.WLIdentification.WLdim</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>.</p>
+<p>By definition, the <em title="OAI.WLIdentification.WLdim">Weisfeiler-Leman dimension</em> of G = the <a class="label" href="#label-InfSet-sInf" title="InfSet.sInf"><em>infimum</em></a> of {k ∈ ℕ : 0 &lt; k and <a class="label" href="#def-OAI-WLIdentification-Identifies" title="OAI.WLIdentification.Identifies"><em>Weisfeiler-Leman refinement identifies</em></a> G in dimension k}.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">WLdim</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.WLdim</code><p class="doc"><span>Docstring.</span> The infimum of the positive identifying dimensions; this set is nonempty for finite G.</p><pre><code>noncomputable def WLdim (G : Graph) : ℕ :=
+  sInf {k : ℕ | 0 &lt; k ∧ Identifies k G}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L50">ComparatorChallenges/WLIdentification.lean, line 50</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.WLIdentification.Graph ) , ( ( OAI.WLIdentification.WLdim G ) = ( InfSet.sInf { k : ℕ | ( ( 0 &lt; k ) ∧ ( OAI.WLIdentification.Identifies k G ) ) } ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Word">
+            <h3><em>word</em> <code>OAI.WLIdentification.Word</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.WLIdentification.Word">words</em> are lists of Booleans.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Word</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Word</code><pre><code>abbrev Word := List Bool</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L54">ComparatorChallenges/WLIdentification.lean, line 54</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.WLIdentification.Word = ( List Bool ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-BinaryLanguage">
+            <h3><em>binary language</em> <code>OAI.WLIdentification.BinaryLanguage</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.WLIdentification.BinaryLanguage">binary languages</em> are sets of <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>words</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">BinaryLanguage</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.BinaryLanguage</code><pre><code>abbrev BinaryLanguage := Set Word</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L55">ComparatorChallenges/WLIdentification.lean, line 55</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.WLIdentification.BinaryLanguage = ( Set OAI.WLIdentification.Word ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-binaryValue">
+            <h3><em>binary value</em> <code>OAI.WLIdentification.binaryValue</code></h3>
+            <div class="reading"><p>Let bits be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>.</p>
+<p>By definition,</p><div class="display"><em title="OAI.WLIdentification.binaryValue">binary value</em>(bits) = <a class="label" href="#label-List-foldl" title="List.foldl"><em>left fold</em></a>((z ↦ (b ↦ 2 · z + (1 if b = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>, and 0 otherwise))), 0, bits).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">binaryValue</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.binaryValue</code><pre><code>def binaryValue (bits : Word) : ℕ :=
+  bits.foldl (fun z b =&gt; 2 * z + if b then 1 else 0) 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L57">ComparatorChallenges/WLIdentification.lean, line 57</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( bits : OAI.WLIdentification.Word ) , ( ( OAI.WLIdentification.binaryValue bits ) = ( List.foldl ( fun z =&gt; ( fun b =&gt; ( ( 2 * z ) + ( if ir_h : ( b = Bool.true ) then 1 else 0 ) ) ) ) 0 bits ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-matrixWord">
+            <h3><em>matrix encoding</em> <code>OAI.WLIdentification.matrixWord</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>.</p>
+<p>By definition,</p><div class="display"><em title="OAI.WLIdentification.matrixWord">matrix encoding</em>(G) = <a class="label" href="#label-List-flatten" title="List.flatten"><em>concatenation</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(i ↦ <a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(<a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.edge"><em>adjacency matrix</em></a>(G, i)))).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">matrixWord</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.matrixWord</code><pre><code>def matrixWord (G : Graph) : Word :=
+  (List.ofFn (fun i : Fin G.order =&gt; List.ofFn (G.edge i))).flatten</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L60">ComparatorChallenges/WLIdentification.lean, line 60</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.WLIdentification.Graph ) , ( ( OAI.WLIdentification.matrixWord G ) = ( List.flatten ( List.ofFn ( fun i =&gt; ( List.ofFn ( OAI.WLIdentification.Graph.edge G i ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-inputWord">
+            <h3><em>instance encoding</em> <code>OAI.WLIdentification.inputWord</code></h3>
+            <div class="reading"><p>Let G be a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a>. Let bits be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>.</p>
+<p>By definition, <em title="OAI.WLIdentification.inputWord">instance encoding</em>(G, bits) = ((<a class="label" href="#label-List-replicate" title="List.replicate"><em>constant list</em></a>(<a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a>(G), <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>) ++ [<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>]) ++ <a class="label" href="#def-OAI-WLIdentification-matrixWord" title="OAI.WLIdentification.matrixWord"><em>matrix encoding</em></a>(G)) ++ bits.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inputWord</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.inputWord</code><p class="doc"><span>Docstring.</span> Unary order header, row-major binary matrix, then most-significant-first binary k.</p><pre><code>def inputWord (G : Graph) (bits : Word) : Word :=
+  List.replicate G.order true ++ [false] ++ matrixWord G ++ bits</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L63">ComparatorChallenges/WLIdentification.lean, line 63</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( G : OAI.WLIdentification.Graph ) , ∀ ( bits : OAI.WLIdentification.Word ) , ( ( OAI.WLIdentification.inputWord G bits ) = ( ( ( ( List.replicate ( OAI.WLIdentification.Graph.order G ) Bool.true ) ++ [ Bool.false ] ) ++ ( OAI.WLIdentification.matrixWord G ) ) ++ bits ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-dimensionLanguage">
+            <h3><em>identification language</em> <code>OAI.WLIdentification.dimensionLanguage</code></h3>
+            <div class="reading"><p>By definition,</p><div class="display broken"><div><em title="OAI.WLIdentification.dimensionLanguage">identification language</em></div><div>= the set of <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>words</em></a> w such that there are a <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph"><em>graph</em></a> G and a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a> bits such that 0 &lt; <a class="label" href="#def-OAI-WLIdentification-Graph" title="OAI.WLIdentification.Graph.order"><em>order</em></a>(G) and (there is a list tail of Booleans such that bits = <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>, tail)) and 0 &lt; <a class="label" href="#def-OAI-WLIdentification-binaryValue" title="OAI.WLIdentification.binaryValue"><em>binary value</em></a>(bits) and w = <a class="label" href="#def-OAI-WLIdentification-inputWord" title="OAI.WLIdentification.inputWord"><em>instance encoding</em></a>(G, bits) and the <a class="label" href="#def-OAI-WLIdentification-WLdim" title="OAI.WLIdentification.WLdim"><em>Weisfeiler-Leman dimension</em></a> of G ≤ <a class="label" href="#def-OAI-WLIdentification-binaryValue" title="OAI.WLIdentification.binaryValue"><em>binary value</em></a>(bits).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">dimensionLanguage</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.dimensionLanguage</code><p class="doc"><span>Docstring.</span> A malformed word is rejected: membership requires a valid nonempty simple matrix and k&gt;0.</p><pre><code>def dimensionLanguage : BinaryLanguage :=
+  {w | ∃ (G : Graph) (bits : Word),
+    0 &lt; G.order ∧ (∃ tail, bits = true :: tail) ∧ 0 &lt; binaryValue bits ∧
+    w = inputWord G bits ∧ WLdim G ≤ binaryValue bits}</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L67">ComparatorChallenges/WLIdentification.lean, line 67</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.WLIdentification.dimensionLanguage = { w : OAI.WLIdentification.Word | ( ∃ G : OAI.WLIdentification.Graph , ∃ bits : OAI.WLIdentification.Word , ( ( 0 &lt; ( OAI.WLIdentification.Graph.order G ) ) ∧ ( ( ∃ tail : ( List Bool ) , ( bits = ( List.cons Bool.true tail ) ) ) ∧ ( ( 0 &lt; ( OAI.WLIdentification.binaryValue bits ) ) ∧ ( ( w = ( OAI.WLIdentification.inputWord G bits ) ) ∧ ( ( OAI.WLIdentification.WLdim G ) ≤ ( OAI.WLIdentification.binaryValue bits ) ) ) ) ) ) ) } )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Move">
+            <h3><em>head move</em> <code>OAI.WLIdentification.Move</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li>x ∈ [<a class="label" href="#def-OAI-WLIdentification-Move-left" title="OAI.WLIdentification.Move.left"><em>left</em></a>, <a class="label" href="#def-OAI-WLIdentification-Move-stay" title="OAI.WLIdentification.Move.stay"><em>stay</em></a>, <a class="label" href="#def-OAI-WLIdentification-Move-right" title="OAI.WLIdentification.Move.right"><em>right</em></a>] for every <em title="OAI.WLIdentification.Move">head move</em> x.</li><li><a class="label" href="#def-OAI-WLIdentification-Move-left" title="OAI.WLIdentification.Move.left"><em>left</em></a> ≠ <a class="label" href="#def-OAI-WLIdentification-Move-stay" title="OAI.WLIdentification.Move.stay"><em>stay</em></a>.</li><li><a class="label" href="#def-OAI-WLIdentification-Move-left" title="OAI.WLIdentification.Move.left"><em>left</em></a> ≠ <a class="label" href="#def-OAI-WLIdentification-Move-right" title="OAI.WLIdentification.Move.right"><em>right</em></a>.</li><li><a class="label" href="#def-OAI-WLIdentification-Move-stay" title="OAI.WLIdentification.Move.stay"><em>stay</em></a> ≠ <a class="label" href="#def-OAI-WLIdentification-Move-right" title="OAI.WLIdentification.Move.right"><em>right</em></a>.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Move</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Move</code><p class="doc"><span>Docstring.</span> A malformed word is rejected: membership requires a valid nonempty simple matrix and k&gt;0. -/ def dimensionLanguage : BinaryLanguage := {w | ∃ (G : Graph) (bits : Word), 0 &lt; G.order ∧ (∃ tail, bits = true :: tail) ∧ 0 &lt; binaryValue bits ∧ w = inputWord G bits ∧ WLdim G ≤ binaryValue bits}  /- The deterministic local machine model is explicit; no oracle or arbitrary state-transition on whole inputs is included. Both alphabets are fixed finite types for each machine. Extra symbols and states allow arbitrary finite tables.</p><pre><code>inductive Move where
+  | left | stay | right
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L76">ComparatorChallenges/WLIdentification.lean, line 76</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ∀ x : OAI.WLIdentification.Move , ( x ∈ [ OAI.WLIdentification.Move.left , OAI.WLIdentification.Move.stay , OAI.WLIdentification.Move.right ] ) ) ) ∧ ( ( ( OAI.WLIdentification.Move.left ≠ OAI.WLIdentification.Move.stay ) ) ∧ ( ( ( OAI.WLIdentification.Move.left ≠ OAI.WLIdentification.Move.right ) ) ∧ ( ( OAI.WLIdentification.Move.stay ≠ OAI.WLIdentification.Move.right ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>left</em>, <em>stay</em> and <em>right</em></summary>
+            <div class="definition" id="def-OAI-WLIdentification-Move-left">
+            <h3><em>left</em> <code>OAI.WLIdentification.Move.left</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Move.left">left</em> is a <a class="label" href="#def-OAI-WLIdentification-Move" title="OAI.WLIdentification.Move"><em>head move</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">left</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Move.left</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L77">ComparatorChallenges/WLIdentification.lean, line 77</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.WLIdentification.Move OAI.WLIdentification.Move.left )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Move-stay">
+            <h3><em>stay</em> <code>OAI.WLIdentification.Move.stay</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Move.stay">stay</em> is a <a class="label" href="#def-OAI-WLIdentification-Move" title="OAI.WLIdentification.Move"><em>head move</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">stay</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Move.stay</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L77">ComparatorChallenges/WLIdentification.lean, line 77</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.WLIdentification.Move OAI.WLIdentification.Move.stay )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Move-right">
+            <h3><em>right</em> <code>OAI.WLIdentification.Move.right</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Move.right">right</em> is a <a class="label" href="#def-OAI-WLIdentification-Move" title="OAI.WLIdentification.Move"><em>head move</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">right</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Move.right</code><pre><code>  | left | stay | right</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L77">ComparatorChallenges/WLIdentification.lean, line 77</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.WLIdentification.Move OAI.WLIdentification.Move.right )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Move-displacement">
+            <h3><em>displacement</em> <code>OAI.WLIdentification.Move.displacement</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Move.displacement">displacement</em>(<a class="label" href="#def-OAI-WLIdentification-Move-left" title="OAI.WLIdentification.Move.left"><em>left</em></a>) = −1 and <em title="OAI.WLIdentification.Move.displacement">displacement</em>(<a class="label" href="#def-OAI-WLIdentification-Move-stay" title="OAI.WLIdentification.Move.stay"><em>stay</em></a>) = 0 and <em title="OAI.WLIdentification.Move.displacement">displacement</em>(<a class="label" href="#def-OAI-WLIdentification-Move-right" title="OAI.WLIdentification.Move.right"><em>right</em></a>) = 1.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">displacement</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Move.displacement</code><pre><code>def Move.displacement : Move → ℤ
+  | .left =&gt; -1
+  | .stay =&gt; 0
+  | .right =&gt; 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L80">ComparatorChallenges/WLIdentification.lean, line 80</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ( OAI.WLIdentification.Move.displacement OAI.WLIdentification.Move.left ) = ( - 1 ) ) ∧ ( ( ( OAI.WLIdentification.Move.displacement OAI.WLIdentification.Move.stay ) = 0 ) ∧ ( ( OAI.WLIdentification.Move.displacement OAI.WLIdentification.Move.right ) = 1 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Machine">
+            <h3><em>Turing machine</em> <code>OAI.WLIdentification.Machine</code></h3>
+            <div class="reading"><p>Let extraSymbols and extraStates be natural numbers. Let transition be a function from {0, …, (extraStates + 2)} and {0, …, (extraSymbols + 2)} to {0, …, (extraStates + 2)} × {0, …, (extraSymbols + 2)} × <a class="label" href="#def-OAI-WLIdentification-Move" title="OAI.WLIdentification.Move"><em>head move</em></a>.</p>
+<p>Together, these make the <em title="OAI.WLIdentification.Machine">Turing machine</em> whose <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine.extraSymbols"><em>number of extra symbols</em></a> is extraSymbols, whose <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine.extraStates"><em>number of extra states</em></a> is extraStates and whose <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine.transition"><em>transition function</em></a> is transition.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Machine</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Machine</code><pre><code>structure Machine where
+  extraSymbols : ℕ
+  extraStates : ℕ
+  transition : Fin (extraStates + 3) → Fin (extraSymbols + 3) →
+    Fin (extraStates + 3) × Fin (extraSymbols + 3) × Move</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L85">ComparatorChallenges/WLIdentification.lean, line 85</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( extraSymbols extraStates : ℕ ) , ∀ ( transition : ( ( Fin ( ( extraStates + 2 ) + 1 ) ) → ( Fin ( ( extraSymbols + 2 ) + 1 ) ) → ( ( Fin ( ( extraStates + 2 ) + 1 ) ) × ( ( Fin ( ( extraSymbols + 2 ) + 1 ) ) × OAI.WLIdentification.Move )) ) ) , ( IRStatement.Glossary.IsElement OAI.WLIdentification.Machine ( OAI.WLIdentification.Machine.mk ( extraSymbols := extraSymbols ) ( extraStates := extraStates ) ( transition := transition ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>machine mk</em> and its fields <em>number of extra symbols</em>, <em>number of extra states</em> and <em>transition function</em></summary>
+            <div class="definition" id="def-OAI-WLIdentification-Machine-mk">
+            <h3><em>machine mk</em> <code>OAI.WLIdentification.Machine.mk</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Machine.mk">machine mk</em> is the constructor of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Machine.mk</code><pre><code>structure Machine where
+  extraSymbols : ℕ
+  extraStates : ℕ
+  transition : Fin (extraStates + 3) → Fin (extraSymbols + 3) →
+    Fin (extraStates + 3) × Fin (extraSymbols + 3) × Move</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L85">ComparatorChallenges/WLIdentification.lean, line 85</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Machine-extraSymbols">
+            <h3><em>number of extra symbols</em> <code>OAI.WLIdentification.Machine.extraSymbols</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Machine.extraSymbols">number of extra symbols</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">extraSymbols</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Machine.extraSymbols</code><pre><code>  extraSymbols : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L86">ComparatorChallenges/WLIdentification.lean, line 86</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Machine-extraStates">
+            <h3><em>number of extra states</em> <code>OAI.WLIdentification.Machine.extraStates</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Machine.extraStates">number of extra states</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">extraStates</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Machine.extraStates</code><pre><code>  extraStates : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L87">ComparatorChallenges/WLIdentification.lean, line 87</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Machine-transition">
+            <h3><em>transition function</em> <code>OAI.WLIdentification.Machine.transition</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Machine.transition">transition function</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">transition</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Machine.transition</code><pre><code>  transition : Fin (extraStates + 3) → Fin (extraSymbols + 3) →
+    Fin (extraStates + 3) × Fin (extraSymbols + 3) × Move</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L88">ComparatorChallenges/WLIdentification.lean, line 88</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Configuration">
+            <h3><em>configuration</em> <code>OAI.WLIdentification.Configuration</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let state ∈ {0, …, (<a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine.extraStates"><em>number of extra states</em></a>(M) + 2)}. Let head ∈ ℤ. Let tape be a function from ℤ to {0, …, (<a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine.extraSymbols"><em>number of extra symbols</em></a>(M) + 2)}.</p>
+<p>Together, these make the element of <em title="OAI.WLIdentification.Configuration">configuration</em>(M) whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a> is state, whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a> is head and whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a> is tape.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Configuration</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Configuration</code><pre><code>structure Configuration (M : Machine) where
+  state : Fin (M.extraStates + 3)
+  head : ℤ
+  tape : ℤ → Fin (M.extraSymbols + 3)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L91">ComparatorChallenges/WLIdentification.lean, line 91</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( state : ( Fin ( ( ( OAI.WLIdentification.Machine.extraStates M ) + 2 ) + 1 ) ) ) , ∀ ( head : ℤ ) , ∀ ( tape : ( ℤ → ( Fin ( ( ( OAI.WLIdentification.Machine.extraSymbols M ) + 2 ) + 1 ) ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.WLIdentification.Configuration M ) ( OAI.WLIdentification.Configuration.mk ( state := state ) ( head := head ) ( tape := tape ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>configuration mk</em> and its fields <em>state</em>, <em>head</em> and <em>tape</em></summary>
+            <div class="definition" id="def-OAI-WLIdentification-Configuration-mk">
+            <h3><em>configuration mk</em> <code>OAI.WLIdentification.Configuration.mk</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Configuration.mk">configuration mk</em> is the constructor of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Configuration.mk</code><pre><code>structure Configuration (M : Machine) where
+  state : Fin (M.extraStates + 3)
+  head : ℤ
+  tape : ℤ → Fin (M.extraSymbols + 3)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L91">ComparatorChallenges/WLIdentification.lean, line 91</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Configuration-state">
+            <h3><em>state</em> <code>OAI.WLIdentification.Configuration.state</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Configuration.state">state</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">state</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Configuration.state</code><pre><code>  state : Fin (M.extraStates + 3)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L92">ComparatorChallenges/WLIdentification.lean, line 92</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Configuration-head">
+            <h3><em>head</em> <code>OAI.WLIdentification.Configuration.head</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Configuration.head">head</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">head</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Configuration.head</code><pre><code>  head : ℤ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L93">ComparatorChallenges/WLIdentification.lean, line 93</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Configuration-tape">
+            <h3><em>tape</em> <code>OAI.WLIdentification.Configuration.tape</code></h3>
+            <div class="reading"><p><em title="OAI.WLIdentification.Configuration.tape">tape</em> is a field of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>: the entry of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">tape</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Configuration.tape</code><pre><code>  tape : ℤ → Fin (M.extraSymbols + 3)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L94">ComparatorChallenges/WLIdentification.lean, line 94</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-inputSymbol">
+            <h3><em>input symbol</em> <code>OAI.WLIdentification.inputSymbol</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let b be a Boolean.</p>
+<p>By definition,</p><div class="display cases"><span><em title="OAI.WLIdentification.inputSymbol">input symbol</em>(M, b) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>2</td><td>if b = <a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>,</td></tr><tr><td>1</td><td>otherwise.</td></tr></table></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inputSymbol</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.inputSymbol</code><pre><code>def inputSymbol (M : Machine) (b : Bool) : Fin (M.extraSymbols + 3) :=
+  if b then 2 else 1</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L96">ComparatorChallenges/WLIdentification.lean, line 96</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( b : Bool ) , ( ( OAI.WLIdentification.inputSymbol M b ) = ( if ir_h : ( b = Bool.true ) then 2 else 1 ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-initial">
+            <h3><em>initial configuration</em> <code>OAI.WLIdentification.initial</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let w be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.WLIdentification.initial">initial configuration</em>(M, w)</div><div>= (the <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a> is 0, whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a> is 0 and whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a> is (z ↦ (<a class="label" href="#label-Option-elim" title="Option.elim"><em>option elimination</em></a>(<a class="label" href="#label-GetElem-getElem-bf11cb" title="GetElem?.getElem?"><em>optional entry</em></a>(w, <a class="label" href="#label-Int-toNat" title="Int.toNat"><em>nonnegative part</em></a>(z)), 0, <a class="label" href="#def-OAI-WLIdentification-inputSymbol" title="OAI.WLIdentification.inputSymbol"><em>input symbol</em></a>(M)) if 0 ≤ z, and 0 otherwise))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">initial</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.initial</code><pre><code>def initial (M : Machine) (w : Word) : Configuration M where
+  state := 0
+  head := 0
+  tape z := if 0 ≤ z then (w[z.toNat]?).elim 0 (inputSymbol M) else 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L99">ComparatorChallenges/WLIdentification.lean, line 99</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( w : OAI.WLIdentification.Word ) , ( ( OAI.WLIdentification.initial M w ) = ( OAI.WLIdentification.Configuration.mk ( state := 0 ) ( head := 0 ) ( tape := ( fun z =&gt; ( if ir_h : ( 0 ≤ z ) then ( Option.elim ( GetElem?.getElem? w ( Int.toNat z ) ) 0 ( OAI.WLIdentification.inputSymbol M ) ) else 0 ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Halted">
+            <h3><em>halted</em> <code>OAI.WLIdentification.Halted</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, c is <em title="OAI.WLIdentification.Halted">halted</em> if and only if the following holds.</p>
+<p><a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(c) = 1 or <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(c) = 2.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let c be an element of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>(M).</p>
+<p>By definition, c is <em title="OAI.WLIdentification.Halted">halted</em> if and only if the following holds.</p>
+<p><a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(c) = 1 or <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(c) = 2.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Halted</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Halted</code><pre><code>def Halted {M : Machine} (c : Configuration M) : Prop :=
+  c.state = 1 ∨ c.state = 2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L104">ComparatorChallenges/WLIdentification.lean, line 104</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( c : ( OAI.WLIdentification.Configuration M ) ) , ( ( OAI.WLIdentification.Halted c ) ) ↔ ( ( ( ( OAI.WLIdentification.Configuration.state c ) = 1 ) ∨ ( ( OAI.WLIdentification.Configuration.state c ) = 2 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-step">
+            <h3><em>next configuration</em> <code>OAI.WLIdentification.step</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let K = <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(c). Let t = <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine.transition"><em>transition function</em></a>(M, K, <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c, <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a>(c))).</p>
+<p>Then</p><div class="display cases"><span><em title="OAI.WLIdentification.step">next configuration</em>(M, c) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>c</td><td>if K = 1 or K = 2,</td></tr><tr><td>(the <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a> is (the first component of t), whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a> is <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a>(c) + <a class="label" href="#def-OAI-WLIdentification-Move-displacement" title="OAI.WLIdentification.Move.displacement"><em>displacement</em></a>((the second component of (the second component of t))) and whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a> is (<a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c) with <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a>(c) sent to (the first component of (the second component of t))))</td><td>otherwise.</td></tr></table></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let c be an element of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>(M). Let K = <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(c). Let t = <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine.transition"><em>transition function</em></a>(M, K, <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c, <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a>(c))).</p>
+<p>Then</p><div class="display cases"><span><em title="OAI.WLIdentification.step">next configuration</em>(M, c) =</span><span class="brace" style="transform:scaleY(1.8)">{</span><table><tr><td>c</td><td>if K = 1 or K = 2,</td></tr><tr><td>(the <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a> whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a> is (the first component of t), whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a> is <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a>(c) + <a class="label" href="#def-OAI-WLIdentification-Move-displacement" title="OAI.WLIdentification.Move.displacement"><em>displacement</em></a>((the second component of (the second component of t))) and whose <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a> is (<a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c) with <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.head"><em>head</em></a>(c) sent to (the first component of (the second component of t))))</td><td>otherwise.</td></tr></table></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">step</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.step</code><p class="doc"><span>Docstring.</span> One read/write/head-movement transition. A halted configuration is frozen.</p><pre><code>def step (M : Machine) (c : Configuration M) : Configuration M :=
+  if c.state = 1 ∨ c.state = 2 then c else
+    let t := M.transition c.state (c.tape c.head)
+    { state := t.1, head := c.head + t.2.2.displacement,
+      tape := Function.update c.tape c.head t.2.1 }</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L107">ComparatorChallenges/WLIdentification.lean, line 107</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( c : ( OAI.WLIdentification.Configuration M ) ) , let K := ( OAI.WLIdentification.Configuration.state c ) ; let t := ( OAI.WLIdentification.Machine.transition M K ( OAI.WLIdentification.Configuration.tape c ( OAI.WLIdentification.Configuration.head c ) ) ) ; ( ( OAI.WLIdentification.step M c ) = ( if ir_h : ( ( K = 1 ) ∨ ( K = 2 ) ) then c else ( OAI.WLIdentification.Configuration.mk ( state := ( Prod.fst t ) ) ( head := ( ( OAI.WLIdentification.Configuration.head c ) + ( OAI.WLIdentification.Move.displacement ( Prod.snd ( Prod.snd t ) ) ) ) ) ( tape := ( Function.update ( OAI.WLIdentification.Configuration.tape c ) ( OAI.WLIdentification.Configuration.head c ) ( Prod.fst ( Prod.snd t ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-run">
+            <h3><em>configuration at time</em> <code>OAI.WLIdentification.run</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let w be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>. Let t ∈ ℕ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.WLIdentification.run">configuration at time</em>(M, w, t) = <a class="label" href="#def-OAI-WLIdentification-step" title="OAI.WLIdentification.step"><em>next configuration</em></a>(M) applied t times to <a class="label" href="#def-OAI-WLIdentification-initial" title="OAI.WLIdentification.initial"><em>initial configuration</em></a>(M, w).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">run</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.run</code><pre><code>def run (M : Machine) (w : Word) (t : ℕ) : Configuration M :=
+  (step M)^[t] (initial M w)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L114">ComparatorChallenges/WLIdentification.lean, line 114</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( w : OAI.WLIdentification.Word ) , ∀ ( t : ℕ ) , ( ( OAI.WLIdentification.run M w t ) = ( Nat.iterate ( OAI.WLIdentification.step M ) t ( OAI.WLIdentification.initial M w ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-Output">
+            <h3><em>has output</em> <code>OAI.WLIdentification.Output</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let w be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>.</p>
+<p>By definition, c <em title="OAI.WLIdentification.Output">has output</em> w if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c, i) = <a class="label" href="#def-OAI-WLIdentification-inputSymbol" title="OAI.WLIdentification.inputSymbol"><em>input symbol</em></a>(M, <a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(w, i)) for every i ∈ {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) − 1}.</li><li><a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w)) = 0.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let c be an element of <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration"><em>configuration</em></a>(M). Let w be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>.</p>
+<p>By definition, c <em title="OAI.WLIdentification.Output">has output</em> w if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c, i) = <a class="label" href="#def-OAI-WLIdentification-inputSymbol" title="OAI.WLIdentification.inputSymbol"><em>input symbol</em></a>(M, <a class="label" href="#label-GetElem-getElem" title="GetElem.getElem"><em>entry</em></a>(w, i)) for every i ∈ {0, …, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w) − 1}.</li><li><a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.tape"><em>tape</em></a>(c, <a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w)) = 0.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Output</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.Output</code><p class="doc"><span>Docstring.</span> Output is the binary word beginning at origin and ending at its first blank.</p><pre><code>def Output {M : Machine} (c : Configuration M) (w : Word) : Prop :=
+  (∀ i : Fin w.length, c.tape (i.val : ℤ) = inputSymbol M w[i]) ∧
+    c.tape (w.length : ℤ) = 0</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L117">ComparatorChallenges/WLIdentification.lean, line 117</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( c : ( OAI.WLIdentification.Configuration M ) ) , ∀ ( w : OAI.WLIdentification.Word ) , ( ( OAI.WLIdentification.Output c w ) ) ↔ ( ( ( ∀ i : ( Fin ( List.length w ) ) , ( ( OAI.WLIdentification.Configuration.tape c i ) = ( OAI.WLIdentification.inputSymbol M ( GetElem.getElem (h := by ((try simp only [IRStatement.natSub, IRStatement.natDiv] at *); first | assumption | linarith | positivity | omega | simp_all +zetaDelta)) w i ) ) ) ) ) ∧ ( ( ( OAI.WLIdentification.Configuration.tape c ( List.length w ) ) = 0 ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-DecidesWithin">
+            <h3><em>decides</em> <code>OAI.WLIdentification.DecidesWithin</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let L be a <a class="label" href="#def-OAI-WLIdentification-BinaryLanguage" title="OAI.WLIdentification.BinaryLanguage"><em>binary language</em></a>. Let bound be a sequence of natural numbers.</p>
+<p>By definition, M <em title="OAI.WLIdentification.DecidesWithin">decides</em> L within time bound if and only if the following holds.</p>
+<p>Let w be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>.</p>
+<p>There is t ∈ ℕ with the following properties:</p><ul><li>t ≤ bound(<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w)).</li><li><a class="label" href="#def-OAI-WLIdentification-run" title="OAI.WLIdentification.run"><em>configuration at time</em></a>(M, w, t) is <a class="label" href="#def-OAI-WLIdentification-Halted" title="OAI.WLIdentification.Halted"><em>halted</em></a>.</li><li><a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-WLIdentification-run" title="OAI.WLIdentification.run"><em>configuration at time</em></a>(M, w, t)) = 1 if and only if w ∈ L.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">DecidesWithin</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.DecidesWithin</code><p class="doc"><span>Docstring.</span> Uniform genuine executions on every bit word, including malformed graph words.</p><pre><code>def DecidesWithin (M : Machine) (L : BinaryLanguage) (bound : ℕ → ℕ) : Prop :=
+  ∀ w, ∃ t ≤ bound w.length, Halted (run M w t) ∧ ((run M w t).state = 1 ↔ w ∈ L)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L122">ComparatorChallenges/WLIdentification.lean, line 122</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( L : OAI.WLIdentification.BinaryLanguage ) , ∀ ( bound : ( ℕ → ℕ ) ) , ( ( OAI.WLIdentification.DecidesWithin M L bound ) ) ↔ ( ∀ ( w : OAI.WLIdentification.Word ) , ( ∃ t : ℕ , ( ( t ≤ ( bound ( List.length w ) ) ) ) ∧ ( ( ( OAI.WLIdentification.Halted ( OAI.WLIdentification.run M w t ) ) ) ∧ ( ( ( ( OAI.WLIdentification.Configuration.state ( OAI.WLIdentification.run M w t ) ) = 1 ) ↔ ( w ∈ L ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-InEXPTIME">
+            <h3><em>in EXPTIME</em> <code>OAI.WLIdentification.InEXPTIME</code></h3>
+            <div class="reading"><p>Let L be a <a class="label" href="#def-OAI-WLIdentification-BinaryLanguage" title="OAI.WLIdentification.BinaryLanguage"><em>binary language</em></a>.</p>
+<p>By definition, L is <em title="OAI.WLIdentification.InEXPTIME">in EXPTIME</em> if and only if the following holds.</p>
+<p>There are a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a> M, C ∈ ℕ and d ∈ ℕ with the following property. M <a class="label" href="#def-OAI-WLIdentification-DecidesWithin" title="OAI.WLIdentification.DecidesWithin"><em>decides</em></a> L within time (n ↦ 2<sup>C · (n + 1)<sup>d</sup></sup>).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">InEXPTIME</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.InEXPTIME</code><pre><code>def InEXPTIME (L : BinaryLanguage) : Prop :=
+  ∃ (M : Machine) (C d : ℕ),
+    DecidesWithin M L (fun n =&gt; 2 ^ (C * (n + 1) ^ d))</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L126">ComparatorChallenges/WLIdentification.lean, line 126</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( L : OAI.WLIdentification.BinaryLanguage ) , ( ( OAI.WLIdentification.InEXPTIME L ) ) ↔ ( ( ∃ M : OAI.WLIdentification.Machine , ∃ C : ℕ , ∃ d : ℕ , ( OAI.WLIdentification.DecidesWithin M L ( fun n =&gt; ( 2 ^ ( C * ( ( n + 1 ) ^ d ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-ComputesWithin">
+            <h3><em>computes</em> <code>OAI.WLIdentification.ComputesWithin</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a>. Let f be a function from <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a> to <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>. Let bound be a sequence of natural numbers.</p>
+<p>By definition, M <em title="OAI.WLIdentification.ComputesWithin">computes</em> f within time bound if and only if the following holds.</p>
+<p>Let w be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>.</p>
+<p>Then there is t ∈ ℕ such that t ≤ bound(<a class="label" href="#label-List-length" title="List.length"><em>length</em></a>(w)) and <a class="label" href="#def-OAI-WLIdentification-Configuration" title="OAI.WLIdentification.Configuration.state"><em>state</em></a>(<a class="label" href="#def-OAI-WLIdentification-run" title="OAI.WLIdentification.run"><em>configuration at time</em></a>(M, w, t)) = 1 and <a class="label" href="#def-OAI-WLIdentification-run" title="OAI.WLIdentification.run"><em>configuration at time</em></a>(M, w, t) <a class="label" href="#def-OAI-WLIdentification-Output" title="OAI.WLIdentification.Output"><em>has output</em></a> f(w).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ComputesWithin</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.ComputesWithin</code><pre><code>def ComputesWithin (M : Machine) (f : Word → Word) (bound : ℕ → ℕ) : Prop :=
+  ∀ w, ∃ t ≤ bound w.length, (run M w t).state = 1 ∧ Output (run M w t) (f w)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L130">ComparatorChallenges/WLIdentification.lean, line 130</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.WLIdentification.Machine ) , ∀ ( f : ( OAI.WLIdentification.Word → OAI.WLIdentification.Word ) ) , ∀ ( bound : ( ℕ → ℕ ) ) , ( ( OAI.WLIdentification.ComputesWithin M f bound ) ) ↔ ( ∀ ( w : OAI.WLIdentification.Word ) , ( ∃ t : ℕ , ( ( t ≤ ( bound ( List.length w ) ) ) ∧ ( ( ( OAI.WLIdentification.Configuration.state ( OAI.WLIdentification.run M w t ) ) = 1 ) ∧ ( OAI.WLIdentification.Output ( OAI.WLIdentification.run M w t ) ( f w ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-PolytimeManyOne">
+            <h3><em>polynomial-time many-one reducible</em> <code>OAI.WLIdentification.PolytimeManyOne</code></h3>
+            <div class="reading"><p>Let L and S be <a class="label" href="#def-OAI-WLIdentification-BinaryLanguage" title="OAI.WLIdentification.BinaryLanguage"><em>binary languages</em></a>.</p>
+<p>By definition, L is <em title="OAI.WLIdentification.PolytimeManyOne">polynomial-time many-one reducible</em> to S if and only if the following holds.</p>
+<p>There are a function f from <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a> to <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>, a <a class="label" href="#def-OAI-WLIdentification-Machine" title="OAI.WLIdentification.Machine"><em>Turing machine</em></a> M, C ∈ ℕ and d ∈ ℕ with the following properties:</p><ul><li>M <a class="label" href="#def-OAI-WLIdentification-ComputesWithin" title="OAI.WLIdentification.ComputesWithin"><em>computes</em></a> f within time (n ↦ C · (n + 1)<sup>d</sup>).</li><li>Let w be a <a class="label" href="#def-OAI-WLIdentification-Word" title="OAI.WLIdentification.Word"><em>word</em></a>. Then w ∈ L if and only if f(w) ∈ S.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">PolytimeManyOne</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.PolytimeManyOne</code><pre><code>def PolytimeManyOne (L S : BinaryLanguage) : Prop :=
+  ∃ (f : Word → Word) (M : Machine) (C d : ℕ),
+    ComputesWithin M f (fun n =&gt; C * (n + 1) ^ d) ∧ ∀ w, w ∈ L ↔ f w ∈ S</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L133">ComparatorChallenges/WLIdentification.lean, line 133</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( L S : OAI.WLIdentification.BinaryLanguage ) , ( ( OAI.WLIdentification.PolytimeManyOne L S ) ) ↔ ( ( ∃ f : ( OAI.WLIdentification.Word → OAI.WLIdentification.Word ) , ∃ M : OAI.WLIdentification.Machine , ∃ C : ℕ , ∃ d : ℕ , ( ( OAI.WLIdentification.ComputesWithin M f ( fun n =&gt; ( C * ( ( n + 1 ) ^ d ) ) ) ) ) ∧ ( ∀ ( w : OAI.WLIdentification.Word ) , ( ( w ∈ L ) ↔ ( ( f w ) ∈ S ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-WLIdentification-EXPTIMEComplete">
+            <h3><em>EXPTIME-complete</em> <code>OAI.WLIdentification.EXPTIMEComplete</code></h3>
+            <div class="reading"><p>Let S be a <a class="label" href="#def-OAI-WLIdentification-BinaryLanguage" title="OAI.WLIdentification.BinaryLanguage"><em>binary language</em></a>.</p>
+<p>By definition, S is <em title="OAI.WLIdentification.EXPTIMEComplete">EXPTIME-complete</em> if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>S is <a class="label" href="#def-OAI-WLIdentification-InEXPTIME" title="OAI.WLIdentification.InEXPTIME"><em>in EXPTIME</em></a>.</li><li>Let L be a <a class="label" href="#def-OAI-WLIdentification-BinaryLanguage" title="OAI.WLIdentification.BinaryLanguage"><em>binary language</em></a>. Suppose that L is <a class="label" href="#def-OAI-WLIdentification-InEXPTIME" title="OAI.WLIdentification.InEXPTIME"><em>in EXPTIME</em></a>. Then L is <a class="label" href="#def-OAI-WLIdentification-PolytimeManyOne" title="OAI.WLIdentification.PolytimeManyOne"><em>polynomial-time many-one reducible</em></a> to S.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">EXPTIMEComplete</code></summary>
+              <div class="source"><code class="name">OAI.WLIdentification.EXPTIMEComplete</code><pre><code>def EXPTIMEComplete (S : BinaryLanguage) : Prop :=
+  InEXPTIME S ∧ ∀ L : BinaryLanguage, InEXPTIME L → PolytimeManyOne L S</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L137">ComparatorChallenges/WLIdentification.lean, line 137</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( S : OAI.WLIdentification.BinaryLanguage ) , ( ( OAI.WLIdentification.EXPTIMEComplete S ) ) ↔ ( ( ( OAI.WLIdentification.InEXPTIME S ) ) ∧ ( ∀ ( L : OAI.WLIdentification.BinaryLanguage ) , ∀ ( _ : ( OAI.WLIdentification.InEXPTIME L ) ) , ( OAI.WLIdentification.PolytimeManyOne L S ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="main" aria-labelledby="main-title">
+  <h2 id="main-title"><span class="locator"><code>main</code></span> <span class="title">EXPTIME-completeness of Weisfeiler–Leman graph identification</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/133.md">lean/docs/133.md</a>, “Scope”</span></h3>
+    <blockquote><p>The formalization gives the paper's parity-lift graph construction for every Weisfeiler–Leman dimension <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">k\ge4</annotation></semantics></math>, under both joint and separate conventions. From a finite choice system it constructs two equal-size uncolored graphs that are Weisfeiler–Leman equivalent exactly when the system has no successful compatible choice. The same equivalence holds for the pure variant.</p>
+<p>A successful choice is detected by the specified early round: round two in the joint convention and round one in the separate convention. The graph-size bound is linear in the choice-system size with a factor depending on <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. The paper's conditional running-time exclusions are outside these selected construction statements.</p>
+<p>The formalization proves that deciding whether Weisfeiler–Leman refinement of a supplied dimension identifies a graph is EXPTIME-complete under polynomial-time many-one reductions. The input is a nonempty finite simple uncolored graph encoded by its adjacency matrix together with a positive binary-encoded dimension. Identification quantifies over every comparison graph, and the statement includes both the exponential-time upper bound and hardness.</p>
+<p>The formalization proves an unconditional deterministic time lower bound for deciding <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-dimensional Weisfeiler–Leman equivalence. For every sufficiently large fixed <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, every deciding algorithm in the stated multitape Turing-machine or sequential logarithmic-word RAM model requires at least <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>n</mi><mrow><mi>c</mi><mi>k</mi></mrow></msup><annotation encoding="application/x-tex">n^{ck}</annotation></semantics></math> worst-case time for all sufficiently large graph orders <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>, for one absolute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">c&gt;0</annotation></semantics></math>.</p>
+<p>The bound covers both joint and separate replacement conventions and remains valid for explicit adjacency-matrix inputs restricted to simple connected uncolored graphs of diameter at most two.</p>
+<p>The formalization proves EXPTIME-completeness of deciding joint-update <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-dimensional Weisfeiler–Leman equivalence when <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math> is part of the input in binary and the graphs are encoded by explicit adjacency matrices. It proves both the general result and the restriction to connected simple uncolored graphs of equal positive order and maximum degree at most three. Completeness uses polynomial-time many-one reductions.</p></blockquote><details class="terms"><summary>The papers of result 133 (4)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Parity-lifts-and-bounded-treewidth-witnesses-for-Weisfeiler-Leman-equivalence-September-25-2026/paper.pdf">Parity lifts and bounded-treewidth witnesses for Weisfeiler–Leman equivalence</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-complexity-of-identifying-a-graph-by-Weisfeiler-Leman-refinement-September-25-2026/paper.pdf">The complexity of identifying a graph by Weisfeiler–Leman refinement</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Unconditional-time-lower-bounds-for-Weisfeiler-Leman-equivalence-September-25-2026/paper.pdf">Unconditional time lower bounds for Weisfeiler–Leman equivalence</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/Variable-dimension-Weisfeiler-Leman-equivalence-on-general-and-subcubic-graphs-September-25-2026/paper.pdf">Variable-dimension Weisfeiler–Leman equivalence on general and subcubic graphs</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.WLIdentification.main"><p><a class="label" href="#def-OAI-WLIdentification-dimensionLanguage" title="OAI.WLIdentification.dimensionLanguage"><em>identification language</em></a> is <a class="label" href="#def-OAI-WLIdentification-EXPTIMEComplete" title="OAI.WLIdentification.EXPTIMEComplete"><em>EXPTIME-complete</em></a>.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">main</code></summary>
+    <div class="source"><code class="name">OAI.WLIdentification.main</code><pre><code>theorem main : EXPTIMEComplete dimensionLanguage</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L140">ComparatorChallenges/WLIdentification.lean, line 140</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>( OAI.WLIdentification.EXPTIMEComplete OAI.WLIdentification.dimensionLanguage )</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (62)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-WLIdentification-Graph-edge"><td><em>adjacency matrix</em></td><td>the symmetric Boolean adjacency matrix of the graph, with false on the diagonal</td><td><code>OAI.<wbr>WLIdentification.<wbr>Graph.<wbr>edge</code></td><td><a href="#def-OAI-WLIdentification-Graph-edge">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-BinaryLanguage"><td><em>binary language</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>BinaryLanguage</code></td><td><a href="#def-OAI-WLIdentification-BinaryLanguage">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L55">ComparatorChallenges/WLIdentification.lean, line 55</a></td></tr><tr id="label-OAI-WLIdentification-binaryValue"><td><em>binary value</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>binaryValue</code></td><td><a href="#def-OAI-WLIdentification-binaryValue">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L57">ComparatorChallenges/WLIdentification.lean, line 57</a></td></tr><tr id="label-OAI-WLIdentification-neighborColor"><td><em>color refinement color</em></td><td>the colour of the vertex f after s rounds of colour refinement: its previous colour with the multiset of the colours of its neighbours</td><td><code>OAI.<wbr>WLIdentification.<wbr>neighborColor</code></td><td><a href="#def-OAI-WLIdentification-neighborColor">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L21">ComparatorChallenges/WLIdentification.lean, line 21</a></td></tr><tr id="label-OAI-WLIdentification-neighborHistogram"><td><em>color refinement histogram</em></td><td>the multiset of the colour-refinement colours of all vertices of G after s rounds</td><td><code>OAI.<wbr>WLIdentification.<wbr>neighborHistogram</code></td><td><a href="#def-OAI-WLIdentification-neighborHistogram">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L26">ComparatorChallenges/WLIdentification.lean, line 26</a></td></tr><tr id="label-OAI-WLIdentification-ComputesWithin"><td><em>computes</em></td><td>M, started on any word w, accepts within bound(|w|) steps with f(w) written on its tape</td><td><code>OAI.<wbr>WLIdentification.<wbr>ComputesWithin</code></td><td><a href="#def-OAI-WLIdentification-ComputesWithin">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L130">ComparatorChallenges/WLIdentification.lean, line 130</a></td></tr><tr id="label-List-flatten"><td><em>concatenation</em></td><td>the concatenation of a list of lists</td><td><code>List.<wbr>flatten</code></td><td></td></tr><tr id="label-ite"><td><em>conditional</em></td><td>the first branch when the condition holds, the second otherwise</td><td><code>ite</code></td><td></td></tr><tr id="label-OAI-WLIdentification-Configuration"><td><em>configuration</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Configuration</code></td><td><a href="#def-OAI-WLIdentification-Configuration">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L91">ComparatorChallenges/WLIdentification.lean, line 91</a></td></tr><tr id="label-OAI-WLIdentification-run"><td><em>configuration at time</em></td><td>the configuration of M on input w after t steps</td><td><code>OAI.<wbr>WLIdentification.<wbr>run</code></td><td><a href="#def-OAI-WLIdentification-run">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L114">ComparatorChallenges/WLIdentification.lean, line 114</a></td></tr><tr id="label-OAI-WLIdentification-Configuration-mk"><td><em>configuration mk</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Configuration.<wbr>mk</code></td><td><a href="#def-OAI-WLIdentification-Configuration-mk">IR definition</a></td></tr><tr id="label-List-replicate"><td><em>constant list</em></td><td>the list of n entries all equal to a</td><td><code>List.<wbr>replicate</code></td><td></td></tr><tr id="label-OAI-WLIdentification-DecidesWithin"><td><em>decides</em></td><td>M, started on any word w, halts within bound(|w|) steps, in the accepting state 1 exactly when w lies in L</td><td><code>OAI.<wbr>WLIdentification.<wbr>DecidesWithin</code></td><td><a href="#def-OAI-WLIdentification-DecidesWithin">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L123">ComparatorChallenges/WLIdentification.lean, line 123</a></td></tr><tr id="label-OAI-WLIdentification-Move-displacement"><td><em>displacement</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Move.<wbr>displacement</code></td><td><a href="#def-OAI-WLIdentification-Move-displacement">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L80">ComparatorChallenges/WLIdentification.lean, line 80</a></td></tr><tr id="label-GetElem-getElem"><td><em>entry</em></td><td>the entry of a list or array at a valid index i</td><td><code>GetElem.<wbr>getElem</code></td><td></td></tr><tr id="label-Eq"><td><em>equality</em></td><td>the proposition that two terms are equal</td><td><code>Eq</code></td><td></td></tr><tr id="label-OAI-WLIdentification-EXPTIMEComplete"><td><em>EXPTIME-complete</em></td><td>in EXPTIME, and every language in EXPTIME reduces to it by a polynomial-time many-one reduction</td><td><code>OAI.<wbr>WLIdentification.<wbr>EXPTIMEComplete</code></td><td><a href="#def-OAI-WLIdentification-EXPTIMEComplete">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L137">ComparatorChallenges/WLIdentification.lean, line 137</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-WLIdentification-Graph"><td><em>graph</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Graph</code></td><td><a href="#def-OAI-WLIdentification-Graph">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L7">ComparatorChallenges/WLIdentification.lean, line 7</a></td></tr><tr id="label-OAI-WLIdentification-Graph-mk"><td><em>graph mk</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Graph.<wbr>mk</code></td><td><a href="#def-OAI-WLIdentification-Graph-mk">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-Halted"><td><em>halted</em></td><td>the state of the configuration is 1 (accept) or 2 (reject)</td><td><code>OAI.<wbr>WLIdentification.<wbr>Halted</code></td><td><a href="#def-OAI-WLIdentification-Halted">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L104">ComparatorChallenges/WLIdentification.lean, line 104</a></td></tr><tr id="label-OAI-WLIdentification-Output"><td><em>has output</em></td><td>the tape of c holds the word w from cell 0 on, followed by a blank</td><td><code>OAI.<wbr>WLIdentification.<wbr>Output</code></td><td><a href="#def-OAI-WLIdentification-Output">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L118">ComparatorChallenges/WLIdentification.lean, line 118</a></td></tr><tr id="label-OAI-WLIdentification-Configuration-head"><td><em>head</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Configuration.<wbr>head</code></td><td><a href="#def-OAI-WLIdentification-Configuration-head">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-Move"><td><em>head move</em></td><td>a move of the tape head: left, stay or right</td><td><code>OAI.<wbr>WLIdentification.<wbr>Move</code></td><td><a href="#def-OAI-WLIdentification-Move">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L76">ComparatorChallenges/WLIdentification.lean, line 76</a></td></tr><tr id="label-OAI-WLIdentification-dimensionLanguage"><td><em>identification language</em></td><td>the words encoding a graph G of positive order and a positive dimension k in binary (with a leading 1) such that the Weisfeiler-Leman dimension of G is at most k</td><td><code>OAI.<wbr>WLIdentification.<wbr>dimensionLanguage</code></td><td><a href="#def-OAI-WLIdentification-dimensionLanguage">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L68">ComparatorChallenges/WLIdentification.lean, line 68</a></td></tr><tr id="label-OAI-WLIdentification-InEXPTIME"><td><em>in EXPTIME</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>InEXPTIME</code></td><td><a href="#def-OAI-WLIdentification-InEXPTIME">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L126">ComparatorChallenges/WLIdentification.lean, line 126</a></td></tr><tr id="label-InfSet-sInf"><td><em>infimum</em></td><td>the infimum of a set; Lean's convention: for a set of reals that is empty or not bounded below it is 0, for a set of natural numbers it is the least element, 0 if the set is empty</td><td><code>InfSet.<wbr>sInf</code></td><td></td></tr><tr id="label-OAI-WLIdentification-initial"><td><em>initial configuration</em></td><td>the configuration in state 0 with the head at 0 and w written from cell 0 (false as 1, true as 2)</td><td><code>OAI.<wbr>WLIdentification.<wbr>initial</code></td><td><a href="#def-OAI-WLIdentification-initial">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L99">ComparatorChallenges/WLIdentification.lean, line 99</a></td></tr><tr id="label-OAI-WLIdentification-inputSymbol"><td><em>input symbol</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>inputSymbol</code></td><td><a href="#def-OAI-WLIdentification-inputSymbol">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L96">ComparatorChallenges/WLIdentification.lean, line 96</a></td></tr><tr id="label-OAI-WLIdentification-inputWord"><td><em>instance encoding</em></td><td>the order of G in unary, then false, then the rows of the adjacency matrix of G, then the dimension in binary</td><td><code>OAI.<wbr>WLIdentification.<wbr>inputWord</code></td><td><a href="#def-OAI-WLIdentification-inputWord">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L64">ComparatorChallenges/WLIdentification.lean, line 64</a></td></tr><tr id="label-OAI-WLIdentification-Isomorphic"><td><em>isomorphic</em></td><td>some bijection between the vertex sets preserves the adjacency matrix</td><td><code>OAI.<wbr>WLIdentification.<wbr>Isomorphic</code></td><td><a href="#def-OAI-WLIdentification-Isomorphic">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L13">ComparatorChallenges/WLIdentification.lean, line 13</a></td></tr><tr id="label-OAI-WLIdentification-Move-left"><td><em>left</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Move.<wbr>left</code></td><td><a href="#def-OAI-WLIdentification-Move-left">IR definition</a></td></tr><tr id="label-List-foldl"><td><em>left fold</em></td><td>foldl(f, a, [x₁, …, xₖ]) = f(…f(f(a, x₁), x₂)…, xₖ)</td><td><code>List.<wbr>foldl</code></td><td></td></tr><tr id="label-List-length"><td><em>length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-List-ofFn"><td><em>list of values</em></td><td>the list f(0), f(1), …, f(n − 1)</td><td><code>List.<wbr>ofFn</code></td><td></td></tr><tr id="label-List-cons"><td><em>list with head</em></td><td>the list whose first entry is a, followed by the entries of l</td><td><code>List.<wbr>cons</code></td><td></td></tr><tr id="label-OAI-WLIdentification-Machine-mk"><td><em>machine mk</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Machine.<wbr>mk</code></td><td><a href="#def-OAI-WLIdentification-Machine-mk">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-matrixWord"><td><em>matrix encoding</em></td><td>the rows of the adjacency matrix of G, one after the other</td><td><code>OAI.<wbr>WLIdentification.<wbr>matrixWord</code></td><td><a href="#def-OAI-WLIdentification-matrixWord">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L60">ComparatorChallenges/WLIdentification.lean, line 60</a></td></tr><tr id="label-Multiset-map"><td><em>multiset image</em></td><td>the multiset of the values of f on the elements of a multiset, with multiplicities</td><td><code>Multiset.<wbr>map</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Multiset/MapFold.lean#L47">Mathlib/Data/Multiset/MapFold.lean, line 47</a></td></tr><tr id="label-OAI-WLIdentification-step"><td><em>next configuration</em></td><td>the configuration after one step of M from c (c itself when it is halted)</td><td><code>OAI.<wbr>WLIdentification.<wbr>step</code></td><td><a href="#def-OAI-WLIdentification-step">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L108">ComparatorChallenges/WLIdentification.lean, line 108</a></td></tr><tr id="label-Int-toNat"><td><em>nonnegative part</em></td><td>the integer z as a natural number if z ≥ 0, and 0 otherwise</td><td><code>Int.<wbr>toNat</code></td><td></td></tr><tr id="label-OAI-WLIdentification-Machine-extraStates"><td><em>number of extra states</em></td><td>the number of states besides start, accept and reject</td><td><code>OAI.<wbr>WLIdentification.<wbr>Machine.<wbr>extraStates</code></td><td><a href="#def-OAI-WLIdentification-Machine-extraStates">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-Machine-extraSymbols"><td><em>number of extra symbols</em></td><td>the number of tape symbols besides blank, false and true</td><td><code>OAI.<wbr>WLIdentification.<wbr>Machine.<wbr>extraSymbols</code></td><td><a href="#def-OAI-WLIdentification-Machine-extraSymbols">IR definition</a></td></tr><tr id="label-Option-elim"><td><em>option elimination</em></td><td>for an optional value o, a default b and a function f: b when o is none, f(a) when o is some a</td><td><code>Option.<wbr>elim</code></td><td></td></tr><tr id="label-GetElem-getElem-bf11cb"><td><em>optional entry</em></td><td>the entry of a collection at an index, as an option: some of the entry when the index is valid, none otherwise (Lean xs[i]?)</td><td><code>GetElem?.<wbr>getElem?</code></td><td></td></tr><tr id="label-OAI-WLIdentification-Graph-order"><td><em>order</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Graph.<wbr>order</code></td><td><a href="#def-OAI-WLIdentification-Graph-order">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-PolytimeManyOne"><td><em>polynomial-time many-one reducible</em></td><td>some function f, computed by a machine within C(n + 1)^d steps, maps every word w to a word that lies in S exactly when w lies in L</td><td><code>OAI.<wbr>WLIdentification.<wbr>PolytimeManyOne</code></td><td><a href="#def-OAI-WLIdentification-PolytimeManyOne">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L133">ComparatorChallenges/WLIdentification.lean, line 133</a></td></tr><tr id="label-OAI-WLIdentification-Move-right"><td><em>right</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Move.<wbr>right</code></td><td><a href="#def-OAI-WLIdentification-Move-right">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-Configuration-state"><td><em>state</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Configuration.<wbr>state</code></td><td><a href="#def-OAI-WLIdentification-Configuration-state">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-Move-stay"><td><em>stay</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Move.<wbr>stay</code></td><td><a href="#def-OAI-WLIdentification-Move-stay">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-Configuration-tape"><td><em>tape</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Configuration.<wbr>tape</code></td><td><a href="#def-OAI-WLIdentification-Configuration-tape">IR definition</a></td></tr><tr id="label-OAI-WLIdentification-Machine-transition"><td><em>transition function</em></td><td>the machine's transition: from the state and the scanned symbol, the next state, the symbol written and the head move</td><td><code>OAI.<wbr>WLIdentification.<wbr>Machine.<wbr>transition</code></td><td><a href="#def-OAI-WLIdentification-Machine-transition">IR definition</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-OAI-WLIdentification-tupleColor"><td><em>tuple color</em></td><td>the colour of the k-tuple x after s rounds of k-dimensional Weisfeiler-Leman refinement (joint update), starting from its atomic type</td><td><code>OAI.<wbr>WLIdentification.<wbr>tupleColor</code></td><td><a href="#def-OAI-WLIdentification-tupleColor">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L34">ComparatorChallenges/WLIdentification.lean, line 34</a></td></tr><tr id="label-OAI-WLIdentification-tupleHistogram"><td><em>tuple color histogram</em></td><td>the multiset of the colours of all k-tuples of vertices of G after s rounds</td><td><code>OAI.<wbr>WLIdentification.<wbr>tupleHistogram</code></td><td><a href="#def-OAI-WLIdentification-tupleHistogram">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L39">ComparatorChallenges/WLIdentification.lean, line 39</a></td></tr><tr id="label-OAI-WLIdentification-Machine"><td><em>Turing machine</em></td><td>a one-tape Turing machine with the states 0 (start), 1 (accept), 2 (reject) and extra states, the symbols blank (0), false (1), true (2) and extra symbols, and a transition function</td><td><code>OAI.<wbr>WLIdentification.<wbr>Machine</code></td><td><a href="#def-OAI-WLIdentification-Machine">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L85">ComparatorChallenges/WLIdentification.lean, line 85</a></td></tr><tr id="label-Finset-val"><td><em>underlying multiset</em></td><td>the multiset of elements of a finite set</td><td><code>Finset.<wbr>val</code></td><td></td></tr><tr id="label-OAI-WLIdentification-WLdim"><td><em>Weisfeiler-Leman dimension</em></td><td>the least k at least 1 such that k-dimensional Weisfeiler-Leman refinement identifies G (0 when there is none)</td><td><code>OAI.<wbr>WLIdentification.<wbr>WLdim</code></td><td><a href="#def-OAI-WLIdentification-WLdim">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L51">ComparatorChallenges/WLIdentification.lean, line 51</a></td></tr><tr id="label-OAI-WLIdentification-Equivalent"><td><em>Weisfeiler-Leman equivalent</em></td><td>G and H are Weisfeiler-Leman equivalent in dimension k: for k = 1, equal colour-refinement histograms in every round; otherwise equal histograms of k-tuple colours, refined with the joint update, in every round (for k = 0 this compares only the numbers of vertices)</td><td><code>OAI.<wbr>WLIdentification.<wbr>Equivalent</code></td><td><a href="#def-OAI-WLIdentification-Equivalent">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L42">ComparatorChallenges/WLIdentification.lean, line 42</a></td></tr><tr id="label-OAI-WLIdentification-Identifies"><td><em>Weisfeiler-Leman refinement identifies</em></td><td>every graph H that is Weisfeiler-Leman equivalent to G in dimension k is isomorphic to G</td><td><code>OAI.<wbr>WLIdentification.<wbr>Identifies</code></td><td><a href="#def-OAI-WLIdentification-Identifies">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L47">ComparatorChallenges/WLIdentification.lean, line 47</a></td></tr><tr id="label-OAI-WLIdentification-Word"><td><em>word</em></td><td></td><td><code>OAI.<wbr>WLIdentification.<wbr>Word</code></td><td><a href="#def-OAI-WLIdentification-Word">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/WLIdentification.lean#L54">ComparatorChallenges/WLIdentification.lean, line 54</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/WLIdentification.md">the checked readings</a> (SHA-256 <code>2de972dd335a…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/133.md">lean/docs/133.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>

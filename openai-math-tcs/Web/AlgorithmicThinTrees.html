@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AlgorithmicThinTrees · Deterministic construction of strong thin spanning trees (result 174) · TCS in IR</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+  <header class="top"><div class="shell"><a class="brand" href="index.html">TCS in IR</a>
+    <nav aria-label="Sources"><a href="index.html">All pages</a><a href="https://github.com/openai/math/tree/3344da59991ed94f9ba711217b29c1d760badfa6/lean">The Lean project</a><a href="conventions.html">How to read</a><a href="about.html">About IR</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/RULE-CARDS.md">Rule cards</a><a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/RUN-LOG.md">Check log</a></nav>
+  </div></header>
+  <div class="shell">
+    <header class="hero">
+      <p class="meta">Page AlgorithmicThinTrees &nbsp; / &nbsp; openai/math at 3344da5</p>
+      <h1>Deterministic construction of strong thin spanning trees (result 174)</h1>
+      <p class="authors">ComparatorChallenges/AlgorithmicThinTrees.lean</p>
+      <p class="lede">1 statement, as an IR statement checked by Lean and in Lean, and as openai/math describes it where it does.</p>
+    </header>
+    <div class="layout">
+      <aside aria-label="Statement navigation">
+        <details class="contents" open>
+          <summary><h2 class="side-title">Contents</h2></summary>
+          <nav class="toc" aria-label="Jump to a statement"><a href="#throughout"><span>∀</span>Throughout</a>
+<a href="#definitions"><span>≡</span>Definitions of the labels</a>
+<a href="#algorithmic-strong-thin-trees"><span>·</span>Polynomial-time construction of strong thin trees</a>
+<a href="#labels"><span>≔</span>Labels</a></nav>
+        </details>
+        <nav class="pager" id="pages" aria-label="Pages"><a href="SubsphereCurrent.html">← SubsphereCurrent</a><a href="index.html">All pages</a><a href="StrongThinTree.html">StrongThinTree →</a></nav>
+        <div class="scope"><p>1 of 1 statement checked by Lean.</p></div>
+      </aside>
+      <main>
+        <details class="conventions" aria-labelledby="conventions-title">
+          <summary><h2 class="form-label" id="conventions-title">How to read the IR statements</h2></summary>
+          <ul>
+            <li>A word in <em>italics</em> is the label of a Lean constant. Point at it to see the constant; click it to reach its definition on the page or, where the page has none, the page's table of labels, which gives the label's meaning where the project states one and links the constant's Lean source where it can.</li>
+            <li>“Let …” introduces an object and “Suppose that …” adds an assumption; both stay in force to the end of the text, or of the bullet they are in.</li>
+            <li>A binder (“for every x”, “there is x … such that”) reaches to the end of the sentence or to the closing bracket around it.</li>
+            <li>Arithmetic is exact: a number used in a larger type is written as it is, and the two operations of natural numbers that differ have their own notation, ⌊a / b⌋ and (a − b)₊.</li>
+            <li>Lean's conventions are part of the meaning, such as x / 0 = 0 in a field.</li>
+            <li>“(a if P, and b otherwise)” is a if P holds and b if not.</li>
+              <li>∫ x ∈ T, b ∂μ is the integral of x ↦ b against μ (Lean's Bochner integral); it is 0 when x ↦ b is not integrable. ∫⁻ x ∈ T, b ∂μ is the integral of a function with values in [0, ∞], which may be ∞.</li>
+              <li>μ ⊗ ν is the product measure of μ and ν. “The product measure of b over all x ∈ T” and “the product of copies of b indexed by T” are product measures over a finite index type T, the second of one measure b repeated (b<sup>⊗n</sup> when T = {0, …, n − 1}).</li>
+              <li>“b → l as x → ∞ in T” says that b converges to l, in the topology of the type of b, as x grows to +∞ through T (ℕ, ℤ, ℚ or ℝ); it says nothing as x → −∞.</li>
+              <li>In “the product measure of b over all x ∈ T” and in “b → l as x → ∞ in T”, the variable x named at the end is bound in b only.</li>
+            <li><a href="conventions.html">All the conventions</a>: sentences and binders, labels, numbers and Lean's conventions, notation, case analyses, and types, structures and inductive definitions, and this project's own.</li>
+          </ul>
+        </details>
+        <section class="setting throughout" id="throughout" aria-labelledby="throughout-title">
+          <h2 id="throughout-title">Throughout</h2>
+          <p class="hint">A definition that begins with “Setting A.” begins with these sentences.</p>
+          <div class="ir-setting" id="throughout-a">
+            <h3>Setting A</h3>
+            <div class="reading"><p>Let n and m be natural numbers. Let G be an element of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>(n, m). Let T be a finite set of elements of {0, …, m − 1}.</p></div>
+          </div>
+        </section>
+<details class="definitions folded" id="definitions" open>
+          <summary><h2 id="definitions-title">Definitions of the labels (34)</h2></summary>
+          <p class="hint">The checked definitions of the labels of openai/math that the statements below use, directly or through other definitions, in the order of the Lean files and their lines: in one file Lean declares a constant before any use, but a definition may use a label of another file that comes later here. A label without one is
+          not here; the table of labels links its Lean source where it can. A definition
+          reads like a statement that opens with “By definition,” (“By definition, … if and only if …”, “By definition, … = …”, or “By definition, … if and only if the following holds.”); Lean checks it against a theorem that states the
+          definition unfolded once and is proved by Iff.rfl or rfl. A structure of propositions reads the same way, its
+          fields being the conditions; a structure of data reads an element made by its constructor and the value of
+          each field on it, which Lean checks by rfl; another structure or inductive type reads what makes an element
+          of it (its constructor's type, which Lean checks). Constructors and fields are folded under their type: a
+          field that is a proof reads its statement, the constructor and data fields of a structure of data point to its
+          entry, and a constructor of another type reads what it takes and makes. Mathlib's and Lean's constants are not read here;
+          the label table links their sources. A definition that begins with “Setting A.” begins with the sentences of Setting A, listed under “Throughout”; the checker puts them in place of the mark.</p>
+          <div class="definition" id="def-OAI-StrongThinTree-MultiGraph">
+            <h3><em>loopless multigraph</em> <code>OAI.StrongThinTree.MultiGraph</code></h3>
+            <div class="reading"><p>Let n and m be natural numbers. Let left and right be functions from {0, …, m − 1} to {0, …, n − 1}.</p>
+<p>Suppose that left(e) ≠ right(e) for every e ∈ {0, …, m − 1}.</p>
+<p>Together, these make the element of <em title="OAI.StrongThinTree.MultiGraph">loopless multigraph</em>(n, m) whose <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.left"><em>first endpoint</em></a> is left and whose <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.right"><em>second endpoint</em></a> is right.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">MultiGraph</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph</code><pre><code>structure MultiGraph (n m : ℕ) where
+  left : Fin m → Fin n
+  right : Fin m → Fin n
+  loopless : ∀ e, left e ≠ right e</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L9">ComparatorChallenges/AlgorithmicThinTrees.lean, line 9</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( left right : ( ( Fin m ) → ( Fin n ) ) ) , ∀ ( _ : ( ∀ e : ( Fin m ) , ( ( left e ) ≠ ( right e ) ) ) ) , ( IRStatement.Glossary.IsElement ( OAI.StrongThinTree.MultiGraph n m ) ( OAI.StrongThinTree.MultiGraph.mk (loopless := by assumption) ( left := left ) ( right := right ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>multigraph with endpoints</em> and its fields <em>first endpoint</em> and <em>second endpoint</em></summary>
+            <div class="definition" id="def-OAI-StrongThinTree-MultiGraph-mk">
+            <h3><em>multigraph with endpoints</em> <code>OAI.StrongThinTree.MultiGraph.mk</code></h3>
+            <div class="reading"><p><em title="OAI.StrongThinTree.MultiGraph.mk">multigraph with endpoints</em> is the constructor of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>: the entry of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph.mk</code><pre><code>structure MultiGraph (n m : ℕ) where
+  left : Fin m → Fin n
+  right : Fin m → Fin n
+  loopless : ∀ e, left e ≠ right e</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L9">ComparatorChallenges/AlgorithmicThinTrees.lean, line 9</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-StrongThinTree-MultiGraph-left">
+            <h3><em>first endpoint</em> <code>OAI.StrongThinTree.MultiGraph.left</code></h3>
+            <div class="reading"><p><em title="OAI.StrongThinTree.MultiGraph.left">first endpoint</em> is a field of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>: the entry of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">left</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph.left</code><pre><code>  left : Fin m → Fin n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L10">ComparatorChallenges/AlgorithmicThinTrees.lean, line 10</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-StrongThinTree-MultiGraph-right">
+            <h3><em>second endpoint</em> <code>OAI.StrongThinTree.MultiGraph.right</code></h3>
+            <div class="reading"><p><em title="OAI.StrongThinTree.MultiGraph.right">second endpoint</em> is a field of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>: the entry of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">right</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph.right</code><pre><code>  right : Fin m → Fin n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L11">ComparatorChallenges/AlgorithmicThinTrees.lean, line 11</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-StrongThinTree-MultiGraph-cut">
+            <h3><em>cut</em> <code>OAI.StrongThinTree.MultiGraph.cut</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a> Let S be a finite set of elements of {0, …, n − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.StrongThinTree.MultiGraph.cut">cut</em>(G, T, S)</div><div>= {e ∈ T : (<a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.left"><em>first endpoint</em></a>(G, e) ∈ S and <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.right"><em>second endpoint</em></a>(G, e) ∉ S) or (<a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.right"><em>second endpoint</em></a>(G, e) ∈ S and <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.left"><em>first endpoint</em></a>(G, e) ∉ S)}.</div></div><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n and m be natural numbers. Let G be an element of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>(n, m). Let T be a finite set of elements of {0, …, m − 1}. Let S be a finite set of elements of {0, …, n − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.StrongThinTree.MultiGraph.cut">cut</em>(G, T, S)</div><div>= {e ∈ T : (<a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.left"><em>first endpoint</em></a>(G, e) ∈ S and <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.right"><em>second endpoint</em></a>(G, e) ∉ S) or (<a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.right"><em>second endpoint</em></a>(G, e) ∈ S and <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.left"><em>first endpoint</em></a>(G, e) ∉ S)}.</div></div></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">cut</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph.cut</code><pre><code>def cut {n m : ℕ} (G : MultiGraph n m) (T : Finset (Fin m))
+    (S : Finset (Fin n)) : Finset (Fin m) :=
+  T.filter fun e =&gt; (G.left e ∈ S ∧ G.right e ∉ S) ∨
+    (G.right e ∈ S ∧ G.left e ∉ S)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L16">ComparatorChallenges/AlgorithmicThinTrees.lean, line 16</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( G : ( OAI.StrongThinTree.MultiGraph n m ) ) , ∀ ( T : ( Finset ( Fin m ) ) ) , ∀ ( S : ( Finset ( Fin n ) ) ) , ( ( OAI.StrongThinTree.MultiGraph.cut G T S ) = ( Finset.filter ( fun e =&gt; ( ( ( ( OAI.StrongThinTree.MultiGraph.left G e ) ∈ S ) ∧ ( ( OAI.StrongThinTree.MultiGraph.right G e ) ∉ S ) ) ∨ ( ( ( OAI.StrongThinTree.MultiGraph.right G e ) ∈ S ) ∧ ( ( OAI.StrongThinTree.MultiGraph.left G e ) ∉ S ) ) ) ) T ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-StrongThinTree-MultiGraph-Connected">
+            <h3><em>connects</em> <code>OAI.StrongThinTree.MultiGraph.Connected</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, T <em title="OAI.StrongThinTree.MultiGraph.Connected">connects</em> G if and only if the following holds.</p>
+<p>Let S be a finite set of elements of {0, …, n − 1}.</p>
+<p>Suppose that S is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>. Suppose that S ≠ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-StrongThinTree-MultiGraph-cut" title="OAI.StrongThinTree.MultiGraph.cut"><em>cut</em></a>(G, T, S) is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>.</p><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n and m be natural numbers. Let G be an element of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>(n, m). Let T be a finite set of elements of {0, …, m − 1}.</p>
+<p>By definition, T <em title="OAI.StrongThinTree.MultiGraph.Connected">connects</em> G if and only if the following holds.</p>
+<p>Let S be a finite set of elements of {0, …, n − 1}.</p>
+<p>Suppose that S is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>. Suppose that S ≠ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>.</p>
+<p>Then <a class="label" href="#def-OAI-StrongThinTree-MultiGraph-cut" title="OAI.StrongThinTree.MultiGraph.cut"><em>cut</em></a>(G, T, S) is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>.</p></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Connected</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph.Connected</code><pre><code>def Connected {n m : ℕ} (G : MultiGraph n m) (T : Finset (Fin m)) : Prop :=
+  ∀ S : Finset (Fin n), S.Nonempty → S ≠ Finset.univ → (G.cut T S).Nonempty</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L21">ComparatorChallenges/AlgorithmicThinTrees.lean, line 21</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( G : ( OAI.StrongThinTree.MultiGraph n m ) ) , ∀ ( T : ( Finset ( Fin m ) ) ) , ( ( OAI.StrongThinTree.MultiGraph.Connected G T ) ) ↔ ( ∀ ( S : ( Finset ( Fin n ) ) ) , ∀ ( _ : ( Finset.Nonempty S ) ) , ∀ ( _ : ( S ≠ Finset.univ ) ) , ( Finset.Nonempty ( OAI.StrongThinTree.MultiGraph.cut G T S ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-StrongThinTree-MultiGraph-SpanningTree">
+            <h3><em>spanning tree</em> <code>OAI.StrongThinTree.MultiGraph.SpanningTree</code></h3>
+            <div class="reading"><p><a class="mark" href="#throughout-a">Setting A.</a></p>
+<p>By definition, T is a <em title="OAI.StrongThinTree.MultiGraph.SpanningTree">spanning tree</em> of G if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>T <a class="label" href="#def-OAI-StrongThinTree-MultiGraph-Connected" title="OAI.StrongThinTree.MultiGraph.Connected"><em>connects</em></a> G.</li><li>For every e ∈ T, it is not the case that <a class="label" href="#label-Finset-erase" title="Finset.erase"><em>without element</em></a>(T, e) <a class="label" href="#def-OAI-StrongThinTree-MultiGraph-Connected" title="OAI.StrongThinTree.MultiGraph.Connected"><em>connects</em></a> G.</li></ul><details class="full"><summary>Full definition, with Setting A in place</summary><div class="reading"><p>Let n and m be natural numbers. Let G be an element of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>(n, m). Let T be a finite set of elements of {0, …, m − 1}.</p>
+<p>By definition, T is a <em title="OAI.StrongThinTree.MultiGraph.SpanningTree">spanning tree</em> of G if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>T <a class="label" href="#def-OAI-StrongThinTree-MultiGraph-Connected" title="OAI.StrongThinTree.MultiGraph.Connected"><em>connects</em></a> G.</li><li>For every e ∈ T, it is not the case that <a class="label" href="#label-Finset-erase" title="Finset.erase"><em>without element</em></a>(T, e) <a class="label" href="#def-OAI-StrongThinTree-MultiGraph-Connected" title="OAI.StrongThinTree.MultiGraph.Connected"><em>connects</em></a> G.</li></ul></div></details></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">SpanningTree</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph.SpanningTree</code><pre><code>def SpanningTree {n m : ℕ} (G : MultiGraph n m) (T : Finset (Fin m)) : Prop :=
+  G.Connected T ∧ ∀ e ∈ T, ¬ G.Connected (T.erase e)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L24">ComparatorChallenges/AlgorithmicThinTrees.lean, line 24</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( G : ( OAI.StrongThinTree.MultiGraph n m ) ) , ∀ ( T : ( Finset ( Fin m ) ) ) , ( ( OAI.StrongThinTree.MultiGraph.SpanningTree G T ) ) ↔ ( ( ( OAI.StrongThinTree.MultiGraph.Connected G T ) ) ∧ ( ( ∀ e ∈ T , ( ¬ ( ( OAI.StrongThinTree.MultiGraph.Connected G ( Finset.erase T e ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-StrongThinTree-MultiGraph-EdgeConnected">
+            <h3><em>edge-connected</em> <code>OAI.StrongThinTree.MultiGraph.EdgeConnected</code></h3>
+            <div class="reading"><p>Let n and m be natural numbers. Let G be an element of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>(n, m). Let k ∈ ℕ.</p>
+<p>By definition, G is k-<em title="OAI.StrongThinTree.MultiGraph.EdgeConnected">edge-connected</em> if and only if the following holds.</p>
+<p>Let S be a finite set of elements of {0, …, n − 1}.</p>
+<p>Suppose that S is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>. Suppose that S ≠ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>.</p>
+<p>Then k ≤ #<a class="label" href="#def-OAI-StrongThinTree-MultiGraph-cut" title="OAI.StrongThinTree.MultiGraph.cut"><em>cut</em></a>(G, <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>, S).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">EdgeConnected</code></summary>
+              <div class="source"><code class="name">OAI.StrongThinTree.MultiGraph.EdgeConnected</code><pre><code>def EdgeConnected {n m : ℕ} (G : MultiGraph n m) (k : ℕ) : Prop :=
+  ∀ S : Finset (Fin n), S.Nonempty → S ≠ Finset.univ →
+    k ≤ (G.cut Finset.univ S).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L27">ComparatorChallenges/AlgorithmicThinTrees.lean, line 27</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( G : ( OAI.StrongThinTree.MultiGraph n m ) ) , ∀ ( k : ℕ ) , ( ( OAI.StrongThinTree.MultiGraph.EdgeConnected G k ) ) ↔ ( ∀ ( S : ( Finset ( Fin n ) ) ) , ∀ ( _ : ( Finset.Nonempty S ) ) , ∀ ( _ : ( S ≠ Finset.univ ) ) , ( k ≤ ( Finset.card ( OAI.StrongThinTree.MultiGraph.cut G Finset.univ S ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-frame">
+            <h3><em>framed code</em> <code>OAI.CurrentKS.frame</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><em title="OAI.CurrentKS.frame">framed code</em>([]) = [<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>].</li><li>Let b be a Boolean. Let bs be a list of Booleans. Then<div class="display"><em title="OAI.CurrentKS.frame">framed code</em>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(b, bs)) = <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>, <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(b, <em title="OAI.CurrentKS.frame">framed code</em>(bs))).</div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">frame</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.frame</code><pre><code>def frame : List Bool → List Bool
+  | [] =&gt; [true]
+  | b :: bs =&gt; false :: b :: frame bs</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L36">ComparatorChallenges/AlgorithmicThinTrees.lean, line 36</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ( OAI.CurrentKS.frame [] ) = [ Bool.true ] ) ) ∧ ( ∀ ( b : Bool ) , ∀ ( bs : ( List Bool ) ) , ( ( OAI.CurrentKS.frame ( List.cons b bs ) ) = ( List.cons Bool.false ( List.cons b ( OAI.CurrentKS.frame bs ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-encodeNat">
+            <h3><em>framed number code</em> <code>OAI.CurrentKS.encodeNat</code></h3>
+            <div class="reading"><p>Let n ∈ ℕ.</p>
+<p>By definition, <em title="OAI.CurrentKS.encodeNat">framed number code</em>(n) = <a class="label" href="#def-OAI-CurrentKS-frame" title="OAI.CurrentKS.frame"><em>framed code</em></a>(<a class="label" href="#label-Computability-encodeNat" title="Computability.encodeNat"><em>binary representation</em></a>(n)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeNat</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.encodeNat</code><pre><code>def encodeNat (n : ℕ) : List Bool := frame (Computability.encodeNat n)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L40">ComparatorChallenges/AlgorithmicThinTrees.lean, line 40</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n : ℕ ) , ( ( OAI.CurrentKS.encodeNat n ) = ( OAI.CurrentKS.frame ( Computability.encodeNat n ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-StackAction">
+            <h3><em>stack action</em> <code>OAI.CurrentKS.StackAction</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-CurrentKS-StackAction-stay" title="OAI.CurrentKS.StackAction.stay"><em>stay</em></a> is a <em title="OAI.CurrentKS.StackAction">stack action</em>.</li><li><a class="label" href="#def-OAI-CurrentKS-StackAction-pop" title="OAI.CurrentKS.StackAction.pop"><em>pop</em></a> is a <em title="OAI.CurrentKS.StackAction">stack action</em>.</li><li><a class="label" href="#def-OAI-CurrentKS-StackAction-push" title="OAI.CurrentKS.StackAction.push"><em>push</em></a>(bit) is a <em title="OAI.CurrentKS.StackAction">stack action</em> for every Boolean bit.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">StackAction</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.StackAction</code><pre><code>inductive StackAction where
+  | stay
+  | pop
+  | push (bit : Bool)
+  deriving DecidableEq</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L42">ComparatorChallenges/AlgorithmicThinTrees.lean, line 42</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( IRStatement.Glossary.IsElement OAI.CurrentKS.StackAction OAI.CurrentKS.StackAction.stay ) ) ∧ ( ( ( IRStatement.Glossary.IsElement OAI.CurrentKS.StackAction OAI.CurrentKS.StackAction.pop ) ) ∧ ( ( ∀ bit : Bool , ( IRStatement.Glossary.IsElement OAI.CurrentKS.StackAction ( OAI.CurrentKS.StackAction.push bit ) ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>stay</em>, <em>pop</em> and <em>push</em></summary>
+            <div class="definition" id="def-OAI-CurrentKS-StackAction-stay">
+            <h3><em>stay</em> <code>OAI.CurrentKS.StackAction.stay</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.StackAction.stay">stay</em> is a <a class="label" href="#def-OAI-CurrentKS-StackAction" title="OAI.CurrentKS.StackAction"><em>stack action</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">stay</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.StackAction.stay</code><pre><code>  | stay</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L43">ComparatorChallenges/AlgorithmicThinTrees.lean, line 43</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.CurrentKS.StackAction OAI.CurrentKS.StackAction.stay )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-StackAction-pop">
+            <h3><em>pop</em> <code>OAI.CurrentKS.StackAction.pop</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.StackAction.pop">pop</em> is a <a class="label" href="#def-OAI-CurrentKS-StackAction" title="OAI.CurrentKS.StackAction"><em>stack action</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">pop</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.StackAction.pop</code><pre><code>  | pop</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L44">ComparatorChallenges/AlgorithmicThinTrees.lean, line 44</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( IRStatement.Glossary.IsElement OAI.CurrentKS.StackAction OAI.CurrentKS.StackAction.pop )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-StackAction-push">
+            <h3><em>push</em> <code>OAI.CurrentKS.StackAction.push</code></h3>
+            <div class="reading"><p>Let bit be a Boolean.</p>
+<p>Then <em title="OAI.CurrentKS.StackAction.push">push</em>(bit) is a <a class="label" href="#def-OAI-CurrentKS-StackAction" title="OAI.CurrentKS.StackAction"><em>stack action</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">push</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.StackAction.push</code><pre><code>  | push (bit : Bool)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L45">ComparatorChallenges/AlgorithmicThinTrees.lean, line 45</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( bit : Bool ) , ( IRStatement.Glossary.IsElement OAI.CurrentKS.StackAction ( OAI.CurrentKS.StackAction.push bit ) )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-StackAction-apply">
+            <h3><em>apply</em> <code>OAI.CurrentKS.StackAction.apply</code></h3>
+            <div class="reading"><p>Let l be a list of Booleans.</p>
+<p>All of the following hold:</p><ul><li><em title="OAI.CurrentKS.StackAction.apply">apply</em>(<a class="label" href="#def-OAI-CurrentKS-StackAction-stay" title="OAI.CurrentKS.StackAction.stay"><em>stay</em></a>, l) = l.</li><li><em title="OAI.CurrentKS.StackAction.apply">apply</em>(<a class="label" href="#def-OAI-CurrentKS-StackAction-pop" title="OAI.CurrentKS.StackAction.pop"><em>pop</em></a>, l) = <a class="label" href="#label-List-tail" title="List.tail"><em>tail</em></a>(l).</li><li><em title="OAI.CurrentKS.StackAction.apply">apply</em>(<a class="label" href="#def-OAI-CurrentKS-StackAction-push" title="OAI.CurrentKS.StackAction.push"><em>push</em></a>(b), l) = <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(b, l) for every Boolean b.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">apply</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.StackAction.apply</code><pre><code>def StackAction.apply : StackAction → List Bool → List Bool
+  | .stay, xs =&gt; xs
+  | .pop, xs =&gt; xs.tail
+  | .push b, xs =&gt; b :: xs</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L48">ComparatorChallenges/AlgorithmicThinTrees.lean, line 48</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( l : ( List Bool ) ) , ( ( ( OAI.CurrentKS.StackAction.apply OAI.CurrentKS.StackAction.stay l ) = l ) ) ∧ ( ( ( ( OAI.CurrentKS.StackAction.apply OAI.CurrentKS.StackAction.pop l ) = ( List.tail l ) ) ) ∧ ( ( ∀ b : Bool , ( ( OAI.CurrentKS.StackAction.apply ( OAI.CurrentKS.StackAction.push b ) l ) = ( List.cons b l ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Instruction">
+            <h3><em>instruction</em> <code>OAI.CurrentKS.Instruction</code></h3>
+            <div class="reading"><p>Let k and q be natural numbers. Let next be an optional element of {0, …, q − 1}. Let actions be a function from {0, …, k − 1} to <a class="label" href="#def-OAI-CurrentKS-StackAction" title="OAI.CurrentKS.StackAction"><em>stack action</em></a>.</p>
+<p>Together, these make the element of <em title="OAI.CurrentKS.Instruction">instruction</em>(k, q) whose <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction.next"><em>next state</em></a> is next and whose <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction.actions"><em>actions</em></a> are actions.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Instruction</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Instruction</code><pre><code>structure Instruction (k q : ℕ) where
+  next : Option (Fin q)
+  actions : Fin k → StackAction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L53">ComparatorChallenges/AlgorithmicThinTrees.lean, line 53</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k q : ℕ ) , ∀ ( next : ( Option ( Fin q ) ) ) , ∀ ( actions : ( ( Fin k ) → OAI.CurrentKS.StackAction ) ) , ( IRStatement.Glossary.IsElement ( OAI.CurrentKS.Instruction k q ) ( OAI.CurrentKS.Instruction.mk ( next := next ) ( actions := actions ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>instruction mk</em> and its fields <em>next state</em> and <em>actions</em></summary>
+            <div class="definition" id="def-OAI-CurrentKS-Instruction-mk">
+            <h3><em>instruction mk</em> <code>OAI.CurrentKS.Instruction.mk</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Instruction.mk">instruction mk</em> is the constructor of <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Instruction.mk</code><pre><code>structure Instruction (k q : ℕ) where
+  next : Option (Fin q)
+  actions : Fin k → StackAction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L53">ComparatorChallenges/AlgorithmicThinTrees.lean, line 53</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Instruction-next">
+            <h3><em>next state</em> <code>OAI.CurrentKS.Instruction.next</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Instruction.next">next state</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">next</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Instruction.next</code><pre><code>  next : Option (Fin q)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L54">ComparatorChallenges/AlgorithmicThinTrees.lean, line 54</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Instruction-actions">
+            <h3><em>actions</em> <code>OAI.CurrentKS.Instruction.actions</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Instruction.actions">actions</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">actions</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Instruction.actions</code><pre><code>  actions : Fin k → StackAction</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L55">ComparatorChallenges/AlgorithmicThinTrees.lean, line 55</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Instruction-halt">
+            <h3><em>halting instruction</em> <code>OAI.CurrentKS.Instruction.halt</code></h3>
+            <div class="reading"><p>Let k and q be natural numbers.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.CurrentKS.Instruction.halt">halting instruction</em>(k, q)</div><div>= the <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a> whose <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction.next"><em>next state</em></a> is <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a> and whose <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction.actions"><em>actions</em></a> are (the constant function <a class="label" href="#def-OAI-CurrentKS-StackAction-stay" title="OAI.CurrentKS.StackAction.stay"><em>stay</em></a>).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">halt</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Instruction.halt</code><pre><code>def Instruction.halt (k q : ℕ) : Instruction k q := ⟨none, fun _ =&gt; .stay⟩</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L57">ComparatorChallenges/AlgorithmicThinTrees.lean, line 57</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( k q : ℕ ) , ( ( OAI.CurrentKS.Instruction.halt k q ) = ( OAI.CurrentKS.Instruction.mk ( next := Option.none ) ( actions := ( fun _ =&gt; OAI.CurrentKS.StackAction.stay ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine">
+            <h3><em>stack machine</em> <code>OAI.CurrentKS.Machine</code></h3>
+            <div class="reading"><p>Let stackCount and states be natural numbers. Let initial ∈ {0, …, states − 1}. Let inputStack and outputStack be elements of {0, …, stackCount − 1}. Let table be a list of elements of <a class="label" href="#def-OAI-CurrentKS-Instruction" title="OAI.CurrentKS.Instruction"><em>instruction</em></a>(stackCount, states).</p>
+<p>Together, these make the <em title="OAI.CurrentKS.Machine">stack machine</em> whose <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine.stackCount"><em>number of stacks</em></a> is stackCount, whose <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine.states"><em>number of states</em></a> is states, whose <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine.initial"><em>initial state</em></a> is initial, whose <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine.inputStack"><em>input stack</em></a> is inputStack, whose <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine.outputStack"><em>output stack</em></a> is outputStack and whose <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine.table"><em>transition table</em></a> is table.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Machine</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine</code><pre><code>structure Machine where
+  stackCount : ℕ
+  states : ℕ
+  initial : Fin states
+  inputStack : Fin stackCount
+  outputStack : Fin stackCount
+  table : List (Instruction stackCount states)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L59">ComparatorChallenges/AlgorithmicThinTrees.lean, line 59</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( stackCount states : ℕ ) , ∀ ( initial : ( Fin states ) ) , ∀ ( inputStack outputStack : ( Fin stackCount ) ) , ∀ ( table : ( List ( OAI.CurrentKS.Instruction stackCount states ) ) ) , ( IRStatement.Glossary.IsElement OAI.CurrentKS.Machine ( OAI.CurrentKS.Machine.mk ( stackCount := stackCount ) ( states := states ) ( initial := initial ) ( inputStack := inputStack ) ( outputStack := outputStack ) ( table := table ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>machine mk</em> and its fields <em>number of stacks</em>, <em>number of states</em>, <em>initial state</em>, <em>input stack</em>, <em>output stack</em> and <em>transition table</em></summary>
+            <div class="definition" id="def-OAI-CurrentKS-Machine-mk">
+            <h3><em>machine mk</em> <code>OAI.CurrentKS.Machine.mk</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Machine.mk">machine mk</em> is the constructor of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.mk</code><pre><code>structure Machine where
+  stackCount : ℕ
+  states : ℕ
+  initial : Fin states
+  inputStack : Fin stackCount
+  outputStack : Fin stackCount
+  table : List (Instruction stackCount states)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L59">ComparatorChallenges/AlgorithmicThinTrees.lean, line 59</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine-stackCount">
+            <h3><em>number of stacks</em> <code>OAI.CurrentKS.Machine.stackCount</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Machine.stackCount">number of stacks</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">stackCount</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.stackCount</code><pre><code>  stackCount : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L60">ComparatorChallenges/AlgorithmicThinTrees.lean, line 60</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine-states">
+            <h3><em>number of states</em> <code>OAI.CurrentKS.Machine.states</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Machine.states">number of states</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">states</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.states</code><pre><code>  states : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L61">ComparatorChallenges/AlgorithmicThinTrees.lean, line 61</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine-initial">
+            <h3><em>initial state</em> <code>OAI.CurrentKS.Machine.initial</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Machine.initial">initial state</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">initial</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.initial</code><pre><code>  initial : Fin states</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L62">ComparatorChallenges/AlgorithmicThinTrees.lean, line 62</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine-inputStack">
+            <h3><em>input stack</em> <code>OAI.CurrentKS.Machine.inputStack</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Machine.inputStack">input stack</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">inputStack</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.inputStack</code><pre><code>  inputStack : Fin stackCount</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L63">ComparatorChallenges/AlgorithmicThinTrees.lean, line 63</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine-outputStack">
+            <h3><em>output stack</em> <code>OAI.CurrentKS.Machine.outputStack</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Machine.outputStack">output stack</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">outputStack</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.outputStack</code><pre><code>  outputStack : Fin stackCount</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L64">ComparatorChallenges/AlgorithmicThinTrees.lean, line 64</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine-table">
+            <h3><em>transition table</em> <code>OAI.CurrentKS.Machine.table</code></h3>
+            <div class="reading"><p><em title="OAI.CurrentKS.Machine.table">transition table</em> is a field of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>: the entry of <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">table</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.table</code><pre><code>  table : List (Instruction stackCount states)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L65">ComparatorChallenges/AlgorithmicThinTrees.lean, line 65</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-topCode">
+            <h3><em>top symbol code</em> <code>OAI.CurrentKS.topCode</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><em title="OAI.CurrentKS.topCode">top symbol code</em>([]) = 0.</li><li><em title="OAI.CurrentKS.topCode">top symbol code</em>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>, tail)) = 1 for every list tail of Booleans.</li><li><em title="OAI.CurrentKS.topCode">top symbol code</em>(<a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>, tail)) = 2 for every list tail of Booleans.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">topCode</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.topCode</code><pre><code>def topCode : List Bool → ℕ
+  | [] =&gt; 0
+  | false :: _ =&gt; 1
+  | true :: _ =&gt; 2</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L71">ComparatorChallenges/AlgorithmicThinTrees.lean, line 71</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ( OAI.CurrentKS.topCode [] ) = 0 ) ) ∧ ( ( ( ∀ tail : ( List Bool ) , ( ( OAI.CurrentKS.topCode ( List.cons Bool.false tail ) ) = 1 ) ) ) ∧ ( ( ∀ tail : ( List Bool ) , ( ( OAI.CurrentKS.topCode ( List.cons Bool.true tail ) ) = 2 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-headsCode">
+            <h3><em>code of the stack tops</em> <code>OAI.CurrentKS.headsCode</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><em title="OAI.CurrentKS.headsCode">code of the stack tops</em>(0, x_2) = 0 for every function x_2 from {0, …, 0 − 1} to lists of Booleans.</li><li>Let k ∈ ℕ. Let s be a function from {0, …, k} to lists of Booleans. Then<div class="display broken"><div><em title="OAI.CurrentKS.headsCode">code of the stack tops</em>(k + 1, s)</div><div>= <a class="label" href="#def-OAI-CurrentKS-topCode" title="OAI.CurrentKS.topCode"><em>top symbol code</em></a>(s(0)) + 3 · <em title="OAI.CurrentKS.headsCode">code of the stack tops</em>(k, (j ↦ s(<a class="label" href="#label-Fin-succ" title="Fin.succ"><em>successor</em></a>(j)))).</div></div></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">headsCode</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.headsCode</code><pre><code>def headsCode : (k : ℕ) → (Fin k → List Bool) → ℕ
+  | 0, _ =&gt; 0
+  | k + 1, s =&gt; topCode (s 0) + 3 * headsCode k (fun j =&gt; s j.succ)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L76">ComparatorChallenges/AlgorithmicThinTrees.lean, line 76</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ∀ x_2 : ( ( Fin 0 ) → ( List Bool ) ) , ( ( OAI.CurrentKS.headsCode 0 x_2 ) = 0 ) ) ) ∧ ( ∀ ( k : ℕ ) , ∀ ( s : ( ( Fin ( k + 1 ) ) → ( List Bool ) ) ) , ( ( OAI.CurrentKS.headsCode ( k + 1 ) s ) = ( ( OAI.CurrentKS.topCode ( s 0 ) ) + ( 3 * ( OAI.CurrentKS.headsCode k ( fun j =&gt; ( s ( Fin.succ j ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-CurrentKS-Machine-run">
+            <h3><em>run</em> <code>OAI.CurrentKS.Machine.run</code></h3>
+            <div class="reading"><p>Let M be a <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a>. Let w be a list of Booleans. Let fuel ∈ ℕ.</p>
+<p>By definition,</p><div class="display"><em title="OAI.CurrentKS.Machine.run">run</em>(M, w, fuel) = <a class="label" href="#label-OAI-CurrentKS-Machine-step" title="OAI.CurrentKS.Machine.step"><em>step</em></a>(M) applied fuel times to <a class="label" href="#label-OAI-CurrentKS-Machine-init" title="OAI.CurrentKS.Machine.init"><em>initial configuration</em></a>(M, w).</div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">run</code></summary>
+              <div class="source"><code class="name">OAI.CurrentKS.Machine.run</code><pre><code>def Machine.run (M : Machine) (input : List Bool) (fuel : ℕ) :
+    Config M.stackCount M.states := (M.step^[fuel]) (M.init input)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L93">ComparatorChallenges/AlgorithmicThinTrees.lean, line 93</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( M : OAI.CurrentKS.Machine ) , ∀ ( w : ( List Bool ) ) , ∀ ( fuel : ℕ ) , ( ( OAI.CurrentKS.Machine.run M w fuel ) = ( Nat.iterate ( OAI.CurrentKS.Machine.step M ) fuel ( OAI.CurrentKS.Machine.init M w ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput">
+            <h3><em>explicit input</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput</code></h3>
+            <div class="reading"><p>Let n, m and k be natural numbers. Let graph be an element of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>(n, m).</p>
+<p>Together, these make the <em title="OAI.AlgorithmicThinTrees.ExplicitInput">explicit input</em> whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.n"><em>explicit-input vertex count</em></a> is n, whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.m"><em>number of edges</em></a> is m, whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.k"><em>explicit-input connectivity parameter</em></a> is k and whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.graph"><em>explicit-input multigraph</em></a> is graph.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ExplicitInput</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput</code><pre><code>structure ExplicitInput where
+  n : ℕ
+  m : ℕ
+  k : ℕ
+  graph : MultiGraph n m</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L101">ComparatorChallenges/AlgorithmicThinTrees.lean, line 101</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m k : ℕ ) , ∀ ( graph : ( OAI.StrongThinTree.MultiGraph n m ) ) , ( IRStatement.Glossary.IsElement OAI.AlgorithmicThinTrees.ExplicitInput ( OAI.AlgorithmicThinTrees.ExplicitInput.mk ( n := n ) ( m := m ) ( k := k ) ( graph := graph ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>explicit input with</em> and its fields <em>explicit-input vertex count</em>, <em>number of edges</em>, <em>explicit-input connectivity parameter</em> and <em>explicit-input multigraph</em></summary>
+            <div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput-mk">
+            <h3><em>explicit input with</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput.mk</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.ExplicitInput.mk">explicit input with</em> is the constructor of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput.mk</code><pre><code>structure ExplicitInput where
+  n : ℕ
+  m : ℕ
+  k : ℕ
+  graph : MultiGraph n m</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L101">ComparatorChallenges/AlgorithmicThinTrees.lean, line 101</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput-n">
+            <h3><em>explicit-input vertex count</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput.n</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.ExplicitInput.n">explicit-input vertex count</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">n</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput.n</code><pre><code>  n : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L102">ComparatorChallenges/AlgorithmicThinTrees.lean, line 102</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput-m">
+            <h3><em>number of edges</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput.m</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.ExplicitInput.m">number of edges</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">m</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput.m</code><pre><code>  m : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L103">ComparatorChallenges/AlgorithmicThinTrees.lean, line 103</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput-k">
+            <h3><em>explicit-input connectivity parameter</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput.k</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.ExplicitInput.k">explicit-input connectivity parameter</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">k</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput.k</code><pre><code>  k : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L104">ComparatorChallenges/AlgorithmicThinTrees.lean, line 104</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput-graph">
+            <h3><em>explicit-input multigraph</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput.graph</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.ExplicitInput.graph">explicit-input multigraph</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">graph</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput.graph</code><pre><code>  graph : MultiGraph n m</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L105">ComparatorChallenges/AlgorithmicThinTrees.lean, line 105</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput">
+            <h3><em>binary input</em> <code>OAI.AlgorithmicThinTrees.BinaryInput</code></h3>
+            <div class="reading"><p>Let n, p and k be natural numbers. Let left and right be functions from {0, …, p − 1} to {0, …, n − 1}.</p>
+<p>Suppose that left(i) &lt; right(i) for every i ∈ {0, …, p − 1}. Suppose that (i ↦ (left(i), right(i))) is <a class="label" href="#label-Function-Injective" title="Function.Injective"><em>injective</em></a>.</p>
+<p>Let multiplicity be a function from {0, …, p − 1} to ℕ.</p>
+<p>Together, these make the <em title="OAI.AlgorithmicThinTrees.BinaryInput">binary input</em> whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.n"><em>binary-input vertex count</em></a> is n, whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.p"><em>number of edge classes</em></a> is p, whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.k"><em>binary-input connectivity parameter</em></a> is k, whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.left"><em>smaller endpoint</em></a> is left, whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.right"><em>larger endpoint</em></a> is right and whose <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.multiplicity"><em>multiplicity</em></a> is multiplicity.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">BinaryInput</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput</code><pre><code>structure BinaryInput where
+  n : ℕ
+  p : ℕ
+  k : ℕ
+  left : Fin p → Fin n
+  right : Fin p → Fin n
+  ordered : ∀ i, left i &lt; right i
+  distinct : Function.Injective (fun i =&gt; (left i, right i))
+  multiplicity : Fin p → ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L107">ComparatorChallenges/AlgorithmicThinTrees.lean, line 107</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n p k : ℕ ) , ∀ ( left right : ( ( Fin p ) → ( Fin n ) ) ) , ∀ ( _ : ( ∀ i : ( Fin p ) , ( ( left i ) &lt; ( right i ) ) ) ) , ∀ ( _ : ( Function.Injective ( fun i =&gt; ( ( left i ) , ( right i ) ) ) ) ) , ∀ ( multiplicity : ( ( Fin p ) → ℕ ) ) , ( IRStatement.Glossary.IsElement OAI.AlgorithmicThinTrees.BinaryInput ( OAI.AlgorithmicThinTrees.BinaryInput.mk (ordered := by assumption) (distinct := by assumption) ( n := n ) ( p := p ) ( k := k ) ( left := left ) ( right := right ) ( multiplicity := multiplicity ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructor <em>binary input with</em> and its fields <em>binary-input vertex count</em>, <em>number of edge classes</em>, <em>binary-input connectivity parameter</em>, <em>smaller endpoint</em>, <em>larger endpoint</em> and <em>multiplicity</em></summary>
+            <div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-mk">
+            <h3><em>binary input with</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.mk</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.BinaryInput.mk">binary input with</em> is the constructor of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> states what it takes and what it makes.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">mk</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.mk</code><pre><code>structure BinaryInput where
+  n : ℕ
+  p : ℕ
+  k : ℕ
+  left : Fin p → Fin n
+  right : Fin p → Fin n
+  ordered : ∀ i, left i &lt; right i
+  distinct : Function.Injective (fun i =&gt; (left i, right i))
+  multiplicity : Fin p → ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L107">ComparatorChallenges/AlgorithmicThinTrees.lean, line 107</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-n">
+            <h3><em>binary-input vertex count</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.n</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.BinaryInput.n">binary-input vertex count</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">n</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.n</code><pre><code>  n : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L108">ComparatorChallenges/AlgorithmicThinTrees.lean, line 108</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-p">
+            <h3><em>number of edge classes</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.p</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.BinaryInput.p">number of edge classes</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">p</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.p</code><pre><code>  p : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L109">ComparatorChallenges/AlgorithmicThinTrees.lean, line 109</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-k">
+            <h3><em>binary-input connectivity parameter</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.k</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.BinaryInput.k">binary-input connectivity parameter</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">k</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.k</code><pre><code>  k : ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L110">ComparatorChallenges/AlgorithmicThinTrees.lean, line 110</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-left">
+            <h3><em>smaller endpoint</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.left</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.BinaryInput.left">smaller endpoint</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">left</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.left</code><pre><code>  left : Fin p → Fin n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L111">ComparatorChallenges/AlgorithmicThinTrees.lean, line 111</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-right">
+            <h3><em>larger endpoint</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.right</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.BinaryInput.right">larger endpoint</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">right</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.right</code><pre><code>  right : Fin p → Fin n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L112">ComparatorChallenges/AlgorithmicThinTrees.lean, line 112</a>
+              </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-multiplicity">
+            <h3><em>multiplicity</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.multiplicity</code></h3>
+            <div class="reading"><p><em title="OAI.AlgorithmicThinTrees.BinaryInput.multiplicity">multiplicity</em> is a field of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>: the entry of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> states its value on each element.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">multiplicity</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.multiplicity</code><pre><code>  multiplicity : Fin p → ℕ</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L115">ComparatorChallenges/AlgorithmicThinTrees.lean, line 115</a>
+              </div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-Edge">
+            <h3><em>edge copies</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.Edge</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>.</p>
+<p>By definition, elements of <em title="OAI.AlgorithmicThinTrees.BinaryInput.Edge">edge copies</em>(x) are elements of <a class="label" href="#label-Sigma" title="Sigma"><em>dependent pair</em></a>(i ↦ the type {0, …, <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.multiplicity"><em>multiplicity</em></a>(x, i) − 1}).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Edge</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.Edge</code><pre><code>abbrev BinaryInput.Edge (x : BinaryInput) := Σ i : Fin x.p, Fin (x.multiplicity i)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L117">ComparatorChallenges/AlgorithmicThinTrees.lean, line 117</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.BinaryInput ) , ( ( OAI.AlgorithmicThinTrees.BinaryInput.Edge x ) = ( Sigma ( fun i =&gt; ( Fin ( OAI.AlgorithmicThinTrees.BinaryInput.multiplicity x i ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-edgeEquiv">
+            <h3><em>edge numbering</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>.</p>
+<p>By definition, <em title="OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv">edge numbering</em>(x) = <a class="label" href="#label-Fintype-equivFin" title="Fintype.equivFin"><em>enumeration</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-Edge" title="OAI.AlgorithmicThinTrees.BinaryInput.Edge"><em>edge copies</em></a>(x)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">edgeEquiv</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv</code><pre><code>noncomputable def BinaryInput.edgeEquiv (x : BinaryInput) :
+    x.Edge ≃ Fin (Fintype.card x.Edge) := Fintype.equivFin x.Edge</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L119">ComparatorChallenges/AlgorithmicThinTrees.lean, line 119</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.BinaryInput ) , ( ( OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv x ) = ( Fintype.equivFin ( OAI.AlgorithmicThinTrees.BinaryInput.Edge x ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-graph">
+            <h3><em>binary-input multigraph</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.graph</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>. Let K = <a class="label" href="#label-Equiv-symm" title="Equiv.symm"><em>inverse</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-edgeEquiv" title="OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv"><em>edge numbering</em></a>(x)).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.AlgorithmicThinTrees.BinaryInput.graph">binary-input multigraph</em>(x)</div><div>= <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.mk"><em>multigraph with endpoints</em></a>((e ↦ <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.left"><em>smaller endpoint</em></a>(x, the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of K(e))), (e ↦ <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.right"><em>larger endpoint</em></a>(x, the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of K(e))), <a class="label" href="#label-OAI-AlgorithmicThinTrees-BinaryInput-graph-_proof_1" title="OAI.AlgorithmicThinTrees.BinaryInput.graph._proof_1"><em>looplessness proof</em></a>(x)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">graph</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.graph</code><pre><code>noncomputable def BinaryInput.graph (x : BinaryInput) :
+    MultiGraph x.n (Fintype.card x.Edge) where
+  left e := x.left (x.edgeEquiv.symm e).1
+  right e := x.right (x.edgeEquiv.symm e).1
+  loopless e := ne_of_lt (x.ordered (x.edgeEquiv.symm e).1)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L122">ComparatorChallenges/AlgorithmicThinTrees.lean, line 122</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.BinaryInput ) , let K := ( Equiv.symm ( OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv x ) ) ; ( ( OAI.AlgorithmicThinTrees.BinaryInput.graph x ) = ( OAI.StrongThinTree.MultiGraph.mk ( fun e =&gt; ( OAI.AlgorithmicThinTrees.BinaryInput.left x ( Sigma.fst ( K e ) ) ) ) ( fun e =&gt; ( OAI.AlgorithmicThinTrees.BinaryInput.right x ( Sigma.fst ( K e ) ) ) ) ( OAI.AlgorithmicThinTrees.BinaryInput.graph._proof_1 x ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-Input">
+            <h3><em>input</em> <code>OAI.AlgorithmicThinTrees.Input</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-explicit" title="OAI.AlgorithmicThinTrees.Input.explicit"><em>explicit form</em></a>(x) is an <em title="OAI.AlgorithmicThinTrees.Input">input</em> for every <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> x.</li><li><a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-binary" title="OAI.AlgorithmicThinTrees.Input.binary"><em>binary-multiplicity form</em></a>(x) is an <em title="OAI.AlgorithmicThinTrees.Input">input</em> for every <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> x.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Input</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.Input</code><pre><code>inductive Input where
+  | explicit (x : ExplicitInput)
+  | binary (x : BinaryInput)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L128">ComparatorChallenges/AlgorithmicThinTrees.lean, line 128</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ∀ x : OAI.AlgorithmicThinTrees.ExplicitInput , ( IRStatement.Glossary.IsElement OAI.AlgorithmicThinTrees.Input ( OAI.AlgorithmicThinTrees.Input.explicit x ) ) ) ) ∧ ( ( ∀ x : OAI.AlgorithmicThinTrees.BinaryInput , ( IRStatement.Glossary.IsElement OAI.AlgorithmicThinTrees.Input ( OAI.AlgorithmicThinTrees.Input.binary x ) ) ) )</code></pre></div>
+            </details>
+            <details class="parts"><summary>Its constructors <em>explicit form</em> and <em>binary-multiplicity form</em></summary>
+            <div class="definition" id="def-OAI-AlgorithmicThinTrees-Input-explicit">
+            <h3><em>explicit form</em> <code>OAI.AlgorithmicThinTrees.Input.explicit</code></h3>
+            <div class="reading"><p>Let x be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>.</p>
+<p>Then <em title="OAI.AlgorithmicThinTrees.Input.explicit">explicit form</em>(x) is an <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input" title="OAI.AlgorithmicThinTrees.Input"><em>input</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">explicit</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.Input.explicit</code><pre><code>  | explicit (x : ExplicitInput)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L129">ComparatorChallenges/AlgorithmicThinTrees.lean, line 129</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.ExplicitInput ) , ( IRStatement.Glossary.IsElement OAI.AlgorithmicThinTrees.Input ( OAI.AlgorithmicThinTrees.Input.explicit x ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-Input-binary">
+            <h3><em>binary-multiplicity form</em> <code>OAI.AlgorithmicThinTrees.Input.binary</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>.</p>
+<p>Then <em title="OAI.AlgorithmicThinTrees.Input.binary">binary-multiplicity form</em>(x) is an <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input" title="OAI.AlgorithmicThinTrees.Input"><em>input</em></a>.</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">binary</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.Input.binary</code><pre><code>  | binary (x : BinaryInput)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L130">ComparatorChallenges/AlgorithmicThinTrees.lean, line 130</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.BinaryInput ) , ( IRStatement.Glossary.IsElement OAI.AlgorithmicThinTrees.Input ( OAI.AlgorithmicThinTrees.Input.binary x ) )</code></pre></div>
+            </details>
+          </div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput-encode">
+            <h3><em>explicit-input encoding</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput.encode</code></h3>
+            <div class="reading"><p>Let x be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.AlgorithmicThinTrees.ExplicitInput.encode">explicit-input encoding</em>(x)</div><div>= ((<a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.n"><em>explicit-input vertex count</em></a>(x)) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.m"><em>number of edges</em></a>(x))) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.k"><em>explicit-input connectivity parameter</em></a>(x))) ++ <a class="label" href="#label-List-flatten" title="List.flatten"><em>concatenation</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(i ∈ {0, …, <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.m"><em>number of edges</em></a>(x) − 1} ↦ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.left"><em>first endpoint</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.graph"><em>explicit-input multigraph</em></a>(x), i)) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph.right"><em>second endpoint</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.graph"><em>explicit-input multigraph</em></a>(x), i)))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encode</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput.encode</code><pre><code>def ExplicitInput.encode (x : ExplicitInput) : List Bool :=
+  CurrentKS.encodeNat x.n ++ CurrentKS.encodeNat x.m ++ CurrentKS.encodeNat x.k ++
+    (List.ofFn fun i : Fin x.m =&gt;
+      CurrentKS.encodeNat (x.graph.left i).val ++
+      CurrentKS.encodeNat (x.graph.right i).val).flatten</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L132">ComparatorChallenges/AlgorithmicThinTrees.lean, line 132</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.ExplicitInput ) , ( ( OAI.AlgorithmicThinTrees.ExplicitInput.encode x ) = ( ( ( ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.ExplicitInput.n x ) ) ++ ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.ExplicitInput.m x ) ) ) ++ ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.ExplicitInput.k x ) ) ) ++ ( List.flatten ( List.ofFn ( fun ( i : ( Fin ( OAI.AlgorithmicThinTrees.ExplicitInput.m x ) ) ) =&gt; ( ( OAI.CurrentKS.encodeNat ( OAI.StrongThinTree.MultiGraph.left ( OAI.AlgorithmicThinTrees.ExplicitInput.graph x ) i ) ) ++ ( OAI.CurrentKS.encodeNat ( OAI.StrongThinTree.MultiGraph.right ( OAI.AlgorithmicThinTrees.ExplicitInput.graph x ) i ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-encode">
+            <h3><em>binary-input encoding</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.encode</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.AlgorithmicThinTrees.BinaryInput.encode">binary-input encoding</em>(x)</div><div>= ((<a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.n"><em>binary-input vertex count</em></a>(x)) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.p"><em>number of edge classes</em></a>(x))) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.k"><em>binary-input connectivity parameter</em></a>(x))) ++ <a class="label" href="#label-List-flatten" title="List.flatten"><em>concatenation</em></a>(<a class="label" href="#label-List-ofFn" title="List.ofFn"><em>list of values</em></a>(i ↦ (<a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.left"><em>smaller endpoint</em></a>(x, i)) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.right"><em>larger endpoint</em></a>(x, i))) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.multiplicity"><em>multiplicity</em></a>(x, i)))).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encode</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.encode</code><pre><code>def BinaryInput.encode (x : BinaryInput) : List Bool :=
+  CurrentKS.encodeNat x.n ++ CurrentKS.encodeNat x.p ++ CurrentKS.encodeNat x.k ++
+    (List.ofFn fun i : Fin x.p =&gt;
+      CurrentKS.encodeNat (x.left i).val ++ CurrentKS.encodeNat (x.right i).val ++
+      CurrentKS.encodeNat (x.multiplicity i)).flatten</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L138">ComparatorChallenges/AlgorithmicThinTrees.lean, line 138</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.BinaryInput ) , ( ( OAI.AlgorithmicThinTrees.BinaryInput.encode x ) = ( ( ( ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.BinaryInput.n x ) ) ++ ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.BinaryInput.p x ) ) ) ++ ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.BinaryInput.k x ) ) ) ++ ( List.flatten ( List.ofFn ( fun i =&gt; ( ( ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.BinaryInput.left x i ) ) ++ ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.BinaryInput.right x i ) ) ) ++ ( OAI.CurrentKS.encodeNat ( OAI.AlgorithmicThinTrees.BinaryInput.multiplicity x i ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-Input-encode">
+            <h3><em>input encoding</em> <code>OAI.AlgorithmicThinTrees.Input.encode</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li><em title="OAI.AlgorithmicThinTrees.Input.encode">input encoding</em>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-explicit" title="OAI.AlgorithmicThinTrees.Input.explicit"><em>explicit form</em></a>(x_1)) = <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-false" title="Bool.false"><em>false</em></a>, <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-encode" title="OAI.AlgorithmicThinTrees.ExplicitInput.encode"><em>explicit-input encoding</em></a>(x_1)) for every <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> x_1.</li><li><em title="OAI.AlgorithmicThinTrees.Input.encode">input encoding</em>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-binary" title="OAI.AlgorithmicThinTrees.Input.binary"><em>binary-multiplicity form</em></a>(x_1)) = <a class="label" href="#label-List-cons" title="List.cons"><em>list with head</em></a>(<a class="label" href="#label-Bool-true" title="Bool.true"><em>true</em></a>, <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-encode" title="OAI.AlgorithmicThinTrees.BinaryInput.encode"><em>binary-input encoding</em></a>(x_1)) for every <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> x_1.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encode</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.Input.encode</code><pre><code>def Input.encode : Input → List Bool
+  | .explicit x =&gt; false :: x.encode
+  | .binary x =&gt; true :: x.encode</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L144">ComparatorChallenges/AlgorithmicThinTrees.lean, line 144</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ∀ x_1 : OAI.AlgorithmicThinTrees.ExplicitInput , ( ( OAI.AlgorithmicThinTrees.Input.encode ( OAI.AlgorithmicThinTrees.Input.explicit x_1 ) ) = ( List.cons Bool.false ( OAI.AlgorithmicThinTrees.ExplicitInput.encode x_1 ) ) ) ) ) ∧ ( ( ∀ x_1 : OAI.AlgorithmicThinTrees.BinaryInput , ( ( OAI.AlgorithmicThinTrees.Input.encode ( OAI.AlgorithmicThinTrees.Input.binary x_1 ) ) = ( List.cons Bool.true ( OAI.AlgorithmicThinTrees.BinaryInput.encode x_1 ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-Input-length">
+            <h3><em>input length</em> <code>OAI.AlgorithmicThinTrees.Input.length</code></h3>
+            <div class="reading"><p>Let x be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input" title="OAI.AlgorithmicThinTrees.Input"><em>input</em></a>.</p>
+<p>By definition, <em title="OAI.AlgorithmicThinTrees.Input.length">input length</em>(x) = <a class="label" href="#label-List-length" title="List.length"><em>list length</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-encode" title="OAI.AlgorithmicThinTrees.Input.encode"><em>input encoding</em></a>(x)).</p></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">length</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.Input.length</code><pre><code>def Input.length (x : Input) : ℕ := x.encode.length</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L148">ComparatorChallenges/AlgorithmicThinTrees.lean, line 148</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.Input ) , ( ( OAI.AlgorithmicThinTrees.Input.length x ) = ( List.length ( OAI.AlgorithmicThinTrees.Input.encode x ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-Input-n">
+            <h3><em>number of vertices</em> <code>OAI.AlgorithmicThinTrees.Input.n</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li>the <em title="OAI.AlgorithmicThinTrees.Input.n">number of vertices</em> of <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-explicit" title="OAI.AlgorithmicThinTrees.Input.explicit"><em>explicit form</em></a>(x_1) = <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.n"><em>explicit-input vertex count</em></a>(x_1) for every <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a> x_1.</li><li>the <em title="OAI.AlgorithmicThinTrees.Input.n">number of vertices</em> of <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-binary" title="OAI.AlgorithmicThinTrees.Input.binary"><em>binary-multiplicity form</em></a>(x_1) = <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.n"><em>binary-input vertex count</em></a>(x_1) for every <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a> x_1.</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">n</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.Input.n</code><pre><code>def Input.n : Input → ℕ
+  | .explicit x =&gt; x.n
+  | .binary x =&gt; x.n</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L150">ComparatorChallenges/AlgorithmicThinTrees.lean, line 150</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ( ∀ x_1 : OAI.AlgorithmicThinTrees.ExplicitInput , ( ( OAI.AlgorithmicThinTrees.Input.n ( OAI.AlgorithmicThinTrees.Input.explicit x_1 ) ) = ( OAI.AlgorithmicThinTrees.ExplicitInput.n x_1 ) ) ) ) ∧ ( ( ∀ x_1 : OAI.AlgorithmicThinTrees.BinaryInput , ( ( OAI.AlgorithmicThinTrees.Input.n ( OAI.AlgorithmicThinTrees.Input.binary x_1 ) ) = ( OAI.AlgorithmicThinTrees.BinaryInput.n x_1 ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-Valid">
+            <h3><em>valid</em> <code>OAI.AlgorithmicThinTrees.Valid</code></h3>
+            <div class="reading"><p>All of the following hold:</p><ul><li>Let x_1 be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>. The following are equivalent:<ul><li><a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-explicit" title="OAI.AlgorithmicThinTrees.Input.explicit"><em>explicit form</em></a>(x_1) is <em title="OAI.AlgorithmicThinTrees.Valid">valid</em>.</li><li>1 ≤ <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.n"><em>explicit-input vertex count</em></a>(x_1) and 1 ≤ <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.k"><em>explicit-input connectivity parameter</em></a>(x_1) and <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.graph"><em>explicit-input multigraph</em></a>(x_1) is <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.k"><em>explicit-input connectivity parameter</em></a>(x_1)-<a class="label" href="#def-OAI-StrongThinTree-MultiGraph-EdgeConnected" title="OAI.StrongThinTree.MultiGraph.EdgeConnected"><em>edge-connected</em></a>.</li></ul></li><li>Let x_1 be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>. The following are equivalent:<ul><li><a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-binary" title="OAI.AlgorithmicThinTrees.Input.binary"><em>binary-multiplicity form</em></a>(x_1) is <em title="OAI.AlgorithmicThinTrees.Valid">valid</em>.</li><li>1 ≤ <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.n"><em>binary-input vertex count</em></a>(x_1) and 1 ≤ <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.k"><em>binary-input connectivity parameter</em></a>(x_1) and <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-graph" title="OAI.AlgorithmicThinTrees.BinaryInput.graph"><em>binary-input multigraph</em></a>(x_1) is <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.k"><em>binary-input connectivity parameter</em></a>(x_1)-<a class="label" href="#def-OAI-StrongThinTree-MultiGraph-EdgeConnected" title="OAI.StrongThinTree.MultiGraph.EdgeConnected"><em>edge-connected</em></a>.</li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">Valid</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.Valid</code><pre><code>def Valid : Input → Prop
+  | .explicit x =&gt; 1 ≤ x.n ∧ 1 ≤ x.k ∧ x.graph.EdgeConnected x.k
+  | .binary x =&gt; 1 ≤ x.n ∧ 1 ≤ x.k ∧ x.graph.EdgeConnected x.k</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L154">ComparatorChallenges/AlgorithmicThinTrees.lean, line 154</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( ∀ ( x_1 : OAI.AlgorithmicThinTrees.ExplicitInput ) , ( ( OAI.AlgorithmicThinTrees.Valid ( OAI.AlgorithmicThinTrees.Input.explicit x_1 ) ) ) ↔ ( ( ( 1 ≤ ( OAI.AlgorithmicThinTrees.ExplicitInput.n x_1 ) ) ∧ ( ( 1 ≤ ( OAI.AlgorithmicThinTrees.ExplicitInput.k x_1 ) ) ∧ ( OAI.StrongThinTree.MultiGraph.EdgeConnected ( OAI.AlgorithmicThinTrees.ExplicitInput.graph x_1 ) ( OAI.AlgorithmicThinTrees.ExplicitInput.k x_1 ) ) ) ) ) ) ∧ ( ∀ ( x_1 : OAI.AlgorithmicThinTrees.BinaryInput ) , ( ( OAI.AlgorithmicThinTrees.Valid ( OAI.AlgorithmicThinTrees.Input.binary x_1 ) ) ) ↔ ( ( ( 1 ≤ ( OAI.AlgorithmicThinTrees.BinaryInput.n x_1 ) ) ∧ ( ( 1 ≤ ( OAI.AlgorithmicThinTrees.BinaryInput.k x_1 ) ) ∧ ( OAI.StrongThinTree.MultiGraph.EdgeConnected ( OAI.AlgorithmicThinTrees.BinaryInput.graph x_1 ) ( OAI.AlgorithmicThinTrees.BinaryInput.k x_1 ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ThinTree">
+            <h3><em>strong thin tree</em> <code>OAI.AlgorithmicThinTrees.ThinTree</code></h3>
+            <div class="reading"><p>Let n and m be natural numbers. Let C ∈ ℝ. Let k ∈ ℕ. Let G be an element of <a class="label" href="#def-OAI-StrongThinTree-MultiGraph" title="OAI.StrongThinTree.MultiGraph"><em>loopless multigraph</em></a>(n, m). Let T be a finite set of elements of {0, …, m − 1}.</p>
+<p>By definition, T is a <em title="OAI.AlgorithmicThinTrees.ThinTree">strong thin tree</em> of G with constant C relative to k if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>T is a <a class="label" href="#def-OAI-StrongThinTree-MultiGraph-SpanningTree" title="OAI.StrongThinTree.MultiGraph.SpanningTree"><em>spanning tree</em></a> of G.</li><li>Let S be a finite set of elements of {0, …, n − 1}. Suppose that S is <a class="label" href="#label-Finset-Nonempty" title="Finset.Nonempty"><em>nonempty</em></a>. Suppose that S ≠ <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>. Then #<a class="label" href="#def-OAI-StrongThinTree-MultiGraph-cut" title="OAI.StrongThinTree.MultiGraph.cut"><em>cut</em></a>(G, T, S) ≤ (C / k) · #<a class="label" href="#def-OAI-StrongThinTree-MultiGraph-cut" title="OAI.StrongThinTree.MultiGraph.cut"><em>cut</em></a>(G, <a class="label" href="#label-Finset-univ" title="Finset.univ"><em>full set</em></a>, S).</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">ThinTree</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ThinTree</code><pre><code>def ThinTree {n m : ℕ} (C : ℝ) (k : ℕ) (G : MultiGraph n m)
+    (T : Finset (Fin m)) : Prop :=
+  G.SpanningTree T ∧ ∀ S : Finset (Fin n), S.Nonempty → S ≠ Finset.univ →
+    ((G.cut T S).card : ℝ) ≤ C / (k : ℝ) * (G.cut Finset.univ S).card</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L158">ComparatorChallenges/AlgorithmicThinTrees.lean, line 158</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( n m : ℕ ) , ∀ ( C : ℝ ) , ∀ ( k : ℕ ) , ∀ ( G : ( OAI.StrongThinTree.MultiGraph n m ) ) , ∀ ( T : ( Finset ( Fin m ) ) ) , ( ( OAI.AlgorithmicThinTrees.ThinTree C k G T ) ) ↔ ( ( ( OAI.StrongThinTree.MultiGraph.SpanningTree G T ) ) ∧ ( ∀ ( S : ( Finset ( Fin n ) ) ) , ∀ ( _ : ( Finset.Nonempty S ) ) , ∀ ( _ : ( S ≠ Finset.univ ) ) , ( ( Finset.card ( OAI.StrongThinTree.MultiGraph.cut G T S ) ) ≤ ( ( C / k ) * ( Finset.card ( OAI.StrongThinTree.MultiGraph.cut G Finset.univ S ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-ExplicitInput-encodeEdges">
+            <h3><em>explicit-input edge encoding</em> <code>OAI.AlgorithmicThinTrees.ExplicitInput.encodeEdges</code></h3>
+            <div class="reading"><p>Let x be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>. Let edges be a list of elements of {0, …, <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.m"><em>number of edges</em></a>(x) − 1}.</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.AlgorithmicThinTrees.ExplicitInput.encodeEdges">explicit-input edge encoding</em>(x, edges)</div><div>= <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((e ∈ {0, …, <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.m"><em>number of edges</em></a>(x) − 1} ↦ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(e)), edges).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeEdges</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.ExplicitInput.encodeEdges</code><pre><code>def ExplicitInput.encodeEdges (x : ExplicitInput) (edges : List (Fin x.m)) : List Bool :=
+  edges.flatMap (fun e =&gt; CurrentKS.encodeNat e.val)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L163">ComparatorChallenges/AlgorithmicThinTrees.lean, line 163</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.ExplicitInput ) , ∀ ( edges : ( List ( Fin ( OAI.AlgorithmicThinTrees.ExplicitInput.m x ) ) ) ) , ( ( OAI.AlgorithmicThinTrees.ExplicitInput.encodeEdges x edges ) = ( List.flatMap ( fun ( e : ( Fin ( OAI.AlgorithmicThinTrees.ExplicitInput.m x ) ) ) =&gt; ( OAI.CurrentKS.encodeNat e ) ) edges ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-encodeEdges">
+            <h3><em>binary-input edge encoding</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.encodeEdges</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>. Let edges be a list of elements of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-Edge" title="OAI.AlgorithmicThinTrees.BinaryInput.Edge"><em>edge copies</em></a>(x).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.AlgorithmicThinTrees.BinaryInput.encodeEdges">binary-input edge encoding</em>(x, edges)</div><div>= <a class="label" href="#label-List-flatMap" title="List.flatMap"><em>concatenated images</em></a>((e ∈ <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-Edge" title="OAI.AlgorithmicThinTrees.BinaryInput.Edge"><em>edge copies</em></a>(x) ↦ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(↑(the <a class="label" href="#label-Sigma-fst" title="Sigma.fst"><em>first component</em></a> of e)) ++ <a class="label" href="#def-OAI-CurrentKS-encodeNat" title="OAI.CurrentKS.encodeNat"><em>framed number code</em></a>(↑(the <a class="label" href="#label-Sigma-snd" title="Sigma.snd"><em>second component</em></a> of e))), edges).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">encodeEdges</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.encodeEdges</code><pre><code>def BinaryInput.encodeEdges (x : BinaryInput) (edges : List x.Edge) : List Bool :=
+  edges.flatMap (fun e =&gt; CurrentKS.encodeNat e.1.val ++ CurrentKS.encodeNat e.2.val)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L166">ComparatorChallenges/AlgorithmicThinTrees.lean, line 166</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.BinaryInput ) , ∀ ( edges : ( List ( OAI.AlgorithmicThinTrees.BinaryInput.Edge x ) ) ) , ( ( OAI.AlgorithmicThinTrees.BinaryInput.encodeEdges x edges ) = ( List.flatMap ( fun ( e : ( OAI.AlgorithmicThinTrees.BinaryInput.Edge x ) ) =&gt; ( ( OAI.CurrentKS.encodeNat ( ↑ ( Sigma.fst e ) ) ) ++ ( OAI.CurrentKS.encodeNat ( ↑ ( Sigma.snd e ) ) ) ) ) edges ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-BinaryInput-selected">
+            <h3><em>selected edges</em> <code>OAI.AlgorithmicThinTrees.BinaryInput.selected</code></h3>
+            <div class="reading"><p>Let x be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>. Let edges be a list of elements of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-Edge" title="OAI.AlgorithmicThinTrees.BinaryInput.Edge"><em>edge copies</em></a>(x).</p>
+<p>By definition,</p><div class="display broken"><div><em title="OAI.AlgorithmicThinTrees.BinaryInput.selected">selected edges</em>(x, edges)</div><div>= <a class="label" href="#label-Finset-map" title="Finset.map"><em>image under embedding</em></a>(<a class="label" href="#label-Equiv-toEmbedding" title="Equiv.toEmbedding"><em>underlying embedding</em></a>(<a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-edgeEquiv" title="OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv"><em>edge numbering</em></a>(x)), <a class="label" href="#label-List-toFinset" title="List.toFinset"><em>set of entries</em></a>(edges)).</div></div></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">selected</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.BinaryInput.selected</code><pre><code>noncomputable def BinaryInput.selected (x : BinaryInput) (edges : List x.Edge) :
+    Finset (Fin (Fintype.card x.Edge)) := edges.toFinset.map x.edgeEquiv.toEmbedding</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L169">ComparatorChallenges/AlgorithmicThinTrees.lean, line 169</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( x : OAI.AlgorithmicThinTrees.BinaryInput ) , ∀ ( edges : ( List ( OAI.AlgorithmicThinTrees.BinaryInput.Edge x ) ) ) , ( ( OAI.AlgorithmicThinTrees.BinaryInput.selected x edges ) = ( Finset.map ( Equiv.toEmbedding ( OAI.AlgorithmicThinTrees.BinaryInput.edgeEquiv x ) ) ( List.toFinset edges ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-TreeOutput">
+            <h3><em>thin tree encoding</em> <code>OAI.AlgorithmicThinTrees.TreeOutput</code></h3>
+            <div class="reading"><p>Let C ∈ ℝ. Let l be a list of Booleans.</p>
+<p>All of the following hold:</p><ul><li>Let x_2 be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput"><em>explicit input</em></a>. The following are equivalent:<ul><li>l is a <em title="OAI.AlgorithmicThinTrees.TreeOutput">thin tree encoding</em> for <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-explicit" title="OAI.AlgorithmicThinTrees.Input.explicit"><em>explicit form</em></a>(x_2) with constant C.</li><li>There is a list edges of elements of {0, …, <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.m"><em>number of edges</em></a>(x_2) − 1} such that edges is <a class="label" href="#label-List-Nodup" title="List.Nodup"><em>duplicate-free</em></a> and l = <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-encodeEdges" title="OAI.AlgorithmicThinTrees.ExplicitInput.encodeEdges"><em>explicit-input edge encoding</em></a>(x_2, edges) and <a class="label" href="#label-List-toFinset" title="List.toFinset"><em>set of entries</em></a>(edges) is a <a class="label" href="#def-OAI-AlgorithmicThinTrees-ThinTree" title="OAI.AlgorithmicThinTrees.ThinTree"><em>strong thin tree</em></a> of <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.graph"><em>explicit-input multigraph</em></a>(x_2) with constant C relative to <a class="label" href="#def-OAI-AlgorithmicThinTrees-ExplicitInput" title="OAI.AlgorithmicThinTrees.ExplicitInput.k"><em>explicit-input connectivity parameter</em></a>(x_2).</li></ul></li><li>Let x_2 be a <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput"><em>binary input</em></a>. The following are equivalent:<ul><li>l is a <em title="OAI.AlgorithmicThinTrees.TreeOutput">thin tree encoding</em> for <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-binary" title="OAI.AlgorithmicThinTrees.Input.binary"><em>binary-multiplicity form</em></a>(x_2) with constant C.</li><li>There is a list edges of elements of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-Edge" title="OAI.AlgorithmicThinTrees.BinaryInput.Edge"><em>edge copies</em></a>(x_2) such that edges is <a class="label" href="#label-List-Nodup" title="List.Nodup"><em>duplicate-free</em></a> and l = <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-encodeEdges" title="OAI.AlgorithmicThinTrees.BinaryInput.encodeEdges"><em>binary-input edge encoding</em></a>(x_2, edges) and <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-selected" title="OAI.AlgorithmicThinTrees.BinaryInput.selected"><em>selected edges</em></a>(x_2, edges) is a <a class="label" href="#def-OAI-AlgorithmicThinTrees-ThinTree" title="OAI.AlgorithmicThinTrees.ThinTree"><em>strong thin tree</em></a> of <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput-graph" title="OAI.AlgorithmicThinTrees.BinaryInput.graph"><em>binary-input multigraph</em></a>(x_2) with constant C relative to <a class="label" href="#def-OAI-AlgorithmicThinTrees-BinaryInput" title="OAI.AlgorithmicThinTrees.BinaryInput.k"><em>binary-input connectivity parameter</em></a>(x_2).</li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">TreeOutput</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.TreeOutput</code><pre><code>def TreeOutput (C : ℝ) : Input → List Bool → Prop
+  | .explicit x, bits =&gt; ∃ edges : List (Fin x.m), edges.Nodup ∧
+      bits = x.encodeEdges edges ∧ ThinTree C x.k x.graph edges.toFinset
+  | .binary x, bits =&gt; ∃ edges : List x.Edge, edges.Nodup ∧
+      bits = x.encodeEdges edges ∧ ThinTree C x.k x.graph (x.selected edges)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L172">ComparatorChallenges/AlgorithmicThinTrees.lean, line 172</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( C : ℝ ) , ∀ ( l : ( List Bool ) ) , ( ∀ ( x_2 : OAI.AlgorithmicThinTrees.ExplicitInput ) , ( ( OAI.AlgorithmicThinTrees.TreeOutput C ( OAI.AlgorithmicThinTrees.Input.explicit x_2 ) l ) ) ↔ ( ( ∃ edges : ( List ( Fin ( OAI.AlgorithmicThinTrees.ExplicitInput.m x_2 ) ) ) , ( ( List.Nodup edges ) ∧ ( ( l = ( OAI.AlgorithmicThinTrees.ExplicitInput.encodeEdges x_2 edges ) ) ∧ ( OAI.AlgorithmicThinTrees.ThinTree C ( OAI.AlgorithmicThinTrees.ExplicitInput.k x_2 ) ( OAI.AlgorithmicThinTrees.ExplicitInput.graph x_2 ) ( List.toFinset edges ) ) ) ) ) ) ) ∧ ( ∀ ( x_2 : OAI.AlgorithmicThinTrees.BinaryInput ) , ( ( OAI.AlgorithmicThinTrees.TreeOutput C ( OAI.AlgorithmicThinTrees.Input.binary x_2 ) l ) ) ↔ ( ( ∃ edges : ( List ( OAI.AlgorithmicThinTrees.BinaryInput.Edge x_2 ) ) , ( ( List.Nodup edges ) ∧ ( ( l = ( OAI.AlgorithmicThinTrees.BinaryInput.encodeEdges x_2 edges ) ) ∧ ( OAI.AlgorithmicThinTrees.ThinTree C ( OAI.AlgorithmicThinTrees.BinaryInput.k x_2 ) ( OAI.AlgorithmicThinTrees.BinaryInput.graph x_2 ) ( OAI.AlgorithmicThinTrees.BinaryInput.selected x_2 edges ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-GoodOutput">
+            <h3><em>correct output</em> <code>OAI.AlgorithmicThinTrees.GoodOutput</code></h3>
+            <div class="reading"><p>Let C ∈ ℝ. Let x be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input" title="OAI.AlgorithmicThinTrees.Input"><em>input</em></a>. Let bits be a list of Booleans.</p>
+<p>By definition, bits is a <em title="OAI.AlgorithmicThinTrees.GoodOutput">correct output</em> for x with constant C if and only if the following holds.</p>
+<p>All of the following hold:</p><ul><li>bits is a <a class="label" href="#def-OAI-AlgorithmicThinTrees-TreeOutput" title="OAI.AlgorithmicThinTrees.TreeOutput"><em>thin tree encoding</em></a> for x with constant C.</li><li>Suppose that the <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-n" title="OAI.AlgorithmicThinTrees.Input.n"><em>number of vertices</em></a> of x = 1. Then bits = [].</li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">GoodOutput</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.GoodOutput</code><pre><code>def GoodOutput (C : ℝ) (x : Input) (bits : List Bool) : Prop :=
+  TreeOutput C x bits ∧ (x.n = 1 → bits = [])</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L178">ComparatorChallenges/AlgorithmicThinTrees.lean, line 178</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>∀ ( C : ℝ ) , ∀ ( x : OAI.AlgorithmicThinTrees.Input ) , ∀ ( bits : ( List Bool ) ) , ( ( OAI.AlgorithmicThinTrees.GoodOutput C x bits ) ) ↔ ( ( ( OAI.AlgorithmicThinTrees.TreeOutput C x bits ) ) ∧ ( ∀ ( _ : ( ( OAI.AlgorithmicThinTrees.Input.n x ) = 1 ) ) , ( bits = [] ) ) )</code></pre></div>
+            </details>
+          </div><div class="definition" id="def-OAI-AlgorithmicThinTrees-AlgorithmicStrongThinTrees">
+            <h3><em>strong thin trees in deterministic polynomial time</em> <code>OAI.AlgorithmicThinTrees.AlgorithmicStrongThinTrees</code></h3>
+            <div class="reading"><p>By definition, <em title="OAI.AlgorithmicThinTrees.AlgorithmicStrongThinTrees">strong thin trees in deterministic polynomial time</em> holds if and only if the following holds.</p>
+<p>There is C ∈ ℝ with the following properties:</p><ul><li>0 &lt; C.</li><li>There are a <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine"><em>stack machine</em></a> M, a ∈ ℕ and k ∈ ℕ with the following properties:<ul><li>0 &lt; a.</li><li>Let x be an <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input" title="OAI.AlgorithmicThinTrees.Input"><em>input</em></a>. Suppose that x is <a class="label" href="#def-OAI-AlgorithmicThinTrees-Valid" title="OAI.AlgorithmicThinTrees.Valid"><em>valid</em></a>. Let result = <a class="label" href="#def-OAI-CurrentKS-Machine-run" title="OAI.CurrentKS.Machine.run"><em>run</em></a>(M, <a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-encode" title="OAI.AlgorithmicThinTrees.Input.encode"><em>input encoding</em></a>(x), a · (<a class="label" href="#def-OAI-AlgorithmicThinTrees-Input-length" title="OAI.AlgorithmicThinTrees.Input.length"><em>input length</em></a>(x) + 1)<sup>k</sup>). Then <a class="label" href="#label-OAI-CurrentKS-Config-state" title="OAI.CurrentKS.Config.state"><em>state</em></a>(result) = <a class="label" href="#label-Option-none" title="Option.none"><em>none</em></a> and <a class="label" href="#label-OAI-CurrentKS-Config-stacks" title="OAI.CurrentKS.Config.stacks"><em>stack contents</em></a>(result, <a class="label" href="#def-OAI-CurrentKS-Machine" title="OAI.CurrentKS.Machine.outputStack"><em>output stack</em></a>(M)) is a <a class="label" href="#def-OAI-AlgorithmicThinTrees-GoodOutput" title="OAI.AlgorithmicThinTrees.GoodOutput"><em>correct output</em></a> for x with constant C.</li></ul></li></ul></div>
+            <details class="form lean" aria-label="Lean definition">
+              <summary><span class="form-label">Lean definition</span> <code class="name">AlgorithmicStrongThinTrees</code></summary>
+              <div class="source"><code class="name">OAI.AlgorithmicThinTrees.AlgorithmicStrongThinTrees</code><pre><code>def AlgorithmicStrongThinTrees : Prop :=
+  ∃ C : ℝ, 0 &lt; C ∧ ∃ M : CurrentKS.Machine, ∃ a degree : ℕ, 0 &lt; a ∧
+    ∀ x : Input, Valid x →
+      let result := M.run x.encode (a * (x.length + 1) ^ degree)
+      result.state = none ∧ GoodOutput C x (result.stacks M.outputStack)</code></pre>
+              <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L181">ComparatorChallenges/AlgorithmicThinTrees.lean, line 181</a>
+              <p class="hint">The reading in Lean, as the checker recovered it from the English. The kernel
+              checked it against what Lean says the constant is: its definition unfolded once, the equations of a
+              definition by cases, or the type of a constructor.</p>
+              <pre><code>( OAI.AlgorithmicThinTrees.AlgorithmicStrongThinTrees ) ↔ ( ( ∃ C : ℝ , ( ( 0 &lt; C ) ) ∧ ( ( ∃ M : OAI.CurrentKS.Machine , ∃ a : ℕ , ∃ k : ℕ , ( ( 0 &lt; a ) ) ∧ ( ∀ ( x : OAI.AlgorithmicThinTrees.Input ) , ∀ ( _ : ( OAI.AlgorithmicThinTrees.Valid x ) ) , let result := ( OAI.CurrentKS.Machine.run M ( OAI.AlgorithmicThinTrees.Input.encode x ) ( a * ( ( ( OAI.AlgorithmicThinTrees.Input.length x ) + 1 ) ^ k ) ) ) ; ( ( ( OAI.CurrentKS.Config.state result ) = Option.none ) ∧ ( OAI.AlgorithmicThinTrees.GoodOutput C x ( OAI.CurrentKS.Config.stacks result ( OAI.CurrentKS.Machine.outputStack M ) ) ) ) ) ) ) ) )</code></pre></div>
+            </details>
+          </div>
+        </details>
+<article id="algorithmic-strong-thin-trees" aria-labelledby="algorithmic-strong-thin-trees-title">
+  <h2 id="algorithmic-strong-thin-trees-title"><span class="locator"><code>algorithmic_strong_thin_trees</code></span> <span class="title">Polynomial-time construction of strong thin trees</span></h2>
+  <section class="form paper" aria-label="As the project describes it">
+    <h3 class="form-label">In the openai/math docs <span class="where"><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/174.md">lean/docs/174.md</a>, “Scope”</span></h3>
+    <blockquote><p>The strong thin-tree conjecture asks for spanning trees that cross every cut sparsely relative to the original graph. The formalized result gives one absolute constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math> such that every finite loopless <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-edge-connected multigraph with at least two vertices has a spanning tree crossing each nontrivial cut at most <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mi>/</mi><mi>k</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(C/k)</annotation></semantics></math> times the original cut size. Parallel edges remain distinct. No numerical value of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>C</mi><annotation encoding="application/x-tex">C</annotation></semantics></math> or construction algorithm is asserted.</p>
+<p>The strong thin-tree problem asks for a spanning tree that crosses every cut sparsely relative to the original graph. The formalization gives one deterministic polynomial-time algorithm and an absolute constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">C&gt;0</annotation></semantics></math> such that a finite <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-edge-connected loopless multigraph yields a spanning tree using at most a <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>/</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">C/k</annotation></semantics></math> fraction of the edges of every cut. The input may encode parallel-edge multiplicities in binary, and the running time is polynomial in that binary input length.</p></blockquote><details class="terms"><summary>The papers of result 174 (2)</summary><ul><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/The-strong-thin-tree-conjecture-September-23-2026/paper.pdf">The strong thin tree conjecture</a></li><li><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/preprints/A-polynomial-time-construction-of-strong-thin-trees-September-23-2026/paper.pdf">A polynomial-time construction of strong thin trees</a></li></ul></details>
+  </section>
+  <section class="form ir" aria-label="IR statement">
+    <h3 class="form-label">IR statement <span class="chips" title="The saved text has exactly one parse, it is the tree selected from the Lean export, and the kernel accepts it as the declaration's type.">checked by Lean</span></h3>
+    <div class="reading" data-declaration="OAI.AlgorithmicThinTrees.algorithmic_strong_thin_trees"><p><a class="label" href="#def-OAI-AlgorithmicThinTrees-AlgorithmicStrongThinTrees" title="OAI.AlgorithmicThinTrees.AlgorithmicStrongThinTrees"><em>strong thin trees in deterministic polynomial time</em></a> holds.</p></div>
+    
+  </section>
+  <details class="form lean" aria-label="Lean statement">
+    <summary><span class="form-label">Lean statement</span> <code class="name">algorithmic_strong_thin_trees</code></summary>
+    <div class="source"><code class="name">OAI.AlgorithmicThinTrees.algorithmic_strong_thin_trees</code><pre><code>theorem algorithmic_strong_thin_trees : AlgorithmicStrongThinTrees</code></pre>
+      <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L191">ComparatorChallenges/AlgorithmicThinTrees.lean, line 191</a>
+      
+      
+      <p class="hint">The IR statement in Lean, as the checker recovered it from the English. The kernel checked that it
+      is definitionally equal to the declaration's whole type, including arguments declared earlier in the file by
+      <code>variable</code>, or equivalent to it by a <code>push_cast</code> or <code>norm_cast</code> proof that only moves type conversions,
+      which the kernel checks too.</p>
+      <pre><code>OAI.AlgorithmicThinTrees.AlgorithmicStrongThinTrees</code></pre></div>
+  </details>
+</article>
+<details class="definitions folded labels" id="labels">
+          <summary><h2 id="labels-title">Labels (95)</h2></summary>
+          <p class="hint">Each label in italics stands for one Lean constant, named in the project's words or, where it
+          gives none, by a fixed rule from the constant's name. The label is a name, not a definition: what the
+          constant means is its Lean definition, linked here at the pinned commit where the source has a declaring
+          line for it. A label's arguments are the constant's
+          explicit arguments in Lean's order, together with any implicit argument that Lean cannot recover from them;
+          the table names those. The table also lists the labels that occur only in the definitions of labels. The meaning, where the project gives one, says in words what the label stands for; it is the project's own description, which Lean does not check.</p>
+          <table class="label-table"><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Lean constant</th><th scope="col">Definition</th></tr></thead>
+          <tbody><tr id="label-OAI-CurrentKS-Instruction-actions"><td><em>actions</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Instruction.<wbr>actions</code></td><td><a href="#def-OAI-CurrentKS-Instruction-actions">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-StackAction-apply"><td><em>apply</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>StackAction.<wbr>apply</code></td><td><a href="#def-OAI-CurrentKS-StackAction-apply">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L48">ComparatorChallenges/AlgorithmicThinTrees.lean, line 48</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput"><td><em>binary input</em></td><td></td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L107">ComparatorChallenges/AlgorithmicThinTrees.lean, line 107</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-mk"><td><em>binary input with</em></td><td>the binary input with the given numbers of vertices and edge classes, connectivity, endpoints and multiplicities</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>mk</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-mk">IR definition</a></td></tr><tr id="label-Computability-encodeNat"><td><em>binary representation</em></td><td>the binary digits of a natural number, least significant first; the empty list for 0</td><td><code>Computability.<wbr>encodeNat</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Computability/Encoding.lean#L94">Mathlib/Computability/Encoding.lean, line 94</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-k"><td><em>binary-input connectivity parameter</em></td><td>the edge-connectivity k that a binary input states for its multigraph</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>k</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-k">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-encodeEdges"><td><em>binary-input edge encoding</em></td><td>the bits of the self-delimiting codes of the class and the copy number of each edge of a list, one after the other</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>encodeEdges</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-encodeEdges">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L166">ComparatorChallenges/AlgorithmicThinTrees.lean, line 166</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-encode"><td><em>binary-input encoding</em></td><td>the bits of the self-delimiting codes of n, p, k and, for each edge class, of its two endpoints and its multiplicity, one after the other</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>encode</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-encode">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L138">ComparatorChallenges/AlgorithmicThinTrees.lean, line 138</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-graph"><td><em>binary-input multigraph</em></td><td>the multigraph of a binary input: each edge class i gives multiplicity(i) parallel edges between its two endpoints</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>graph</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-graph">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L122">ComparatorChallenges/AlgorithmicThinTrees.lean, line 122</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-n"><td><em>binary-input vertex count</em></td><td>the number n of vertices of a binary input</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>n</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-n">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-Input-binary"><td><em>binary-multiplicity form</em></td><td>the input given by a binary input: vertex pairs with their parallel-edge multiplicities, each number written in binary (Mathlib's binary code of natural numbers, framed)</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>Input.<wbr>binary</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-Input-binary">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-headsCode"><td><em>code of the stack tops</em></td><td>the number whose base-3 digits are the codes of the tops of the stacks, stack 0 giving the least significant digit</td><td><code>OAI.<wbr>CurrentKS.<wbr>headsCode</code></td><td><a href="#def-OAI-CurrentKS-headsCode">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L76">ComparatorChallenges/AlgorithmicThinTrees.lean, line 76</a></td></tr><tr id="label-List-flatMap"><td><em>concatenated images</em></td><td>the concatenation of the lists f(a) over the entries a of the list, in order</td><td><code>List.<wbr>flatMap</code></td><td></td></tr><tr id="label-List-flatten"><td><em>concatenation</em></td><td>the concatenation of a list of lists</td><td><code>List.<wbr>flatten</code></td><td></td></tr><tr id="label-OAI-CurrentKS-Config"><td><em>configuration</em></td><td>a configuration of a stack machine: its state (none once it has halted) and the contents of its stacks</td><td><code>OAI.<wbr>CurrentKS.<wbr>Config</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L67">ComparatorChallenges/AlgorithmicThinTrees.lean, line 67</a></td></tr><tr id="label-OAI-CurrentKS-Config-mk"><td><em>configuration with</em></td><td>the configuration with the given state and stack contents</td><td><code>OAI.<wbr>CurrentKS.<wbr>Config.<wbr>mk</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L67">ComparatorChallenges/AlgorithmicThinTrees.lean, line 67</a></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph-Connected"><td><em>connects</em></td><td>a set T of edges connects the multigraph: every nontrivial cut contains an edge of T</td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph.<wbr>Connected</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph-Connected">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L21">ComparatorChallenges/AlgorithmicThinTrees.lean, line 21</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-GoodOutput"><td><em>correct output</em></td><td>an output that encodes a strong thin tree of the input's multigraph with constant C, and is empty when the input has one vertex</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>GoodOutput</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-GoodOutput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L178">ComparatorChallenges/AlgorithmicThinTrees.lean, line 178</a></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph-cut"><td><em>cut</em></td><td></td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph.<wbr>cut</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph-cut">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L16">ComparatorChallenges/AlgorithmicThinTrees.lean, line 16</a></td></tr><tr id="label-Sigma"><td><em>dependent pair</em></td><td>the pairs (k, b) with b an element of the type β(k)</td><td><code>Sigma</code></td><td></td></tr><tr id="label-List-Nodup"><td><em>duplicate-free</em></td><td>no entry of the list occurs twice</td><td><code>List.<wbr>Nodup</code></td><td></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-Edge"><td><em>edge copies</em></td><td>the edges of a binary input's multigraph as pairs (i, j) of an edge class i and a copy number j below multiplicity(i)</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>Edge</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-Edge">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L117">ComparatorChallenges/AlgorithmicThinTrees.lean, line 117</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-edgeEquiv"><td><em>edge numbering</em></td><td>some fixed numbering 0, 1, … of the edges of a binary input's multigraph (chosen once, in no particular order)</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>edgeEquiv</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-edgeEquiv">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L119">ComparatorChallenges/AlgorithmicThinTrees.lean, line 119</a></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph-EdgeConnected"><td><em>edge-connected</em></td><td>k-edge-connected: every nontrivial cut has at least k edges</td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph.<wbr>EdgeConnected</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph-EdgeConnected">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L27">ComparatorChallenges/AlgorithmicThinTrees.lean, line 27</a></td></tr><tr id="label-Fintype-equivFin"><td><em>enumeration</em></td><td>a fixed bijection from a finite type A onto {0, …, |A| − 1}</td><td><code>Fintype.<wbr>equivFin</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/EquivFin.lean#L80">Mathlib/Data/Fintype/EquivFin.lean, line 80</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-Input-explicit"><td><em>explicit form</em></td><td>the input given by an explicit input (every parallel edge listed)</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>Input.<wbr>explicit</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-Input-explicit">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput"><td><em>explicit input</em></td><td></td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L101">ComparatorChallenges/AlgorithmicThinTrees.lean, line 101</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput-mk"><td><em>explicit input with</em></td><td>the explicit input with the given numbers of vertices and edges, connectivity and multigraph</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput.<wbr>mk</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-mk">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput-k"><td><em>explicit-input connectivity parameter</em></td><td>the edge-connectivity k that an explicit input states for its multigraph</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput.<wbr>k</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-k">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput-encodeEdges"><td><em>explicit-input edge encoding</em></td><td>the bits of the codes of the edge numbers (indices in {0, …, m − 1}) of a list, by the page's code for natural numbers, written one after the other</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput.<wbr>encodeEdges</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-encodeEdges">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L163">ComparatorChallenges/AlgorithmicThinTrees.lean, line 163</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput-encode"><td><em>explicit-input encoding</em></td><td>the bits of the self-delimiting codes of n, m, k and of the two endpoints of each edge, one after the other</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput.<wbr>encode</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-encode">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L132">ComparatorChallenges/AlgorithmicThinTrees.lean, line 132</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput-graph"><td><em>explicit-input multigraph</em></td><td>the multigraph of an explicit input</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput.<wbr>graph</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-graph">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput-n"><td><em>explicit-input vertex count</em></td><td>the number n of vertices of an explicit input</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput.<wbr>n</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-n">IR definition</a></td></tr><tr id="label-Bool-false"><td><em>false</em></td><td></td><td><code>Bool.<wbr>false</code></td><td></td></tr><tr id="label-Sigma-fst"><td><em>first component</em></td><td>the first component k of a dependent pair (k, b)</td><td><code>Sigma.<wbr>fst</code></td><td></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph-left"><td><em>first endpoint</em></td><td>the first endpoint of an edge of a multigraph</td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph.<wbr>left</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph-left">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-frame"><td><em>framed code</em></td><td>the self-delimiting form of a list of bits: each bit preceded by false, and true at the end</td><td><code>OAI.<wbr>CurrentKS.<wbr>frame</code></td><td><a href="#def-OAI-CurrentKS-frame">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L36">ComparatorChallenges/AlgorithmicThinTrees.lean, line 36</a></td></tr><tr id="label-OAI-CurrentKS-encodeNat"><td><em>framed number code</em></td><td>the self-delimiting code of a natural number: its binary code, framed</td><td><code>OAI.<wbr>CurrentKS.<wbr>encodeNat</code></td><td><a href="#def-OAI-CurrentKS-encodeNat">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L40">ComparatorChallenges/AlgorithmicThinTrees.lean, line 40</a></td></tr><tr id="label-Finset-univ"><td><em>full set</em></td><td>the set of all elements of a finite type</td><td><code>Finset.<wbr>univ</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Fintype/Defs.lean#L92">Mathlib/Data/Fintype/Defs.lean, line 92</a></td></tr><tr id="label-OAI-CurrentKS-Instruction-halt"><td><em>halting instruction</em></td><td>the instruction that halts and leaves every stack as it is</td><td><code>OAI.<wbr>CurrentKS.<wbr>Instruction.<wbr>halt</code></td><td><a href="#def-OAI-CurrentKS-Instruction-halt">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L57">ComparatorChallenges/AlgorithmicThinTrees.lean, line 57</a></td></tr><tr id="label-Finset-map"><td><em>image under embedding</em></td><td>the image of a finite set under an injective map</td><td><code>Finset.<wbr>map</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Image.lean#L55">Mathlib/Data/Finset/Image.lean, line 55</a></td></tr><tr id="label-OAI-CurrentKS-Machine-init"><td><em>initial configuration</em></td><td>the configuration of a stack machine in its initial state with the input on its input stack</td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>init</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L90">ComparatorChallenges/AlgorithmicThinTrees.lean, line 90</a></td></tr><tr id="label-OAI-CurrentKS-Machine-initial"><td><em>initial state</em></td><td>the state in which a stack machine starts</td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>initial</code></td><td><a href="#def-OAI-CurrentKS-Machine-initial">IR definition</a></td></tr><tr id="label-Function-Injective"><td><em>injective</em></td><td></td><td><code>Function.<wbr>Injective</code></td><td></td></tr><tr id="label-OAI-AlgorithmicThinTrees-Input"><td><em>input</em></td><td></td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>Input</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-Input">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L128">ComparatorChallenges/AlgorithmicThinTrees.lean, line 128</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-Input-encode"><td><em>input encoding</em></td><td>the list of bits that encodes an input: a first bit for its kind, then the encoding of the explicit or binary input</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>Input.<wbr>encode</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-Input-encode">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L144">ComparatorChallenges/AlgorithmicThinTrees.lean, line 144</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-Input-length"><td><em>input length</em></td><td></td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>Input.<wbr>length</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-Input-length">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L148">ComparatorChallenges/AlgorithmicThinTrees.lean, line 148</a></td></tr><tr id="label-OAI-CurrentKS-Machine-inputStack"><td><em>input stack</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>inputStack</code></td><td><a href="#def-OAI-CurrentKS-Machine-inputStack">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-Instruction"><td><em>instruction</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Instruction</code></td><td><a href="#def-OAI-CurrentKS-Instruction">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L53">ComparatorChallenges/AlgorithmicThinTrees.lean, line 53</a></td></tr><tr id="label-OAI-CurrentKS-Instruction-mk"><td><em>instruction mk</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Instruction.<wbr>mk</code></td><td><a href="#def-OAI-CurrentKS-Instruction-mk">IR definition</a></td></tr><tr id="label-Equiv-symm"><td><em>inverse</em></td><td>the inverse of a bijection</td><td><code>Equiv.<wbr>symm</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Equiv/Defs.lean#L146">Mathlib/Logic/Equiv/Defs.lean, line 146</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-right"><td><em>larger endpoint</em></td><td>the larger endpoint of an edge class of a binary input</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>right</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-right">IR definition</a></td></tr><tr id="label-List-length"><td><em>list length</em></td><td></td><td><code>List.<wbr>length</code></td><td></td></tr><tr id="label-List-ofFn"><td><em>list of values</em></td><td>the list f(0), f(1), …, f(n − 1)</td><td><code>List.<wbr>ofFn</code></td><td></td></tr><tr id="label-List-cons"><td><em>list with head</em></td><td>the list whose first entry is a, followed by the entries of l</td><td><code>List.<wbr>cons</code></td><td></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph"><td><em>loopless multigraph</em></td><td>a finite loopless multigraph with n vertices and m edges, each edge with two different endpoints; parallel edges remain distinct</td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L9">ComparatorChallenges/AlgorithmicThinTrees.lean, line 9</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-graph-_proof_1"><td><em>looplessness proof</em></td><td>the proof that the edges of a binary input's multigraph have two different endpoints</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>graph.<wbr>_proof_1</code></td><td></td></tr><tr id="label-OAI-CurrentKS-Machine-mk"><td><em>machine mk</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>mk</code></td><td><a href="#def-OAI-CurrentKS-Machine-mk">IR definition</a></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph-mk"><td><em>multigraph with endpoints</em></td><td>the multigraph whose edges have the given first and second endpoints</td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph.<wbr>mk</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph-mk">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-multiplicity"><td><em>multiplicity</em></td><td></td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>multiplicity</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-multiplicity">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-Instruction-next"><td><em>next state</em></td><td>the state an instruction moves to, none when it halts</td><td><code>OAI.<wbr>CurrentKS.<wbr>Instruction.<wbr>next</code></td><td><a href="#def-OAI-CurrentKS-Instruction-next">IR definition</a></td></tr><tr id="label-Option-none"><td><em>none</em></td><td></td><td><code>Option.<wbr>none</code></td><td></td></tr><tr id="label-Finset-Nonempty"><td><em>nonempty</em></td><td>having an element</td><td><code>Finset.<wbr>Nonempty</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Empty.lean#L47">Mathlib/Data/Finset/Empty.lean, line 47</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-p"><td><em>number of edge classes</em></td><td>the number p of listed vertex pairs (edge classes) of a binary input; a class may have multiplicity 0</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>p</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-p">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ExplicitInput-m"><td><em>number of edges</em></td><td>the number m of edges of an explicit input</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ExplicitInput.<wbr>m</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ExplicitInput-m">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-Machine-stackCount"><td><em>number of stacks</em></td><td>the number of stacks of a stack machine</td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>stackCount</code></td><td><a href="#def-OAI-CurrentKS-Machine-stackCount">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-Machine-states"><td><em>number of states</em></td><td>the number of states of a stack machine</td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>states</code></td><td><a href="#def-OAI-CurrentKS-Machine-states">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-Input-n"><td><em>number of vertices</em></td><td>the number of vertices of the input's multigraph</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>Input.<wbr>n</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-Input-n">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L150">ComparatorChallenges/AlgorithmicThinTrees.lean, line 150</a></td></tr><tr id="label-OAI-CurrentKS-Machine-outputStack"><td><em>output stack</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>outputStack</code></td><td><a href="#def-OAI-CurrentKS-Machine-outputStack">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-StackAction-pop"><td><em>pop</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>StackAction.<wbr>pop</code></td><td><a href="#def-OAI-CurrentKS-StackAction-pop">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-StackAction-push"><td><em>push</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>StackAction.<wbr>push</code></td><td><a href="#def-OAI-CurrentKS-StackAction-push">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-Machine-run"><td><em>run</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>run</code></td><td><a href="#def-OAI-CurrentKS-Machine-run">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L93">ComparatorChallenges/AlgorithmicThinTrees.lean, line 93</a></td></tr><tr id="label-Sigma-snd"><td><em>second component</em></td><td>the second component b of a dependent pair (k, b)</td><td><code>Sigma.<wbr>snd</code></td><td></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph-right"><td><em>second endpoint</em></td><td>the second endpoint of an edge of a multigraph</td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph.<wbr>right</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph-right">IR definition</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-selected"><td><em>selected edges</em></td><td>the set of edges of the multigraph, under the edge numbering, of the entries of a list of edges</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>selected</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-selected">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L169">ComparatorChallenges/AlgorithmicThinTrees.lean, line 169</a></td></tr><tr id="label-List-toFinset"><td><em>set of entries</em></td><td>the finite set of the entries of a list</td><td><code>List.<wbr>toFinset</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Dedup.lean#L108">Mathlib/Data/Finset/Dedup.lean, line 108</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-BinaryInput-left"><td><em>smaller endpoint</em></td><td>the smaller endpoint of an edge class of a binary input</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>BinaryInput.<wbr>left</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-BinaryInput-left">IR definition</a></td></tr><tr id="label-OAI-StrongThinTree-MultiGraph-SpanningTree"><td><em>spanning tree</em></td><td>a set of edges that connects the multigraph and no longer does after removing any one of its edges</td><td><code>OAI.<wbr>StrongThinTree.<wbr>MultiGraph.<wbr>SpanningTree</code></td><td><a href="#def-OAI-StrongThinTree-MultiGraph-SpanningTree">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L24">ComparatorChallenges/AlgorithmicThinTrees.lean, line 24</a></td></tr><tr id="label-OAI-CurrentKS-StackAction"><td><em>stack action</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>StackAction</code></td><td><a href="#def-OAI-CurrentKS-StackAction">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L42">ComparatorChallenges/AlgorithmicThinTrees.lean, line 42</a></td></tr><tr id="label-OAI-CurrentKS-Config-stacks"><td><em>stack contents</em></td><td>the contents of one stack of a configuration, top first</td><td><code>OAI.<wbr>CurrentKS.<wbr>Config.<wbr>stacks</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L69">ComparatorChallenges/AlgorithmicThinTrees.lean, line 69</a></td></tr><tr id="label-OAI-CurrentKS-Machine"><td><em>stack machine</em></td><td>a deterministic machine with finitely many states and Boolean stacks, given by its numbers of stacks and states, initial state, input and output stacks and transition table</td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine</code></td><td><a href="#def-OAI-CurrentKS-Machine">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L59">ComparatorChallenges/AlgorithmicThinTrees.lean, line 59</a></td></tr><tr id="label-OAI-CurrentKS-Config-state"><td><em>state</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Config.<wbr>state</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L68">ComparatorChallenges/AlgorithmicThinTrees.lean, line 68</a></td></tr><tr id="label-OAI-CurrentKS-StackAction-stay"><td><em>stay</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>StackAction.<wbr>stay</code></td><td><a href="#def-OAI-CurrentKS-StackAction-stay">IR definition</a></td></tr><tr id="label-OAI-CurrentKS-Machine-step"><td><em>step</em></td><td></td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>step</code></td><td><a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L80">ComparatorChallenges/AlgorithmicThinTrees.lean, line 80</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-ThinTree"><td><em>strong thin tree</em></td><td>a spanning tree T that crosses every nontrivial cut S at most (C / k) times the number of edges of the cut ("a spanning tree using at most a C/k fraction of the edges of every cut"); k is a parameter, G need not be k-edge-connected, and for k = 0 the bound C / 0 is 0</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>ThinTree</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-ThinTree">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L158">ComparatorChallenges/AlgorithmicThinTrees.lean, line 158</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-AlgorithmicStrongThinTrees"><td><em>strong thin trees in deterministic polynomial time</em></td><td>the claim that one deterministic stack machine, run for a polynomial in the input length many steps, halts on every valid input and outputs a strong thin tree with one constant C &gt; 0 ("one deterministic polynomial-time algorithm" for strong thin trees)</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>AlgorithmicStrongThinTrees</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-AlgorithmicStrongThinTrees">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L181">ComparatorChallenges/AlgorithmicThinTrees.lean, line 181</a></td></tr><tr id="label-Fin-succ"><td><em>successor</em></td><td>the next element: i + 1 in {0, ..., n}</td><td><code>Fin.<wbr>succ</code></td><td></td></tr><tr id="label-List-tail"><td><em>tail</em></td><td></td><td><code>List.<wbr>tail</code></td><td></td></tr><tr id="label-OAI-AlgorithmicThinTrees-TreeOutput"><td><em>thin tree encoding</em></td><td>a list of bits that encodes a list of distinct edges of the input's multigraph forming a strong thin tree with constant C</td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>TreeOutput</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-TreeOutput">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L172">ComparatorChallenges/AlgorithmicThinTrees.lean, line 172</a></td></tr><tr id="label-OAI-CurrentKS-topCode"><td><em>top symbol code</em></td><td>0 for an empty stack, 1 if its top is false and 2 if it is true</td><td><code>OAI.<wbr>CurrentKS.<wbr>topCode</code></td><td><a href="#def-OAI-CurrentKS-topCode">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L71">ComparatorChallenges/AlgorithmicThinTrees.lean, line 71</a></td></tr><tr id="label-OAI-CurrentKS-Machine-table"><td><em>transition table</em></td><td>the instructions of a stack machine: the instruction for state q and stack tops h is the entry at position 3^k · q + (code of the tops) of the list; a missing entry halts</td><td><code>OAI.<wbr>CurrentKS.<wbr>Machine.<wbr>table</code></td><td><a href="#def-OAI-CurrentKS-Machine-table">IR definition</a></td></tr><tr id="label-Bool-true"><td><em>true</em></td><td></td><td><code>Bool.<wbr>true</code></td><td></td></tr><tr id="label-Equiv-toEmbedding"><td><em>underlying embedding</em></td><td>a bijection seen as an injective map</td><td><code>Equiv.<wbr>toEmbedding</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Logic/Embedding/Basic.lean#L72">Mathlib/Logic/Embedding/Basic.lean, line 72</a></td></tr><tr id="label-OAI-AlgorithmicThinTrees-Valid"><td><em>valid</em></td><td></td><td><code>OAI.<wbr>AlgorithmicThinTrees.<wbr>Valid</code></td><td><a href="#def-OAI-AlgorithmicThinTrees-Valid">IR definition</a> · <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/ComparatorChallenges/AlgorithmicThinTrees.lean#L154">ComparatorChallenges/AlgorithmicThinTrees.lean, line 154</a></td></tr><tr id="label-Finset-erase"><td><em>without element</em></td><td>the finite set s with the element a removed</td><td><code>Finset.<wbr>erase</code></td><td><a href="https://github.com/leanprover-community/mathlib4/blob/d13f23b723b8a846827a245b89c10fc7d3f11612/Mathlib/Data/Finset/Erase.lean#L49">Mathlib/Data/Finset/Erase.lean, line 49</a></td></tr></tbody></table>
+        </details>
+        <footer>
+          Built from <a href="https://github.com/pengzhang91/lean-ir-examples/blob/main/openai-math-tcs/Readings/AlgorithmicThinTrees.md">the checked readings</a> (SHA-256 <code>6a8c0efa2a90…</code>). The IR statements are written and parsed with <a href="https://www.grammaticalframework.org/">GF</a>, the Grammatical Framework (Ranta 2011), and compared with the Lean declarations by the Lean kernel. Ambiguity test: 100 of 100 random sentences made from the same rules parse back to their own tree and to no other. The text under “In the openai/math docs” is quoted verbatim from <a href="https://github.com/openai/math/blob/3344da59991ed94f9ba711217b29c1d760badfa6/lean/docs/174.md">lean/docs/174.md</a> of openai/math at commit <code>3344da5</code>, the commit whose challenge files the Lean project holds; pandoc writes its math as MathML. It is not checked by Lean.
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+  function openTarget() {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = t && t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
+  }
+  addEventListener("hashchange", openTarget); openTarget();
+  // On a narrow screen the contents sit above the text, so they start folded.
+  const contents = document.querySelector("details.contents");
+  const narrow = matchMedia("(max-width:52rem)");
+  if (contents) {
+    if (narrow.matches) contents.open = false;
+    narrow.addEventListener("change", e => { contents.open = !e.matches; });
+  }
+</script>
+</body>
+</html>
